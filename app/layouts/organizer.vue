@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import { Menu, Search } from 'lucide-vue-next'
+import { homeFor, orgTitleFor, routeAllowed, roleInfo } from '~/composables/useOrgNav'
+const route = useRoute()
+const drawer = useState('org-drawer', () => false)
+const boron = useBoronOpen()
+const palette = ref(false)
+const isMac = ref(true)
+onMounted(() => {
+  isMac.value = /Mac|iPhone|iPad/.test(navigator.platform)
+  const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.value = !palette.value } }
+  document.addEventListener('keydown', k)
+  onBeforeUnmount(() => document.removeEventListener('keydown', k))
+})
+const org = useOrganizer()
+const toast = useToast()
+const role = computed(() => org.value.role)
+const title = computed(() => orgTitleFor(route.path))
+// Roles are enforced on the way in: a door-staff member who opens a manager page lands back at check-in, with a reason.
+watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(route.path, role.value)) { toast.push(`${roleInfo[role.value].label} can't open that page.`, { tone: 'warn' }); navigateTo(homeFor(role.value)) } }, { immediate: true })
+</script>
+
+<template>
+  <div class="org-shell flex overflow-hidden bg-paper text-ink">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">Skip to content</a>
+    <OrgSidebar :role="role" chip="Organizer" />
+    <div class="relative min-w-0 flex-1 overflow-y-auto">
+      <OrgNetworkBanner />
+      <header class="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-sep bg-paper/80 px-3 backdrop-blur-xl sm:px-6 lg:px-8">
+        <div class="flex min-w-0 flex-1 items-center gap-2">
+          <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink/80 hover:bg-tint lg:hidden" aria-label="Open sidebar" @click="drawer = true"><Menu class="h-5 w-5" aria-hidden /></button>
+          <h1 class="truncate font-sans text-[1.05rem] font-semibold tracking-normal">{{ title }}</h1>
+        </div>
+        <button type="button" class="hidden w-full max-w-sm items-center gap-2.5 rounded-full bg-grp py-2 pl-3.5 pr-2 text-left text-sm text-mute transition-colors hover:bg-tint-2 md:flex" aria-haspopup="dialog" :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'" @click="palette = true">
+          <Search class="h-4 w-4 shrink-0" aria-hidden /><span class="flex-1 truncate">Search or ask Boron</span><kbd class="rounded-md bg-surface px-1.5 py-0.5 text-[0.7rem] font-semibold shadow-sm ring-1 ring-sep">{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd>
+        </button>
+        <div class="flex flex-1 items-center justify-end gap-1">
+          <button type="button" class="grid h-9 w-9 place-items-center rounded-full text-ink/75 hover:bg-tint md:hidden" aria-label="Search" aria-haspopup="dialog" @click="palette = true"><Search class="h-[1.15rem] w-[1.15rem]" aria-hidden /></button>
+          <button type="button" class="grid h-9 w-9 place-items-center rounded-full hover:bg-tint" aria-label="Ask Boron" aria-haspopup="dialog" title="Ask Boron" @click="boron = true"><BrandBoron :size="24" /></button>
+          <ThemeToggle class="!h-9 !w-9" />
+          <OrgNotificationsPopover />
+          <span class="mx-1.5 h-5 w-px bg-sep" aria-hidden="true" />
+          <OrgAccountMenu roles />
+        </div>
+      </header>
+      <main id="main" class="mx-auto max-w-[78rem] p-4 pb-28 sm:p-6 lg:p-8"><slot /></main>
+    </div>
+    <OrgCommandPalette v-model="palette" :role="role" />
+    <OrgBoronSheet />
+    <OrgToaster />
+    <OrgStepUpDialog />
+    <OrgIdleDialog />
+  </div>
+</template>

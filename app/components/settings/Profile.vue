@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import type { AccountScope } from '~/composables/useAccount'
+const props = defineProps<{ scope: AccountScope }>()
+const a = useAccount(props.scope)
+const toast = useToast()
+const f = reactive({ name: a.value.name, email: a.value.emailPending ?? a.value.email, phone: a.value.phone, dob: a.value.dob })
+const touched = ref(false)
+const errs = computed(() => ({
+  name: f.name.trim().split(/\s+/).filter(Boolean).length < 2 ? 'Enter your first and last name' : '',
+  email: !/^\S+@\S+\.\S+$/.test(f.email.trim()) ? 'Enter a valid email' : '',
+  phone: f.phone && !/^\+?[0-9 ()-]{7,16}$/.test(f.phone.trim()) ? 'Enter a valid phone number' : '',
+  dob: props.scope === 'attendee' && f.dob && (new Date(f.dob) > new Date() || new Date().getFullYear() - new Date(f.dob).getFullYear() > 120) ? 'Enter a real date of birth' : '',
+}))
+const bad = computed(() => Object.values(errs.value).some(Boolean))
+const age = computed(() => { if (!f.dob) return null; const d = new Date(f.dob); const n = new Date(); let y = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) y--; return y })
+const save = () => {
+  touched.value = true
+  if (bad.value) return
+  const email = f.email.trim()
+  a.value.name = f.name.trim(); a.value.phone = f.phone.trim(); a.value.dob = f.dob
+  if (email.toLowerCase() !== a.value.email.toLowerCase()) { a.value.emailPending = email; toast.push(`Check ${email}. We sent a link to confirm the new address (simulated). Your sign-in email stays ${a.value.email} until then.`) }
+  else { a.value.emailPending = undefined; toast.push('Profile saved.') }
+}
+const confirmEmail = () => { if (a.value.emailPending) { a.value.email = a.value.emailPending; a.value.emailPending = undefined; toast.push('Email address confirmed.') } }
+const cls = (e: string) => ['mt-1.5 w-full rounded-[14px] border bg-paper px-4 py-3 focus:border-brand focus:outline-none', touched.value && e ? 'border-bad' : 'border-line']
+</script>
+
+<template>
+  <form class="space-y-5" novalidate @submit.prevent="save">
+    <div class="flex items-center gap-4"><span class="grid h-16 w-16 place-items-center rounded-full bg-brand font-display text-2xl font-extrabold text-on-brand" aria-hidden="true">{{ (f.name || a.email).slice(0, 1).toUpperCase() }}</span><div><p class="font-semibold">{{ a.name || 'Your name' }}</p><p class="text-sm text-mute">{{ a.email || 'No email yet' }}</p></div></div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div><label for="pf-n" class="text-sm font-semibold">Full name</label><input id="pf-n" v-model="f.name" autocomplete="name" :class="cls(errs.name)" /><p v-if="touched && errs.name" class="mt-1 text-sm text-bad">{{ errs.name }}</p></div>
+      <div><label for="pf-e" class="text-sm font-semibold">Email</label><input id="pf-e" v-model="f.email" type="email" autocomplete="email" :class="cls(errs.email)" /><p v-if="touched && errs.email" class="mt-1 text-sm text-bad">{{ errs.email }}</p></div>
+      <div><label for="pf-p" class="text-sm font-semibold">Phone <span class="font-normal text-mute">(optional)</span></label><input id="pf-p" v-model="f.phone" type="tel" autocomplete="tel" :class="cls(errs.phone)" placeholder="+234…" /><p v-if="touched && errs.phone" class="mt-1 text-sm text-bad">{{ errs.phone }}</p></div>
+      <div v-if="scope === 'attendee'"><label for="pf-d" class="text-sm font-semibold">Date of birth</label><input id="pf-d" v-model="f.dob" type="date" autocomplete="bday" :class="cls(errs.dob)" /><p v-if="touched && errs.dob" class="mt-1 text-sm text-bad">{{ errs.dob }}</p><p v-else class="mt-1 text-xs text-mute">Used only to check age rules on 16+, 18+ and 21+ events.<template v-if="age !== null"> You're {{ age }}.</template></p></div>
+    </div>
+    <p v-if="a.emailPending" class="flex flex-wrap items-center gap-3 rounded-2xl bg-warn-tint p-3.5 text-sm text-warn" role="status">Waiting for you to confirm {{ a.emailPending }}. <button type="button" class="font-semibold underline" @click="confirmEmail">I clicked the link (prototype)</button></p>
+    <UiAppButton type="submit" size="lg">Save profile</UiAppButton>
+  </form>
+</template>
