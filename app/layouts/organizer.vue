@@ -3,7 +3,7 @@ import { Menu, Search } from 'lucide-vue-next'
 import { homeFor, orgTitleFor, routeAllowed, roleInfo } from '~/composables/useOrgNav'
 const route = useRoute()
 const drawer = useState('org-drawer', () => false)
-const boron = useBoronOpen()
+const boris = useBorisOpen()
 const palette = ref(false)
 const isMac = ref(true)
 onMounted(() => {
@@ -32,11 +32,11 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
           <h1 class="truncate font-sans text-[1.05rem] font-semibold tracking-normal">{{ title }}</h1>
         </div>
         <button type="button" class="hidden w-full max-w-sm items-center gap-2.5 rounded-full bg-grp py-2 pl-3.5 pr-2 text-left text-sm text-mute transition-colors hover:bg-tint-2 md:flex" aria-haspopup="dialog" :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'" @click="palette = true">
-          <Search class="h-4 w-4 shrink-0" aria-hidden /><span class="flex-1 truncate">Search or ask Boron</span><kbd class="rounded-md bg-surface px-1.5 py-0.5 text-[0.7rem] font-semibold shadow-sm ring-1 ring-sep">{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd>
+          <Search class="h-4 w-4 shrink-0" aria-hidden /><span class="flex-1 truncate">Search or ask Boris</span><kbd class="rounded-md bg-surface px-1.5 py-0.5 text-[0.7rem] font-semibold shadow-sm ring-1 ring-sep">{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd>
         </button>
         <div class="flex flex-1 items-center justify-end gap-1">
           <button type="button" class="grid h-9 w-9 place-items-center rounded-full text-ink/75 hover:bg-tint md:hidden" aria-label="Search" aria-haspopup="dialog" @click="palette = true"><Search class="h-[1.15rem] w-[1.15rem]" aria-hidden /></button>
-          <button type="button" class="grid h-9 w-9 place-items-center rounded-full hover:bg-tint" aria-label="Ask Boron" aria-haspopup="dialog" title="Ask Boron" @click="boron = true"><BrandBoron :size="24" /></button>
+          <button type="button" class="grid h-9 w-9 place-items-center rounded-full hover:bg-tint" aria-label="Ask Boris" aria-haspopup="dialog" title="Ask Boris" @click="boris = true"><BrandBoris :size="24" /></button>
           <ThemeToggle class="!h-9 !w-9" />
           <OrgNotificationsPopover />
           <span class="mx-1.5 h-5 w-px bg-sep" aria-hidden="true" />
@@ -46,7 +46,7 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
       <main id="main" class="mx-auto max-w-[78rem] p-4 pb-28 sm:p-6 lg:p-8"><slot /></main>
     </div>
     <OrgCommandPalette v-model="palette" :role="role" />
-    <OrgBoronSheet />
+    <OrgBorisSheet />
     <OrgToaster />
     <OrgStepUpDialog />
     <OrgIdleDialog />

@@ -2,7 +2,7 @@
 
 Lykpass web client (Nuxt 4, Tailwind 4, TypeScript). A UI prototype of the AI-native event platform described in the Lykpass AI PRD.
 
-- **Attendee site** `/`: conversational search, event pages with grounded Q&A, group-ticket checkout, My tickets (transfer, refund request, Join live), saved events, support (FAQ, Boron, agent chat), privacy and consent.
+- **Attendee site** `/`: conversational search, event pages with grounded Q&A, group-ticket checkout, My tickets (transfer, refund request, Join live), saved events, support (FAQ, Boris, agent chat), privacy and consent.
 - **Organizer app** `/organizer`: dashboard, full-screen create-event flow with tier builder, attendees and guest list, check-in, marketing drafts, stream hub, payouts, team and roles, settings.
 - **Admin app** `/admin`: moderation, refunds, payouts and risk queues, analytics, AI controls (kill switches), quality gates, audit log, admins and roles, settings.
 

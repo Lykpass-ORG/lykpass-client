@@ -67,9 +67,9 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
 
     <template v-else-if="!list.length">
       <div class="mx-auto mt-10 max-w-md rounded-[28px] bg-grp p-10 text-center">
-        <BrandBoron :size="84" class="mx-auto" grounded />
+        <BrandBoris :size="84" class="mx-auto" grounded />
         <h2 class="mt-5 font-display text-3xl font-bold">Create your first event</h2>
-        <p class="mt-2 text-mute">Describe it in a sentence. Boron drafts the page and you publish it yourself.</p>
+        <p class="mt-2 text-mute">Describe it in a sentence. Boris drafts the page and you publish it yourself.</p>
         <UiAppButton to="/organizer/new" size="lg" class="mt-6">Create an event</UiAppButton>
       </div>
     </template>

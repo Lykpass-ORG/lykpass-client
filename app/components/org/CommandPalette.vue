@@ -4,8 +4,8 @@ import type { Component } from 'vue'
 const open = defineModel<boolean>({ required: true })
 const props = defineProps<{ role?: OrgRole }>()
 const router = useRouter()
-const boronOpen = useBoronOpen()
-const pending = useBoronPending()
+const borisOpen = useBorisOpen()
+const pending = useBorisPending()
 const q = ref('')
 const active = ref(0)
 const panel = ref<HTMLElement | null>(null)
@@ -27,7 +27,7 @@ const items = computed<Item[]>(() => {
   const s = q.value.trim().toLowerCase()
   const src = props.role === 'door' ? base.filter((i) => doorOk.has(i.id)) : base
   const hits = src.filter((i) => !s || i.label.toLowerCase().includes(s) || i.hint?.toLowerCase().includes(s))
-  if (s.length >= 2) if (props.role !== 'door') hits.push({ id: 'ask', label: `Ask Boron: “${q.value.trim()}”`, hint: 'Answers from your own data', icon: Search, group: 'Boron', run: () => { pending.value = q.value.trim(); boronOpen.value = true } })
+  if (s.length >= 2) if (props.role !== 'door') hits.push({ id: 'ask', label: `Ask Boris: “${q.value.trim()}”`, hint: 'Answers from your own data', icon: Search, group: 'Boris', run: () => { pending.value = q.value.trim(); borisOpen.value = true } })
   return hits
 })
 watch(items, () => (active.value = 0))
@@ -49,9 +49,9 @@ const groups = computed(() => { const m = new Map<string, { item: Item; i: numbe
       <div v-if="open" class="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Search and actions">
         <div class="absolute inset-0 bg-night/40 backdrop-blur-[2px]" aria-hidden="true" @click="open = false" />
         <div ref="panel" class="pop-panel relative w-full max-w-xl overflow-hidden rounded-[22px] border border-sep bg-surface/95 shadow-lift backdrop-blur-2xl" @keydown="onKey">
-          <div class="flex items-center gap-3 border-b border-sep px-4"><Search class="h-5 w-5 shrink-0 text-mute" aria-hidden /><label for="cp-in" class="sr-only">Search pages and actions, or ask Boron</label><input id="cp-in" ref="input" v-model="q" data-autofocus type="text" autocomplete="off" placeholder="Search pages, actions, or ask Boron" class="field-bare w-full bg-transparent py-4 text-base" /><kbd class="shrink-0 rounded-md bg-tint px-1.5 py-0.5 text-[0.7rem] font-semibold text-mute">esc</kbd></div>
+          <div class="flex items-center gap-3 border-b border-sep px-4"><Search class="h-5 w-5 shrink-0 text-mute" aria-hidden /><label for="cp-in" class="sr-only">Search pages and actions, or ask Boris</label><input id="cp-in" ref="input" v-model="q" data-autofocus type="text" autocomplete="off" placeholder="Search pages, actions, or ask Boris" class="field-bare w-full bg-transparent py-4 text-base" /><kbd class="shrink-0 rounded-md bg-tint px-1.5 py-0.5 text-[0.7rem] font-semibold text-mute">esc</kbd></div>
           <div class="max-h-[50vh] overflow-y-auto p-2" role="listbox">
-            <p v-if="!items.length" class="px-3 py-8 text-center text-sm text-mute">Nothing matches. Type a question to ask Boron.</p>
+            <p v-if="!items.length" class="px-3 py-8 text-center text-sm text-mute">Nothing matches. Type a question to ask Boris.</p>
             <div v-for="[g, list] in groups" :key="g" class="pb-1">
               <p class="px-3 pb-1 pt-2 text-xs font-semibold text-mute">{{ g }}</p>
               <button v-for="{ item, i } in list" :key="item.id" type="button" role="option" :aria-selected="i === active" :data-on="i === active" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors" :class="i === active ? 'bg-brand text-on-brand' : 'hover:bg-tint'" @mouseenter="active = i" @click="choose(item)">

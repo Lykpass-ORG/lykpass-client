@@ -2,7 +2,7 @@
 import { ArrowUp } from 'lucide-vue-next'
 import type { LykEvent } from '~/types'
 const props = defineProps<{ event: LykEvent }>()
-interface Msg { role: 'you' | 'boron'; text: string; source?: string; known?: boolean }
+interface Msg { role: 'you' | 'boris'; text: string; source?: string; known?: boolean }
 const msgs = ref<Msg[]>([])
 const text = ref('')
 const thinking = ref(false)
@@ -15,7 +15,7 @@ const ask = (q: string) => {
   thinking.value = true
   setTimeout(() => {
     const a = answerEventQuestion(props.event, q)
-    msgs.value.push({ role: 'boron', text: a.text, source: a.source, known: a.known })
+    msgs.value.push({ role: 'boris', text: a.text, source: a.source, known: a.known })
     thinking.value = false
   }, 650)
 }
@@ -24,7 +24,7 @@ const ask = (q: string) => {
 <template>
   <section aria-labelledby="qa-h" class="rounded-[var(--radius-panel)] bg-tint p-5 sm:p-7">
     <div class="flex items-center justify-between gap-3">
-      <h2 id="qa-h" class="flex items-center gap-3 font-display text-2xl font-bold"><BrandBoron :size="38" :thinking="thinking" /> Ask about this event</h2>
+      <h2 id="qa-h" class="flex items-center gap-3 font-display text-2xl font-bold"><BrandBoris :size="38" :thinking="thinking" /> Ask about this event</h2>
       <UiAiLabel />
     </div>
     <p class="mt-2 text-sm text-mute">Answers come only from this event's own details and policies.</p>

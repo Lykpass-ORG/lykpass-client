@@ -114,7 +114,7 @@ const discardDraft = () => { try { localStorage.removeItem(DRAFT_KEY) } catch { 
 const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago` }
 
 const toast = useToast()
-const boron = useBoronOpen()
+const boris = useBorisOpen()
 const flush = () => { if (dirty.value && !published.value) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshot())); savedAt.value = Date.now() } catch { /* private mode */ } } }
 const exit = () => { flush(); if (dirty.value && !published.value) toast.push('Draft saved. Pick it up any time from Create event.'); navigateTo('/organizer') }
 const fromPrice = computed(() => { const open = tiers.value.filter((t) => t.capacity > 0); return open.length ? Math.min(...open.map((t) => t.price)) : null })
@@ -162,7 +162,7 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border border-line bg-paper px-4 py-
       <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink/80 hover:bg-tint" aria-label="Save draft and exit" title="Save draft and exit" @click="exit"><X class="h-5 w-5" aria-hidden /></button>
       <div class="min-w-0 md:w-56 md:shrink-0"><p class="truncate text-sm font-semibold">{{ d.title || 'New event' }}</p><p class="text-xs text-mute" aria-live="polite">{{ savedAt ? 'Draft saved on this device' : 'Not saved yet' }}</p></div>
       <div class="mx-auto hidden w-full max-w-xl px-4 md:block"><OrgWizardStepper :steps="steps" :current="step" /></div>
-      <div class="ml-auto flex items-center gap-1"><button type="button" class="grid h-10 w-10 place-items-center rounded-full hover:bg-tint" aria-label="Ask Boron" aria-haspopup="dialog" @click="boron = true"><BrandBoron :size="26" /></button><ThemeToggle class="!h-10 !w-10" /></div>
+      <div class="ml-auto flex items-center gap-1"><button type="button" class="grid h-10 w-10 place-items-center rounded-full hover:bg-tint" aria-label="Ask Boris" aria-haspopup="dialog" @click="boris = true"><BrandBoris :size="26" /></button><ThemeToggle class="!h-10 !w-10" /></div>
     </header>
     <div class="shrink-0 px-4 pb-1 pt-3 md:hidden"><OrgWizardStepper :steps="steps" :current="step" /></div>
 
@@ -173,8 +173,8 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border border-line bg-paper px-4 py-
 
     <Transition :name="dir" mode="out-in">
     <section v-if="step === 0" key="s0" class="mt-8 rounded-[var(--radius-panel)] bg-tint p-5 sm:p-8" aria-labelledby="s0">
-      <h2 id="s0" class="flex items-center gap-3 font-display text-2xl font-bold"><BrandBoron :size="40" :thinking="thinking" /> Describe your event in a sentence</h2>
-      <p class="mt-2 text-mute">Boron drafts the title, description, tags, category and age guidance. You review and edit everything before it goes anywhere.</p>
+      <h2 id="s0" class="flex items-center gap-3 font-display text-2xl font-bold"><BrandBoris :size="40" :thinking="thinking" /> Describe your event in a sentence</h2>
+      <p class="mt-2 text-mute">Boris drafts the title, description, tags, category and age guidance. You review and edit everything before it goes anywhere.</p>
       <label for="brief" class="sr-only">Describe your event</label>
       <textarea id="brief" v-model="brief" rows="4" class="mt-4 w-full rounded-3xl border border-line bg-surface p-4 focus:border-brand focus:outline-none" placeholder="A rooftop jazz night in Lagos with a live quartet, small plates and a view of the skyline" />
       <p v-if="touched && brief.trim().length < 12" class="mt-1 text-sm text-bad">Add a little more detail, a sentence is enough.</p>
@@ -186,7 +186,7 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border border-line bg-paper px-4 py-
 
     <section v-else-if="step === 1" key="s1" class="mt-8 space-y-6" aria-labelledby="s1">
       <h2 id="s1" class="font-display text-2xl font-bold">Event details</h2>
-      <UiCollapse v-if="aiDrafted" id="wizard-ai-note" title="AI-assisted draft" ai hint="Review before publishing"><p class="text-sm text-mute">Boron drafted the title, description, tags, category and age guidance from your sentence. Read it through and change anything. Nothing is published until you do it yourself.</p></UiCollapse>
+      <UiCollapse v-if="aiDrafted" id="wizard-ai-note" title="AI-assisted draft" ai hint="Review before publishing"><p class="text-sm text-mute">Boris drafted the title, description, tags, category and age guidance from your sentence. Read it through and change anything. Nothing is published until you do it yourself.</p></UiCollapse>
       <div><label for="t" class="text-sm font-semibold">Title</label><input id="t" v-model="d.title" :class="inputCls" /></div>
       <div><label for="sm" class="text-sm font-semibold">One-line summary</label><input id="sm" v-model="d.summary" :class="inputCls" /></div>
       <div><label for="ds" class="text-sm font-semibold">Description</label><textarea id="ds" v-model="d.description" rows="6" :class="inputCls" /></div>
@@ -292,7 +292,7 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border border-line bg-paper px-4 py-
         <UiAppButton v-else size="lg" :disabled="!canPublish || publishing" @click="publish">{{ publishing ? 'Publishing…' : 'Publish event' }}</UiAppButton>
       </div>
     </footer>
-    <OrgBoronSheet />
+    <OrgBorisSheet />
     <OrgToaster />
   </div>
 </template>

@@ -93,7 +93,7 @@ const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputEl
 </script>
 
 <template>
-  <div v-if="!ev" class="mx-auto mt-16 max-w-md rounded-[28px] bg-grp p-10 text-center"><BrandBoron :size="72" class="mx-auto" /><h2 class="mt-4 font-display text-2xl font-bold">Event not found</h2><p class="mt-1 text-mute">It may belong to another organizer or no longer exist.</p><UiAppButton to="/organizer" class="mt-6">Back to dashboard</UiAppButton></div>
+  <div v-if="!ev" class="mx-auto mt-16 max-w-md rounded-[28px] bg-grp p-10 text-center"><BrandBoris :size="72" class="mx-auto" /><h2 class="mt-4 font-display text-2xl font-bold">Event not found</h2><p class="mt-1 text-mute">It may belong to another organizer or no longer exist.</p><UiAppButton to="/organizer" class="mt-6">Back to dashboard</UiAppButton></div>
 
   <div v-else class="max-w-4xl space-y-8">
     <div>

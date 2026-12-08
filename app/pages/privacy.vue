@@ -87,7 +87,7 @@ const toggleCls = (on: boolean) => on ? 'bg-brand' : 'bg-line'
 
     <section class="mt-10 rounded-[var(--radius-panel)] bg-tint p-6" aria-labelledby="data-h">
       <h2 id="data-h" class="font-display text-2xl font-bold">Your AI interaction data</h2>
-      <p class="mt-2 text-sm text-mute">Chats with Boron are kept briefly to improve answers and are then deleted or anonymized. Names, emails and payment details are never put into AI prompts.</p>
+      <p class="mt-2 text-sm text-mute">Chats with Boris are kept briefly to improve answers and are then deleted or anonymized. Names, emails and payment details are never put into AI prompts.</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <UiAppButton variant="night" @click="exportData"><Download class="h-4 w-4" aria-hidden /> Export my data</UiAppButton>
         <UiAppButton variant="outline" @click="confirmDelete = true"><Trash2 class="h-4 w-4" aria-hidden /> Delete my AI data</UiAppButton>

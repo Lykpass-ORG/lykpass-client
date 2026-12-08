@@ -8,7 +8,7 @@ const topic = ref<FaqTopic | 'all'>('all')
 const openQ = ref<string | null>(null)
 const helpful = reactive<Record<string, 'yes' | 'no'>>({})
 const flags = useAiFlags()
-const chat = ref<'boron' | 'agent' | null>(null)
+const chat = ref<'boris' | 'agent' | null>(null)
 const summary = ref('')
 const chatEl = ref<HTMLElement | null>(null)
 const icons: Record<FaqTopic, typeof Ticket> = { tickets: Ticket, group: Users, refunds: RotateCcw, online: Radio, payments: CreditCard, privacy: ShieldCheck }
@@ -16,7 +16,7 @@ const shown = computed(() => {
   const s = q.value.trim().toLowerCase()
   return faqs.filter((f) => (topic.value === 'all' || f.topic === topic.value) && (!s || f.q.toLowerCase().includes(s) || f.a.toLowerCase().includes(s)))
 })
-const openChat = (c: 'boron' | 'agent') => { chat.value = c === 'boron' && !flags.value.support ? 'agent' : c; nextTick(() => chatEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
+const openChat = (c: 'boris' | 'agent') => { chat.value = c === 'boris' && !flags.value.support ? 'agent' : c; nextTick(() => chatEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
 const handoff = (s: string) => { summary.value = s; openChat('agent') }
 </script>
 
@@ -24,7 +24,7 @@ const handoff = (s: string) => { summary.value = s; openChat('agent') }
   <div class="mx-auto max-w-4xl px-5 pt-10 sm:px-8">
     <header class="text-center">
       <h1 class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">How can we help?</h1>
-      <p class="mx-auto mt-2 max-w-xl text-mute">Most answers are below. If not, chat with Boron for instant help, or with a person on the support team.</p>
+      <p class="mx-auto mt-2 max-w-xl text-mute">Most answers are below. If not, chat with Boris for instant help, or with a person on the support team.</p>
       <div class="relative mx-auto mt-6 flex max-w-xl items-center rounded-full bg-surface shadow-soft ring-1 ring-line focus-within:ring-2 focus-within:ring-brand">
         <Search class="pointer-events-none absolute left-5 h-5 w-5 text-mute" aria-hidden />
         <label for="faq-q" class="sr-only">Search help articles</label>
@@ -55,7 +55,7 @@ const handoff = (s: string) => { summary.value = s; openChat('agent') }
                 <div class="mt-4 flex flex-wrap items-center gap-3 text-sm"><span class="text-mute">Did this help?</span>
                   <template v-if="!helpful[f.q]"><button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-tint px-3.5 py-1.5 font-semibold hover:bg-tint-2" @click="helpful[f.q] = 'yes'"><ThumbsUp class="h-3.5 w-3.5" aria-hidden /> Yes</button><button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-tint px-3.5 py-1.5 font-semibold hover:bg-tint-2" @click="helpful[f.q] = 'no'"><ThumbsDown class="h-3.5 w-3.5" aria-hidden /> No</button></template>
                   <span v-else-if="helpful[f.q] === 'yes'" class="text-ok">Glad it helped.</span>
-                  <span v-else class="flex flex-wrap items-center gap-2 text-mute">Sorry. <button type="button" class="font-semibold text-brand-ink underline" @click="openChat('boron')">Ask Boron</button> or <button type="button" class="font-semibold text-brand-ink underline" @click="openChat('agent')">chat with an agent</button>.</span>
+                  <span v-else class="flex flex-wrap items-center gap-2 text-mute">Sorry. <button type="button" class="font-semibold text-brand-ink underline" @click="openChat('boris')">Ask Boris</button> or <button type="button" class="font-semibold text-brand-ink underline" @click="openChat('agent')">chat with an agent</button>.</span>
                 </div>
               </div>
             </div>
@@ -69,13 +69,13 @@ const handoff = (s: string) => { summary.value = s; openChat('agent') }
       <h2 id="more-h" class="px-1 font-display text-2xl font-bold">Still need help?</h2>
       <p class="mt-1 px-1 text-mute">Choose how you'd like to talk to us.</p>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
-        <button type="button" class="flex items-start gap-4 rounded-[24px] bg-surface p-5 text-left ring-1 transition-all hover:-translate-y-0.5 hover:shadow-soft" :class="chat === 'boron' ? 'ring-2 ring-brand' : 'ring-line'" @click="openChat('boron')">
-          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-tint"><BrandBoron :size="36" /></span>
-          <span><span class="flex items-center gap-2 font-display text-lg font-bold">Chat with Boron <UiAiLabel /><span v-if="!flags.support" class="rounded-full bg-warn-tint px-2 py-0.5 text-xs font-semibold text-warn">Paused</span></span><span class="mt-1 block text-sm text-mute">{{ flags.support ? '' : 'Switched off for now, so we\'ll connect you with an agent. ' }}Instant. Checks your own orders, explains refund policy, helps with transfers and joining online events. Hands over to a person when it isn't sure.</span></span>
+        <button type="button" class="flex items-start gap-4 rounded-[24px] bg-surface p-5 text-left ring-1 transition-all hover:-translate-y-0.5 hover:shadow-soft" :class="chat === 'boris' ? 'ring-2 ring-brand' : 'ring-line'" @click="openChat('boris')">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-tint"><BrandBoris :size="36" /></span>
+          <span><span class="flex items-center gap-2 font-display text-lg font-bold">Chat with Boris <UiAiLabel /><span v-if="!flags.support" class="rounded-full bg-warn-tint px-2 py-0.5 text-xs font-semibold text-warn">Paused</span></span><span class="mt-1 block text-sm text-mute">{{ flags.support ? '' : 'Switched off for now, so we\'ll connect you with an agent. ' }}Instant. Checks your own orders, explains refund policy, helps with transfers and joining online events. Hands over to a person when it isn't sure.</span></span>
         </button>
         <button type="button" class="flex items-start gap-4 rounded-[24px] bg-surface p-5 text-left ring-1 transition-all hover:-translate-y-0.5 hover:shadow-soft" :class="chat === 'agent' ? 'ring-2 ring-brand' : 'ring-line'" @click="openChat('agent')">
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-night text-white"><Headset class="h-5 w-5" aria-hidden /></span>
-          <span><span class="block font-display text-lg font-bold">Chat with an agent</span><span class="mt-1 block text-sm text-mute">A person on the support team. Best for refunds, money questions and anything Boron couldn't solve. Your chat with Boron can be attached.</span></span>
+          <span><span class="block font-display text-lg font-bold">Chat with an agent</span><span class="mt-1 block text-sm text-mute">A person on the support team. Best for refunds, money questions and anything Boris couldn't solve. Your chat with Boris can be attached.</span></span>
         </button>
       </div>
 
@@ -83,10 +83,10 @@ const handoff = (s: string) => { summary.value = s; openChat('agent') }
         <Transition name="fwd" mode="out-in">
           <div v-if="chat" :key="chat" class="mt-6 rounded-[28px] bg-tint p-4 sm:p-6">
             <div role="tablist" aria-label="Support channel" class="mb-4 inline-flex rounded-full bg-surface p-1 ring-1 ring-line">
-              <button type="button" role="tab" :aria-selected="chat === 'boron'" class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all" :class="chat === 'boron' ? 'bg-night text-white' : 'text-mute'" @click="chat = 'boron'"><MessageCircle class="h-4 w-4" aria-hidden /> Boron</button>
+              <button type="button" role="tab" :aria-selected="chat === 'boris'" class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all" :class="chat === 'boris' ? 'bg-night text-white' : 'text-mute'" @click="chat = 'boris'"><MessageCircle class="h-4 w-4" aria-hidden /> Boris</button>
               <button type="button" role="tab" :aria-selected="chat === 'agent'" class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all" :class="chat === 'agent' ? 'bg-night text-white' : 'text-mute'" @click="chat = 'agent'"><Headset class="h-4 w-4" aria-hidden /> Agent</button>
             </div>
-            <SupportBoronChat v-if="chat === 'boron' && flags.support" @handoff="handoff" />
+            <SupportBorisChat v-if="chat === 'boris' && flags.support" @handoff="handoff" />
             <SupportAgentChat v-else :summary="summary" />
           </div>
         </Transition>

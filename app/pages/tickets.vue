@@ -59,7 +59,7 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border border-line bg-paper px-4 py-
     <div v-if="justBought" class="mt-6 flex items-center gap-3 rounded-2xl bg-ok-tint p-4 text-ok" role="status"><CheckCircle2 class="h-5 w-5 shrink-0" aria-hidden /> Payment confirmed. Every attendee has been emailed their own ticket.</div>
 
     <div v-if="!rows.length" class="mx-auto mt-10 max-w-md rounded-[var(--radius-panel)] bg-tint p-10 text-center">
-      <BrandBoron :size="72" class="mx-auto" />
+      <BrandBoris :size="72" class="mx-auto" />
       <h2 class="mt-4 font-display text-2xl font-bold">No tickets yet</h2>
       <p class="mt-2 text-mute">When you book an event, your tickets and Join live button appear here.</p>
       <UiAppButton to="/events" class="mt-6">Find an event</UiAppButton>

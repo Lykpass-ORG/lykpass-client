@@ -167,7 +167,7 @@ const tabs = [['all', 'Everyone'], ['ticket', 'Ticket holders'], ['guestlist', '
     <p class="px-1 text-sm text-mute" aria-live="polite">{{ rows.length }} {{ rows.length === 1 ? 'person' : 'people' }}<template v-if="q || tier !== 'all' || status !== 'all'"> match your filters</template></p>
 
     <div v-if="!rows.length" class="rounded-[24px] bg-grp p-12 text-center">
-      <BrandBoron :size="64" class="mx-auto" />
+      <BrandBoris :size="64" class="mx-auto" />
       <p class="mt-3 font-display text-xl font-bold">{{ tab === 'guestlist' && !stats.guests ? 'No guest list yet' : 'Nobody matches' }}</p>
       <p class="mx-auto mt-1 max-w-sm text-sm text-mute">{{ tab === 'guestlist' && !stats.guests ? 'Add people who get in free. Each gets their own ticket code.' : 'Try a different name, tier or status.' }}</p>
       <UiAppButton v-if="tab === 'guestlist' && !stats.guests" class="mt-5" @click="openDlg">Add to guest list</UiAppButton>

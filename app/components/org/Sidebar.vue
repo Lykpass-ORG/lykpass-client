@@ -34,7 +34,7 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
       :class="[drawer ? 'translate-x-0 shadow-lift' : '-translate-x-full', minimized ? 'lg:w-[72px]' : '']" aria-label="Organizer navigation" :data-minimized="minimized || undefined">
       <div class="flex h-14 shrink-0 items-center justify-between px-3.5">
         <NuxtLink to="/" class="flex min-w-0 items-center overflow-hidden rounded-lg" aria-label="Lykpass attendee site">
-          <span v-if="minimized" class="hidden lg:block"><svg viewBox="0 0 32 32" class="h-7 w-7" aria-hidden="true"><path d="M6 5h20a3 3 0 0 1 3 3v4.2a3.8 3.8 0 0 0 0 7.6V24a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4.2a3.8 3.8 0 0 0 0-7.6V8a3 3 0 0 1 3-3Z" fill="#ff5709" /><path d="m13.2 10.4 1.25 3.35 3.35 1.25-3.35 1.25-1.25 3.35-1.25-3.35L8.6 15l3.35-1.25 1.25-3.35Z" fill="#0e2622" /></svg></span>
+          <span v-if="minimized" class="hidden lg:block"><img src="/icon.svg" alt="" class="h-7 w-7 rounded-md"></span>
           <span class="flex items-center gap-2" :class="minimized ? 'lg:hidden' : ''"><BrandLogo /><span v-if="chip" class="rounded-full bg-night px-2 py-0.5 text-[0.65rem] font-semibold text-white">{{ chip }}</span></span>
         </NuxtLink>
         <button type="button" class="hidden h-8 w-8 shrink-0 place-items-center rounded-lg text-mute transition-colors hover:bg-tint hover:text-ink lg:grid" :class="minimized ? 'lg:absolute lg:right-[-14px] lg:top-4 lg:z-10 lg:h-7 lg:w-7 lg:rounded-full lg:bg-surface lg:shadow-soft lg:ring-1 lg:ring-sep' : ''" :aria-label="minimized ? 'Expand sidebar' : 'Collapse sidebar'" :aria-expanded="!minimized" @click="toggleMin"><PanelLeft class="h-[1.05rem] w-[1.05rem]" aria-hidden /></button>

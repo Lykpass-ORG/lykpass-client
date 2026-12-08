@@ -28,7 +28,7 @@ const soon = computed(() => events.filter((e) => isPublic(e) && !['ended', 'canc
         <div class="absolute inset-0 bg-gradient-to-b from-night/40 via-night/70 to-night" />
         <div class="relative mx-auto max-w-3xl text-center">
           <div class="mx-auto mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-2 pr-4 text-sm font-medium backdrop-blur">
-            <BrandBoron :size="26" track /> Tell Boron what you feel like doing
+            <BrandBoris :size="26" track /> Tell Boris what you feel like doing
           </div>
           <h1 class="hero-rise font-display text-[2.6rem] font-extrabold leading-[0.98] sm:text-6xl lg:text-7xl">Say what you want. Get real, bookable events.</h1>
           <p class="hero-rise mx-auto mt-5 max-w-xl text-lg text-mute-on-ink" style="animation-delay: 120ms">Budget, date, vibe, parking: describe it in your own words. Every price and date you see comes from the event itself.</p>
@@ -58,7 +58,7 @@ const soon = computed(() => events.filter((e) => isPublic(e) && !['ended', 'canc
     </section>
     <section v-else-if="!privacy.personalization && aiFlags.personalization" class="mx-auto mt-14 max-w-[78rem] px-5 sm:px-8" aria-label="Personalization">
       <div class="flex flex-col items-start justify-between gap-4 rounded-[var(--radius-panel)] bg-tint p-6 sm:flex-row sm:items-center">
-        <p class="flex items-center gap-3"><BrandBoron :size="36" /><span><span class="block font-semibold">Want picks that fit you?</span><span class="text-sm text-mute">Optional. Turn on personalization and Boron explains why each event is shown. Search works the same either way.</span></span></p>
+        <p class="flex items-center gap-3"><BrandBoris :size="36" /><span><span class="block font-semibold">Want picks that fit you?</span><span class="text-sm text-mute">Optional. Turn on personalization and Boris explains why each event is shown. Search works the same either way.</span></span></p>
         <UiAppButton to="/privacy" variant="night">Choose what to share</UiAppButton>
       </div>
     </section>
@@ -106,7 +106,7 @@ const soon = computed(() => events.filter((e) => isPublic(e) && !['ended', 'canc
           <p class="mt-4 text-mute-on-ink">Describe it in a sentence. Lykpass drafts the page, suggests a price from comparable events and shows a sales forecast. You approve everything before it goes live.</p>
           <UiAppButton to="/organizer" size="lg" class="mt-8">Create an event</UiAppButton>
         </div>
-        <BrandBoron :size="150" grounded track class="absolute -bottom-2 right-6 hidden sm:block lg:right-16 lg:h-[220px] lg:w-[220px]" />
+        <BrandBoris :size="150" grounded track class="absolute -bottom-2 right-6 hidden sm:block lg:right-16 lg:h-[220px] lg:w-[220px]" />
       </div>
     </section>
   </div>

@@ -4,27 +4,27 @@ import { getEvent } from '~/data/events'
 const props = defineProps<{ summary?: string }>()
 interface Line { id: number; role: 'you' | 'system'; text: string }
 const orders = useOrders()
-const boron = useState<{ role: string; text: string }[]>('support-boron', () => [])
+const boris = useState<{ role: string; text: string }[]>('support-boris', () => [])
 const st = useState('support-agent', () => ({ started: false, ref: '', topic: 'tickets', orderId: 'none', note: '', lines: [] as Line[] }))
 let n = 0
 const topics = [{ value: 'tickets', label: 'Tickets and orders' }, { value: 'refund', label: 'A refund' }, { value: 'group', label: 'Group tickets' }, { value: 'online', label: 'Joining an online event' }, { value: 'payment', label: 'A payment' }, { value: 'other', label: 'Something else' }]
 const orderOptions = computed(() => [{ value: 'none', label: 'Not about a specific order' }, ...orders.value.map((o) => ({ value: o.id, label: `${o.tierName} · ${getEvent(o.eventSlug)?.title ?? 'Event'}`, hint: o.id }))])
 const message = ref(props.summary ?? '')
 watch(() => props.summary, (v) => { if (v && !st.value.started) message.value = v })
-const shareBoron = ref(true)
+const shareBoris = ref(true)
 const touched = ref(false)
 const text = ref('')
-const hasBoron = computed(() => boron.value.some((m) => m.role === 'you'))
+const hasBoris = computed(() => boris.value.some((m) => m.role === 'you'))
 const start = () => {
   touched.value = true
   if (message.value.trim().length < 10) return
   const ref_ = `SUP-${Math.random().toString(36).slice(2, 7).toUpperCase()}`
   const topic = topics.find((t) => t.value === st.value.topic)?.label
-  const sum = shareBoron.value && hasBoron.value ? boron.value.filter((m) => m.role === 'you').map((m) => m.text).join(' / ') : ''
+  const sum = shareBoris.value && hasBoris.value ? boris.value.filter((m) => m.role === 'you').map((m) => m.text).join(' / ') : ''
   st.value = { ...st.value, started: true, ref: ref_, lines: [
     { id: ++n, role: 'you', text: message.value.trim() },
     { id: ++n, role: 'system', text: `Request ${ref_} received${topic ? ` · ${topic}` : ''}. You're in the queue. An agent replies here and by email.` },
-    ...(sum ? [{ id: ++n, role: 'system' as const, text: `Your earlier chat with Boron was attached so you don't have to repeat yourself: ${sum}` }] : []),
+    ...(sum ? [{ id: ++n, role: 'system' as const, text: `Your earlier chat with Boris was attached so you don't have to repeat yourself: ${sum}` }] : []),
   ] }
 }
 const send = () => { const v = text.value.trim(); if (!v) return; st.value.lines.push({ id: ++n, role: 'you', text: v }); text.value = '' }
@@ -41,7 +41,7 @@ const inputCls = 'w-full rounded-[14px] border border-line bg-paper px-4 py-3 fo
         <div><label class="mb-1.5 block text-sm font-semibold">Which order?</label><UiAppSelect v-model="st.orderId" :options="orderOptions" label="Order" /></div>
       </div>
       <div><label for="am" class="mb-1.5 block text-sm font-semibold">Tell us what's happening</label><textarea id="am" v-model="message" rows="4" :class="inputCls" placeholder="Describe the problem in a few words. Please don't include card numbers or passwords." /><p v-if="touched && message.trim().length < 10" class="mt-1 text-sm text-bad">Add a little more detail so the agent can help first time.</p></div>
-      <label v-if="hasBoron" class="flex items-start gap-3 text-sm"><input v-model="shareBoron" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> Attach my chat with Boron so I don't have to repeat myself.</label>
+      <label v-if="hasBoris" class="flex items-start gap-3 text-sm"><input v-model="shareBoris" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> Attach my chat with Boris so I don't have to repeat myself.</label>
       <UiAppButton size="lg" @click="start"><Headset class="h-4 w-4" aria-hidden /> Start chat with an agent</UiAppButton>
     </div>
     <div v-else>

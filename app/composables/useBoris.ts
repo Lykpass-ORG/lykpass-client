@@ -3,19 +3,19 @@ import { attendeeRowsFor } from '~/composables/useAttendees'
 import type { LykEvent, Order } from '~/types'
 import type { GuestEntry } from '~/composables/useOrganizer'
 
-export interface BoronAction { label: string; to: string }
-export interface BoronMsg { id: number; role: 'you' | 'boron'; text: string; basis?: string; actions?: BoronAction[] }
+export interface BorisAction { label: string; to: string }
+export interface BorisMsg { id: number; role: 'you' | 'boris'; text: string; basis?: string; actions?: BorisAction[] }
 
 let seq = 0
-export const boronWelcome = (): BoronMsg => ({ id: ++seq, role: 'boron', text: "Hi, I'm Boron. I read your events, sales and attendees and answer from them. I can also take you to the right place to act. What would you like to know?" })
-export const useBoronChat = () => useState<BoronMsg[]>('boron-chat', () => [boronWelcome()])
-export const useBoronOpen = () => useState<boolean>('boron-open', () => false)
-export const useBoronPending = () => useState<string>('boron-pending', () => '')
-export const useBoronFocus = () => useState<number>('boron-focus', () => 0)
+export const borisWelcome = (): BorisMsg => ({ id: ++seq, role: 'boris', text: "Hi, I'm Boris. I read your events, sales and attendees and answer from them. I can also take you to the right place to act. What would you like to know?" })
+export const useBorisChat = () => useState<BorisMsg[]>('boris-chat', () => [borisWelcome()])
+export const useBorisOpen = () => useState<boolean>('boris-open', () => false)
+export const useBorisPending = () => useState<string>('boris-pending', () => '')
+export const useBorisFocus = () => useState<number>('boris-focus', () => 0)
 export const nextMsgId = () => ++seq
 
-/** Boron for organizers (L0 answers from your own data; anything that changes something is a link to the page where you do it). */
-export function answerOrganizer(text: string, events: LykEvent[], orders: Order[], guests: GuestEntry[]): Omit<BoronMsg, 'id' | 'role'> {
+/** Boris for organizers (L0 answers from your own data; anything that changes something is a link to the page where you do it). */
+export function answerOrganizer(text: string, events: LykEvent[], orders: Order[], guests: GuestEntry[]): Omit<BorisMsg, 'id' | 'role'> {
   const t = text.toLowerCase()
   const tiers = events.flatMap((e) => e.tiers.map((x) => ({ e, x, sold: x.capacity - x.remaining })))
   const sold = tiers.reduce((s, a) => s + a.sold, 0)

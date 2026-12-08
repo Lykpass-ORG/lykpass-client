@@ -29,7 +29,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
 </script>
 
 <template>
-  <div v-if="!event || !isPublic(event)" class="mx-auto max-w-md px-5 pt-20 text-center"><BrandBoron :size="72" class="mx-auto" /><h1 class="mt-4 font-display text-3xl font-extrabold">Event not found</h1><p class="mt-2 text-mute">It may be under review, unpublished, or the link is wrong.</p><UiAppButton to="/events" class="mt-6">Browse events</UiAppButton></div>
+  <div v-if="!event || !isPublic(event)" class="mx-auto max-w-md px-5 pt-20 text-center"><BrandBoris :size="72" class="mx-auto" /><h1 class="mt-4 font-display text-3xl font-extrabold">Event not found</h1><p class="mt-2 text-mute">It may be under review, unpublished, or the link is wrong.</p><UiAppButton to="/events" class="mt-6">Browse events</UiAppButton></div>
   <div v-else class="mx-auto max-w-[78rem] px-5 pt-8 sm:px-8">
     <NuxtLink to="/events" class="text-sm font-medium text-mute hover:text-brand-ink">← All events</NuxtLink>
     <div class="relative mt-4 overflow-hidden rounded-[2rem] bg-night">

@@ -97,7 +97,7 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3.5 focus:bo
 <template>
   <div class="mx-auto max-w-[70rem] px-5 pt-10 sm:px-8">
     <div v-if="!event || !lines.length" class="mx-auto max-w-md rounded-[var(--radius-panel)] bg-tint p-10 text-center">
-      <BrandBoron :size="72" class="mx-auto" />
+      <BrandBoris :size="72" class="mx-auto" />
       <h1 class="mt-4 font-display text-2xl font-bold">Nothing to check out yet</h1>
       <p class="mt-2 text-mute">Pick an event and choose your tickets first.</p>
       <UiAppButton to="/events" class="mt-6">Browse events</UiAppButton>

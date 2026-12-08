@@ -42,7 +42,7 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border border-line bg-paper px-4 py-
 <template>
   <div class="max-w-3xl">
     <h1 class="font-display text-4xl font-extrabold">Marketing</h1>
-    <p class="mt-1 text-mute">Boron drafts subject lines, copy and audiences. You edit and approve every send.</p>
+    <p class="mt-1 text-mute">Boris drafts subject lines, copy and audiences. You edit and approve every send.</p>
 
     <div class="mt-8 flex flex-wrap items-end gap-3">
       <div class="min-w-0 flex-1"><label for="evs" class="text-sm font-semibold">Event</label><UiAppSelect id="evs" v-model="slug" :options="eventOptions" label="Event" /></div>

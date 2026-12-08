@@ -295,87 +295,87 @@ a {
 }
 
 /*
-  Boron, the AI assistant. Each layer has its own rhythm so the motion never looks looped:
+  Boris, the AI assistant. Each layer has its own rhythm so the motion never looks looped:
   head turns (11s), eyes wander (7.4s), blink (5.2s), grin (9s), bob (5.5s, large only).
-  --boron-delay offsets each instance so several Borons on a page don't move in sync.
+  --boris-delay offsets each instance so several copies of Boris on a page don't move in sync.
 */
-.boron .boron-head {
+.boris .boris-head {
   transform-box: view-box;
   transform-origin: 24px 44px;
-  animation: boron-turn 11s ease-in-out infinite;
-  animation-delay: var(--boron-delay, 0s);
+  animation: boris-turn 11s ease-in-out infinite;
+  animation-delay: var(--boris-delay, 0s);
 }
-.boron .boron-face {
+.boris .boris-face {
   transform-box: view-box;
-  animation: boron-face-turn 11s ease-in-out infinite;
-  animation-delay: var(--boron-delay, 0s);
+  animation: boris-face-turn 11s ease-in-out infinite;
+  animation-delay: var(--boris-delay, 0s);
 }
-.boron .boron-track {
+.boris .boris-track {
   transform: translate(var(--bx, 0px), var(--by, 0px));
   transition: transform 0.45s var(--ease-out-expo);
 }
-.boron .boron-eyes {
-  animation: boron-wander 7.4s ease-in-out infinite;
-  animation-delay: var(--boron-delay, 0s);
+.boris .boris-eyes {
+  animation: boris-wander 7.4s ease-in-out infinite;
+  animation-delay: var(--boris-delay, 0s);
 }
-.boron.boron-tracking .boron-eyes {
+.boris.boris-tracking .boris-eyes {
   animation: none;
 }
-.boron-thinking .boron-eyes {
-  animation: boron-glance 1.6s ease-in-out infinite;
+.boris-thinking .boris-eyes {
+  animation: boris-glance 1.6s ease-in-out infinite;
 }
-.boron .boron-blink {
+.boris .boris-blink {
   transform-box: fill-box;
   transform-origin: center;
-  animation: boron-blink 5.2s infinite;
-  animation-delay: calc(var(--boron-delay, 0s) * 0.6);
+  animation: boris-blink 5.2s infinite;
+  animation-delay: calc(var(--boris-delay, 0s) * 0.6);
 }
-.boron .boron-mouth {
+.boris .boris-mouth {
   transform-box: fill-box;
   transform-origin: 50% 0%;
-  animation: boron-grin 9s ease-in-out infinite;
-  animation-delay: var(--boron-delay, 0s);
+  animation: boris-grin 9s ease-in-out infinite;
+  animation-delay: var(--boris-delay, 0s);
 }
-.boron .boron-bob {
+.boris .boris-bob {
   transform-box: view-box;
-  animation: boron-bob 5.5s ease-in-out infinite;
+  animation: boris-bob 5.5s ease-in-out infinite;
 }
-.boron .boron-shadow {
+.boris .boris-shadow {
   transform-box: fill-box;
   transform-origin: center;
-  animation: boron-shadow 5.5s ease-in-out infinite;
+  animation: boris-shadow 5.5s ease-in-out infinite;
 }
 
-.boron .boron-hat {
+.boris .boris-hat {
   transform-box: view-box;
   transform-origin: 24px 7px;
-  animation: boron-hat 3.8s ease-in-out infinite;
-  animation-delay: var(--boron-delay, 0s);
+  animation: boris-hat 3.8s ease-in-out infinite;
+  animation-delay: var(--boris-delay, 0s);
 }
-.boron .boron-pom {
+.boris .boris-pom {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: boron-pom 1.9s ease-in-out infinite;
-  animation-delay: var(--boron-delay, 0s);
+  animation: boris-pom 1.9s ease-in-out infinite;
+  animation-delay: var(--boris-delay, 0s);
 }
-.boron .boron-blower {
+.boris .boris-blower {
   transform-box: fill-box;
   transform-origin: 0% 50%;
   opacity: 0;
-  animation: boron-blow 6.5s ease-in-out infinite;
-  animation-delay: calc(var(--boron-delay, 0s) * 1.7);
+  animation: boris-blow 6.5s ease-in-out infinite;
+  animation-delay: calc(var(--boris-delay, 0s) * 1.7);
 }
 
-@keyframes boron-hat {
+@keyframes boris-hat {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(4deg); }
 }
-@keyframes boron-pom {
+@keyframes boris-pom {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.12, 0.9); }
 }
 /* Party blower: every 6.5s it unrolls, toots twice and rolls back up (about 3s out, 3.5s away). */
-@keyframes boron-blow {
+@keyframes boris-blow {
   0%, 44% { transform: scaleX(0.12); opacity: 0; }
   46% { transform: scaleX(0.16); opacity: 1; }
   53% { transform: scaleX(1); opacity: 1; }
@@ -387,76 +387,76 @@ a {
   90%, 100% { transform: scaleX(0.12); opacity: 0; }
 }
 
-@keyframes boron-turn {
+@keyframes boris-turn {
   0%, 36% { transform: none; }
   43%, 53% { transform: translateX(-1.2px) rotate(-7deg); }
   60%, 70% { transform: translateX(1.2px) rotate(7deg); }
   77%, 100% { transform: none; }
 }
-@keyframes boron-face-turn {
+@keyframes boris-face-turn {
   0%, 36% { transform: none; }
   43%, 53% { transform: translateX(-2.8px) scaleX(0.97); }
   60%, 70% { transform: translateX(2.8px) scaleX(0.97); }
   77%, 100% { transform: none; }
 }
-@keyframes boron-wander {
+@keyframes boris-wander {
   0%, 14% { transform: none; }
   20%, 30% { transform: translate(-1.5px, -1.1px); }
   36%, 48% { transform: translate(1.7px, -0.5px); }
   54%, 64% { transform: translate(0.3px, 1.2px); }
   70%, 100% { transform: none; }
 }
-@keyframes boron-glance {
+@keyframes boris-glance {
   0%, 100% { transform: translateX(0); }
   30% { transform: translateX(-2px); }
   65% { transform: translateX(2px); }
 }
-@keyframes boron-blink {
+@keyframes boris-blink {
   0%, 88%, 100% { transform: scaleY(1); }
   90% { transform: scaleY(0.1); }
   92% { transform: scaleY(1); }
   95% { transform: scaleY(0.1); }
   97% { transform: scaleY(1); }
 }
-@keyframes boron-grin {
+@keyframes boris-grin {
   0%, 42% { transform: none; }
   48%, 60% { transform: scale(1.22, 1.6); }
   66%, 100% { transform: none; }
 }
-@keyframes boron-bob {
+@keyframes boris-bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-1.6px); }
 }
-@keyframes boron-shadow {
+@keyframes boris-shadow {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(0.82); opacity: 0.7; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .boron .boron-head,
-  .boron .boron-face,
-  .boron .boron-eyes,
-  .boron .boron-blink,
-  .boron .boron-mouth,
-  .boron .boron-bob,
-  .boron .boron-shadow,
-  .boron .boron-hat,
-  .boron .boron-pom,
-  .boron .boron-blower {
+  .boris .boris-head,
+  .boris .boris-face,
+  .boris .boris-eyes,
+  .boris .boris-blink,
+  .boris .boris-mouth,
+  .boris .boris-bob,
+  .boris .boris-shadow,
+  .boris .boris-hat,
+  .boris .boris-pom,
+  .boris .boris-blower {
     animation: none;
   }
 }
 
-/* Meet Boron stage: slow orbits, a gentle hover-float, drifting request bubbles. */
-.boron-orbit {
-  animation: boron-orbit 38s linear infinite;
+/* Meet Boris stage: slow orbits, a gentle hover-float, drifting request bubbles. */
+.boris-orbit {
+  animation: boris-orbit 38s linear infinite;
 }
-.boron-orbit-rev {
-  animation: boron-orbit 52s linear infinite reverse;
+.boris-orbit-rev {
+  animation: boris-orbit 52s linear infinite reverse;
 }
 .bubble-float {
   animation: bubble-float 7s ease-in-out infinite;
 }
-@keyframes boron-orbit {
+@keyframes boris-orbit {
   to { transform: rotate(360deg); }
 }
 @keyframes bubble-float {
@@ -464,8 +464,8 @@ a {
   50% { transform: translateY(-8px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .boron-orbit,
-  .boron-orbit-rev,
+  .boris-orbit,
+  .boris-orbit-rev,
   .bubble-float {
     animation: none;
   }
@@ -489,9 +489,9 @@ a {
 :root[data-theme="dark"] { --app-bg: #0a1311; }
 @property --bc-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 @keyframes bc-spin { to { --bc-angle: 360deg; } }
-.boron-composer { border-radius: 24px; padding: 2px; background: conic-gradient(from var(--bc-angle), #ff5709, #ff8a52, #ffe0cd, #1d4a42, #0e2622, #ff5709); animation: bc-spin 7s linear infinite; }
-.boron-composer[data-busy] { animation-duration: 1.3s; }
-.boron-composer > div { border-radius: 22px; background: var(--surface); }
+.boris-composer { border-radius: 24px; padding: 2px; background: conic-gradient(from var(--bc-angle), #ff5709, #ff8a52, #ffe0cd, #1d4a42, #0e2622, #ff5709); animation: bc-spin 7s linear infinite; }
+.boris-composer[data-busy] { animation-duration: 1.3s; }
+.boris-composer > div { border-radius: 22px; background: var(--surface); }
 @keyframes dash-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .dash-in { animation: dash-in 0.6s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
 @keyframes typing { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
@@ -503,7 +503,7 @@ a {
 .sheet-enter-from, .sheet-leave-to { opacity: 0; }
 .sheet-enter-from .sheet-panel, .sheet-leave-to .sheet-panel { transform: translateX(calc(100% + 24px)); }
 @media (max-width: 639px) { .sheet-enter-from .sheet-panel, .sheet-leave-to .sheet-panel { transform: translateY(100%); } }
-@media (prefers-reduced-motion: reduce) { .boron-composer, .dash-in, .typing-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .boris-composer, .dash-in, .typing-dot { animation: none; } }
 
 /* Create-event stepper and step transitions */
 @keyframes stepper-run { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }

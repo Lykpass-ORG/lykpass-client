@@ -76,7 +76,7 @@ const sigClass = 'inline-flex items-center rounded-full bg-tint px-3 py-1.5 text
     <div class="mx-auto max-w-3xl">
       <AskBar v-model="q" size="md" @submit="submit" />
       <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
-        <span class="inline-flex items-center gap-2 text-mute"><BrandBoron :size="22" :thinking="thinking" /> {{ thinking ? 'Reading your request…' : aiOn ? 'Boron understood:' : 'Standard search' }}</span>
+        <span class="inline-flex items-center gap-2 text-mute"><BrandBoris :size="22" :thinking="thinking" /> {{ thinking ? 'Reading your request…' : aiOn ? 'Boris understood:' : 'Standard search' }}</span>
         <template v-if="aiOn">
           <span v-for="s in effective.signals" :key="s.label + s.kind" :class="sigClass">{{ s.label }}</span>
           <span v-if="!effective.signals.length && q" class="text-mute">Showing keyword matches.</span>
@@ -145,7 +145,7 @@ const sigClass = 'inline-flex items-center rounded-full bg-tint px-3 py-1.5 text
           <EventCard v-for="h in hits" :key="h.event.id" :event="h.event" :reasons="h.reasons" />
         </div>
         <div v-else class="mt-8 rounded-[var(--radius-panel)] bg-tint p-10 text-center">
-          <BrandBoron :size="72" class="mx-auto" />
+          <BrandBoris :size="72" class="mx-auto" />
           <h2 class="mt-4 font-display text-2xl font-bold">No events match all of that</h2>
           <p class="mx-auto mt-2 max-w-md text-mute">Nothing available meets every filter. Try a higher budget, a wider date or fewer filters.</p>
           <UiAppButton variant="night" class="mt-6" @click="clearAll">Clear filters</UiAppButton>
