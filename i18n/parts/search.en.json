@@ -1,0 +1,36 @@
+{
+  "search": {
+    "signal": {
+      "free": "Free",
+      "under": "Under {price}",
+      "parking": "Parking"
+    },
+    "date": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "thisWeekend": "This weekend",
+      "nextWeek": "Next week",
+      "thisWeek": "This week",
+      "december": "December"
+    },
+    "vibe": {
+      "chill": "chill",
+      "rooftop": "rooftop",
+      "beach": "beach",
+      "outdoor": "outdoor",
+      "family": "family",
+      "sunset": "sunset",
+      "dateNight": "date night",
+      "networking": "networking"
+    },
+    "reason": {
+      "matches": "Matches “{term}”",
+      "inCity": "In {city}",
+      "free": "Free to attend",
+      "withinBudget": "From {price}, within budget",
+      "parking": "Parking available",
+      "popular": "Popular right now",
+      "upcoming": "Upcoming"
+    }
+  }
+}

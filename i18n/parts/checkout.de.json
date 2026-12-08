@@ -1,0 +1,72 @@
+{
+  "checkout": {
+    "title": "Checkout",
+    "empty": {
+      "title": "Noch nichts im Checkout",
+      "body": "Wähl zuerst ein Event und deine Tickets aus.",
+      "cta": "Events ansehen"
+    },
+    "slot": {
+      "guestOf": "Gast {n} von {total}",
+      "attendeeN": "Person {n}",
+      "attendee": "Person"
+    },
+    "stock": {
+      "unavailable": "Dieses Event ist nicht mehr verfügbar.",
+      "soldOut": "{tier} ist gerade ausverkauft. Geh zurück und wähl ein anderes Ticket.",
+      "fewLeft": "Nur noch {n} Ticket {tier} übrig, du hast {qty} gewählt. Geh zurück und pass die Anzahl an. | Nur noch {n} Tickets {tier} übrig, du hast {qty} gewählt. Geh zurück und pass die Anzahl an.",
+      "title": "Wir konnten diese Bestellung nicht abschließen.",
+      "back": "Zurück zum Event"
+    },
+    "err": {
+      "name": "Gib Vor- und Nachnamen ein",
+      "email": "Gib eine gültige E-Mail ein",
+      "emailDup": "Jede Person braucht eine eigene E-Mail",
+      "agree": "Bitte akzeptiere die Erstattungsrichtlinie",
+      "age": "Bitte bestätige, dass alle mindestens {age} Jahre alt sind"
+    },
+    "methods": {
+      "card": {
+        "label": "Karte",
+        "hint": "Paystack oder Stripe, abgesichert durch den Anbieter"
+      },
+      "transfer": {
+        "label": "Banküberweisung",
+        "hint": "Zahl mit einer einmaligen Kontonummer"
+      },
+      "ussd": {
+        "label": "USSD",
+        "hint": "Wähl einen Code auf deinem Handy"
+      }
+    },
+    "buyer": {
+      "title": "Hauptbucher:in",
+      "body": "Du buchst und bist dabei. Beleg und Ticket gehen an diese Adresse."
+    },
+    "fullName": "Vollständiger Name",
+    "email": "E-Mail",
+    "guests": {
+      "title": "Wer kommt noch mit?",
+      "body": "Gib für jeden Gast den vollständigen Namen und die E-Mail an. Alle bekommen ihr eigenes Ticket und ihren Einlasscode per E-Mail.",
+      "nameLabel": "{label}, vollständiger Name"
+    },
+    "payment": {
+      "title": "Zahlung",
+      "note": "Karten- und Bankdaten gibst du auf der Seite des Zahlungsanbieters ein. Lykpass sieht oder speichert sie nie. Dieser Prototyp simuliert die Zahlung."
+    },
+    "agree": "Ich habe die Erstattungsrichtlinie für dieses Event gelesen: {policy}",
+    "ageConfirm": "Dieses Event ist ab {age}. Alle Teilnehmenden sind mindestens {age} Jahre alt und bringen einen gültigen Ausweis mit. Ohne Ausweis gibt es keinen Einlass und kein „Live beitreten“.",
+    "tooYoung": "Laut deinem Profil bist du {age}, und dieses Event ist ab {min}. Du kannst es nicht buchen. Falls dein Geburtsdatum falsch ist, korrigier es in {link}.",
+    "yourAccount": "deinem Konto",
+    "fixErrors": "Einige Angaben oben müssen noch korrigiert werden, bevor du zahlen kannst.",
+    "paying": "Wird beim Anbieter bestätigt…",
+    "pay": "{amount} zahlen",
+    "summary": {
+      "title": "Bestellübersicht",
+      "admits": "(für {n} Person) | (für {n} Personen)",
+      "people": "{n} Person dabei | {n} Personen dabei",
+      "total": "Gesamt ({n})",
+      "recheck": "Preis und Verfügbarkeit werden beim Bezahlen noch einmal mit dem Event-Eintrag abgeglichen."
+    }
+  }
+}

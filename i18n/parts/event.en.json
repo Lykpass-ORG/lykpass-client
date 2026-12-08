@@ -1,0 +1,100 @@
+{
+  "event": {
+    "pageTitle": "{title} · Lykpass",
+    "fallbackTitle": "Event",
+    "notFound": {
+      "title": "Event not found",
+      "body": "It may be under review, unpublished, or the link is wrong.",
+      "cta": "Browse events"
+    },
+    "allEvents": "All events",
+    "saved": "Saved",
+    "details": {
+      "label": "Event details",
+      "time": "{start} to {end}, Lagos time",
+      "age": "Age guidance",
+      "parking": "Parking available",
+      "noParking": "No parking listed",
+      "byOrganizer": "Listed by the organizer"
+    },
+    "about": "About this event",
+    "live": {
+      "title": "Watch live from your ticket",
+      "body": "A Join live button appears on your ticket {n} minute before the start. It opens the stream in the Lykluk app, and you don't need a Lykluk account to buy. | A Join live button appears on your ticket {n} minutes before the start. It opens the stream in the Lykluk app, and you don't need a Lykluk account to buy.",
+      "replay": "Replay stays available for {n} day. | Replay stays available for {n} days."
+    },
+    "refundPolicy": "Refund policy",
+    "organizer": {
+      "label": "Organizer",
+      "verified": "Verified organizer",
+      "events": "{n} event on Lykpass | {n} events on Lykpass"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "onlyLeft": "Only {n} left",
+      "each": "{price} each",
+      "removeOne": "Remove one {name} ticket",
+      "addOne": "Add one {name} ticket",
+      "count": "{n} ticket | {n} tickets",
+      "people": "{n} person | {n} people",
+      "groupNote": "At checkout you'll add the full name and email of everyone attending. Each person gets their own ticket.",
+      "checkout": "Continue to checkout",
+      "select": "Select tickets",
+      "confirmed": "Price and availability confirmed at checkout"
+    },
+    "similar": "You might also like",
+    "qa": {
+      "title": "Ask about this event",
+      "intro": "Answers come only from this event's own details and policies.",
+      "thinking": "Checking the event details…",
+      "suggested": "Suggested questions",
+      "inputLabel": "Ask a question about this event",
+      "placeholder": "Ask anything about this event",
+      "send": "Send",
+      "suggest": {
+        "cost": "What does it cost?",
+        "parking": "Is there parking?",
+        "refund": "What's the refund policy?",
+        "stream": "How do I join the stream?",
+        "who": "Who is it for?"
+      },
+      "source": {
+        "label": "Source: {source}",
+        "group": "Group ticket rules",
+        "refund": "Refund policy",
+        "availability": "Ticket availability",
+        "tiers": "Ticket tiers",
+        "venue": "Venue details",
+        "age": "Age guidance",
+        "schedule": "Event schedule",
+        "format": "Event format",
+        "stream": "Stream settings",
+        "unknown": "Not in event details"
+      },
+      "answer": {
+        "group": "For duo, trio, group and table tickets the person booking adds the full name and email of everyone attending. Each person receives their own ticket.",
+        "soldOut": "All ticket types are sold out right now.",
+        "tierLine": "{name}{admits}: {price}{each}, {left}",
+        "admits": "(admits {n})",
+        "each": "({price} each)",
+        "left": "{n} left",
+        "parkingYes": "Yes, parking is available at {venue}.",
+        "parkingNo": "The organizer hasn't listed parking at {venue}. A ride-hailing drop-off is the safer plan.",
+        "when": "{date}, {start} to {end} (Lagos time).",
+        "noStream": "This is an in-person event with no livestream.",
+        "join": "Ticket holders get a Join live button on their ticket {n} minute before the start. | Ticket holders get a Join live button on their ticket {n} minutes before the start.",
+        "replay": "Replay access lasts {n} day for ticket holders. | Replay access lasts {n} days for ticket holders.",
+        "unknown": "I don't have that in this event's details. You can message the organizer or contact support, and I'll keep this question for them."
+      }
+    },
+    "joinLive": {
+      "title": "Join {title}",
+      "intro": "Your ticket is valid for one active stream at a time. You don't need a Lykluk account to have bought it.",
+      "openApp": "Open in the Lykluk app",
+      "noApp": "Don't have the app?",
+      "afterInstall": "After installing you're brought back to this event.",
+      "browser": "Watch in browser",
+      "fallback": "Lykluk unavailable? The organizer's backup stream link is shown here for ticket holders."
+    }
+  }
+}

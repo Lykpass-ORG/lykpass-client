@@ -1,0 +1,116 @@
+{
+  "discover": {
+    "home": {
+      "title": "Lykpass: find real events by describing them",
+      "hero": {
+        "eyebrow": "Tell Boris what you feel like doing",
+        "title": "Say what you want. Get real, bookable events.",
+        "sub": "Budget, date, vibe, parking: describe it in your own words. Every price and date you see comes from the event itself."
+      },
+      "prompts": {
+        "rooftop": "Rooftop jazz night under ₦15k this weekend",
+        "abuja": "Free things to do in Abuja",
+        "online": "Online events tonight under ₦5k",
+        "chill": "Chill live music with parking"
+      },
+      "categories": "Browse by category",
+      "forYou": {
+        "title": "Picked for you",
+        "edit": "Edit interests",
+        "because": "Because you like {interest}"
+      },
+      "personalize": {
+        "label": "Personalization",
+        "title": "Want picks that fit you?",
+        "body": "Optional. Turn on personalization and Boris explains why each event is shown. Search works the same either way.",
+        "cta": "Choose what to share"
+      },
+      "popular": "Popular right now",
+      "seeAll": "See all events",
+      "grounded": {
+        "eyebrow": "AI that cannot lie about your ticket",
+        "title": "The database decides what is true.",
+        "body": "AI picks, ranks and explains. Prices, dates, seats and refund status are read straight from the event record, never from AI text. If AI is off, search still works.",
+        "plain": {
+          "title": "Plain language in",
+          "body": "Describe a vibe, a budget or a day. Follow up with “cheaper” or “with parking”."
+        },
+        "real": {
+          "title": "Real events out",
+          "body": "Only published events with tickets left, matching every hard filter you set."
+        },
+        "live": {
+          "title": "Join live, gated",
+          "body": "Online events open from your ticket. Only valid tickets get in."
+        },
+        "control": {
+          "title": "You stay in control",
+          "body": "Anything touching money or people is approved by a human."
+        }
+      },
+      "soon": "Coming up",
+      "organizer": {
+        "title": "Running an event?",
+        "body": "Describe it in a sentence. Lykpass drafts the page, suggests a price from comparable events and shows a sales forecast. You approve everything before it goes live.",
+        "cta": "Create an event"
+      }
+    },
+    "events": {
+      "pageTitle": "Discover events · Lykpass",
+      "thinking": "Reading your request…",
+      "understood": "Boris understood:",
+      "standard": "Standard search",
+      "keywordMatches": "Showing keyword matches.",
+      "refine": {
+        "title": "Refine your search",
+        "cheaper": "Cheaper",
+        "parking": "Somewhere with parking",
+        "online": "Online only",
+        "plan": "Plan my weekend"
+      },
+      "aiUnavailable": "AI search is unavailable right now, so you're seeing standard keyword and filter results.",
+      "aiOff": "AI search is switched off right now, so you're seeing standard keyword and filter results.",
+      "bookingNormal": "Booking works as normal.",
+      "filters": {
+        "title": "Filters",
+        "category": "Category",
+        "city": "City",
+        "anywhere": "Anywhere",
+        "format": "Format",
+        "any": "Any",
+        "maxPrice": "Max price",
+        "maxPriceLabel": "Maximum price in naira",
+        "parking": "Parking available",
+        "clear": "Clear filters",
+        "simulateOutage": "Prototype: simulate AI outage"
+      },
+      "results": "Results",
+      "allUpcoming": "All upcoming events",
+      "count": "{n} event | {n} events",
+      "rankedNote": "Ranked with AI. Facts shown come from each event's record.",
+      "plan": {
+        "title": "Your plan",
+        "hide": "Hide",
+        "intro": "The best matches in time order, with at least 90 minutes between events. Every time and price is from the event itself.",
+        "timeRange": "{start} to {end}",
+        "daysLater": "{n} day later | {n} days later",
+        "hoursLater": "{h} h {m} min later"
+      },
+      "empty": {
+        "title": "No events match all of that",
+        "body": "Nothing available meets every filter. Try a higher budget, a wider date or fewer filters."
+      }
+    },
+    "saved": {
+      "pageTitle": "Saved events · Lykpass",
+      "title": "Saved events",
+      "intro": "Events you've kept for later. They help pick what you see on the home page, if you've turned that on.",
+      "gone": "{n} saved event is no longer available (removed or under review). | {n} saved events are no longer available (removed or under review).",
+      "clear": "Clear it | Clear them",
+      "emptyTitle": "Nothing saved yet",
+      "emptyBody": "Tap the heart on an event to keep it here.",
+      "find": "Find events",
+      "past": "Past and cancelled"
+    }
+  }
+}

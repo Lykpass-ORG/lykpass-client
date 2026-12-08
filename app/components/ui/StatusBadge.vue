@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import type { EventStatus } from '~/types'
 const props = defineProps<{ status: EventStatus }>()
-const map: Record<EventStatus, { label: string; cls: string }> = {
-  scheduled: { label: 'Scheduled', cls: 'bg-tint text-brand-ink' },
-  'starting-soon': { label: 'Starting soon', cls: 'bg-warn-tint text-warn' },
-  live: { label: 'Live now', cls: 'bg-brand text-on-brand' },
-  ended: { label: 'Ended', cls: 'bg-line text-mute' },
-  replay: { label: 'Replay available', cls: 'bg-ok-tint text-ok' },
-  cancelled: { label: 'Cancelled', cls: 'bg-bad-tint text-bad' },
+const cls: Record<EventStatus, string> = {
+  scheduled: 'bg-tint text-brand-ink',
+  'starting-soon': 'bg-warn-tint text-warn',
+  live: 'bg-brand text-on-brand',
+  ended: 'bg-line text-mute',
+  replay: 'bg-ok-tint text-ok',
+  cancelled: 'bg-bad-tint text-bad',
 }
-const s = computed(() => map[props.status])
+const s = computed(() => ({ label: statusLabel(props.status), cls: cls[props.status] }))
 </script>
 
 <template>

@@ -1,0 +1,30 @@
+{
+  "faq": {
+    "topics": {
+      "tickets": { "label": "Entradas y pedidos", "blurb": "Encuentra, cambia o corrige una entrada" },
+      "group": { "label": "Entradas de grupo", "blurb": "Dúo, trío, grupo de 5, mesa" },
+      "refunds": { "label": "Reembolsos", "blurb": "Políticas y solicitudes" },
+      "online": { "label": "Eventos online", "blurb": "Directos y repeticiones" },
+      "payments": { "label": "Pagos", "blurb": "Métodos y pagos fallidos" },
+      "privacy": { "label": "Privacidad e IA", "blurb": "Boris, consentimiento y tus datos" }
+    },
+    "items": {
+      "findTicket": { "q": "¿Dónde encuentro mi entrada?", "a": "Abre Mis entradas. Ahí aparecen todas, con su código QR y su código de acceso. Además, cada persona de un pedido recibe su propia entrada en el correo indicado al pagar." },
+      "noEmail": { "q": "No me ha llegado el correo con la entrada", "a": "Revisa primero la carpeta de spam y luego el correo de tu pedido en Mis entradas. Tu entrada siempre está disponible ahí, aunque el correo tarde. Si el correo de un asistente tiene una errata, usa Cambiar titular para corregirlo, o pide ayuda a Boris o a un agente." },
+      "changeName": { "q": "¿Puedo cambiar el nombre o el correo de una entrada?", "a": "Sí. En Mis entradas, elige Cambiar titular junto a la persona y escribe el nombre completo y el correo del nuevo titular. La entrada anterior deja de funcionar al momento y el nuevo titular recibe su propia entrada por correo." },
+      "howGroup": { "q": "¿Cómo funcionan las entradas de grupo?", "a": "Las categorías Dúo, Trío, Grupo de 5, Mesa y personalizadas permiten entrar a varias personas con una sola compra. Quien reserva escribe el nombre completo y el correo de todos los asistentes. Cada persona recibe su propia entrada y su código de acceso." },
+      "guestAccount": { "q": "¿Mis invitados necesitan una cuenta de Lykpass?", "a": "No. Solo necesitan el correo que indiques al pagar. Su entrada llega por correo y sirve también para el control de acceso y, en eventos online, para Unirse en directo." },
+      "guestSwap": { "q": "¿Se puede cambiar a un invitado más adelante?", "a": "Sí. Usa Cambiar titular solo en ese invitado. El resto del grupo no se ve afectado. Las solicitudes de reembolso se aplican al pedido completo, no a un solo invitado." },
+      "howRefund": { "q": "¿Cómo funcionan los reembolsos?", "a": "Cada evento tiene su propia política de reembolso, que se muestra en la página del evento y de nuevo al pagar. Para pedir un reembolso, usa Pedir reembolso en Mis entradas o pide a Boris que lo prepare. Una persona revisa cada solicitud. Boris nunca aprueba ni paga un reembolso." },
+      "refundTime": { "q": "¿Cuánto tarda un reembolso?", "a": "Una vez aprobado, el dinero se devuelve a través de tu proveedor de pago, y lo que tarde después depende de tu banco o tarjeta. No podemos prometer una fecha, pero tu pedido muestra su estado a medida que cambia." },
+      "cancelled": { "q": "¿Y si se cancela un evento?", "a": "La página del evento y tu entrada muestran Cancelado, se corta el acceso a cualquier stream y se aplica la política de cancelación y reembolso del organizador. Consulta el estado de tu pedido en Mis entradas." },
+      "join": { "q": "¿Cómo me uno a un evento online?", "a": "En tu entrada, el botón Unirse en directo se activa antes de la hora de inicio que fija el organizador. Abre el stream en la app de Lykluk, o primero te lleva a Google Play o la App Store y luego de vuelta al evento. Si el organizador lo permite, también puedes verlo en el navegador. No necesitas una cuenta de Lykluk para comprar una entrada." },
+      "cantEnter": { "q": "No puedo entrar al directo", "a": "Comprueba que tu entrada es válida (no reembolsada ni transferida) y que la ventana de acceso está abierta. Por defecto solo se permite un stream activo por entrada, así que ciérralo en otros dispositivos. Boris puede comprobar tu entrada y tu acceso, o puedes chatear con un agente." },
+      "replay": { "q": "¿Hay repetición?", "a": "Solo si el organizador la activó. En ese caso, quienes tengan entrada pueden verla durante el periodo que fije el organizador, y la página del evento indica cuánto dura." },
+      "methods": { "q": "¿Qué métodos de pago puedo usar?", "a": "Tarjeta, transferencia bancaria y USSD, gestionados por el proveedor de pago. Los datos de tarjeta y bancarios se introducen en la página del proveedor. Lykpass nunca los ve ni los guarda." },
+      "chargedNoTicket": { "q": "Me han cobrado pero no tengo entrada", "a": "Guarda tu referencia de pago y contacta con nosotros. Boris o un agente pueden buscar tu pedido. No vuelvas a pagar hasta que se compruebe." },
+      "madeUp": { "q": "¿Boris se inventa cosas?", "a": "Boris elige, ordena y explica. Los precios, fechas, disponibilidad y el estado de entradas o reembolsos se leen de los datos del evento y del pedido, no los escribe la IA. Cuando Boris no está seguro, lo dice y te ofrece resultados de búsqueda o una persona." },
+      "turnOff": { "q": "¿Cómo desactivo la personalización o borro mis datos?", "a": "Abre Privacidad y datos de IA. Puedes desactivar la personalización, editar o reiniciar tus intereses, exportar tus datos y borrar tus datos de interacción con la IA. La búsqueda y las reservas funcionan igual en cualquier caso." }
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "builder": {
+    "pageTitle": "Create event · Lykpass",
+    "skipToForm": "Skip to the form",
+    "exit": "Save draft and exit",
+    "newEvent": "New event",
+    "savedOnDevice": "Draft saved on this device",
+    "notSaved": "Not saved yet",
+    "askBoris": "Ask Boris",
+    "toastSaved": "Draft saved. Pick it up any time from Create event.",
+    "steps": {
+      "describe": "Describe",
+      "details": "Details",
+      "tickets": "Tickets",
+      "review": "Review"
+    },
+    "stepper": {
+      "progress": "Progress"
+    },
+    "resume": {
+      "saved": "You have a saved draft:",
+      "untitled": "Untitled draft",
+      "resume": "Resume",
+      "discard": "Discard"
+    },
+    "ago": {
+      "justNow": "just now",
+      "minutes": "{n} min ago",
+      "hours": "{n} h ago"
+    },
+    "describe": {
+      "title": "Describe your event in a sentence",
+      "intro": "Boris drafts the title, description, tags, category and age guidance. You review and edit everything before it goes anywhere.",
+      "label": "Describe your event",
+      "placeholder": "A rooftop jazz night in Lagos with a live quartet, small plates and a view of the skyline",
+      "tooShort": "Add a little more detail, a sentence is enough.",
+      "drafting": "Drafting…",
+      "draft": "Draft with AI",
+      "skip": "Skip, I'll write it myself"
+    },
+    "details": {
+      "title": "Event details",
+      "aiTitle": "AI-assisted draft",
+      "aiHint": "Review before publishing",
+      "aiBody": "Boris drafted the title, description, tags, category and age guidance from your sentence. Read it through and change anything. Nothing is published until you do it yourself."
+    },
+    "fields": {
+      "title": "Title",
+      "summary": "One-line summary",
+      "description": "Description",
+      "category": "Category",
+      "ageGuidance": "Age guidance",
+      "tags": "Tags",
+      "tagsHint": "(comma separated)",
+      "format": "Format",
+      "venue": "Venue",
+      "city": "City",
+      "address": "Address",
+      "date": "Date",
+      "dateLabel": "Event date",
+      "starts": "Starts",
+      "startLabel": "Start time",
+      "ends": "Ends",
+      "endLabel": "End time",
+      "lagosTime": "All times are Lagos time (WAT).",
+      "overnight": "This event ends the next day.",
+      "venueCap": "Venue capacity",
+      "venueCapHint": "(people, optional)",
+      "venueCapPlaceholder": "e.g. 500",
+      "venueCapNote": "We'll warn you if your tickets admit more people than the room holds.",
+      "refund": "Refund policy",
+      "coverPhoto": "Cover photo"
+    },
+    "defaults": {
+      "ageAll": "All ages.",
+      "ageAdults": "18+. Valid ID at the door.",
+      "refund": "Full refund up to 7 days before the event.",
+      "groupTicket": "Group ticket",
+      "oneEntry": "One entry"
+    },
+    "stream": {
+      "title": "Stream",
+      "lykluk": "Lykluk Live (default)",
+      "lyklukBody": "Ticket holders join from their ticket.",
+      "linked": "Your Lykluk account is linked.",
+      "notLinked": "You still need to link your Lykluk account in the Stream hub.",
+      "external": "External stream link",
+      "externalBody": "Shown only to ticket holders who pass access checks.",
+      "link": "Stream link",
+      "joinOpens": "Join opens (min before)",
+      "replay": "Replay (days, 0 = none)"
+    },
+    "errors": {
+      "title": "Add a title",
+      "description": "Describe the event (at least a sentence)",
+      "date": "Pick a date in the future",
+      "endSame": "End time must be different from the start",
+      "max24h": "Events can run for up to 24 hours",
+      "venue": "Add the venue and city",
+      "streamLink": "Add the https:// link to your external stream",
+      "noTiers": "Add at least one ticket tier",
+      "tierName": "Every tier needs a name",
+      "tierNamesUnique": "Tier names must be different",
+      "aTier": "A tier",
+      "maxPerOrder": "{name}: max per order can't be more than the tickets you're selling",
+      "minOne": "{name}: people per ticket and tickets to sell must be at least 1",
+      "overCap": "Your tickets admit {people} people but the venue holds {cap}. Lower the tickets to sell or raise the venue capacity."
+    },
+    "tickets": {
+      "title": "Tickets",
+      "intro": "Offer individual tickets, group tickets or both. For group tickets the buyer enters every guest's full name and email at checkout."
+    },
+    "review": {
+      "title": "Review and publish",
+      "ticketsTotal": "Tickets · {n} person in total | Tickets · {n} people in total",
+      "tierMeta": "· admits {size} · {cap} to sell",
+      "publishNote": "Publishing is your decision only. Nothing goes live until you press Publish.",
+      "reviewedCheck": "I've read and edited the AI-assisted title and description, and they're accurate."
+    },
+    "preview": {
+      "label": "Live preview",
+      "pickDate": "Pick a date",
+      "titlePlaceholder": "Your event title",
+      "tier": "Tier",
+      "from": "From",
+      "checklistTitle": "Before you publish"
+    },
+    "checklist": {
+      "futureDate": "Date in the future",
+      "venueCity": "Venue and city",
+      "tiers": "Ticket tiers",
+      "aiReviewed": "AI-assisted text reviewed"
+    },
+    "footer": {
+      "stepOf": "Step {n} of {total}: {name}",
+      "publishing": "Publishing…",
+      "publish": "Publish event"
+    },
+    "tiers": {
+      "setup": "How do you want to set up tickets?",
+      "general": "General tiers",
+      "generalBody": "Pick from standard names: {names}. Buyers recognise them.",
+      "custom": "Custom tiers",
+      "customBody": "Name your own tiers, set how many people each admits and how many you'll sell.",
+      "add": "Add a tier",
+      "addCustom": "Add custom tier",
+      "empty": "No tiers yet. Add at least one to sell tickets.",
+      "name": "Tier name",
+      "namePlaceholder": "e.g. Squad, Birthday table, Backstage",
+      "nameRequired": "Give this tier a name",
+      "generalBadge": "General tier",
+      "remove": "Remove {name}",
+      "fallback": "tier",
+      "peoplePerTicket": "People per ticket",
+      "price": "Price per ticket (₦)",
+      "toSell": "Tickets to sell",
+      "maxPerOrder": "Max per order",
+      "free": "Free ticket.",
+      "freeNote": "Guests still add name and email.",
+      "perPerson": "That's {price} per person.",
+      "admitsTotal": "Admits {n} person in total. | Admits {n} people in total.",
+      "groupNote": "The buyer adds every guest's name and email.",
+      "suggest": "Suggest a price",
+      "suggestion": "Price suggestion",
+      "noSuggestion": "No suggestion",
+      "useSuggestion": "Use this price",
+      "perPersonShort": "{price} / person",
+      "totalTickets": "Tickets",
+      "totalPeople": "People",
+      "totalPeopleRoom": "People (room: {n})",
+      "ifAllSold": "If all sold"
+    },
+    "presets": {
+      "hints": {
+        "individual": "One person, one entry",
+        "duo": "Two people, one booking",
+        "trio": "Three people, one booking",
+        "group5": "Five people, one booking",
+        "table": "A reserved table, set the seats",
+        "vip": "Premium entry for one"
+      },
+      "perks": {
+        "entry": "Entry",
+        "entries": "{n} entries",
+        "reservedTable": "Reserved table",
+        "priorityEntry": "Priority entry",
+        "vipArea": "VIP area"
+      },
+      "admits": "Admits {n}"
+    },
+    "copilot": {
+      "untitled": "Untitled event",
+      "summary": "{title}. Tickets are limited.",
+      "summaryCity": "{title} in {city}. Tickets are limited.",
+      "descriptionTail": "Doors, schedule and what's included are listed below. Tickets are limited, so book early. Every guest gets their own ticket by email.",
+      "priceNoData": "Not enough comparable events yet to suggest a price. Set your own.",
+      "priceNote": "Median of {count} comparable {category} tiers, per person, scaled to {n} person. A suggestion, not a rule. | Median of {count} comparable {category} tiers, per person, scaled to {n} people. A suggestion, not a rule."
+    },
+    "forecast": {
+      "notEnough": "Forecasts appear once at least 20 tickets have sold, so there is a real pattern to learn from.",
+      "confidence": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "level": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high"
+      },
+      "aria": "Ticket sales forecast: {sold} sold so far, expected {lo} to {hi} by the event, {level} confidence.",
+      "capacity": "Capacity {n}",
+      "today": "Today",
+      "event": "Event",
+      "sold": "Sold so far",
+      "expected": "Expected",
+      "range": "Likely range"
+    }
+  }
+}

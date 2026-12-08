@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Lykpass: find real events with AI",
+    "description": "Tell Lykpass what you feel like doing and get real, bookable events that fit your budget, date and taste."
+  },
+  "lang": {
+    "label": "Language",
+    "switchTo": "Switch language"
+  },
+  "common": {
+    "free": "Free",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "done": "Done",
+    "edit": "Edit",
+    "remove": "Remove",
+    "copy": "Copy",
+    "copied": "Copied",
+    "loading": "Loading…",
+    "skipToContent": "Skip to content",
+    "home": "Lykpass home",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "enums": {
+    "category": {
+      "music": "Music",
+      "nightlife": "Nightlife",
+      "foodDrink": "Food & Drink",
+      "artsCulture": "Arts & Culture",
+      "business": "Business",
+      "tech": "Tech",
+      "wellness": "Wellness",
+      "comedy": "Comedy"
+    },
+    "format": {
+      "inPerson": "In person",
+      "online": "Online",
+      "hybrid": "Hybrid"
+    },
+    "status": {
+      "scheduled": "Scheduled",
+      "startingSoon": "Starting soon",
+      "live": "Live now",
+      "ended": "Ended",
+      "replay": "Replay available",
+      "cancelled": "Cancelled"
+    },
+    "preset": {
+      "individual": "Individual",
+      "duo": "Duo",
+      "trio": "Trio",
+      "group5": "Group of 5",
+      "table": "Table",
+      "vip": "VIP access",
+      "custom": "Custom"
+    }
+  }
+}

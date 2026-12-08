@@ -1,5 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'organizer' })
-useHead({ title: 'Profile and settings · Lykpass' })
+const { t } = useI18n()
+useHead(() => ({ title: `${t('org.nav.settings')} · Lykpass` }))
 </script>
 <template><SettingsTabs scope="org" /></template>

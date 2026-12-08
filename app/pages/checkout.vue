@@ -2,10 +2,11 @@
 import { Lock, ShieldCheck, Users } from 'lucide-vue-next'
 import { getEvent } from '~/data/events'
 import { bookingBlock } from '~/composables/useEventOps'
-import { admitsLabel } from '~/data/tierPresets'
 import type { Attendee } from '~/types'
 
-useHead({ title: 'Checkout · Lykpass' })
+const { t } = useI18n()
+const localePath = useLocalePath()
+useHead(() => ({ title: `${t('checkout.title')} · Lykpass` }))
 const cart = useCart()
 const orders = useOrders()
 const event = computed(() => (cart.value.slug ? getEvent(cart.value.slug) : undefined))
@@ -22,7 +23,7 @@ const slots = computed<Slot[]>(() => {
       for (let person = 0; person < l.tier.groupSize; person++) {
         const many = l.qty > 1 || l.tier.groupSize > 1
         out.push({ lineIdx, unit, person, group: l.tier.groupSize > 1 || l.qty > 1 ? `${l.tier.name} ${unit + 1}` : l.tier.name,
-          label: l.tier.groupSize > 1 ? `Guest ${person + 1} of ${l.tier.groupSize}` : many ? `Attendee ${unit + 1}` : 'Attendee' })
+          label: l.tier.groupSize > 1 ? t('checkout.slot.guestOf', { n: person + 1, total: l.tier.groupSize }) : many ? t('checkout.slot.attendeeN', { n: unit + 1 }) : t('checkout.slot.attendee') })
       }
     }
   })
@@ -46,10 +47,10 @@ const stockError = ref('')
 /** Re-check the live record: sales state and tickets left. Returns a message when the order can't go through. */
 const verify = () => {
   const e = event.value
-  if (!e) return 'This event is no longer available.'
+  if (!e) return t('checkout.stock.unavailable')
   const block = bookingBlock(e)
   if (block) return block
-  for (const l of lines.value) { if (l.tier.remaining <= 0) return `${l.tier.name} just sold out. Go back to choose another ticket.`; if (l.tier.remaining < l.qty) return `Only ${l.tier.remaining} ${l.tier.name} ticket${l.tier.remaining === 1 ? '' : 's'} left, and you chose ${l.qty}. Go back to change it.` }
+  for (const l of lines.value) { if (l.tier.remaining <= 0) return t('checkout.stock.soldOut', { tier: l.tier.name }); if (l.tier.remaining < l.qty) return t('checkout.stock.fewLeft', { n: l.tier.remaining, tier: l.tier.name, qty: l.qty }, l.tier.remaining) }
   return ''
 }
 const fullName = (v: string) => v.trim().split(/\s+/).filter(Boolean).length >= 2
@@ -58,11 +59,11 @@ const emailsSeen = computed(() => {
   const all = [form.email, ...guests.map((g) => g.email)].map((e) => e.trim().toLowerCase()).filter(Boolean)
   return all.reduce<Record<string, number>>((m, e) => ((m[e] = (m[e] ?? 0) + 1), m), {})
 })
-const nameErr = (v: string) => (fullName(v) ? '' : 'Enter first and last name')
-const emailErr = (v: string) => (!okEmail(v) ? 'Enter a valid email' : (emailsSeen.value[v.trim().toLowerCase()] ?? 0) > 1 ? 'Each person needs their own email' : '')
+const nameErr = (v: string) => (fullName(v) ? '' : t('checkout.err.name'))
+const emailErr = (v: string) => (!okEmail(v) ? t('checkout.err.email') : (emailsSeen.value[v.trim().toLowerCase()] ?? 0) > 1 ? t('checkout.err.emailDup') : '')
 const errors = computed(() => ({
-  agree: !form.agree ? 'Please accept the refund policy' : '',
-  age: minAge.value && !form.age ? `Please confirm everyone is ${minAge.value} or older` : '',
+  agree: !form.agree ? t('checkout.err.agree') : '',
+  age: minAge.value && !form.age ? t('checkout.err.age', { age: minAge.value }) : '',
   any: !!nameErr(form.name) || !!emailErr(form.email) || guests.some((g) => nameErr(g.name) || emailErr(g.email)) || !form.agree || (!!minAge.value && !form.age) || tooYoung.value,
 }))
 
@@ -88,9 +89,9 @@ const pay = async () => {
       buyer: { name: form.name.trim(), email: form.email.trim() }, attendees, status: 'paid', placedAt: new Date().toISOString() })
   })
   cart.value = { slug: null, lines: [] }
-  await navigateTo({ path: '/tickets', query: { new: id } })
+  await navigateTo(localePath({ path: '/tickets', query: { new: id } }))
 }
-const methods = [['card', 'Card', 'Paystack or Stripe, secured by the provider'], ['transfer', 'Bank transfer', 'Pay with a one-time account number'], ['ussd', 'USSD', 'Dial a code from your phone']] as const
+const methods = computed(() => (['card', 'transfer', 'ussd'] as const).map((v) => [v, t(`checkout.methods.${v}.label`), t(`checkout.methods.${v}.hint`)] as const))
 const inputCls = 'mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3.5 focus:border-brand focus:outline-none'
 </script>
 
@@ -98,25 +99,25 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3.5 focus:bo
   <div class="mx-auto max-w-[70rem] px-5 pt-10 sm:px-8">
     <div v-if="!event || !lines.length" class="mx-auto max-w-md rounded-[var(--radius-panel)] bg-tint p-10 text-center">
       <BrandBoris :size="72" class="mx-auto" />
-      <h1 class="mt-4 font-display text-2xl font-bold">Nothing to check out yet</h1>
-      <p class="mt-2 text-mute">Pick an event and choose your tickets first.</p>
-      <UiAppButton to="/events" class="mt-6">Browse events</UiAppButton>
+      <h1 class="mt-4 font-display text-2xl font-bold">{{ t('checkout.empty.title') }}</h1>
+      <p class="mt-2 text-mute">{{ t('checkout.empty.body') }}</p>
+      <UiAppButton :to="localePath('/events')" class="mt-6">{{ t('checkout.empty.cta') }}</UiAppButton>
     </div>
     <div v-else>
-      <h1 class="font-display text-4xl font-extrabold">Checkout</h1>
+      <h1 class="font-display text-4xl font-extrabold">{{ t('checkout.title') }}</h1>
       <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_24rem]">
         <form class="space-y-8" novalidate @submit.prevent="pay">
           <section aria-labelledby="who-h" class="rounded-[var(--radius-panel)] bg-surface p-6 ring-1 ring-line">
-            <h2 id="who-h" class="font-display text-xl font-bold">Primary buyer</h2>
-            <p class="mt-1 text-sm text-mute">You're booking and attending. Your receipt and ticket are sent here.</p>
+            <h2 id="who-h" class="font-display text-xl font-bold">{{ t('checkout.buyer.title') }}</h2>
+            <p class="mt-1 text-sm text-mute">{{ t('checkout.buyer.body') }}</p>
             <div class="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
-                <label for="name" class="text-sm font-semibold">Full name</label>
+                <label for="name" class="text-sm font-semibold">{{ t('checkout.fullName') }}</label>
                 <input id="name" v-model="form.name" autocomplete="name" :class="[inputCls, touched && nameErr(form.name) ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!nameErr(form.name)" aria-describedby="name-e" />
                 <p v-if="touched && nameErr(form.name)" id="name-e" class="mt-1 text-sm text-bad">{{ nameErr(form.name) }}</p>
               </div>
               <div>
-                <label for="email" class="text-sm font-semibold">Email</label>
+                <label for="email" class="text-sm font-semibold">{{ t('checkout.email') }}</label>
                 <input id="email" v-model="form.email" type="email" autocomplete="email" :class="[inputCls, touched && emailErr(form.email) ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!emailErr(form.email)" aria-describedby="email-e" />
                 <p v-if="touched && emailErr(form.email)" id="email-e" class="mt-1 text-sm text-bad">{{ emailErr(form.email) }}</p>
               </div>
@@ -124,19 +125,19 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3.5 focus:bo
           </section>
 
           <section v-if="guests.length" aria-labelledby="guests-h" class="rounded-[var(--radius-panel)] bg-surface p-6 ring-1 ring-line">
-            <h2 id="guests-h" class="flex items-center gap-2 font-display text-xl font-bold"><Users class="h-5 w-5 text-brand-ink" aria-hidden /> Who else is coming?</h2>
-            <p class="mt-1 text-sm text-mute">Add the full name and email of every guest. Each person gets their own ticket and entry code by email.</p>
+            <h2 id="guests-h" class="flex items-center gap-2 font-display text-xl font-bold"><Users class="h-5 w-5 text-brand-ink" aria-hidden /> {{ t('checkout.guests.title') }}</h2>
+            <p class="mt-1 text-sm text-mute">{{ t('checkout.guests.body') }}</p>
             <div class="mt-5 space-y-5">
               <div v-for="(g, i) in guests" :key="i">
                 <p v-if="i === 0 || slots[i + 1]!.group !== slots[i]!.group || slots[i + 1]!.lineIdx !== slots[i]!.lineIdx" class="mb-2 text-sm font-semibold text-brand-ink">{{ slots[i + 1]!.group }}</p>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label :for="`gn-${i}`" class="text-sm font-medium text-mute">{{ slots[i + 1]!.label }}, full name</label>
+                    <label :for="`gn-${i}`" class="text-sm font-medium text-mute">{{ t('checkout.guests.nameLabel', { label: slots[i + 1]!.label }) }}</label>
                     <input :id="`gn-${i}`" v-model="g.name" autocomplete="off" :class="[inputCls, touched && nameErr(g.name) ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!nameErr(g.name)" />
                     <p v-if="touched && nameErr(g.name)" class="mt-1 text-sm text-bad">{{ nameErr(g.name) }}</p>
                   </div>
                   <div>
-                    <label :for="`ge-${i}`" class="text-sm font-medium text-mute">Email</label>
+                    <label :for="`ge-${i}`" class="text-sm font-medium text-mute">{{ t('checkout.email') }}</label>
                     <input :id="`ge-${i}`" v-model="g.email" type="email" autocomplete="off" :class="[inputCls, touched && emailErr(g.email) ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!emailErr(g.email)" />
                     <p v-if="touched && emailErr(g.email)" class="mt-1 text-sm text-bad">{{ emailErr(g.email) }}</p>
                   </div>
@@ -146,40 +147,40 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3.5 focus:bo
           </section>
 
           <fieldset class="rounded-[var(--radius-panel)] bg-surface p-6 ring-1 ring-line">
-            <legend class="px-1 font-display text-xl font-bold">Payment</legend>
+            <legend class="px-1 font-display text-xl font-bold">{{ t('checkout.payment.title') }}</legend>
             <div class="mt-4 space-y-3">
               <label v-for="[v, l, d] in methods" :key="v" class="flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition-colors has-[:checked]:border-brand has-[:checked]:bg-tint" :class="form.method === v ? '' : 'border-line'">
                 <input v-model="form.method" type="radio" name="method" :value="v" class="h-5 w-5 accent-[var(--brand)]" />
                 <span><span class="block font-semibold">{{ l }}</span><span class="block text-sm text-mute">{{ d }}</span></span>
               </label>
             </div>
-            <p class="mt-4 flex items-start gap-2 text-sm text-mute"><Lock class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> Card and bank details are entered on the payment provider's page. Lykpass never sees or stores them. This prototype simulates the payment.</p>
+            <p class="mt-4 flex items-start gap-2 text-sm text-mute"><Lock class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('checkout.payment.note') }}</p>
           </fieldset>
 
           <div>
-            <label class="flex items-start gap-3 text-sm"><input v-model="form.agree" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> <span>I've read the refund policy for this event: <em class="not-italic text-mute">{{ event.refundPolicy }}</em></span></label>
+            <label class="flex items-start gap-3 text-sm"><input v-model="form.agree" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> <i18n-t keypath="checkout.agree" tag="span" scope="global"><template #policy><em class="not-italic text-mute">{{ event.refundPolicy }}</em></template></i18n-t></label>
             <p v-if="touched && errors.agree" class="mt-1 text-sm text-bad">{{ errors.agree }}</p>
           </div>
-          <div v-if="minAge"><label class="flex items-start gap-3 text-sm"><input v-model="form.age" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> <span>This is a {{ minAge }}+ event. Everyone attending is {{ minAge }} or older and will bring valid ID. Without it, entry and Join live are refused.</span></label><p v-if="touched && errors.age" class="mt-1 text-sm text-bad">{{ errors.age }}</p></div>
-          <p v-if="tooYoung" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">Your profile says you're {{ myAge }}, and this event is {{ minAge }}+. You can't book it. If your date of birth is wrong, fix it in <NuxtLink to="/account" class="font-semibold underline">your account</NuxtLink>.</p>
-          <p v-if="touched && errors.any" class="rounded-2xl bg-bad-tint p-3 text-sm text-bad" role="alert">Some details above need fixing before you can pay.</p>
-          <div v-if="stockError" class="rounded-2xl bg-bad-tint p-4 text-sm text-bad" role="alert"><p class="font-semibold">We couldn't complete this order.</p><p class="mt-0.5">{{ stockError }}</p><NuxtLink :to="`/events/${event.slug}`" class="mt-2 inline-block font-semibold underline">Back to the event</NuxtLink></div>
-          <UiAppButton type="submit" size="lg" block :disabled="paying">{{ paying ? 'Confirming with provider…' : `Pay ${naira(total)}` }}</UiAppButton>
+          <div v-if="minAge"><label class="flex items-start gap-3 text-sm"><input v-model="form.age" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> <span>{{ t('checkout.ageConfirm', { age: minAge }) }}</span></label><p v-if="touched && errors.age" class="mt-1 text-sm text-bad">{{ errors.age }}</p></div>
+          <p v-if="tooYoung" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert"><i18n-t keypath="checkout.tooYoung" scope="global"><template #age>{{ myAge }}</template><template #min>{{ minAge }}</template><template #link><NuxtLink :to="localePath('/account')" class="font-semibold underline">{{ t('checkout.yourAccount') }}</NuxtLink></template></i18n-t></p>
+          <p v-if="touched && errors.any" class="rounded-2xl bg-bad-tint p-3 text-sm text-bad" role="alert">{{ t('checkout.fixErrors') }}</p>
+          <div v-if="stockError" class="rounded-2xl bg-bad-tint p-4 text-sm text-bad" role="alert"><p class="font-semibold">{{ t('checkout.stock.title') }}</p><p class="mt-0.5">{{ stockError }}</p><NuxtLink :to="localePath(`/events/${event.slug}`)" class="mt-2 inline-block font-semibold underline">{{ t('checkout.stock.back') }}</NuxtLink></div>
+          <UiAppButton type="submit" size="lg" block :disabled="paying">{{ paying ? t('checkout.paying') : t('checkout.pay', { amount: naira(total) }) }}</UiAppButton>
         </form>
 
         <aside class="lg:sticky lg:top-28 lg:self-start" aria-labelledby="sum-h">
           <div class="rounded-[var(--radius-panel)] bg-tint p-6">
-            <h2 id="sum-h" class="font-display text-xl font-bold">Order summary</h2>
+            <h2 id="sum-h" class="font-display text-xl font-bold">{{ t('checkout.summary.title') }}</h2>
             <div class="mt-4 flex gap-3">
               <img :src="event.image" alt="" class="h-16 w-16 rounded-2xl object-cover" />
               <div><p class="font-semibold leading-tight">{{ event.title }}</p><p class="mt-1 text-sm text-mute">{{ fmtDate(event.startsAt) }} · {{ fmtTime(event.startsAt) }}</p></div>
             </div>
             <ul class="mt-5 space-y-2 border-t border-line pt-5 text-sm">
-              <li v-for="l in lines" :key="l.tier.id" class="flex justify-between gap-3"><span>{{ l.qty }} × {{ l.tier.name }}<span v-if="l.tier.groupSize > 1" class="text-mute"> ({{ admitsLabel(l.tier.groupSize).toLowerCase() }})</span></span><span class="tabular">{{ naira(l.tier.price * l.qty) }}</span></li>
+              <li v-for="l in lines" :key="l.tier.id" class="flex justify-between gap-3"><span>{{ l.qty }} × {{ l.tier.name }}<span v-if="l.tier.groupSize > 1" class="text-mute"> {{ t('checkout.summary.admits', l.tier.groupSize) }}</span></span><span class="tabular">{{ naira(l.tier.price * l.qty) }}</span></li>
             </ul>
-            <p class="mt-3 text-sm text-mute">{{ slots.length }} {{ slots.length === 1 ? 'person' : 'people' }} attending</p>
-            <div class="mt-5 flex items-baseline justify-between border-t border-line pt-5"><span class="font-semibold">Total ({{ count }})</span><span class="tabular font-display text-2xl font-extrabold">{{ naira(total) }}</span></div>
-            <p class="mt-4 flex items-start gap-2 text-xs text-mute"><ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-ok" aria-hidden /> Price and availability are re-checked against the event record when you pay.</p>
+            <p class="mt-3 text-sm text-mute">{{ t('checkout.summary.people', slots.length) }}</p>
+            <div class="mt-5 flex items-baseline justify-between border-t border-line pt-5"><span class="font-semibold">{{ t('checkout.summary.total', { n: count }) }}</span><span class="tabular font-display text-2xl font-extrabold">{{ naira(total) }}</span></div>
+            <p class="mt-4 flex items-start gap-2 text-xs text-mute"><ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-ok" aria-hidden /> {{ t('checkout.summary.recheck') }}</p>
           </div>
         </aside>
       </div>

@@ -24,7 +24,10 @@
   "devDependencies": {
     "@nuxt/fonts": "^1.2.2",
     "@nuxtjs/color-mode": "^4.1.0",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@oxc-transform/binding-wasm32-wasi": "^0.159.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.4",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"

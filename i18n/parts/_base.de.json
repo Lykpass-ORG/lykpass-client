@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Lykpass: Echte Events finden mit KI",
+    "description": "Sag Lykpass, worauf du Lust hast, und bekomme echte, buchbare Events, die zu deinem Budget, Datum und Geschmack passen."
+  },
+  "lang": {
+    "label": "Sprache",
+    "switchTo": "Sprache wechseln"
+  },
+  "common": {
+    "free": "Kostenlos",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "back": "Zurück",
+    "next": "Weiter",
+    "continue": "Weiter",
+    "done": "Fertig",
+    "edit": "Bearbeiten",
+    "remove": "Entfernen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "loading": "Wird geladen…",
+    "skipToContent": "Zum Inhalt springen",
+    "home": "Lykpass Startseite",
+    "toDark": "Dunkles Design aktivieren",
+    "toLight": "Helles Design aktivieren"
+  },
+  "enums": {
+    "category": {
+      "music": "Musik",
+      "nightlife": "Nachtleben",
+      "foodDrink": "Essen & Trinken",
+      "artsCulture": "Kunst & Kultur",
+      "business": "Business",
+      "tech": "Tech",
+      "wellness": "Wellness",
+      "comedy": "Comedy"
+    },
+    "format": {
+      "inPerson": "Vor Ort",
+      "online": "Online",
+      "hybrid": "Hybrid"
+    },
+    "status": {
+      "scheduled": "Geplant",
+      "startingSoon": "Beginnt bald",
+      "live": "Jetzt live",
+      "ended": "Beendet",
+      "replay": "Aufzeichnung verfügbar",
+      "cancelled": "Abgesagt"
+    },
+    "preset": {
+      "individual": "Einzelticket",
+      "duo": "Duo",
+      "trio": "Trio",
+      "group5": "5er-Gruppe",
+      "table": "Tisch",
+      "vip": "VIP-Zugang",
+      "custom": "Individuell"
+    }
+  }
+}

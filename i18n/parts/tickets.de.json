@@ -1,0 +1,56 @@
+{
+  "tickets": {
+    "title": "Meine Tickets",
+    "paidNotice": "Zahlung bestätigt. Alle Personen haben ihr eigenes Ticket per E-Mail bekommen.",
+    "empty": {
+      "title": "Noch keine Tickets",
+      "body": "Sobald du ein Event buchst, erscheinen hier deine Tickets und der Button „Live beitreten“.",
+      "cta": "Event finden"
+    },
+    "status": {
+      "paid": "Gültig",
+      "refundRequested": "Erstattung beantragt",
+      "refunded": "Erstattet"
+    },
+    "join": {
+      "revoked": "Zugang entzogen",
+      "cancelled": "Event abgesagt",
+      "ended": "Event beendet",
+      "replay": "Replay ansehen · noch {n} Tag | Replay ansehen · noch {n} Tage",
+      "replayClosed": "Replay nicht mehr verfügbar",
+      "live": "Live beitreten",
+      "opens": "Öffnet {n} Min. vor Beginn"
+    },
+    "groupPeople": "{tier} · {n} Person | {tier} · {n} Personen",
+    "dl": {
+      "ticket": "Ticket",
+      "bookedBy": "Gebucht von",
+      "paid": "Bezahlt"
+    },
+    "attendees": "{n} Person | {n} Personen",
+    "you": "Du",
+    "changeHolder": "Inhaber ändern",
+    "online": {
+      "title": "Online-Zugang",
+      "body": "Alle treten über ihr eigenes Ticket aus der E-Mail bei. Ein aktiver Stream pro Ticket."
+    },
+    "requestRefund": "Erstattung beantragen",
+    "askSupport": "Support fragen",
+    "qrNote": "Beispielcode in diesem Prototyp. Gäste haben ihren eigenen.",
+    "qrAria": "QR-Code des Tickets (Beispiel)",
+    "transfer": {
+      "title": "Ticketinhaber ändern",
+      "body": "Der Zugang von {name} endet, auch für „Live beitreten“. Die neue Person bekommt ihr eigenes Ticket per E-Mail.",
+      "name": "Vollständiger Name der neuen Person",
+      "email": "Ihre E-Mail",
+      "errName": "Gib den vollständigen Namen der neuen Person und eine gültige E-Mail ein.",
+      "errDup": "Diese E-Mail hat in dieser Bestellung schon ein Ticket."
+    },
+    "refund": {
+      "title": "Erstattung beantragen?",
+      "policy": "Richtlinie: {policy}",
+      "body": "Erstattet wird die ganze Bestellung ({n} Ticket). Damit stellst du einen Antrag. Ein Admin entscheidet, und Erstattungen laufen über den Zahlungsanbieter. Der Zugang bleibt gültig, bis der Antrag genehmigt ist. | Erstattet wird die ganze Bestellung ({n} Tickets). Damit stellst du einen Antrag. Ein Admin entscheidet, und Erstattungen laufen über den Zahlungsanbieter. Der Zugang bleibt gültig, bis der Antrag genehmigt ist.",
+      "send": "Antrag senden"
+    }
+  }
+}

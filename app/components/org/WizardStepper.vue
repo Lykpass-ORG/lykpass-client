@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { Check } from 'lucide-vue-next'
 defineProps<{ steps: readonly string[]; current: number }>()
+const { t } = useI18n()
 </script>
 
 <template>
-  <ol class="flex items-start" aria-label="Progress">
+  <ol class="flex items-start" :aria-label="t('builder.stepper.progress')">
     <li v-for="(s, i) in steps" :key="s" class="flex min-w-0 items-start" :class="i < steps.length - 1 ? 'flex-1' : 'flex-none'" :aria-current="i === current ? 'step' : undefined">
       <div class="flex flex-col items-center gap-2">
         <span class="relative grid h-9 w-9 place-items-center rounded-full text-sm font-bold transition-[background-color,color,transform,box-shadow] duration-500 ease-expo"

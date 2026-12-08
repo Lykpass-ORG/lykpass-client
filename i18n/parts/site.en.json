@@ -1,0 +1,50 @@
+{
+  "site": {
+    "nav": {
+      "label": "Main",
+      "discover": "Discover",
+      "online": "Online events",
+      "saved": "Saved",
+      "tickets": "My tickets",
+      "help": "Help",
+      "createEvent": "Create event",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "footer": {
+      "attendees": "Attendees",
+      "organizers": "Organizers",
+      "tagline": "AI chooses, ranks and explains. The database decides what is true. Every price, date and ticket you see is read from real records.",
+      "prototype": "Prototype with sample events. Prices and availability shown are sample data.",
+      "links": {
+        "discover": "Discover events",
+        "saved": "Saved events",
+        "tickets": "My tickets",
+        "account": "Your account",
+        "help": "Help and support",
+        "privacy": "Privacy and AI data",
+        "create": "Create an event",
+        "pricing": "Pricing and forecasts",
+        "online": "Online events"
+      }
+    },
+    "ask": {
+      "label": "Describe what you feel like doing",
+      "placeholder": "Rooftop jazz night under ₦15k this weekend",
+      "submit": "Find events",
+      "submitLabel": "Search"
+    },
+    "card": {
+      "save": "Save {title}",
+      "unsave": "Remove {title} from saved",
+      "why": "Why this event",
+      "soldOut": "Sold out",
+      "from": "From",
+      "view": "View"
+    },
+    "aiLabel": "AI-assisted",
+    "comingSoon": {
+      "back": "Back to events"
+    }
+  }
+}

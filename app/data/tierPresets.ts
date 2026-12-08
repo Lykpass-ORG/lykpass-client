@@ -2,15 +2,24 @@ import type { TierPreset } from '~/types'
 
 export interface PresetDef { key: TierPreset; name: string; groupSize: number; hint: string; perks: string[]; sizeEditable?: boolean }
 
+// Text is read through getters so it follows the active language. Once copied into an organizer's tier it is their content.
+const preset = (key: TierPreset, hintKey: string, groupSize: number, perks: () => string[], sizeEditable?: boolean): PresetDef => ({
+  key, groupSize, ...(sizeEditable ? { sizeEditable } : {}),
+  get name() { return presetLabel(key) },
+  get hint() { return tr(`builder.presets.hints.${hintKey}`) },
+  get perks() { return perks() },
+})
+const entries = (n: number) => tr('builder.presets.perks.entries', { n })
+
 /** General tier names organizers can pick from. "Custom" lets them name tiers and set group size and capacity freely. */
 export const tierPresets: PresetDef[] = [
-  { key: 'individual', name: 'Individual', groupSize: 1, hint: 'One person, one entry', perks: ['Entry'] },
-  { key: 'duo', name: 'Duo', groupSize: 2, hint: 'Two people, one booking', perks: ['2 entries'] },
-  { key: 'trio', name: 'Trio', groupSize: 3, hint: 'Three people, one booking', perks: ['3 entries'] },
-  { key: 'group-5', name: 'Group of 5', groupSize: 5, hint: 'Five people, one booking', perks: ['5 entries'] },
-  { key: 'table', name: 'Table', groupSize: 8, hint: 'A reserved table, set the seats', perks: ['Reserved table'], sizeEditable: true },
-  { key: 'vip', name: 'VIP access', groupSize: 1, hint: 'Premium entry for one', perks: ['Priority entry', 'VIP area'] },
+  preset('individual', 'individual', 1, () => [tr('builder.presets.perks.entry')]),
+  preset('duo', 'duo', 2, () => [entries(2)]),
+  preset('trio', 'trio', 3, () => [entries(3)]),
+  preset('group-5', 'group5', 5, () => [entries(5)]),
+  preset('table', 'table', 8, () => [tr('builder.presets.perks.reservedTable')], true),
+  preset('vip', 'vip', 1, () => [tr('builder.presets.perks.priorityEntry'), tr('builder.presets.perks.vipArea')]),
 ]
 
 export const presetFor = (k: TierPreset) => tierPresets.find((p) => p.key === k)
-export const admitsLabel = (n: number) => (n === 1 ? 'Admits 1' : `Admits ${n}`)
+export const admitsLabel = (n: number) => trn('builder.presets.admits', n)

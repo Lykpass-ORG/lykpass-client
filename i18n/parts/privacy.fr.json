@@ -1,0 +1,58 @@
+{
+  "privacy": {
+    "title": "Confidentialité et données IA",
+    "intro": "La recherche fonctionne toujours sans tout cela. La personnalisation est facultative, et vous pouvez la désactiver ou tout supprimer à tout moment.",
+    "toast": {
+      "persOff": "Personnalisation désactivée. Dès maintenant, votre fil est le même pour tout le monde.",
+      "reset": "Profil d’intérêts réinitialisé.",
+      "deleted": "Vos données d’interaction avec l’IA et votre profil d’intérêts ont été supprimés."
+    },
+    "export": {
+      "chatNote": "Dans ce prototype, la conversation avec le support n’est conservée que dans cette session du navigateur."
+    },
+    "consent": {
+      "title": "Consentement",
+      "pers": {
+        "title": "Suggestions personnalisées",
+        "body": "Utilise vos centres d’intérêt, vos événements enregistrés, vos participations passées et une localisation approximative (ville uniquement) pour classer votre fil d’accueil. Chaque suggestion explique pourquoi elle apparaît."
+      },
+      "rem": {
+        "title": "Rappels intelligents",
+        "body": "Moment et contenu choisis selon le type d’événement et vos préférences, par e-mail ou notification, dans la limite d’une fréquence maximale. Désabonnement possible à tout moment."
+      }
+    },
+    "reminders": {
+      "title": "Vos rappels",
+      "cap": "Limite de rappels",
+      "perWeek": "{n} par semaine",
+      "note": "{n} par semaine au maximum. Rien entre 22 h et 7 h. Désactivez l’interrupteur ci-dessus et ils s’arrêtent aussitôt.",
+      "kind": {
+        "day": "24 heures avant",
+        "hours": "2 heures avant",
+        "join": "Ouverture du direct"
+      },
+      "moved": "(décalé hors des heures calmes)",
+      "held": "Retenu par votre limite",
+      "empty": "Aucun rappel pour l’instant. Quand vous réservez un événement à venir, ceux que nous enverrions s’affichent ici."
+    },
+    "profile": {
+      "title": "Votre profil d’intérêts",
+      "reset": "Réinitialiser",
+      "offNote": "La personnalisation est désactivée, ils ne sont donc pas utilisés. Vous pouvez quand même les modifier.",
+      "removeAria": "Retirer {name}",
+      "empty": "Rien pour l’instant. Ajoutez ce que vous aimez.",
+      "addLabel": "Ajouter un centre d’intérêt",
+      "addPlaceholder": "ex. jazz, humour, brunch",
+      "add": "Ajouter"
+    },
+    "data": {
+      "title": "Vos données d’interaction avec l’IA",
+      "body": "Les conversations avec Boris sont conservées brièvement pour améliorer les réponses, puis supprimées ou anonymisées. Les noms, e-mails et données de paiement ne sont jamais inclus dans les requêtes envoyées à l’IA.",
+      "export": "Exporter mes données",
+      "delete": "Supprimer mes données IA",
+      "confirmTitle": "Supprimer votre profil d’intérêts et vos données d’interaction avec l’IA ?",
+      "confirmBody": "Cette action est irréversible. Vos billets et commandes ne sont pas concernés.",
+      "confirmYes": "Oui, supprimer"
+    }
+  }
+}

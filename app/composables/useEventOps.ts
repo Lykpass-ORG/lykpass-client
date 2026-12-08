@@ -6,12 +6,26 @@ export const isOver = (e: Pick<LykEvent, 'status' | 'endsAt'>) => ['ended', 'can
 
 /** Why an event can't take bookings right now, or null when it can. */
 export function bookingBlock(e: LykEvent): string | null {
-  if (!isPublic(e)) return 'This event isn\'t available yet.'
-  if (e.status === 'cancelled') return 'This event was cancelled.'
-  if (e.salesPaused) return 'Ticket sales are paused by the organizer. Existing tickets stay valid.'
-  if (new Date(e.endsAt) < new Date()) return 'This event has ended.'
+  if (!isPublic(e)) return tr('org.ops.block.unavailable')
+  if (e.status === 'cancelled') return tr('org.ops.block.cancelled')
+  if (e.salesPaused) return tr('org.ops.block.paused')
+  if (new Date(e.endsAt) < new Date()) return tr('org.ops.block.ended')
   return null
 }
+
+/*
+ * Moderation reasons and notes are stored in English with the event (they're part of the record a reviewer sees).
+ * Show them with moderationText(), which translates the known ones and passes anything else through.
+ */
+const moderationKeys: Record<string, string> = {
+  'Possible prohibited content': 'prohibited',
+  'Says "free" but has priced tickets (misleading pricing)': 'free',
+  'Unusually high ticket price': 'price',
+  'Looks like spam': 'spam',
+  'Possible duplicate listing': 'duplicate',
+  'Cleared automatically after edits': 'cleared',
+}
+export const moderationText = (s: string) => (moderationKeys[s] ? tr(`org.ops.moderation.${moderationKeys[s]}`) : s)
 
 const banned = /\b(guaranteed returns|get rich|crypto giveaway|weapons?|firearms?|escort|adult services|counterfeit|fake id)\b/i
 /** Moderation triage (AI-05): rules flag, a human decides. Nothing here ever blocks an event on its own. */

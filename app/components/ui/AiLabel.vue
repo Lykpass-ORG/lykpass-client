@@ -5,6 +5,6 @@ defineProps<{ text?: string }>()
 <template>
   <span class="inline-flex items-center gap-1.5 rounded-full bg-tint px-2.5 py-1 text-xs font-semibold text-brand-ink">
     <BrandBoris :size="14" />
-    {{ text ?? 'AI-assisted' }}
+    {{ text ?? $t('site.aiLabel') }}
   </span>
 </template>

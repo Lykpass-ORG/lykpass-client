@@ -1,0 +1,16 @@
+{
+  "account": {
+    "title": "Your account",
+    "sessions": {
+      "thisBrowser": "This browser",
+      "safariIphone": "Safari on iPhone",
+      "chromeWindows": "Chrome on Windows",
+      "lagos": "Lagos, Nigeria",
+      "abuja": "Abuja, Nigeria",
+      "portHarcourt": "Port Harcourt, Nigeria",
+      "activeNow": "Active now",
+      "yesterday": "Yesterday",
+      "daysAgo": "3 days ago"
+    }
+  }
+}

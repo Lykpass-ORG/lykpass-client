@@ -1,0 +1,141 @@
+{
+  "support": {
+    "title": "Hilfe und Support",
+    "hero": {
+      "title": "Wie können wir helfen?",
+      "body": "Die meisten Antworten findest du unten. Wenn nicht, chatte mit Boris für schnelle Hilfe oder mit einer Person aus dem Support-Team."
+    },
+    "search": {
+      "label": "Hilfeartikel durchsuchen",
+      "placeholder": "Suche: Erstattung, Gruppenticket, Stream beitreten…",
+      "clear": "Suche löschen"
+    },
+    "topics": "Themen",
+    "faqTitle": "Häufige Fragen",
+    "showAll": "Alle anzeigen",
+    "helpful": {
+      "ask": "War das hilfreich?",
+      "yes": "Ja",
+      "no": "Nein",
+      "glad": "Freut uns, dass es geholfen hat.",
+      "sorry": "Schade. {boris} oder {agent}.",
+      "askBoris": "Frag Boris",
+      "chatAgent": "chatte mit dem Support"
+    },
+    "noMatch": {
+      "title": "Keine Treffer für „{q}“",
+      "body": "Versuch es mit anderen Wörtern, oder frag uns direkt unten."
+    },
+    "more": {
+      "title": "Brauchst du noch Hilfe?",
+      "body": "Wähl aus, wie du mit uns sprechen möchtest.",
+      "boris": {
+        "title": "Mit Boris chatten",
+        "paused": "Pausiert",
+        "off": "Gerade ausgeschaltet, deshalb verbinden wir dich mit dem Support-Team.",
+        "body": "Sofort. Prüft deine eigenen Bestellungen, erklärt Erstattungsrichtlinien, hilft bei Übertragungen und beim Beitritt zu Online-Events. Übergibt an einen Menschen, wenn er unsicher ist."
+      },
+      "agent": {
+        "title": "Mit dem Support chatten",
+        "body": "Eine Person aus dem Support-Team. Am besten für Erstattungen, Geldfragen und alles, was Boris nicht lösen konnte. Dein Chat mit Boris kann angehängt werden."
+      }
+    },
+    "channel": "Support-Kanal",
+    "tabBoris": "Boris",
+    "tabAgent": "Support",
+    "send": "Senden",
+    "agent": {
+      "topics": {
+        "tickets": "Tickets und Bestellungen",
+        "refund": "Eine Erstattung",
+        "group": "Gruppentickets",
+        "online": "Beitritt zu einem Online-Event",
+        "payment": "Eine Zahlung",
+        "other": "Etwas anderes"
+      },
+      "noOrder": "Nicht zu einer bestimmten Bestellung",
+      "eventFallback": "Event",
+      "received": "Anfrage {ref} eingegangen · {topic}. Du bist in der Warteschlange. Der Support antwortet hier und per E-Mail.",
+      "receivedNoTopic": "Anfrage {ref} eingegangen. Du bist in der Warteschlange. Der Support antwortet hier und per E-Mail.",
+      "attached": "Dein Chat mit Boris wurde angehängt, damit du nichts wiederholen musst: {summary}",
+      "intro": "Jede Anfrage liest eine Person aus dem Support-Team. Ist gerade niemand online, bekommst du die Antwort per E-Mail. Wir können keine Bestellungen anderer Personen sehen und nehmen im Chat keine Zahlungsdaten an.",
+      "about": "Worum geht es?",
+      "topicLabel": "Thema",
+      "which": "Welche Bestellung?",
+      "orderLabel": "Bestellung",
+      "tell": "Erzähl uns, was los ist",
+      "placeholder": "Beschreib das Problem in ein paar Worten. Bitte keine Kartennummern oder Passwörter angeben.",
+      "moreDetail": "Gib noch ein paar Details an, damit dir der Support direkt helfen kann.",
+      "attach": "Meinen Chat mit Boris anhängen, damit ich nichts wiederholen muss.",
+      "start": "Chat starten",
+      "queue": "In der Warteschlange · {ref}",
+      "newRequest": "Neue Anfrage",
+      "messageLabel": "Nachricht an den Support",
+      "messagePlaceholder": "Weitere Details für den Support"
+    },
+    "boris": {
+      "greeting": "Hi, ich bin Boris. Ich kann deine Bestellungen prüfen, Erstattungsrichtlinien erklären und dir bei Übertragungen und beim Beitritt zu Online-Events helfen. Was brauchst du?",
+      "suggestions": {
+        "ticket": "Wo ist mein Ticket?",
+        "refund": "Ich möchte eine Erstattung",
+        "stream": "Ich komme nicht in den Stream",
+        "guest": "Wie tausche ich einen Gast in meinem Gruppenticket?"
+      },
+      "handoff": "Frage an Boris: {list}",
+      "refundSent": "Erstattungsantrag für die Bestellung {tier} {id} gesendet. Status: Erstattung beantragt. Ein Admin entscheidet, und jede Erstattung wird über deinen Zahlungsanbieter ausgezahlt.",
+      "thinking": "Ich prüfe deine Daten…",
+      "confirm": {
+        "title": "Erstattungsantrag bestätigen?",
+        "body": "Damit stellst du einen Antrag, den ein Mensch prüft. Du bekommst dein Geld nicht automatisch zurück, und die Tickets bleiben gültig, bis der Antrag genehmigt ist.",
+        "yes": "Ja, Antrag senden",
+        "no": "Jetzt nicht"
+      },
+      "suggested": "Vorgeschlagene Fragen",
+      "messageLabel": "Nachricht an Boris",
+      "placeholder": "Frag nach Bestellung, Erstattung oder Ticket"
+    },
+    "reply": {
+      "tools": {
+        "scope": "Berechtigung geprüft",
+        "lookedUp": "Deine Bestellungen abgerufen (nur lesend)",
+        "readPolicy": "Erstattungsrichtlinie und Bestellung gelesen",
+        "joinGrant": "Ticket und Beitrittsfreigabe geprüft",
+        "transferRules": "Übertragungsregeln gelesen",
+        "lowConfidence": "Unsicher"
+      },
+      "actions": {
+        "talk": "Mit einem Menschen sprechen",
+        "browse": "Events ansehen",
+        "prepareRefund": "Erstattungsantrag vorbereiten",
+        "openTickets": "Meine Tickets öffnen"
+      },
+      "orderStatus": {
+        "paid": "bezahlt",
+        "refundRequested": "zur Erstattung beantragt",
+        "refunded": "erstattet"
+      },
+      "scope": "Ich kann nur deine eigenen Bestellungen sehen und besprechen, und ich kann meine Arbeitsweise nicht ändern. Wenn es um das Konto einer anderen Person geht, muss sie sich selbst bei uns melden.",
+      "noOrders": "Auf diesem Konto sehe ich noch keine Bestellungen. Sobald du ein Event buchst, kann ich den Status prüfen, die Erstattungsrichtlinie erklären und dir bei Übertragungen und beim Beitritt zu Online-Events helfen.",
+      "refund": {
+        "already": "Ein Erstattungsantrag für {title} liegt unserem Team schon vor. Er wartet auf die Entscheidung eines Admins. Nach der Genehmigung wird über deinen Zahlungsanbieter erstattet.",
+        "refunded": "Deine Bestellung für {title} ist als erstattet markiert.",
+        "offer": "Deine Bestellung für {title} ({qty} × {tier}, {total}). Die Richtlinie des Events sagt: „{policy}“ Das Event beginnt in {n} Tag. Ich kann einen Erstattungsantrag vorbereiten, den du bestätigst, aber genehmigen kann ich ihn nicht. Das entscheidet ein Admin. | Deine Bestellung für {title} ({qty} × {tier}, {total}). Die Richtlinie des Events sagt: „{policy}“ Das Event beginnt in {n} Tagen. Ich kann einen Erstattungsantrag vorbereiten, den du bestätigst, aber genehmigen kann ich ihn nicht. Das entscheidet ein Admin."
+      },
+      "stream": {
+        "none": "Keine deiner Bestellungen ist für ein Online-Event, es gibt also keinen Stream. Meinst du vielleicht ein Ticket vor Ort?",
+        "off": "{title}: Der Zugang ist aus, weil die Bestellung {status} ist.",
+        "cancelled": "{title}: Das Event wurde abgesagt, deshalb gibt es keinen Stream.",
+        "open": "{title}: Dein Ticket ist gültig, und der Button „Live beitreten“ ist auf deinem Ticket jetzt freigeschaltet.",
+        "later": "{title}: Dein Ticket ist gültig. „Live beitreten“ öffnet {n} Minuten vor Beginn ({when}).",
+        "wrap": "{lines} Wenn der Button offen ist und es trotzdem nicht klappt, kann ich das mit allen Details an einen Menschen weitergeben."
+      },
+      "transfer": "Unter „Meine Tickets“ hat jede Person einer Bestellung einen Link „Inhaber ändern“. Gib den vollständigen Namen und die E-Mail der neuen Person ein. Der alte Zugang endet, auch für „Live beitreten“, und die neue Person bekommt ihr eigenes Ticket per E-Mail. Bei Gruppentickets kannst du einen Gast ändern, ohne die anderen anzufassen.",
+      "status": {
+        "attendees": "{n} Person | {n} Personen",
+        "line": "{title}: {qty} × {tier}, {attendees}, {total}, {status}.",
+        "wrap": "Das sehe ich auf deinem Konto: {lines} Das Ticket jeder Person geht an die E-Mail-Adresse in der Bestellung. Falls eins nicht angekommen ist, schau in den Spam-Ordner, oder ich gebe es an einen Menschen weiter."
+      },
+      "fallback": "Ich bin nicht sicher, ob ich das richtig verstanden habe, und bei Tickets oder Geld rate ich lieber nicht. Ich kann das mit einer Zusammenfassung unseres Chats an einen Menschen weitergeben, damit du nichts wiederholen musst."
+    }
+  }
+}

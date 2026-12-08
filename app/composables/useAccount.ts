@@ -8,10 +8,11 @@ export interface Account {
   sessions: Session[]
   notif: Record<string, boolean>
 }
+/* Sample sessions. device/place/last hold i18n keys (translated where they're shown, see settings/Security.vue). */
 const sessions = (): Session[] => [
-  { id: 's1', device: 'This browser', place: 'Lagos, Nigeria', last: 'Active now', current: true },
-  { id: 's2', device: 'Safari on iPhone', place: 'Abuja, Nigeria', last: 'Yesterday' },
-  { id: 's3', device: 'Chrome on Windows', place: 'Port Harcourt, Nigeria', last: '3 days ago' },
+  { id: 's1', device: 'account.sessions.thisBrowser', place: 'account.sessions.lagos', last: 'account.sessions.activeNow', current: true },
+  { id: 's2', device: 'account.sessions.safariIphone', place: 'account.sessions.abuja', last: 'account.sessions.yesterday' },
+  { id: 's3', device: 'account.sessions.chromeWindows', place: 'account.sessions.portHarcourt', last: 'account.sessions.daysAgo' },
 ]
 const defaults: Record<AccountScope, () => Account> = {
   org: () => ({ name: 'Blue Hour owner', email: 'owner@blue-hour.example', phone: '', dob: '', passwordChangedAt: null, twoFa: { enabled: false }, recovery: [], sessions: sessions(), notif: { sales: true, refunds: true, lowStock: true, stream: true, marketing: false } }),

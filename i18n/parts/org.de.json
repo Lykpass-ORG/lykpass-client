@@ -1,0 +1,641 @@
+{
+  "org": {
+    "layout": {
+      "chip": "Veranstalter",
+      "openSidebar": "Seitenleiste öffnen",
+      "searchOrAsk": "Suchen oder Boris fragen",
+      "search": "Suchen",
+      "ctrlK": "Strg K",
+      "roleBlocked": "Mit der Rolle {role} kannst du diese Seite nicht öffnen."
+    },
+    "nav": {
+      "overview": "Übersicht",
+      "events": "Events",
+      "grow": "Wachstum",
+      "business": "Geschäft",
+      "dashboard": "Dashboard",
+      "createEvent": "Event erstellen",
+      "attendees": "Gäste & Gästeliste",
+      "marketing": "Marketing",
+      "stream": "Stream-Hub",
+      "payouts": "Auszahlungen",
+      "team": "Team & Rollen",
+      "settings": "Profil & Einstellungen",
+      "help": "Hilfe & Support",
+      "viewSite": "Zur Besucherseite",
+      "manageEvent": "Event verwalten"
+    },
+    "sidebar": {
+      "label": "Veranstalter-Navigation",
+      "sections": "Bereiche",
+      "siteHome": "Lykpass-Besucherseite",
+      "expand": "Seitenleiste ausklappen",
+      "collapse": "Seitenleiste einklappen",
+      "closeMenu": "Menü schließen"
+    },
+    "roles": {
+      "owner": {
+        "label": "Inhaber",
+        "blurb": "Alles, auch Auszahlungen und das Team.",
+        "asRole": "Inhaber"
+      },
+      "manager": {
+        "label": "Manager",
+        "blurb": "Events, Gäste, Marketing und Streams. Keine Auszahlungen, kein Team.",
+        "asRole": "Manager"
+      },
+      "door": {
+        "label": "Einlass",
+        "blurb": "Macht den Check-in am Eingang. Sonst nichts.",
+        "asRole": "Einlasspersonal"
+      }
+    },
+    "account": {
+      "menu": "Kontomenü",
+      "label": "Konto",
+      "sample": "Beispielkonto für Veranstalter",
+      "previewAs": "Vorschau als (Prototyp)",
+      "role": {
+        "owner": "Inhaber",
+        "manager": "Manager",
+        "door": "Einlass"
+      },
+      "signOut": "Abmelden"
+    },
+    "count": {
+      "tickets": "{n} Ticket | {n} Tickets",
+      "ticketsSold": "{n} Ticket verkauft | {n} Tickets verkauft",
+      "events": "{n} Event | {n} Events",
+      "people": "{n} Person | {n} Personen"
+    },
+    "toast": {
+      "dismiss": "Schließen",
+      "undo": "Rückgängig"
+    },
+    "network": {
+      "back": "Wieder online",
+      "offline": "Du bist offline. Du kannst dich weiter umsehen, aber Änderungen werden erst nach dem Neuverbinden gespeichert, und Boris pausiert."
+    },
+    "idle": {
+      "title": "Noch da?",
+      "text": "Zu deiner Sicherheit wirst du in {n} Sekunde abgemeldet. | Zu deiner Sicherheit wirst du in {n} Sekunden abgemeldet.",
+      "stay": "Angemeldet bleiben",
+      "signedOut": "Du wurdest nach längerer Inaktivität abgemeldet."
+    },
+    "stepUp": {
+      "title": "Bestätige, dass du es bist",
+      "reason": "{action} erfordert einen neuen Zwei-Faktor-Code.",
+      "no2fa": "Die Zwei-Faktor-Anmeldung ist für dieses Konto noch nicht aktiv, deshalb ist diese Aktion gesperrt. Aktiviere sie in den Einstellungen und versuch es dann erneut.",
+      "openSettings": "Einstellungen öffnen",
+      "codeLabel": "6-stelliger Code",
+      "hint": "Prototyp: Alle 6 Ziffern funktionieren außer 000000.",
+      "confirm": "Bestätigen",
+      "wrong": "Der Code stimmt nicht. Prüf die Uhrzeit auf deinem Handy und versuch es erneut.",
+      "enterDigits": "Gib die 6 Ziffern aus deiner Authenticator-App ein."
+    },
+    "ring": {
+      "sold": "{pct} % verkauft"
+    },
+    "notifications": {
+      "title": "Benachrichtigungen",
+      "unread": "Benachrichtigungen, {n} ungelesen",
+      "unreadDot": "Ungelesen",
+      "markAll": "Alle als gelesen markieren",
+      "empty": "Du bist auf dem neuesten Stand.",
+      "lowTitle": "Fast ausverkauft",
+      "lowText": "{tier} für {title}: noch {n} übrig.",
+      "refundTitle": "Erstattung beantragt",
+      "refundText": "{tier}-Bestellung {id}. Ein Admin entscheidet.",
+      "streamTitle": "Stream nicht eingerichtet",
+      "streamText": "Verknüpf Lykluk, um deine Online-Events zu planen.",
+      "guestTitle": "Gast hinzugefügt",
+      "guestText": "{name} steht jetzt auf der Gästeliste."
+    },
+    "palette": {
+      "label": "Suche und Aktionen",
+      "inputLabel": "Seiten und Aktionen suchen oder Boris fragen",
+      "placeholder": "Seiten, Aktionen suchen oder Boris fragen",
+      "esc": "Esc",
+      "empty": "Keine Treffer. Stell Boris einfach eine Frage.",
+      "pages": "Seiten",
+      "actions": "Aktionen",
+      "createEvent": "Event erstellen",
+      "createEventHint": "Beschreib es in einem Satz",
+      "addGuest": "Zur Gästeliste hinzufügen",
+      "addGuestHint": "Freier Eintritt, eigene Ticketcodes",
+      "draftCampaign": "Kampagne entwerfen",
+      "draftCampaignHint": "Du gibst jeden Versand frei",
+      "ask": "Boris fragen: „{q}“",
+      "askHint": "Antworten aus deinen eigenen Daten"
+    },
+    "boris": {
+      "ask": "Boris fragen",
+      "status": "Liest deine Events und Verkäufe · KI-gestützt",
+      "clear": "Unterhaltung löschen",
+      "close": "Boris schließen",
+      "off": "Lykpass hat Boris vorübergehend abgeschaltet. Dein Dashboard, deine Gäste, die Gästeliste und alle anderen Tools funktionieren weiter.",
+      "basedOn": "Grundlage: {basis}",
+      "thinking": "Boris denkt nach",
+      "failTitle": "Boris konnte gerade nicht antworten.",
+      "failText": "Dein Dashboard, deine Gäste und die Gästeliste funktionieren auch ohne ihn. Du kannst es noch mal versuchen.",
+      "retry": "Erneut versuchen",
+      "suggestions": "Vorschläge",
+      "placeholder": "Frag Boris, was du willst …",
+      "send": "Senden",
+      "disclaimer": "Boris antwortet aus deinen Daten und kann nichts veröffentlichen, senden oder ändern.",
+      "welcome": "Hi, ich bin Boris. Ich lese deine Events, Verkäufe und Gäste und antworte auf dieser Grundlage. Ich bringe dich auch direkt dorthin, wo du handeln kannst. Was möchtest du wissen?",
+      "chips": {
+        "findAda": "Finde Ada Okafor",
+        "createGuestList": "Gästeliste anlegen",
+        "groupTickets": "Wie viele Gruppentickets?",
+        "showUp": "Wie viele erscheinen voraussichtlich?",
+        "charge": "Welchen Preis soll ich nehmen?",
+        "howGroups": "Wie funktionieren Gruppentickets?",
+        "createEvent": "Event erstellen",
+        "draftCampaign": "Kampagne entwerfen",
+        "bestTier": "Welche Kategorie verkauft sich am besten?",
+        "soldOut": "Ist etwas ausverkauft?",
+        "setUpStream": "Wie richte ich einen Stream ein?",
+        "openStream": "Stream-Hub öffnen",
+        "sales": "Wie laufen meine Verkäufe?",
+        "sellOut": "Wird Rooftop Jazz Night ausverkauft?"
+      },
+      "a": {
+        "guestList": "Mit einer Gästeliste fügst du Leute hinzu, die kostenlos reinkommen, jeweils mit eigenem Ticketcode.",
+        "guestListCount": "Für {title} steht bisher {n} Person auf der Gästeliste. | Für {title} stehen bisher {n} Personen auf der Gästeliste.",
+        "forecast": "{title}: {sold} von {capacity} Tickets verkauft. Bis zum Event erwarte ich {lo} bis {hi}, etwa {mid} (Konfidenz {confidence}). Das ist eine Schätzung.",
+        "noForecast": "Für {title} gibt es noch zu wenig Verkaufsdaten, also rate ich nicht. {reason}",
+        "noAttendance": "Noch zu wenig Verkäufe, um die Besucherzahl für {title} vorherzusagen.",
+        "attendance": "Rechne damit, dass etwa {lo}–{hi} % der Ticketinhaber zu {title} kommen, also rund {people} Personen. Plan mit {n} Scanner. | Rechne damit, dass etwa {lo}–{hi} % der Ticketinhaber zu {title} kommen, also rund {people} Personen. Plan mit {n} Scannern.",
+        "findHit": "{name} ({tier}, {title}, {code})",
+        "findNone": "Ich habe niemanden zu „{q}“ gefunden.",
+        "campaign": "Ich entwerfe Betreffzeilen, Texte und Zielgruppen für {title}. Du bearbeitest und gibst jeden Versand frei.",
+        "campaignAny": "Ich entwerfe Betreffzeilen, Texte und Zielgruppen. Du bearbeitest und gibst jeden Versand frei.",
+        "stream": "Verknüpf dein Lykluk-Konto einmal, dann planst du Streams, legst das Replay-Fenster und einen Ersatzlink im Stream-Hub fest.",
+        "create": "Beschreib das Event in einem Satz und ich entwerfe die Seite. Du prüfst sie und veröffentlichst selbst.",
+        "group": "{group} von {sold} Tickets ({pct} %) waren Gruppentickets: Duo, Trio, 5er-Gruppe, Tisch oder individuell.",
+        "best": "{tier} für {title} ist dein Bestseller mit {n} Ticket. | {tier} für {title} ist dein Bestseller mit {n} Tickets.",
+        "noSales": "Noch keine Verkäufe.",
+        "soldOut": "Ausverkauft: {list}.",
+        "soldOutItem": "{tier} ({title})",
+        "noneSoldOut": "Noch ist keine Kategorie ausverkauft.",
+        "revenue": "Der Brutto-Ticketumsatz liegt bei {gross} aus {n} Ticket, vor Gebühren des Zahlungsanbieters. Auszahlungen folgen den Lykpass-Regeln. | Der Brutto-Ticketumsatz liegt bei {gross} aus {n} Tickets, vor Gebühren des Zahlungsanbieters. Auszahlungen folgen den Lykpass-Regeln.",
+        "tickets": "{tickets} über {events}, {gross} brutto.",
+        "fallback": "Ich beantworte Fragen zu Verkäufen, Kategorien, Prognosen, Besucherzahlen und deiner Gästeliste und bringe dich zur richtigen Seite, um ein Event zu entwerfen, eine Kampagne zu starten, einen Stream einzurichten oder eine Gästeliste anzulegen."
+      },
+      "basis": {
+        "guestList": "Einträge auf der Gästeliste",
+        "forecast": "Prognose nach Verkaufstempo für {title}",
+        "insufficient": "unzureichende Daten",
+        "attendance": "Besucherschätzung aus Preis und Format",
+        "attendees": "Gäste und Gästeliste aller deiner Events",
+        "group": "verkaufte Tickets pro Kategorie mit mehr als 1 Person pro Ticket",
+        "best": "verkaufte Tickets pro Kategorie, sortiert",
+        "soldOut": "Kategorien ohne verbleibende Tickets",
+        "revenue": "Preis × verkaufte Tickets, über alle deine Events",
+        "tickets": "bezahlte Tickets über alle deine Events",
+        "unknown": "Frage nicht erkannt"
+      },
+      "act": {
+        "openGuestList": "Gästeliste öffnen",
+        "seeForecast": "Prognose ansehen",
+        "openAttendees": "Gäste öffnen",
+        "draftCampaign": "Kampagne entwerfen",
+        "openStream": "Stream-Hub öffnen",
+        "createEvent": "Event erstellen"
+      }
+    },
+    "ops": {
+      "block": {
+        "unavailable": "Dieses Event ist noch nicht verfügbar.",
+        "cancelled": "Dieses Event wurde abgesagt.",
+        "paused": "Der Veranstalter hat den Ticketverkauf pausiert. Bestehende Tickets bleiben gültig.",
+        "ended": "Dieses Event ist vorbei."
+      },
+      "moderation": {
+        "prohibited": "Möglicherweise verbotene Inhalte",
+        "free": "Wirbt mit „kostenlos“, hat aber kostenpflichtige Tickets (irreführende Preise)",
+        "price": "Ungewöhnlich hoher Ticketpreis",
+        "spam": "Sieht nach Spam aus",
+        "duplicate": "Möglicherweise doppeltes Inserat",
+        "cleared": "Nach Änderungen automatisch freigegeben"
+      }
+    },
+    "dashboard": {
+      "loading": "Dashboard wird geladen",
+      "empty": {
+        "title": "Erstell dein erstes Event",
+        "text": "Beschreib es in einem Satz. Boris entwirft die Seite und du veröffentlichst sie selbst."
+      },
+      "greeting": {
+        "morning": "Guten Morgen, {name}",
+        "afternoon": "Guten Tag, {name}",
+        "evening": "Guten Abend, {name}"
+      },
+      "intro": "So laufen deine Events. In diesem Prototyp sind alle Zahlen Beispieldaten.",
+      "inReviewTitle": "{title} wird geprüft.",
+      "inReview": "{title} Gemeldete Inserate prüft ein Mensch, bevor sie live gehen: {reasons}. Du kannst es auf der Event-Seite korrigieren, dann kommt es zurück in die Warteschlange.",
+      "published": "Dein Event ist veröffentlicht und live auf der Besucherseite.",
+      "viewIt": "Ansehen",
+      "summary": "Zusammenfassung",
+      "gross": "Brutto-Ticketumsatz",
+      "grossNote": "{tickets} über {events}, vor Gebühren des Zahlungsanbieters",
+      "byEvent": "Tickets nach Event: {list}",
+      "tiles": {
+        "upcoming": "Kommende Events",
+        "upcomingNote": "Auf der Besucherseite",
+        "sold": "Verkaufte Tickets",
+        "soldNote": "Bezahlt, alle Events",
+        "group": "Gruppentickets",
+        "groupNote": "{n} Duo, Trio, Tisch …",
+        "guests": "Auf Gästelisten",
+        "guestsNote": "Freier Eintritt, eigene Codes"
+      },
+      "attention": "Braucht deine Aufmerksamkeit",
+      "att": {
+        "stream": "Verknüpf Lykluk, um den Stream für {title} zu planen.",
+        "refunds": "{n} Erstattungsantrag wartet. Admins entscheiden, du wirst informiert. | {n} Erstattungsanträge warten. Admins entscheiden, du wirst informiert.",
+        "low": "{tier} für {title} ist fast ausverkauft: noch {n} übrig.",
+        "noGuests": "{title} hat noch keine Gästeliste.",
+        "promo": "Entwirf eine Kampagne für {title}. Du gibst frei, bevor etwas rausgeht."
+      },
+      "yourEvents": "Deine Events",
+      "soldOf": "{sold} von {total} verkauft",
+      "underReview": "In Prüfung",
+      "rejected": "Abgelehnt",
+      "selected": "Ausgewähltes Event",
+      "byTier": "Verkäufe nach Kategorie",
+      "tierSplit": "Aufteilung nach Kategorie: {list}",
+      "stillAvailable": "Noch verfügbar",
+      "finalSales": "Endgültige Verkäufe",
+      "forecast": "Verkaufsprognose",
+      "estimate": "Schätzung",
+      "overText": "{sold} von {total} Tickets verkauft, {gross} brutto. Prognosen gibt es nur für kommende Events.",
+      "expected": "Erwartet bis zum Event: {range} Tickets. Konfidenz: {confidence}.",
+      "range": "{lo} bis {hi}",
+      "insufficient": "Unzureichende Daten",
+      "soldSoFar": "Bisher {n} verkauft.",
+      "attendance": "Besucherprognose",
+      "attendanceText": "erwartete Quote, also etwa {people} Personen am Einlass. Plan mit {n} Scanner für den Check-in. | erwartete Quote, also etwa {people} Personen am Einlass. Plan mit {n} Scannern für den Check-in.",
+      "attendanceLater": "Verfügbar, sobald die Verkaufsprognose genug Daten hat."
+    },
+    "attendees": {
+      "title": "Gäste",
+      "intro": "Alle, die kommen, Gruppentickets zusammen. Suche, filtere nach Kategorie und leg eine Gästeliste an.",
+      "export": "Exportieren",
+      "overEnded": "Dieses Event ist vorbei. Der Check-in ist geschlossen, die Gästeliste nur noch lesbar.",
+      "overCancelled": "Dieses Event wurde abgesagt. Der Check-in ist geschlossen, die Gästeliste nur noch lesbar.",
+      "loading": "Gäste werden geladen",
+      "event": "Event",
+      "stats": {
+        "people": "Personen"
+      },
+      "checkedIn": "Eingecheckt",
+      "notCheckedIn": "Nicht eingecheckt",
+      "guestList": "Gästeliste",
+      "show": "Anzeigen",
+      "tabs": {
+        "all": "Alle",
+        "ticket": "Ticketinhaber"
+      },
+      "search": "Gäste durchsuchen",
+      "searchPlaceholder": "Name, E-Mail oder Code",
+      "clearSearch": "Suche löschen",
+      "tier": "Kategorie",
+      "status": "Status",
+      "allTiers": "Alle Kategorien",
+      "anyStatus": "Jeder Status",
+      "admits": "Für {n}",
+      "sampleNote": "Zeilen mit „Beispiel“ sind erfundene Gäste, damit du Suche und Filter ausprobieren kannst. Auf diesem Gerät gekaufte Tickets und Gästelisten-Einträge sind im Prototyp echt.",
+      "countMatch": "{n} Person passt zu deinen Filtern | {n} Personen passen zu deinen Filtern",
+      "emptyGuests": "Noch keine Gästeliste",
+      "emptyGuestsText": "Füg Leute hinzu, die kostenlos reinkommen. Jede Person bekommt ihren eigenen Ticketcode.",
+      "noMatch": "Keine Treffer",
+      "noMatchText": "Versuch es mit einem anderen Namen, einer anderen Kategorie oder einem anderen Status.",
+      "bookedBy": "gebucht von {name}",
+      "sample": "Beispiel",
+      "singles": "Einzeltickets und Gästeliste",
+      "refunded": "Erstattet",
+      "refundRequested": "Erstattung beantragt",
+      "removeGuest": "{name} von der Gästeliste entfernen",
+      "checkedInSwitch": "{name} eingecheckt",
+      "removed": "{name} von der Gästeliste entfernt",
+      "added": "{n} Person zur Gästeliste hinzugefügt. | {n} Personen zur Gästeliste hinzugefügt.",
+      "addedNotify": "{n} Person zur Gästeliste hinzugefügt. Sie bekommt ihr eigenes Ticket per E-Mail (im Prototyp simuliert). | {n} Personen zur Gästeliste hinzugefügt. Jede bekommt ihr eigenes Ticket per E-Mail (im Prototyp simuliert).",
+      "err": {
+        "name": "Gib Vor- und Nachnamen ein",
+        "email": "Gib eine gültige E-Mail-Adresse ein",
+        "exists": "Schon bei diesem Event",
+        "twice": "Doppelt aufgeführt"
+      },
+      "csv": {
+        "name": "Name",
+        "email": "E-Mail",
+        "tier": "Kategorie",
+        "party": "Gruppe",
+        "source": "Quelle",
+        "bookedBy": "Gebucht von",
+        "code": "Code",
+        "checkedIn": "Eingecheckt",
+        "ticket": "Ticket",
+        "yes": "ja",
+        "no": "nein"
+      }
+    },
+    "scan": {
+      "checkIn": "Check-in",
+      "intro": "{title}. Scanne oder tippe einen Ticketcode ein und drück Enter.",
+      "code": "Ticketcode",
+      "placeholder": "z. B. SMP-ROO-001",
+      "tip": "Tipp: Probier einen Code aus der Liste unten und dann denselben noch mal, um die Duplikat-Warnung zu sehen.",
+      "missing": {
+        "title": "Kein Ticket gefunden",
+        "text": "Zu {code} passt nichts. Prüf den Code oder such nach dem Namen."
+      },
+      "wrong": {
+        "title": "Falsches Event",
+        "text": "Dieses Ticket gilt für {title}, nicht für {current}."
+      },
+      "closed": {
+        "title": "Check-in geschlossen",
+        "text": "Dieses Event ist vorbei oder wurde abgesagt."
+      },
+      "denied": {
+        "title": "Ticket ungültig",
+        "refunded": "Die Bestellung von {name} wurde erstattet. Mit diesem Ticket nicht einlassen.",
+        "pending": "Bei der Bestellung von {name} steht eine Erstattungsentscheidung aus. Mit diesem Ticket nicht einlassen."
+      },
+      "already": {
+        "title": "Bereits eingecheckt",
+        "text": "{name} wurde um {time} eingecheckt. Möglicherweise geteiltes oder kopiertes Ticket."
+      },
+      "ok": {
+        "title": "{name} eingecheckt",
+        "party": "{inn} von {total} aus dieser Gruppe sind drin",
+        "age": "Event ab {age}: Ausweis prüfen."
+      }
+    },
+    "guests": {
+      "intro": "{title}. Gäste kommen kostenlos rein und bekommen jeweils ein eigenes Ticket.",
+      "oneByOne": "Einzeln",
+      "paste": "Liste einfügen",
+      "fullName": "Vollständiger Name",
+      "email": "E-Mail",
+      "note": "Notiz",
+      "notePlaceholder": "Notiz, z. B. Presse, Sponsor, Begleitung eines Acts",
+      "removeRow": "Diesen Gast entfernen",
+      "addAnother": "Weitere Person hinzufügen",
+      "pasteLabel": "Eine Person pro Zeile: Name, E-Mail, Notiz (optional)",
+      "pastePlaceholder": "Ada Okafor, ada{'@'}example.com, Presse\nBola Adeyemi, bola{'@'}example.com",
+      "lineErr": "Zeile {line} ({name}): {err}",
+      "noName": "ohne Namen",
+      "found": "{n} Person gefunden. | {n} Personen gefunden.",
+      "notify": "Jedem Gast sein eigenes Ticket und seinen Einlasscode per E-Mail senden.",
+      "atLeastOne": "Füg mindestens eine Person hinzu.",
+      "addN": "{n} Gast hinzufügen | {n} Gäste hinzufügen",
+      "addNone": "Gäste hinzufügen"
+    },
+    "event": {
+      "fallbackTitle": "Event",
+      "manage": "Verwalten",
+      "notFound": "Event nicht gefunden",
+      "notFoundText": "Es gehört vielleicht einem anderen Veranstalter oder existiert nicht mehr.",
+      "backToDashboard": "Zurück zum Dashboard",
+      "soldOf": "{sold} von {total} Tickets verkauft",
+      "salesPaused": "Verkauf pausiert",
+      "viewPublic": "Öffentliche Seite ansehen",
+      "inReview": "Dieses Event wird geprüft und ist noch nicht öffentlich.",
+      "rejected": "Dieses Event wurde abgelehnt.",
+      "reviewerNote": "Hinweis der Prüfung: {note}",
+      "fixAndSave": "Bearbeite die Details unten und speichere, um es erneut zur Prüfung zu schicken.",
+      "closedEnded": "Dieses Event ist vorbei, Bearbeiten ist nicht mehr möglich.",
+      "closedCancelled": "Dieses Event wurde abgesagt, Bearbeiten ist nicht mehr möglich.",
+      "details": "Details",
+      "f": {
+        "title": "Titel",
+        "summary": "Kurzbeschreibung",
+        "description": "Beschreibung",
+        "category": "Kategorie",
+        "age": "Altersempfehlung",
+        "venue": "Location",
+        "city": "Stadt",
+        "address": "Adresse",
+        "date": "Datum",
+        "eventDate": "Eventdatum",
+        "starts": "Beginn",
+        "startTime": "Startzeit",
+        "ends": "Ende",
+        "endTime": "Endzeit",
+        "refund": "Erstattungsrichtlinie"
+      },
+      "refundNote": "Eine Änderung gilt nur für neue Käufer. Wer schon gekauft hat, behält die vereinbarte Richtlinie.",
+      "rescheduleAck": "Du änderst Datum oder Uhrzeit, obwohl schon {n} Ticket verkauft ist. Ticketinhaber bekommen die neue Zeit per E-Mail und können eine Erstattung beantragen. | Du änderst Datum oder Uhrzeit, obwohl schon {n} Tickets verkauft sind. Ticketinhaber bekommen die neue Zeit per E-Mail und können eine Erstattung beantragen.",
+      "saveChanges": "Änderungen speichern",
+      "err": {
+        "title": "Gib einen Titel ein",
+        "description": "Beschreib das Event (mindestens ein Satz)",
+        "venue": "Gib Location und Stadt an",
+        "date": "Wähl ein Datum",
+        "future": "Das neue Datum muss in der Zukunft liegen",
+        "end": "Die Endzeit muss sich von der Startzeit unterscheiden",
+        "ack": "Bestätige, dass Ticketinhaber über die neue Zeit informiert werden"
+      },
+      "tickets": "Tickets",
+      "ticketsIntro": "Du kannst einen Preis ändern (nur für neue Verkäufe) und Kapazität hinzufügen. Unter die verkaufte Menge kannst du nicht gehen, und Name oder Personen pro Ticket sind nach dem ersten Verkauf fix.",
+      "admits": "für {n}",
+      "tierSold": "{sold} von {total} verkauft",
+      "locked": "Name und Personen pro Ticket sind gesperrt, weil schon Tickets verkauft wurden.",
+      "price": "Preis pro Ticket (₦)",
+      "addCapacity": "Kapazität hinzufügen (Tickets)",
+      "saveTickets": "Tickets speichern",
+      "actions": "Aktionen",
+      "dup": {
+        "title": "Event duplizieren",
+        "text": "Starte einen neuen Entwurf mit denselben Details und Tickets. Wähl ein neues Datum.",
+        "button": "Duplizieren"
+      },
+      "copyTitle": "{title} (Kopie)",
+      "pause": {
+        "pauseTitle": "Ticketverkauf pausieren",
+        "resumeTitle": "Ticketverkauf fortsetzen",
+        "pauseText": "Stoppt neue Buchungen und nimmt das Event aus der Suche. Bestehende Tickets bleiben gültig.",
+        "resumeText": "Käufer können wieder buchen.",
+        "pause": "Pausieren",
+        "resume": "Fortsetzen",
+        "pauseQ": "Verkauf pausieren?",
+        "resumeQ": "Verkauf fortsetzen?",
+        "pauseDlg": "Während der Pause kann niemand buchen, und das Event verschwindet aus der Suche. Wer schon ein Ticket hat, ist nicht betroffen.",
+        "resumeDlg": "Das Event erscheint wieder in der Suche und kann gebucht werden.",
+        "notNow": "Nicht jetzt",
+        "pauseSales": "Verkauf pausieren"
+      },
+      "cancel": {
+        "title": "Event absagen",
+        "text": "Stoppt den Verkauf und macht aus jeder bezahlten Bestellung einen Erstattungsantrag. Über jede Erstattung entscheidet ein Admin.",
+        "button": "Event absagen",
+        "q": "{title} absagen?",
+        "dlg": "Das lässt sich nicht rückgängig machen. Der Verkauf stoppt und {n} bezahlte Bestellung auf diesem Gerät wird zum Erstattungsantrag. Erstattungen gibt ein Admin frei, ausgezahlt wird über den Zahlungsanbieter gemäß deiner Erstattungsrichtlinie. Ticketinhaber werden per E-Mail informiert. | Das lässt sich nicht rückgängig machen. Der Verkauf stoppt und {n} bezahlte Bestellungen auf diesem Gerät werden zu Erstattungsanträgen. Erstattungen gibt ein Admin frei, ausgezahlt wird über den Zahlungsanbieter gemäß deiner Erstattungsrichtlinie. Ticketinhaber werden per E-Mail informiert.",
+        "type": "Tippe {word} zur Bestätigung",
+        "keep": "Event behalten",
+        "confirmWord": "ABSAGEN"
+      },
+      "toast": {
+        "live": "Gespeichert. Dein Event ist wieder live.",
+        "review": "Gespeichert und erneut zur Prüfung geschickt.",
+        "rescheduled": "Gespeichert. Ticketinhaber bekommen die neue Zeit per E-Mail (simuliert).",
+        "saved": "Änderungen gespeichert.",
+        "tiers": "Tickets aktualisiert. Neue Preise gelten nur für neue Verkäufe.",
+        "paused": "Verkauf pausiert. Bestehende Tickets bleiben gültig.",
+        "resumed": "Verkauf fortgesetzt.",
+        "cancelled": "Event abgesagt. {n} Bestellung ist jetzt ein Erstattungsantrag, über den ein Admin entscheidet. | Event abgesagt. {n} Bestellungen sind jetzt Erstattungsanträge, über die ein Admin entscheidet."
+      }
+    },
+    "payouts": {
+      "intro": "Ticketumsätze werden nach deinem Event ausgezahlt. Jede Auszahlung gibt ein Mensch bei Lykpass frei.",
+      "account": "Auszahlungskonto",
+      "accountVerified": "Vom Zahlungsanbieter verifiziert.",
+      "accountMissing": "Noch nicht hinzugefügt. Ohne Konto kannst du keine Auszahlung beantragen.",
+      "addAccount": "Konto hinzufügen",
+      "verified": "Verifiziert",
+      "byEvent": "Nach Event",
+      "gross": "brutto {amount}",
+      "request": "Auszahlung beantragen",
+      "note": "Brutto heißt vor Gebühren des Zahlungsanbieters und etwaigen Gebühren aus deinem Vertrag, die auf jeder Auszahlungsabrechnung stehen. Lykluk-Geschenke und Verkäufe im Stream zahlt Lykluk aus, sie gehören nicht dazu.",
+      "dlgTitle": "Auszahlungskonto hinzufügen",
+      "dlgText": "Deine Bankdaten gibst du auf der Seite des Zahlungsanbieters ein. Lykpass sieht oder speichert sie nie. Dieser Prototyp überspringt den Schritt und markiert das Konto als verifiziert.",
+      "continue": "Weiter zum Anbieter",
+      "st": {
+        "ready": "Bereit zur Anfrage",
+        "approved": "Freigegeben",
+        "hold": "Zurückgehalten",
+        "requested": "Beantragt",
+        "nothing": "Nichts auszuzahlen",
+        "after": "Nach dem Event",
+        "account": "Konto fehlt"
+      },
+      "why": {
+        "approved": "Wird vom Zahlungsanbieter im üblichen Rhythmus ausgezahlt.",
+        "held": "Wird vom Lykpass-Team geprüft.",
+        "requested": "Wartet auf die Prüfung durch einen Menschen bei Lykpass.",
+        "cancelled": "Abgesagt: Der Ticketumsatz geht als Erstattung an die Käufer zurück.",
+        "review": "Das Inserat wird geprüft.",
+        "after": "Möglich, sobald es am {date} vorbei ist.",
+        "refunds": "{n} Erstattungsantrag ist noch offen. Er wird zuerst entschieden. | {n} Erstattungsanträge sind noch offen. Sie werden zuerst entschieden.",
+        "account": "Füg zuerst ein Auszahlungskonto hinzu."
+      },
+      "toast": {
+        "requested": "Auszahlung beantragt. Ein Mensch bei Lykpass prüft sie; du kannst sie weder beschleunigen noch selbst freigeben.",
+        "verified": "Auszahlungskonto vom Zahlungsanbieter verifiziert (simuliert)."
+      }
+    },
+    "stream": {
+      "intro": "Veranstalte Online- und Hybrid-Events mit Lykluk Live. Ticketinhaber steigen über ihr Ticket ein, und nur gültige Tickets bekommen Zugang.",
+      "account": "Lykluk-Creator-Konto",
+      "linked": "Verknüpft. Du kannst Streams für deine Online-Events planen und jederzeit trennen.",
+      "notLinked": "Nicht verknüpft. Verknüpf es einmal mit deiner Zustimmung, um Streams von hier aus zu planen.",
+      "linkButton": "Lykluk verknüpfen",
+      "unlink": "Trennen",
+      "none": "Du hast noch keine Online- oder Hybrid-Events. Wähl Online oder Hybrid, wenn du {link}.",
+      "noneLink": "ein Event erstellst",
+      "src": {
+        "lyklukHint": "Beitritt über das Ticket",
+        "external": "Externer Link",
+        "externalHint": "Ersatz-Stream"
+      },
+      "f": {
+        "source": "Stream-Quelle",
+        "fallback": "Ersatzlink für den Stream",
+        "fallbackPlaceholder": "https://, nur für gültige Ticketinhaber",
+        "https": "Nutz einen sicheren Link, der mit https:// beginnt",
+        "joinOpens": "Beitritt ab (Minuten vor Beginn)",
+        "replay": "Replay-Fenster (Tage, 0 = kein Replay)",
+        "sessions": "Gleichzeitige Sitzungen pro Ticket"
+      },
+      "scheduled": "Stream geplant",
+      "notScheduled": "Nicht geplant",
+      "health": "Status, Start und Ende erscheinen hier, sobald der Stream geplant ist. Live-Beitritte: — · Spitzenzuschauer: —",
+      "scheduledShort": "Geplant",
+      "schedule": "Auf Lykluk planen",
+      "linkFirst": "Erst Konto verknüpfen",
+      "usingExternal": "Dein externer Link wird genutzt",
+      "gifts": "Lykluk-Geschenke und Verkäufe im Stream bleiben bei Lykluk und gehören nicht zu deinem Lykpass-Ticketumsatz.",
+      "dlgTitle": "Lykluk-Konto verknüpfen",
+      "dlgText": "Lykpass teilt mit Lykluk nur eine Nutzerkennung, den Anzeigenamen, die Ticketgültigkeit und Event-Kennungen. Keine Zahlungsdaten, Bankdaten oder Ausweisdokumente. Du kannst jederzeit trennen. Dieser Prototyp simuliert die Anmeldung.",
+      "consent": "Ich bin einverstanden, diese begrenzten Daten mit Lykluk zu teilen.",
+      "linkAccount": "Konto verknüpfen"
+    },
+    "team": {
+      "intro": "Gib dem Einlass nur den Check-in, Managern das Tagesgeschäft und lass Auszahlungen bei den Inhabern.",
+      "invite": "Einladen",
+      "previewTitle": "Ansicht einer Rolle testen",
+      "previewText": "Wechsle die Rolle und sieh, wie sich das Dashboard ändert. Seiten, die eine Rolle nicht öffnen darf, leiten dorthin zurück, wo sie arbeiten kann.",
+      "previewRole": "Rolle für die Vorschau",
+      "members": "Mitglieder",
+      "you": "Du",
+      "invited": "Eingeladen",
+      "role": "Rolle",
+      "markAccepted": "Als angenommen markieren",
+      "removeMember": "{name} entfernen",
+      "inviteTitle": "Teammitglied einladen",
+      "name": "Name",
+      "sendInvite": "Einladung senden",
+      "err": {
+        "name": "Gib den Namen ein",
+        "exists": "Diese E-Mail ist schon im Team"
+      },
+      "toast": {
+        "needOwner": "Es muss mindestens einen Inhaber geben. Mach zuerst jemand anderen zum Inhaber.",
+        "onlyOwner": "Den einzigen Inhaber kannst du nicht entfernen.",
+        "inviteCancelled": "Einladung für {name} zurückgezogen",
+        "removed": "{name} aus dem Team entfernt",
+        "invited": "Einladung an {email} gesendet (simuliert). Die Person kommt als {role} dazu."
+      }
+    },
+    "marketing": {
+      "intro": "Boris entwirft Betreffzeilen, Texte und Zielgruppen. Du bearbeitest und gibst jeden Versand frei.",
+      "draft": "Kampagne entwerfen",
+      "drafting": "Wird entworfen …",
+      "over": "Dieses Event ist vorbei oder wurde abgesagt, es gibt also nichts zu bewerben. Wähl ein kommendes Event.",
+      "draftLabel": "Kampagnenentwurf",
+      "nothingSent": "Nichts geht raus, bevor du unten freigibst.",
+      "subject": "Betreffzeile",
+      "suggestedSubjects": "Vorgeschlagene Betreffzeilen",
+      "editSubject": "Betreffzeile bearbeiten",
+      "copy": "E-Mail-Text",
+      "audience": "Zielgruppe",
+      "suggestedAudiences": "Vorgeschlagene Zielgruppen",
+      "chosen": "{n} ausgewählt | {n} ausgewählt",
+      "consentNote": "Egal welche Zielgruppe du wählst: Mails gehen nur an Leute, die Nachrichten zugestimmt haben.",
+      "sent": "Von dir freigegeben. Im Livebetrieb wird der Versand über Resend an {n} Zielgruppe eingereiht. Dieser Prototyp verschickt nichts. | Von dir freigegeben. Im Livebetrieb wird der Versand über Resend an {n} Zielgruppen eingereiht. Dieser Prototyp verschickt nichts.",
+      "review": "Prüfen und Versand freigeben",
+      "chooseOne": "Wähl mindestens eine Zielgruppe.",
+      "pick": "Wähl ein Event und tipp auf „Kampagne entwerfen“.",
+      "approveQ": "Diesen Versand freigeben?",
+      "subjectIs": "Betreff: {subject}",
+      "bulkNote": "Massenversand ist immer eine menschliche Entscheidung. Einmal verschickt, lässt sich eine E-Mail nicht zurückholen.",
+      "approveSend": "Freigeben und senden",
+      "subj": {
+        "when": "{title}: {date} in {city}",
+        "from": "Tickets ab {price}: {title}",
+        "almost": "{title} ist fast ausverkauft",
+        "crew": "Bring deine Crew mit: {tier}-Tickets für {title}",
+        "spot": "Sichere dir deinen Platz bei {title}"
+      },
+      "body": {
+        "hi": "Hi {token},",
+        "when": "Wann: {date}, {time}",
+        "where": "Wo: {venue}, {city}",
+        "from": "Tickets ab {price}.",
+        "group": "Kommst du mit Freunden? {tier}-Tickets gelten für {n} Personen, und beim Bezahlen gibst du Namen und E-Mail aller an.",
+        "cta": "Hol dir deine Tickets auf Lykpass.",
+        "unsubscribe": "Über den Link unten kannst du dich jederzeit abmelden."
+      },
+      "seg": {
+        "past": "Leute, die schon bei deinen {category}-Events waren",
+        "saved": "Leute, die dieses Event gespeichert haben",
+        "interest": "{category}-Fans, die personalisierten Nachrichten zugestimmt haben",
+        "groups": "Bisherige Käufer von Gruppentickets"
+      }
+    }
+  }
+}

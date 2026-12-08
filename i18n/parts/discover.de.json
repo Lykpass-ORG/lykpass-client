@@ -1,0 +1,116 @@
+{
+  "discover": {
+    "home": {
+      "title": "Lykpass: Echte Events finden, indem du sie beschreibst",
+      "hero": {
+        "eyebrow": "Sag Boris, worauf du Lust hast",
+        "title": "Sag, was du willst. Hol dir echte, buchbare Events.",
+        "sub": "Budget, Datum, Vibe, Parkplatz: Beschreib es in deinen eigenen Worten. Jeder Preis und jedes Datum kommt direkt vom Event."
+      },
+      "prompts": {
+        "rooftop": "Rooftop-Jazz unter 15.000 ₦ am Wochenende",
+        "abuja": "Kostenlose Events in Abuja",
+        "online": "Online-Events heute Abend unter 5.000 ₦",
+        "chill": "Entspannte Live-Musik mit Parkplatz"
+      },
+      "categories": "Nach Kategorie stöbern",
+      "forYou": {
+        "title": "Für dich ausgewählt",
+        "edit": "Interessen bearbeiten",
+        "because": "Weil du {interest} magst"
+      },
+      "personalize": {
+        "label": "Personalisierung",
+        "title": "Vorschläge, die zu dir passen?",
+        "body": "Optional. Schalte die Personalisierung ein und Boris erklärt dir, warum er ein Event zeigt. Die Suche funktioniert so oder so gleich.",
+        "cta": "Festlegen, was du teilst"
+      },
+      "popular": "Gerade beliebt",
+      "seeAll": "Alle Events ansehen",
+      "grounded": {
+        "eyebrow": "KI, die dich beim Ticket nicht anlügen kann",
+        "title": "Was stimmt, entscheidet die Datenbank.",
+        "body": "KI wählt aus, sortiert und erklärt. Preise, Daten, Plätze und Erstattungsstatus kommen direkt aus dem Event-Datensatz, nie aus KI-Text. Ist die KI aus, funktioniert die Suche trotzdem.",
+        "plain": {
+          "title": "Einfache Worte rein",
+          "body": "Beschreib einen Vibe, ein Budget oder einen Tag. Schieb „günstiger“ oder „mit Parkplatz“ hinterher."
+        },
+        "real": {
+          "title": "Echte Events raus",
+          "body": "Nur veröffentlichte Events mit freien Tickets, die zu allen deinen Filtern passen."
+        },
+        "live": {
+          "title": "Live dabei, nur mit Ticket",
+          "body": "Online-Events öffnest du über dein Ticket. Nur gültige Tickets kommen rein."
+        },
+        "control": {
+          "title": "Du behältst die Kontrolle",
+          "body": "Alles, was Geld oder Menschen betrifft, gibt ein Mensch frei."
+        }
+      },
+      "soon": "Demnächst",
+      "organizer": {
+        "title": "Du veranstaltest ein Event?",
+        "body": "Beschreib es in einem Satz. Lykpass entwirft die Seite, schlägt einen Preis auf Basis vergleichbarer Events vor und zeigt eine Verkaufsprognose. Du gibst alles frei, bevor es live geht.",
+        "cta": "Event erstellen"
+      }
+    },
+    "events": {
+      "pageTitle": "Events entdecken · Lykpass",
+      "thinking": "Ich lese deine Anfrage…",
+      "understood": "Boris hat verstanden:",
+      "standard": "Standardsuche",
+      "keywordMatches": "Treffer nach Stichwörtern.",
+      "refine": {
+        "title": "Suche verfeinern",
+        "cheaper": "Günstiger",
+        "parking": "Mit Parkplatz",
+        "online": "Nur online",
+        "plan": "Wochenende planen"
+      },
+      "aiUnavailable": "Die KI-Suche ist gerade nicht verfügbar. Du siehst Standardergebnisse nach Stichwörtern und Filtern.",
+      "aiOff": "Die KI-Suche ist gerade ausgeschaltet. Du siehst Standardergebnisse nach Stichwörtern und Filtern.",
+      "bookingNormal": "Buchen funktioniert ganz normal.",
+      "filters": {
+        "title": "Filter",
+        "category": "Kategorie",
+        "city": "Stadt",
+        "anywhere": "Überall",
+        "format": "Format",
+        "any": "Egal",
+        "maxPrice": "Höchstpreis",
+        "maxPriceLabel": "Höchstpreis in Naira",
+        "parking": "Parkplatz vorhanden",
+        "clear": "Filter löschen",
+        "simulateOutage": "Prototyp: KI-Ausfall simulieren"
+      },
+      "results": "Ergebnisse",
+      "allUpcoming": "Alle kommenden Events",
+      "count": "{n} Event | {n} Events",
+      "rankedNote": "Mit KI sortiert. Alle Fakten stammen aus dem Datensatz des jeweiligen Events.",
+      "plan": {
+        "title": "Dein Plan",
+        "hide": "Ausblenden",
+        "intro": "Die besten Treffer in zeitlicher Reihenfolge, mit mindestens 90 Minuten zwischen den Events. Jede Uhrzeit und jeder Preis kommt direkt vom Event.",
+        "timeRange": "{start} bis {end}",
+        "daysLater": "{n} Tag später | {n} Tage später",
+        "hoursLater": "{h} Std. {m} Min. später"
+      },
+      "empty": {
+        "title": "Kein Event passt zu allem",
+        "body": "Nichts Verfügbares erfüllt alle Filter. Versuch es mit mehr Budget, einem größeren Zeitraum oder weniger Filtern."
+      }
+    },
+    "saved": {
+      "pageTitle": "Gemerkte Events · Lykpass",
+      "title": "Gemerkte Events",
+      "intro": "Events, die du dir für später gemerkt hast. Sie helfen bei der Auswahl auf der Startseite, wenn du das aktiviert hast.",
+      "gone": "{n} gemerktes Event ist nicht mehr verfügbar (entfernt oder in Prüfung). | {n} gemerkte Events sind nicht mehr verfügbar (entfernt oder in Prüfung).",
+      "clear": "Entfernen | Alle entfernen",
+      "emptyTitle": "Noch nichts gemerkt",
+      "emptyBody": "Tippe bei einem Event auf das Herz, um es hier zu speichern.",
+      "find": "Events finden",
+      "past": "Vergangen und abgesagt"
+    }
+  }
+}

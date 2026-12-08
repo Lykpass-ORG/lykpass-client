@@ -1,0 +1,36 @@
+{
+  "search": {
+    "signal": {
+      "free": "Gratis",
+      "under": "Menos de {price}",
+      "parking": "Parking"
+    },
+    "date": {
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "thisWeekend": "Este finde",
+      "nextWeek": "La próxima semana",
+      "thisWeek": "Esta semana",
+      "december": "Diciembre"
+    },
+    "vibe": {
+      "chill": "tranquilo",
+      "rooftop": "azotea",
+      "beach": "playa",
+      "outdoor": "al aire libre",
+      "family": "familia",
+      "sunset": "atardecer",
+      "dateNight": "cita",
+      "networking": "networking"
+    },
+    "reason": {
+      "matches": "Coincide con «{term}»",
+      "inCity": "En {city}",
+      "free": "Entrada gratuita",
+      "withinBudget": "Desde {price}, dentro del presupuesto",
+      "parking": "Con parking",
+      "popular": "Lo más popular ahora",
+      "upcoming": "Próximamente"
+    }
+  }
+}

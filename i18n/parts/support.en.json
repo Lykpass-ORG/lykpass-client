@@ -1,0 +1,141 @@
+{
+  "support": {
+    "title": "Help and support",
+    "hero": {
+      "title": "How can we help?",
+      "body": "Most answers are below. If not, chat with Boris for instant help, or with a person on the support team."
+    },
+    "search": {
+      "label": "Search help articles",
+      "placeholder": "Search: refund, group ticket, join stream…",
+      "clear": "Clear search"
+    },
+    "topics": "Topics",
+    "faqTitle": "Frequently asked questions",
+    "showAll": "Show all",
+    "helpful": {
+      "ask": "Did this help?",
+      "yes": "Yes",
+      "no": "No",
+      "glad": "Glad it helped.",
+      "sorry": "Sorry. {boris} or {agent}.",
+      "askBoris": "Ask Boris",
+      "chatAgent": "chat with an agent"
+    },
+    "noMatch": {
+      "title": "Nothing matches “{q}”",
+      "body": "Try different words, or ask us directly below."
+    },
+    "more": {
+      "title": "Still need help?",
+      "body": "Choose how you'd like to talk to us.",
+      "boris": {
+        "title": "Chat with Boris",
+        "paused": "Paused",
+        "off": "Switched off for now, so we'll connect you with an agent.",
+        "body": "Instant. Checks your own orders, explains refund policy, helps with transfers and joining online events. Hands over to a person when it isn't sure."
+      },
+      "agent": {
+        "title": "Chat with an agent",
+        "body": "A person on the support team. Best for refunds, money questions and anything Boris couldn't solve. Your chat with Boris can be attached."
+      }
+    },
+    "channel": "Support channel",
+    "tabBoris": "Boris",
+    "tabAgent": "Agent",
+    "send": "Send",
+    "agent": {
+      "topics": {
+        "tickets": "Tickets and orders",
+        "refund": "A refund",
+        "group": "Group tickets",
+        "online": "Joining an online event",
+        "payment": "A payment",
+        "other": "Something else"
+      },
+      "noOrder": "Not about a specific order",
+      "eventFallback": "Event",
+      "received": "Request {ref} received · {topic}. You're in the queue. An agent replies here and by email.",
+      "receivedNoTopic": "Request {ref} received. You're in the queue. An agent replies here and by email.",
+      "attached": "Your earlier chat with Boris was attached so you don't have to repeat yourself: {summary}",
+      "intro": "A person on the support team reads every request. If no agent is online right now, you'll get the reply by email. We can't see anyone else's orders or take payment details in chat.",
+      "about": "What is it about?",
+      "topicLabel": "Topic",
+      "which": "Which order?",
+      "orderLabel": "Order",
+      "tell": "Tell us what's happening",
+      "placeholder": "Describe the problem in a few words. Please don't include card numbers or passwords.",
+      "moreDetail": "Add a little more detail so the agent can help first time.",
+      "attach": "Attach my chat with Boris so I don't have to repeat myself.",
+      "start": "Start chat with an agent",
+      "queue": "In the queue · {ref}",
+      "newRequest": "New request",
+      "messageLabel": "Message the agent",
+      "messagePlaceholder": "Add more details for the agent"
+    },
+    "boris": {
+      "greeting": "Hi, I'm Boris. I can check your orders, explain refund policies and help with transfers and joining online events. What do you need?",
+      "suggestions": {
+        "ticket": "Where is my ticket?",
+        "refund": "I want a refund",
+        "stream": "I can't enter the stream",
+        "guest": "How do I change a guest on my group ticket?"
+      },
+      "handoff": "Asked Boris: {list}",
+      "refundSent": "Refund request sent for {tier} order {id}. Status: refund requested. An admin decides, and any refund is paid through your payment provider.",
+      "thinking": "Checking your records…",
+      "confirm": {
+        "title": "Confirm refund request?",
+        "body": "This submits a request for a human to review. It does not refund you automatically, and tickets stay valid until it's approved.",
+        "yes": "Yes, send request",
+        "no": "Not now"
+      },
+      "suggested": "Suggested questions",
+      "messageLabel": "Message Boris",
+      "placeholder": "Ask about an order, refund or ticket"
+    },
+    "reply": {
+      "tools": {
+        "scope": "Scope check",
+        "lookedUp": "Looked up your orders (read-only)",
+        "readPolicy": "Read refund policy and your order",
+        "joinGrant": "Checked your ticket and join grant",
+        "transferRules": "Read transfer rules",
+        "lowConfidence": "Low confidence"
+      },
+      "actions": {
+        "talk": "Talk to a person",
+        "browse": "Browse events",
+        "prepareRefund": "Prepare refund request",
+        "openTickets": "Open my tickets"
+      },
+      "orderStatus": {
+        "paid": "paid",
+        "refundRequested": "refund requested",
+        "refunded": "refunded"
+      },
+      "scope": "I can only see and talk about your own orders, and I can't change how I work. If you need help with something on someone else's account, they'll need to contact us themselves.",
+      "noOrders": "I don't see any orders on this account yet. Once you book an event, I can check its status, explain the refund policy, and help with transfers and joining online events.",
+      "refund": {
+        "already": "A refund request for {title} is already with our team. It's waiting for an admin to decide. Refunds are paid back through your payment provider once approved.",
+        "refunded": "Your order for {title} is marked refunded.",
+        "offer": "Your order for {title} ({qty} × {tier}, {total}). The event policy says: “{policy}” The event starts in {n} day. I can prepare a refund request for you to confirm, but I can't approve it. An admin decides. | Your order for {title} ({qty} × {tier}, {total}). The event policy says: “{policy}” The event starts in {n} days. I can prepare a refund request for you to confirm, but I can't approve it. An admin decides."
+      },
+      "stream": {
+        "none": "None of your orders are for an online event, so there's no stream to join. Did you mean an in-person ticket?",
+        "off": "{title}: access is off because the order is {status}.",
+        "cancelled": "{title}: the event was cancelled, so there's no stream.",
+        "open": "{title}: your ticket is valid and the Join live button is open on your ticket now.",
+        "later": "{title}: your ticket is valid. Join live opens {n} minutes before the start ({when}).",
+        "wrap": "{lines} If the button is open and it still fails, I can pass this to a person with the details."
+      },
+      "transfer": "On My tickets, each attendee on an order has a Change holder link. Enter the new person's full name and email. Their old access, including Join live, stops and they get their own ticket by email. For group tickets you can change one guest without touching the others.",
+      "status": {
+        "attendees": "{n} attendee | {n} attendees",
+        "line": "{title}: {qty} × {tier}, {attendees}, {total}, {status}.",
+        "wrap": "Here's what I can see on your account. {lines} Each attendee's ticket is emailed to the address on the order. If one hasn't arrived, check spam, or I can pass it to a person."
+      },
+      "fallback": "I'm not sure I understood that, and I'd rather not guess about your tickets or money. I can pass this to a person with a summary of our chat so you don't have to repeat yourself."
+    }
+  }
+}

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Menu, Search } from 'lucide-vue-next'
-import { homeFor, orgTitleFor, routeAllowed, roleInfo } from '~/composables/useOrgNav'
+import { homeFor, orgTitleFor, routeAllowed, roleLabel } from '~/composables/useOrgNav'
+const { t } = useI18n()
+const localePath = useLocalePath()
 const route = useRoute()
 const drawer = useState('org-drawer', () => false)
 const boris = useBorisOpen()
@@ -17,26 +19,27 @@ const toast = useToast()
 const role = computed(() => org.value.role)
 const title = computed(() => orgTitleFor(route.path))
 // Roles are enforced on the way in: a door-staff member who opens a manager page lands back at check-in, with a reason.
-watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(route.path, role.value)) { toast.push(`${roleInfo[role.value].label} can't open that page.`, { tone: 'warn' }); navigateTo(homeFor(role.value)) } }, { immediate: true })
+watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(route.path, role.value)) { toast.push(t('org.layout.roleBlocked', { role: roleLabel(role.value) }), { tone: 'warn' }); navigateTo(localePath(homeFor(role.value))) } }, { immediate: true })
 </script>
 
 <template>
   <div class="org-shell flex overflow-hidden bg-paper text-ink">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">Skip to content</a>
-    <OrgSidebar :role="role" chip="Organizer" />
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">{{ t('common.skipToContent') }}</a>
+    <OrgSidebar :role="role" :chip="t('org.layout.chip')" />
     <div class="relative min-w-0 flex-1 overflow-y-auto">
       <OrgNetworkBanner />
       <header class="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-sep bg-paper/80 px-3 backdrop-blur-xl sm:px-6 lg:px-8">
         <div class="flex min-w-0 flex-1 items-center gap-2">
-          <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink/80 hover:bg-tint lg:hidden" aria-label="Open sidebar" @click="drawer = true"><Menu class="h-5 w-5" aria-hidden /></button>
+          <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink/80 hover:bg-tint lg:hidden" :aria-label="t('org.layout.openSidebar')" @click="drawer = true"><Menu class="h-5 w-5" aria-hidden /></button>
           <h1 class="truncate font-sans text-[1.05rem] font-semibold tracking-normal">{{ title }}</h1>
         </div>
         <button type="button" class="hidden w-full max-w-sm items-center gap-2.5 rounded-full bg-grp py-2 pl-3.5 pr-2 text-left text-sm text-mute transition-colors hover:bg-tint-2 md:flex" aria-haspopup="dialog" :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'" @click="palette = true">
-          <Search class="h-4 w-4 shrink-0" aria-hidden /><span class="flex-1 truncate">Search or ask Boris</span><kbd class="rounded-md bg-surface px-1.5 py-0.5 text-[0.7rem] font-semibold shadow-sm ring-1 ring-sep">{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd>
+          <Search class="h-4 w-4 shrink-0" aria-hidden /><span class="flex-1 truncate">{{ t('org.layout.searchOrAsk') }}</span><kbd class="rounded-md bg-surface px-1.5 py-0.5 text-[0.7rem] font-semibold shadow-sm ring-1 ring-sep">{{ isMac ? '⌘K' : t('org.layout.ctrlK') }}</kbd>
         </button>
         <div class="flex flex-1 items-center justify-end gap-1">
-          <button type="button" class="grid h-9 w-9 place-items-center rounded-full text-ink/75 hover:bg-tint md:hidden" aria-label="Search" aria-haspopup="dialog" @click="palette = true"><Search class="h-[1.15rem] w-[1.15rem]" aria-hidden /></button>
-          <button type="button" class="grid h-9 w-9 place-items-center rounded-full hover:bg-tint" aria-label="Ask Boris" aria-haspopup="dialog" title="Ask Boris" @click="boris = true"><BrandBoris :size="24" /></button>
+          <button type="button" class="grid h-9 w-9 place-items-center rounded-full text-ink/75 hover:bg-tint md:hidden" :aria-label="t('org.layout.search')" aria-haspopup="dialog" @click="palette = true"><Search class="h-[1.15rem] w-[1.15rem]" aria-hidden /></button>
+          <button type="button" class="grid h-9 w-9 place-items-center rounded-full hover:bg-tint" :aria-label="t('org.boris.ask')" aria-haspopup="dialog" :title="t('org.boris.ask')" @click="boris = true"><BrandBoris :size="24" /></button>
+          <LanguageSwitcher compact />
           <ThemeToggle class="!h-9 !w-9" />
           <OrgNotificationsPopover />
           <span class="mx-1.5 h-5 w-px bg-sep" aria-hidden="true" />

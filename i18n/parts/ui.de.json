@@ -1,0 +1,23 @@
+{
+  "ui": {
+    "datePicker": {
+      "choose": "Datum wählen",
+      "prevMonth": "Vorheriger Monat",
+      "nextMonth": "Nächster Monat",
+      "today": "Heute"
+    },
+    "timePicker": {
+      "choose": "Uhrzeit wählen",
+      "hour": "Stunde",
+      "minute": "Minute",
+      "period": "AM oder PM"
+    },
+    "select": {
+      "placeholder": "Auswählen"
+    },
+    "collapse": {
+      "show": "Einblenden",
+      "hide": "Ausblenden"
+    }
+  }
+}

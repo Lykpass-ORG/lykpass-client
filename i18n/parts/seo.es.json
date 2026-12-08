@@ -1,0 +1,29 @@
+{
+  "seo": {
+    "home": {
+      "title": "Lykpass: eventos reales en Lagos, Abuja y más allá",
+      "description": "Di lo que te apetece y obtén eventos reales y reservables que encajan con tu presupuesto, tus fechas y tus gustos. Conciertos, fiesta, comida, comedia, tecnología y eventos online."
+    },
+    "events": {
+      "title": "Eventos y entradas en Lagos, Abuja y online · Lykpass",
+      "description": "Descubre próximos conciertos, fiestas, eventos gastronómicos, comedia, negocios y eventos online. Precios reales y entradas reservadas en minutos.",
+      "searchTitle": "«{q}»: eventos y entradas · Lykpass"
+    },
+    "event": {
+      "title": "{title}: entradas, {date} · Lykpass",
+      "description": "{summary} {date}, {place}. {price}.",
+      "from": "Entradas desde {price}",
+      "soldOut": "Agotado",
+      "online": "Online",
+      "notFoundTitle": "Evento no encontrado · Lykpass",
+      "notFoundDescription": "Este evento no está en Lykpass o ya no está publicado."
+    },
+    "crumbs": {
+      "home": "Inicio",
+      "events": "Eventos"
+    },
+    "org": {
+      "description": "Lykpass es la app de eventos nativa de IA: encuentra eventos reales describiéndolos y organízalos con un copiloto de IA."
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "tickets": {
+    "title": "Mes billets",
+    "paidNotice": "Paiement confirmé. Chaque participant a reçu son propre billet par e-mail.",
+    "empty": {
+      "title": "Aucun billet pour l’instant",
+      "body": "Quand vous réservez un événement, vos billets et le bouton Rejoindre le direct s’affichent ici.",
+      "cta": "Trouver un événement"
+    },
+    "status": {
+      "paid": "Valide",
+      "refundRequested": "Remboursement demandé",
+      "refunded": "Remboursé"
+    },
+    "join": {
+      "revoked": "Accès révoqué",
+      "cancelled": "Événement annulé",
+      "ended": "Événement terminé",
+      "replay": "Voir le replay · {n} jour restant | Voir le replay · {n} jours restants",
+      "replayClosed": "Replay plus disponible",
+      "live": "Rejoindre le direct",
+      "opens": "Ouvre {n} min avant le début"
+    },
+    "groupPeople": "{tier} · {n} personne | {tier} · {n} personnes",
+    "dl": {
+      "ticket": "Billet",
+      "bookedBy": "Réservé par",
+      "paid": "Payé"
+    },
+    "attendees": "{n} participant | {n} participants",
+    "you": "Vous",
+    "changeHolder": "Changer de titulaire",
+    "online": {
+      "title": "Accès en ligne",
+      "body": "Chaque participant se connecte depuis le billet reçu par e-mail. Un seul flux actif par billet."
+    },
+    "requestRefund": "Demander un remboursement",
+    "askSupport": "Contacter le support",
+    "qrNote": "Code d’exemple dans ce prototype. Les invités ont le leur.",
+    "qrAria": "QR code du billet (exemple)",
+    "transfer": {
+      "title": "Changer le titulaire de ce billet",
+      "body": "L’accès de {name}, y compris au direct, s’arrête. Le nouveau titulaire reçoit son propre billet par e-mail.",
+      "name": "Nom complet du nouveau titulaire",
+      "email": "Son e-mail",
+      "errName": "Saisissez le nom complet du nouveau titulaire et un e-mail valide.",
+      "errDup": "Cet e-mail a déjà un billet dans cette commande."
+    },
+    "refund": {
+      "title": "Demander un remboursement ?",
+      "policy": "Politique : {policy}",
+      "body": "Le remboursement porte sur toute la commande ({n} billet). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation. | Le remboursement porte sur toute la commande ({n} billets). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation.",
+      "send": "Envoyer la demande"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "tickets": {
+    "title": "My tickets",
+    "paidNotice": "Payment confirmed. Every attendee has been emailed their own ticket.",
+    "empty": {
+      "title": "No tickets yet",
+      "body": "When you book an event, your tickets and Join live button appear here.",
+      "cta": "Find an event"
+    },
+    "status": {
+      "paid": "Valid",
+      "refundRequested": "Refund requested",
+      "refunded": "Refunded"
+    },
+    "join": {
+      "revoked": "Access revoked",
+      "cancelled": "Event cancelled",
+      "ended": "Event ended",
+      "replay": "Watch replay · {n} day left | Watch replay · {n} days left",
+      "replayClosed": "Replay window closed",
+      "live": "Join live",
+      "opens": "Opens {n} min before start"
+    },
+    "groupPeople": "{tier} · {n} person | {tier} · {n} people",
+    "dl": {
+      "ticket": "Ticket",
+      "bookedBy": "Booked by",
+      "paid": "Paid"
+    },
+    "attendees": "{n} attendee | {n} attendees",
+    "you": "You",
+    "changeHolder": "Change holder",
+    "online": {
+      "title": "Online access",
+      "body": "Each attendee joins from their own emailed ticket. One active stream per ticket."
+    },
+    "requestRefund": "Request refund",
+    "askSupport": "Ask support",
+    "qrNote": "Sample code in this prototype. Guests have their own.",
+    "qrAria": "Ticket QR code (sample)",
+    "transfer": {
+      "title": "Change who holds this ticket",
+      "body": "{name}'s access, including Join live, stops. The new holder gets their own ticket by email.",
+      "name": "New holder's full name",
+      "email": "Their email",
+      "errName": "Enter the new holder's full name and a valid email.",
+      "errDup": "That email already has a ticket on this order."
+    },
+    "refund": {
+      "title": "Request a refund?",
+      "policy": "Policy: {policy}",
+      "body": "This refunds the whole order ({n} ticket). It sends a request. An admin decides, and refunds go through the payment provider. Access stays valid until it's approved. | This refunds the whole order ({n} tickets). It sends a request. An admin decides, and refunds go through the payment provider. Access stays valid until it's approved.",
+      "send": "Send request"
+    }
+  }
+}

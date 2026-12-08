@@ -1,0 +1,100 @@
+{
+  "event": {
+    "pageTitle": "{title} · Lykpass",
+    "fallbackTitle": "Event",
+    "notFound": {
+      "title": "Event nicht gefunden",
+      "body": "Vielleicht wird es gerade geprüft, ist nicht veröffentlicht oder der Link ist falsch.",
+      "cta": "Events durchstöbern"
+    },
+    "allEvents": "Alle Events",
+    "saved": "Gemerkt",
+    "details": {
+      "label": "Event-Details",
+      "time": "{start} bis {end}, Ortszeit Lagos",
+      "age": "Altershinweis",
+      "parking": "Parkplatz vorhanden",
+      "noParking": "Kein Parkplatz angegeben",
+      "byOrganizer": "Angabe des Veranstalters"
+    },
+    "about": "Über dieses Event",
+    "live": {
+      "title": "Live schauen mit deinem Ticket",
+      "body": "{n} Minute vor Beginn erscheint auf deinem Ticket ein „Live beitreten“-Button. Er öffnet den Stream in der Lykluk-App. Zum Kaufen brauchst du kein Lykluk-Konto. | {n} Minuten vor Beginn erscheint auf deinem Ticket ein „Live beitreten“-Button. Er öffnet den Stream in der Lykluk-App. Zum Kaufen brauchst du kein Lykluk-Konto.",
+      "replay": "Die Aufzeichnung bleibt {n} Tag verfügbar. | Die Aufzeichnung bleibt {n} Tage verfügbar."
+    },
+    "refundPolicy": "Erstattungsrichtlinie",
+    "organizer": {
+      "label": "Veranstalter",
+      "verified": "Verifizierter Veranstalter",
+      "events": "{n} Event auf Lykpass | {n} Events auf Lykpass"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "onlyLeft": "Nur noch {n} übrig",
+      "each": "{price} pro Person",
+      "removeOne": "Ein Ticket „{name}“ entfernen",
+      "addOne": "Ein Ticket „{name}“ hinzufügen",
+      "count": "{n} Ticket | {n} Tickets",
+      "people": "{n} Person | {n} Personen",
+      "groupNote": "Beim Checkout gibst du Namen und E-Mail-Adresse aller Teilnehmenden an. Jede Person bekommt ihr eigenes Ticket.",
+      "checkout": "Weiter zur Kasse",
+      "select": "Tickets wählen",
+      "confirmed": "Preis und Verfügbarkeit werden an der Kasse bestätigt"
+    },
+    "similar": "Das könnte dir auch gefallen",
+    "qa": {
+      "title": "Frag zu diesem Event",
+      "intro": "Die Antworten stammen nur aus den Angaben und Regeln dieses Events.",
+      "thinking": "Ich prüfe die Event-Details…",
+      "suggested": "Vorgeschlagene Fragen",
+      "inputLabel": "Stell eine Frage zu diesem Event",
+      "placeholder": "Frag alles zu diesem Event",
+      "send": "Senden",
+      "suggest": {
+        "cost": "Was kostet es?",
+        "parking": "Gibt es Parkplätze?",
+        "refund": "Wie läuft die Erstattung?",
+        "stream": "Wie komme ich in den Stream?",
+        "who": "Für wen ist es?"
+      },
+      "source": {
+        "label": "Quelle: {source}",
+        "group": "Regeln für Gruppentickets",
+        "refund": "Erstattungsrichtlinie",
+        "availability": "Ticketverfügbarkeit",
+        "tiers": "Ticketarten",
+        "venue": "Angaben zum Ort",
+        "age": "Altershinweis",
+        "schedule": "Zeitplan",
+        "format": "Event-Format",
+        "stream": "Stream-Einstellungen",
+        "unknown": "Nicht in den Event-Details"
+      },
+      "answer": {
+        "group": "Bei Duo-, Trio-, Gruppen- und Tischtickets gibt die buchende Person Namen und E-Mail-Adresse aller Teilnehmenden an. Jede Person bekommt ihr eigenes Ticket.",
+        "soldOut": "Alle Ticketarten sind gerade ausverkauft.",
+        "tierLine": "{name}{admits}: {price}{each}, {left}",
+        "admits": "(für {n} Personen)",
+        "each": "({price} pro Person)",
+        "left": "noch {n} übrig",
+        "parkingYes": "Ja, bei {venue} gibt es Parkplätze.",
+        "parkingNo": "Der Veranstalter hat bei {venue} keine Parkplätze angegeben. Ein Fahrdienst ist die sicherere Wahl.",
+        "when": "{date}, {start} bis {end} (Ortszeit Lagos).",
+        "noStream": "Das ist ein Präsenz-Event ohne Livestream.",
+        "join": "Ticketinhaber sehen {n} Minute vor Beginn einen „Live beitreten“-Button auf ihrem Ticket. | Ticketinhaber sehen {n} Minuten vor Beginn einen „Live beitreten“-Button auf ihrem Ticket.",
+        "replay": "Die Aufzeichnung ist für Ticketinhaber {n} Tag verfügbar. | Die Aufzeichnung ist für Ticketinhaber {n} Tage verfügbar.",
+        "unknown": "Das steht nicht in den Details dieses Events. Du kannst dem Veranstalter schreiben oder den Support kontaktieren, und ich hebe die Frage für sie auf."
+      }
+    },
+    "joinLive": {
+      "title": "{title} beitreten",
+      "intro": "Dein Ticket gilt jeweils für einen aktiven Stream. Für den Kauf brauchtest du kein Lykluk-Konto.",
+      "openApp": "In der Lykluk-App öffnen",
+      "noApp": "Du hast die App nicht?",
+      "afterInstall": "Nach der Installation kommst du direkt zu diesem Event zurück.",
+      "browser": "Im Browser ansehen",
+      "fallback": "Lykluk nicht erreichbar? Hier sehen Ticketinhaber den Backup-Stream-Link des Veranstalters."
+    }
+  }
+}

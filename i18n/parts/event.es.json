@@ -1,0 +1,100 @@
+{
+  "event": {
+    "pageTitle": "{title} · Lykpass",
+    "fallbackTitle": "Evento",
+    "notFound": {
+      "title": "Evento no encontrado",
+      "body": "Puede que esté en revisión o sin publicar, o que el enlace sea incorrecto.",
+      "cta": "Explorar eventos"
+    },
+    "allEvents": "Todos los eventos",
+    "saved": "Guardado",
+    "details": {
+      "label": "Detalles del evento",
+      "time": "De {start} a {end}, hora de Lagos",
+      "age": "Edad recomendada",
+      "parking": "Con parking",
+      "noParking": "Sin parking indicado",
+      "byOrganizer": "Indicado por el organizador"
+    },
+    "about": "Sobre este evento",
+    "live": {
+      "title": "Míralo en directo desde tu entrada",
+      "body": "{n} minuto antes del inicio aparece en tu entrada un botón Unirse en directo. Abre el stream en la app de Lykluk, y no necesitas una cuenta de Lykluk para comprar. | {n} minutos antes del inicio aparece en tu entrada un botón Unirse en directo. Abre el stream en la app de Lykluk, y no necesitas una cuenta de Lykluk para comprar.",
+      "replay": "La repetición sigue disponible {n} día. | La repetición sigue disponible {n} días."
+    },
+    "refundPolicy": "Política de reembolso",
+    "organizer": {
+      "label": "Organizador",
+      "verified": "Organizador verificado",
+      "events": "{n} evento en Lykpass | {n} eventos en Lykpass"
+    },
+    "tickets": {
+      "title": "Entradas",
+      "onlyLeft": "Solo queda {n} | Solo quedan {n}",
+      "each": "{price} por persona",
+      "removeOne": "Quitar una entrada {name}",
+      "addOne": "Añadir una entrada {name}",
+      "count": "{n} entrada | {n} entradas",
+      "people": "{n} persona | {n} personas",
+      "groupNote": "Al pagar añadirás el nombre completo y el correo de cada asistente. Cada persona recibe su propia entrada.",
+      "checkout": "Continuar al pago",
+      "select": "Elige entradas",
+      "confirmed": "Precio y disponibilidad confirmados al pagar"
+    },
+    "similar": "También te puede gustar",
+    "qa": {
+      "title": "Pregunta sobre este evento",
+      "intro": "Las respuestas salen solo de los datos y las políticas de este evento.",
+      "thinking": "Revisando los detalles del evento…",
+      "suggested": "Preguntas sugeridas",
+      "inputLabel": "Haz una pregunta sobre este evento",
+      "placeholder": "Pregunta lo que quieras sobre este evento",
+      "send": "Enviar",
+      "suggest": {
+        "cost": "¿Cuánto cuesta?",
+        "parking": "¿Hay parking?",
+        "refund": "¿Cuál es la política de reembolso?",
+        "stream": "¿Cómo me uno al directo?",
+        "who": "¿Para quién es?"
+      },
+      "source": {
+        "label": "Fuente: {source}",
+        "group": "Normas de entradas de grupo",
+        "refund": "Política de reembolso",
+        "availability": "Disponibilidad de entradas",
+        "tiers": "Tipos de entrada",
+        "venue": "Datos del lugar",
+        "age": "Edad recomendada",
+        "schedule": "Horario del evento",
+        "format": "Formato del evento",
+        "stream": "Ajustes del stream",
+        "unknown": "No está en los datos del evento"
+      },
+      "answer": {
+        "group": "En las entradas dúo, trío, de grupo y de mesa, quien reserva añade el nombre completo y el correo de cada asistente. Cada persona recibe su propia entrada.",
+        "soldOut": "Ahora mismo todos los tipos de entrada están agotados.",
+        "tierLine": "{name}{admits}: {price}{each}, {left}",
+        "admits": "(para {n} personas)",
+        "each": "({price} por persona)",
+        "left": "queda {n} | quedan {n}",
+        "parkingYes": "Sí, hay parking en {venue}.",
+        "parkingNo": "El organizador no ha indicado parking en {venue}. Lo más seguro es ir en taxi o VTC.",
+        "when": "{date}, de {start} a {end} (hora de Lagos).",
+        "noStream": "Es un evento presencial sin retransmisión en directo.",
+        "join": "Quienes tienen entrada ven un botón Unirse en directo en su entrada {n} minuto antes del inicio. | Quienes tienen entrada ven un botón Unirse en directo en su entrada {n} minutos antes del inicio.",
+        "replay": "La repetición está disponible {n} día para quienes tienen entrada. | La repetición está disponible {n} días para quienes tienen entrada.",
+        "unknown": "No tengo ese dato en la información del evento. Puedes escribir al organizador o contactar con soporte, y guardaré esta pregunta para ellos."
+      }
+    },
+    "joinLive": {
+      "title": "Unirse a {title}",
+      "intro": "Tu entrada vale para un stream activo a la vez. No necesitabas una cuenta de Lykluk para comprarla.",
+      "openApp": "Abrir en la app de Lykluk",
+      "noApp": "¿No tienes la app?",
+      "afterInstall": "Después de instalarla vuelves a este evento.",
+      "browser": "Ver en el navegador",
+      "fallback": "¿Lykluk no está disponible? Aquí se muestra a quienes tienen entrada el enlace de emisión alternativo del organizador."
+    }
+  }
+}

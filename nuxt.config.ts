@@ -16,14 +16,56 @@ const cssDevSourcemapCompat = (): Plugin => ({
   },
 })
 
+// Same language codes and URL scheme as the landing page (lykpass-landing-ui/src/i18n/config.ts).
+const localeCodes = ['en', 'fr', 'de', 'es']
+
+// Personal pages: rendered in the browser only (they read per-device prototype state) and never indexed.
+const privatePages = ['/tickets', '/checkout', '/support', '/privacy', '/saved', '/account', '/organizer', '/organizer/**']
+const clientOnly = new Set(['/tickets', '/checkout', '/support', '/privacy', '/organizer', '/organizer/**'])
+const noindex = { 'X-Robots-Tag': 'noindex, nofollow' }
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
-  modules: ['@nuxt/fonts', '@nuxtjs/color-mode'],
+  modules: ['@nuxt/fonts', '@nuxtjs/color-mode', '@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
-  // Pages that read per-device prototype state (orders, consent, organizer data) render in the browser only.
-  routeRules: {
-    '/tickets': { ssr: false }, '/checkout': { ssr: false }, '/support': { ssr: false }, '/privacy': { ssr: false }, '/organizer/**': { ssr: false },
+  runtimeConfig: {
+    public: {
+      // Set NUXT_PUBLIC_INDEXABLE=false on staging and previews: robots.txt disallows everything and
+      // every response gets X-Robots-Tag: noindex, so only production is ever indexed.
+      indexable: true,
+    },
+  },
+  routeRules: Object.fromEntries(
+    privatePages.flatMap((p) => [p, ...localeCodes.map((l) => `/${l}${p}`)].map((path) => [path, { headers: noindex, ...(clientOnly.has(p) ? { ssr: false } : {}) }])),
+  ),
+  i18n: {
+    // Same languages as the landing page (lykpass-landing-ui/src/i18n/config.ts).
+    locales: [
+      { code: 'en', language: 'en-GB', name: 'English', file: 'en.json' },
+      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
+      { code: 'de', language: 'de-DE', name: 'Deutsch', file: 'de.json' },
+      { code: 'es', language: 'es-ES', name: 'Español', file: 'es.json' },
+    ],
+    defaultLocale: 'en',
+    // Every language is prefixed, like the landing page (/en/events, /de/events), so a link from the
+    // landing page always carries the visitor's language and every URL has exactly one language.
+    strategy: 'prefix',
+    // For hreflang, canonical and og:url. Override per environment with NUXT_PUBLIC_I18N_BASE_URL.
+    baseUrl: 'https://app.lykpass.com',
+    // A URL without a language (/, /events) redirects to the remembered language, then the browser's.
+    // The cookie is the landing page's NEXT_LOCALE: set LOCALE_COOKIE_DOMAIN=.lykpass.com in production
+    // so both sites share it and a language picked on either one carries over to the other.
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'NEXT_LOCALE',
+      cookieDomain: process.env.LOCALE_COOKIE_DOMAIN || null,
+      // Secure on the shared https domain; off for local builds so an http landing page can still update it.
+      cookieSecure: !!process.env.LOCALE_COOKIE_DOMAIN,
+      redirectOn: 'no prefix',
+      alwaysRedirect: false,
+      fallbackLocale: 'en',
+    },
   },
   vite: { plugins: [tailwindcss(), cssDevSourcemapCompat()] },
   colorMode: { preference: 'system', fallback: 'light', dataValue: 'theme', classSuffix: '', storageKey: 'theme' },
@@ -35,12 +77,8 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
-      title: 'Lykpass: find real events with AI',
-      meta: [
-        { name: 'description', content: 'Tell Lykpass what you feel like doing and get real, bookable events that fit your budget, date and taste.' },
-        { name: 'theme-color', content: '#ff5709' },
-      ],
+      // lang, title, description and hreflang come from the active language (app/app.vue).
+      meta: [{ name: 'theme-color', content: '#ff5709' }],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' },
         { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/brand/lykpass-icon-512.png' },

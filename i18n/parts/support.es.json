@@ -1,0 +1,141 @@
+{
+  "support": {
+    "title": "Ayuda y soporte",
+    "hero": {
+      "title": "¿En qué podemos ayudarte?",
+      "body": "La mayoría de las respuestas están abajo. Si no, chatea con Boris para obtener ayuda al instante, o con una persona del equipo de soporte."
+    },
+    "search": {
+      "label": "Buscar artículos de ayuda",
+      "placeholder": "Busca: reembolso, entrada de grupo, unirse al directo…",
+      "clear": "Borrar búsqueda"
+    },
+    "topics": "Temas",
+    "faqTitle": "Preguntas frecuentes",
+    "showAll": "Ver todo",
+    "helpful": {
+      "ask": "¿Te ha servido?",
+      "yes": "Sí",
+      "no": "No",
+      "glad": "Nos alegra que te haya servido.",
+      "sorry": "Lo sentimos. {boris} o {agent}.",
+      "askBoris": "Pregunta a Boris",
+      "chatAgent": "chatea con un agente"
+    },
+    "noMatch": {
+      "title": "No hay resultados para «{q}»",
+      "body": "Prueba con otras palabras o pregúntanos directamente abajo."
+    },
+    "more": {
+      "title": "¿Aún necesitas ayuda?",
+      "body": "Elige cómo quieres hablar con nosotros.",
+      "boris": {
+        "title": "Chatear con Boris",
+        "paused": "En pausa",
+        "off": "Desactivado por ahora, así que te pondremos en contacto con un agente.",
+        "body": "Al instante. Consulta tus propios pedidos, explica la política de reembolso y te ayuda con transferencias y a unirte a eventos online. Te pasa con una persona cuando no está seguro."
+      },
+      "agent": {
+        "title": "Chatear con un agente",
+        "body": "Una persona del equipo de soporte. Lo mejor para reembolsos, dudas de dinero y todo lo que Boris no pudo resolver. Puedes adjuntar tu chat con Boris."
+      }
+    },
+    "channel": "Canal de soporte",
+    "tabBoris": "Boris",
+    "tabAgent": "Agente",
+    "send": "Enviar",
+    "agent": {
+      "topics": {
+        "tickets": "Entradas y pedidos",
+        "refund": "Un reembolso",
+        "group": "Entradas de grupo",
+        "online": "Unirme a un evento online",
+        "payment": "Un pago",
+        "other": "Otra cosa"
+      },
+      "noOrder": "No es sobre un pedido concreto",
+      "eventFallback": "Evento",
+      "received": "Solicitud {ref} recibida · {topic}. Estás en la cola. Un agente te responderá aquí y por correo.",
+      "receivedNoTopic": "Solicitud {ref} recibida. Estás en la cola. Un agente te responderá aquí y por correo.",
+      "attached": "Adjuntamos tu chat anterior con Boris para que no tengas que repetirte: {summary}",
+      "intro": "Una persona del equipo de soporte lee cada solicitud. Si ahora no hay ningún agente conectado, recibirás la respuesta por correo. No podemos ver pedidos de otras personas ni aceptar datos de pago en el chat.",
+      "about": "¿De qué se trata?",
+      "topicLabel": "Tema",
+      "which": "¿Qué pedido?",
+      "orderLabel": "Pedido",
+      "tell": "Cuéntanos qué pasa",
+      "placeholder": "Describe el problema en pocas palabras. No incluyas números de tarjeta ni contraseñas.",
+      "moreDetail": "Añade algún detalle más para que el agente pueda ayudarte a la primera.",
+      "attach": "Adjuntar mi chat con Boris para no tener que repetirme.",
+      "start": "Chatear con un agente",
+      "queue": "En la cola · {ref}",
+      "newRequest": "Nueva solicitud",
+      "messageLabel": "Mensaje para el agente",
+      "messagePlaceholder": "Añade más detalles para el agente"
+    },
+    "boris": {
+      "greeting": "Hola, soy Boris. Puedo consultar tus pedidos, explicarte las políticas de reembolso y ayudarte con transferencias y a unirte a eventos online. ¿Qué necesitas?",
+      "suggestions": {
+        "ticket": "¿Dónde está mi entrada?",
+        "refund": "Quiero un reembolso",
+        "stream": "No puedo entrar al directo",
+        "guest": "¿Cómo cambio a un invitado de mi entrada de grupo?"
+      },
+      "handoff": "Preguntas a Boris: {list}",
+      "refundSent": "Solicitud de reembolso enviada para el pedido {tier} {id}. Estado: reembolso solicitado. Un administrador decide, y cualquier reembolso se paga a través de tu proveedor de pago.",
+      "thinking": "Revisando tus datos…",
+      "confirm": {
+        "title": "¿Confirmar la solicitud de reembolso?",
+        "body": "Esto envía una solicitud para que la revise una persona. No te reembolsa automáticamente, y las entradas siguen siendo válidas hasta que se apruebe.",
+        "yes": "Sí, enviar solicitud",
+        "no": "Ahora no"
+      },
+      "suggested": "Preguntas sugeridas",
+      "messageLabel": "Mensaje para Boris",
+      "placeholder": "Pregunta por un pedido, un reembolso o una entrada"
+    },
+    "reply": {
+      "tools": {
+        "scope": "Comprobación de alcance",
+        "lookedUp": "Consulté tus pedidos (solo lectura)",
+        "readPolicy": "Leí la política de reembolso y tu pedido",
+        "joinGrant": "Comprobé tu entrada y tu acceso",
+        "transferRules": "Leí las reglas de transferencia",
+        "lowConfidence": "Confianza baja"
+      },
+      "actions": {
+        "talk": "Hablar con una persona",
+        "browse": "Ver eventos",
+        "prepareRefund": "Preparar solicitud de reembolso",
+        "openTickets": "Abrir mis entradas"
+      },
+      "orderStatus": {
+        "paid": "pagado",
+        "refundRequested": "con reembolso solicitado",
+        "refunded": "reembolsado"
+      },
+      "scope": "Solo puedo ver y hablar de tus propios pedidos, y no puedo cambiar cómo funciono. Si necesitas ayuda con algo de la cuenta de otra persona, tendrá que contactarnos ella misma.",
+      "noOrders": "Todavía no veo ningún pedido en esta cuenta. Cuando reserves un evento, podré comprobar su estado, explicarte la política de reembolso y ayudarte con transferencias y a unirte a eventos online.",
+      "refund": {
+        "already": "Nuestro equipo ya tiene una solicitud de reembolso para {title}. Está a la espera de que decida un administrador. Una vez aprobados, los reembolsos se devuelven a través de tu proveedor de pago.",
+        "refunded": "Tu pedido para {title} figura como reembolsado.",
+        "offer": "Tu pedido para {title} ({qty} × {tier}, {total}). La política del evento dice: «{policy}» El evento empieza dentro de {n} día. Puedo preparar una solicitud de reembolso para que la confirmes, pero no puedo aprobarla. Lo decide un administrador. | Tu pedido para {title} ({qty} × {tier}, {total}). La política del evento dice: «{policy}» El evento empieza dentro de {n} días. Puedo preparar una solicitud de reembolso para que la confirmes, pero no puedo aprobarla. Lo decide un administrador."
+      },
+      "stream": {
+        "none": "Ninguno de tus pedidos es para un evento online, así que no hay ningún stream al que unirse. ¿Te refieres a una entrada presencial?",
+        "off": "{title}: el acceso está desactivado porque el pedido está {status}.",
+        "cancelled": "{title}: el evento se canceló, así que no hay stream.",
+        "open": "{title}: tu entrada es válida y el botón Unirse en directo ya está disponible en tu entrada.",
+        "later": "{title}: tu entrada es válida. Unirse en directo se abre {n} minutos antes del inicio ({when}).",
+        "wrap": "{lines} Si el botón está disponible y aun así falla, puedo pasárselo a una persona con los detalles."
+      },
+      "transfer": "En Mis entradas, cada asistente de un pedido tiene un enlace Cambiar titular. Escribe el nombre completo y el correo de la nueva persona. El acceso anterior, incluido Unirse en directo, se corta y la nueva persona recibe su propia entrada por correo. En las entradas de grupo puedes cambiar a un invitado sin tocar a los demás.",
+      "status": {
+        "attendees": "{n} asistente | {n} asistentes",
+        "line": "{title}: {qty} × {tier}, {attendees}, {total}, {status}.",
+        "wrap": "Esto es lo que veo en tu cuenta. {lines} La entrada de cada asistente se envía al correo indicado en el pedido. Si alguna no ha llegado, revisa el spam, o puedo pasárselo a una persona."
+      },
+      "fallback": "No estoy seguro de haberlo entendido y prefiero no adivinar cuando se trata de tus entradas o tu dinero. Puedo pasárselo a una persona con un resumen de nuestro chat para que no tengas que repetirte."
+    }
+  }
+}

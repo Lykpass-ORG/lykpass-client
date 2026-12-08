@@ -1,0 +1,50 @@
+{
+  "site": {
+    "nav": {
+      "label": "Hauptmenü",
+      "discover": "Entdecken",
+      "online": "Online-Events",
+      "saved": "Gemerkt",
+      "tickets": "Meine Tickets",
+      "help": "Hilfe",
+      "createEvent": "Event erstellen",
+      "openMenu": "Menü öffnen",
+      "closeMenu": "Menü schließen"
+    },
+    "footer": {
+      "attendees": "Für Gäste",
+      "organizers": "Für Veranstalter",
+      "tagline": "KI wählt aus, sortiert und erklärt. Was stimmt, entscheidet die Datenbank. Jeder Preis, jedes Datum und jedes Ticket stammt aus echten Daten.",
+      "prototype": "Prototyp mit Beispiel-Events. Preise und Verfügbarkeit sind Beispieldaten.",
+      "links": {
+        "discover": "Events entdecken",
+        "saved": "Gemerkte Events",
+        "tickets": "Meine Tickets",
+        "account": "Dein Konto",
+        "help": "Hilfe und Support",
+        "privacy": "Datenschutz und KI-Daten",
+        "create": "Event erstellen",
+        "pricing": "Preise und Prognosen",
+        "online": "Online-Events"
+      }
+    },
+    "ask": {
+      "label": "Beschreib, worauf du Lust hast",
+      "placeholder": "Rooftop-Jazz unter 15.000 ₦ am Wochenende",
+      "submit": "Events finden",
+      "submitLabel": "Suchen"
+    },
+    "card": {
+      "save": "{title} merken",
+      "unsave": "{title} nicht mehr merken",
+      "why": "Warum dieses Event",
+      "soldOut": "Ausverkauft",
+      "from": "Ab",
+      "view": "Ansehen"
+    },
+    "aiLabel": "KI-gestützt",
+    "comingSoon": {
+      "back": "Zurück zu den Events"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "seo": {
+    "home": {
+      "title": "Lykpass: find real events in Lagos, Abuja and beyond",
+      "description": "Say what you feel like doing and get real, bookable events that fit your budget, date and taste. Concerts, nightlife, food, comedy, tech and online events."
+    },
+    "events": {
+      "title": "Events and tickets in Lagos, Abuja and online · Lykpass",
+      "description": "Browse upcoming concerts, parties, food, comedy, business and online events. See real prices and book tickets in minutes.",
+      "searchTitle": "“{q}”: events and tickets · Lykpass"
+    },
+    "event": {
+      "title": "{title}: tickets, {date} · Lykpass",
+      "description": "{summary} {date}, {place}. {price}.",
+      "from": "Tickets from {price}",
+      "soldOut": "Sold out",
+      "online": "Online",
+      "notFoundTitle": "Event not found · Lykpass",
+      "notFoundDescription": "This event isn’t on Lykpass, or it’s no longer listed."
+    },
+    "crumbs": {
+      "home": "Home",
+      "events": "Events"
+    },
+    "org": {
+      "description": "Lykpass is the AI-native event app: find real events by describing them, and run them with an AI co-pilot."
+    }
+  }
+}

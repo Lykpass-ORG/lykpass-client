@@ -1,0 +1,30 @@
+{
+  "faq": {
+    "topics": {
+      "tickets": { "label": "Billets et commandes", "blurb": "Trouver, modifier ou corriger un billet" },
+      "group": { "label": "Billets de groupe", "blurb": "Duo, trio, groupe de 5, table" },
+      "refunds": { "label": "Remboursements", "blurb": "Politiques et demandes" },
+      "online": { "label": "Événements en ligne", "blurb": "Direct et replays" },
+      "payments": { "label": "Paiements", "blurb": "Moyens de paiement et échecs" },
+      "privacy": { "label": "Confidentialité et IA", "blurb": "Boris, consentement et vos données" }
+    },
+    "items": {
+      "findTicket": { "q": "Où trouver mon billet ?", "a": "Ouvrez Mes billets. Tous vos billets y figurent, avec leur QR code et leur code d’entrée. Chaque personne d’une commande reçoit aussi son propre billet par e-mail, à l’adresse saisie lors du paiement." },
+      "noEmail": { "q": "Je n’ai pas reçu l’e-mail avec mon billet", "a": "Vérifiez d’abord vos spams, puis l’adresse e-mail de votre commande dans Mes billets. Votre billet y est toujours disponible, même si l’e-mail tarde. Si l’e-mail d’un participant contient une faute, utilisez Changer de titulaire pour le corriger, ou demandez de l’aide à Boris ou à un agent." },
+      "changeName": { "q": "Puis-je changer le nom ou l’e-mail d’un billet ?", "a": "Oui. Dans Mes billets, choisissez Changer de titulaire à côté de la personne, puis saisissez le nom complet et l’e-mail du nouveau titulaire. L’ancien billet cesse aussitôt de fonctionner et le nouveau titulaire reçoit son propre billet par e-mail." },
+      "howGroup": { "q": "Comment fonctionnent les billets de groupe ?", "a": "Les tarifs Duo, Trio, Groupe de 5, Table et personnalisés permettent à plusieurs personnes d’entrer avec un seul achat. La personne qui réserve saisit le nom complet et l’e-mail de chaque participant. Chacun reçoit son propre billet et son code d’entrée." },
+      "guestAccount": { "q": "Mes invités ont-ils besoin d’un compte Lykpass ?", "a": "Non. Il suffit de l’adresse e-mail que vous indiquez lors du paiement. Leur billet arrive par e-mail et sert aussi au contrôle à l’entrée et, pour les événements en ligne, à rejoindre le direct." },
+      "guestSwap": { "q": "Un invité peut-il être remplacé plus tard ?", "a": "Oui. Utilisez Changer de titulaire pour cet invité uniquement. Le reste du groupe n’est pas concerné. Les demandes de remboursement portent sur toute la commande, pas sur un seul invité." },
+      "howRefund": { "q": "Comment fonctionnent les remboursements ?", "a": "Chaque événement a sa propre politique de remboursement, affichée sur la page de l’événement et à nouveau lors du paiement. Pour demander un remboursement, utilisez Demander un remboursement dans Mes billets ou demandez à Boris de la préparer. Une personne examine chaque demande. Boris n’approuve ni ne verse jamais de remboursement." },
+      "refundTime": { "q": "Combien de temps prend un remboursement ?", "a": "Une fois approuvé, l’argent est reversé via votre prestataire de paiement, et le délai dépend ensuite de votre banque ou de votre carte. Nous ne pouvons pas promettre de date, mais votre commande affiche son statut à mesure qu’il évolue." },
+      "cancelled": { "q": "Et si un événement est annulé ?", "a": "La page de l’événement et votre billet indiquent Annulé, l’accès à tout direct prend fin, et la politique d’annulation et de remboursement de l’organisateur s’applique. Consultez Mes billets pour connaître le statut de votre commande." },
+      "join": { "q": "Comment rejoindre un événement en ligne ?", "a": "Sur votre billet, un bouton Rejoindre le direct s’ouvre avant l’heure de début fixée par l’organisateur. Il ouvre le direct dans l’application Lykluk, ou vous envoie d’abord sur Google Play ou l’App Store, puis vous ramène à l’événement. Si l’organisateur l’autorise, vous pouvez aussi regarder dans votre navigateur. Aucun compte Lykluk n’est nécessaire pour acheter un billet." },
+      "cantEnter": { "q": "Je n’arrive pas à rejoindre le direct", "a": "Vérifiez que votre billet est valide (ni remboursé ni transféré) et que la fenêtre d’accès est ouverte. Par défaut, un seul flux actif est autorisé par billet : fermez-le sur vos autres appareils. Boris peut vérifier votre billet et votre accès, ou vous pouvez écrire à un agent." },
+      "replay": { "q": "Y a-t-il un replay ?", "a": "Seulement si l’organisateur l’a activé. Dans ce cas, les détenteurs de billets peuvent le regarder pendant la durée fixée par l’organisateur, indiquée sur la page de l’événement." },
+      "methods": { "q": "Quels moyens de paiement puis-je utiliser ?", "a": "Carte, virement bancaire et USSD, gérés par le prestataire de paiement. Les données de carte et bancaires sont saisies sur la page du prestataire. Lykpass ne les voit ni ne les conserve jamais." },
+      "chargedNoTicket": { "q": "J’ai été débité mais je n’ai pas de billet", "a": "Gardez votre référence de paiement et contactez-nous. Boris ou un agent peut retrouver votre commande. Ne payez pas une seconde fois avant la vérification." },
+      "madeUp": { "q": "Boris invente-t-il des choses ?", "a": "Boris choisit, classe et explique. Les prix, dates, disponibilités et le statut des billets ou des remboursements proviennent des fiches d’événement et de commande, pas de l’IA. Quand Boris n’est pas sûr, il le dit et propose des résultats de recherche ou une personne." },
+      "turnOff": { "q": "Comment désactiver la personnalisation ou supprimer mes données ?", "a": "Ouvrez Confidentialité et données IA. Vous pouvez désactiver la personnalisation, modifier ou réinitialiser vos centres d’intérêt, exporter vos données et supprimer vos données d’interaction avec l’IA. La recherche et la réservation fonctionnent de la même façon dans tous les cas." }
+    }
+  }
+}

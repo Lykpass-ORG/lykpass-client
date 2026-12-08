@@ -1,0 +1,56 @@
+{
+  "tickets": {
+    "title": "Mis entradas",
+    "paidNotice": "Pago confirmado. Cada asistente ha recibido su propia entrada por correo.",
+    "empty": {
+      "title": "Aún no tienes entradas",
+      "body": "Cuando reserves un evento, aquí aparecerán tus entradas y el botón Unirse en directo.",
+      "cta": "Buscar un evento"
+    },
+    "status": {
+      "paid": "Válida",
+      "refundRequested": "Reembolso solicitado",
+      "refunded": "Reembolsada"
+    },
+    "join": {
+      "revoked": "Acceso revocado",
+      "cancelled": "Evento cancelado",
+      "ended": "Evento terminado",
+      "replay": "Ver la repetición · queda {n} día | Ver la repetición · quedan {n} días",
+      "replayClosed": "Repetición ya no disponible",
+      "live": "Unirse en directo",
+      "opens": "Se abre {n} min antes del inicio"
+    },
+    "groupPeople": "{tier} · {n} persona | {tier} · {n} personas",
+    "dl": {
+      "ticket": "Entrada",
+      "bookedBy": "Reservada por",
+      "paid": "Pagado"
+    },
+    "attendees": "{n} asistente | {n} asistentes",
+    "you": "Tú",
+    "changeHolder": "Cambiar titular",
+    "online": {
+      "title": "Acceso online",
+      "body": "Cada asistente se une desde la entrada que recibió por correo. Un stream activo por entrada."
+    },
+    "requestRefund": "Pedir reembolso",
+    "askSupport": "Contactar con soporte",
+    "qrNote": "Código de ejemplo en este prototipo. Los invitados tienen el suyo.",
+    "qrAria": "Código QR de la entrada (ejemplo)",
+    "transfer": {
+      "title": "Cambiar el titular de esta entrada",
+      "body": "El acceso de {name}, incluido Unirse en directo, se corta. El nuevo titular recibe su propia entrada por correo.",
+      "name": "Nombre completo del nuevo titular",
+      "email": "Su correo",
+      "errName": "Escribe el nombre completo del nuevo titular y un correo válido.",
+      "errDup": "Ese correo ya tiene una entrada en este pedido."
+    },
+    "refund": {
+      "title": "¿Pedir un reembolso?",
+      "policy": "Política: {policy}",
+      "body": "Se reembolsa el pedido completo ({n} entrada). Esto envía una solicitud. Un administrador decide, y los reembolsos se hacen a través del proveedor de pago. El acceso sigue siendo válido hasta que se apruebe. | Se reembolsa el pedido completo ({n} entradas). Esto envía una solicitud. Un administrador decide, y los reembolsos se hacen a través del proveedor de pago. El acceso sigue siendo válido hasta que se apruebe.",
+      "send": "Enviar solicitud"
+    }
+  }
+}

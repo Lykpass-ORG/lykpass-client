@@ -1,0 +1,116 @@
+{
+  "discover": {
+    "home": {
+      "title": "Lykpass: encuentra eventos reales describiéndolos",
+      "hero": {
+        "eyebrow": "Cuéntale a Boris qué te apetece hacer",
+        "title": "Di lo que quieres. Recibe eventos reales que puedes reservar.",
+        "sub": "Presupuesto, fecha, ambiente, parking: descríbelo con tus palabras. Cada precio y fecha que ves sale del propio evento."
+      },
+      "prompts": {
+        "rooftop": "Noche de jazz en una azotea por menos de ₦15k este finde",
+        "abuja": "Planes gratis en Abuja",
+        "online": "Eventos online esta noche por menos de ₦5k",
+        "chill": "Música en vivo tranquila con parking"
+      },
+      "categories": "Explorar por categoría",
+      "forYou": {
+        "title": "Elegidos para ti",
+        "edit": "Editar intereses",
+        "because": "Porque te gusta {interest}"
+      },
+      "personalize": {
+        "label": "Personalización",
+        "title": "¿Quieres sugerencias a tu medida?",
+        "body": "Opcional. Activa la personalización y Boris te explica por qué aparece cada evento. La búsqueda funciona igual en cualquier caso.",
+        "cta": "Elegir qué compartir"
+      },
+      "popular": "Lo más popular ahora",
+      "seeAll": "Ver todos los eventos",
+      "grounded": {
+        "eyebrow": "Una IA que no puede mentir sobre tu entrada",
+        "title": "La base de datos decide qué es verdad.",
+        "body": "La IA elige, ordena y explica. Los precios, fechas, asientos y el estado de los reembolsos se leen directamente del registro del evento, nunca de un texto de IA. Si la IA está desactivada, la búsqueda sigue funcionando.",
+        "plain": {
+          "title": "Entran palabras sencillas",
+          "body": "Describe un ambiente, un presupuesto o un día. Luego añade «más barato» o «con parking»."
+        },
+        "real": {
+          "title": "Salen eventos reales",
+          "body": "Solo eventos publicados con entradas disponibles que cumplen todos tus filtros."
+        },
+        "live": {
+          "title": "En directo, con acceso controlado",
+          "body": "Los eventos online se abren desde tu entrada. Solo pasan las entradas válidas."
+        },
+        "control": {
+          "title": "Tú tienes el control",
+          "body": "Todo lo que afecta al dinero o a las personas lo aprueba una persona."
+        }
+      },
+      "soon": "Próximamente",
+      "organizer": {
+        "title": "¿Organizas un evento?",
+        "body": "Descríbelo en una frase. Lykpass redacta la página, sugiere un precio basado en eventos similares y muestra una previsión de ventas. Tú lo apruebas todo antes de publicarlo.",
+        "cta": "Crear un evento"
+      }
+    },
+    "events": {
+      "pageTitle": "Descubrir eventos · Lykpass",
+      "thinking": "Leyendo tu petición…",
+      "understood": "Boris ha entendido:",
+      "standard": "Búsqueda estándar",
+      "keywordMatches": "Coincidencias por palabras clave.",
+      "refine": {
+        "title": "Afina tu búsqueda",
+        "cheaper": "Más barato",
+        "parking": "Con parking",
+        "online": "Solo online",
+        "plan": "Planea mi finde"
+      },
+      "aiUnavailable": "La búsqueda con IA no está disponible ahora mismo, así que ves resultados estándar por palabras clave y filtros.",
+      "aiOff": "La búsqueda con IA está desactivada ahora mismo, así que ves resultados estándar por palabras clave y filtros.",
+      "bookingNormal": "Las reservas funcionan con normalidad.",
+      "filters": {
+        "title": "Filtros",
+        "category": "Categoría",
+        "city": "Ciudad",
+        "anywhere": "Cualquier lugar",
+        "format": "Formato",
+        "any": "Cualquiera",
+        "maxPrice": "Precio máx.",
+        "maxPriceLabel": "Precio máximo en nairas",
+        "parking": "Con parking",
+        "clear": "Borrar filtros",
+        "simulateOutage": "Prototipo: simular una caída de la IA"
+      },
+      "results": "Resultados",
+      "allUpcoming": "Todos los próximos eventos",
+      "count": "{n} evento | {n} eventos",
+      "rankedNote": "Ordenado con IA. Los datos mostrados vienen del registro de cada evento.",
+      "plan": {
+        "title": "Tu plan",
+        "hide": "Ocultar",
+        "intro": "Los mejores resultados en orden cronológico, con al menos 90 minutos entre eventos. Cada hora y precio sale del propio evento.",
+        "timeRange": "de {start} a {end}",
+        "daysLater": "{n} día después | {n} días después",
+        "hoursLater": "{h} h {m} min después"
+      },
+      "empty": {
+        "title": "Ningún evento cumple todo eso",
+        "body": "No hay nada disponible que cumpla todos los filtros. Prueba con más presupuesto, fechas más amplias o menos filtros."
+      }
+    },
+    "saved": {
+      "pageTitle": "Eventos guardados · Lykpass",
+      "title": "Eventos guardados",
+      "intro": "Eventos que has guardado para más tarde. Ayudan a elegir lo que ves en la página de inicio, si lo has activado.",
+      "gone": "{n} evento guardado ya no está disponible (eliminado o en revisión). | {n} eventos guardados ya no están disponibles (eliminados o en revisión).",
+      "clear": "Quitarlo | Quitarlos",
+      "emptyTitle": "Aún no has guardado nada",
+      "emptyBody": "Toca el corazón de un evento para guardarlo aquí.",
+      "find": "Buscar eventos",
+      "past": "Pasados y cancelados"
+    }
+  }
+}

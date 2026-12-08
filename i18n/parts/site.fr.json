@@ -1,0 +1,50 @@
+{
+  "site": {
+    "nav": {
+      "label": "Principal",
+      "discover": "Découvrir",
+      "online": "Événements en ligne",
+      "saved": "Favoris",
+      "tickets": "Mes billets",
+      "help": "Aide",
+      "createEvent": "Créer un événement",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu"
+    },
+    "footer": {
+      "attendees": "Participants",
+      "organizers": "Organisateurs",
+      "tagline": "L’IA choisit, classe et explique. La base de données dit ce qui est vrai. Chaque prix, date et billet affiché provient de données réelles.",
+      "prototype": "Prototype avec des événements fictifs. Les prix et disponibilités affichés sont des exemples.",
+      "links": {
+        "discover": "Découvrir des événements",
+        "saved": "Événements enregistrés",
+        "tickets": "Mes billets",
+        "account": "Votre compte",
+        "help": "Aide et assistance",
+        "privacy": "Confidentialité et données IA",
+        "create": "Créer un événement",
+        "pricing": "Prix et prévisions",
+        "online": "Événements en ligne"
+      }
+    },
+    "ask": {
+      "label": "Décrivez ce qui vous fait envie",
+      "placeholder": "Soirée jazz sur un rooftop à moins de 15 000 ₦ ce week-end",
+      "submit": "Trouver",
+      "submitLabel": "Rechercher"
+    },
+    "card": {
+      "save": "Enregistrer {title}",
+      "unsave": "Retirer {title} des favoris",
+      "why": "Pourquoi cet événement",
+      "soldOut": "Complet",
+      "from": "Dès",
+      "view": "Voir"
+    },
+    "aiLabel": "Assisté par IA",
+    "comingSoon": {
+      "back": "Retour aux événements"
+    }
+  }
+}

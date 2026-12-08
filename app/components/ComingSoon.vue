@@ -1,5 +1,6 @@
 <script setup lang="ts">
 defineProps<{ title: string; blurb: string; tier: string }>()
+const localePath = useLocalePath()
 </script>
 
 <template>
@@ -8,6 +9,6 @@ defineProps<{ title: string; blurb: string; tier: string }>()
     <p class="mt-6 text-sm font-semibold uppercase tracking-wider text-brand-ink">{{ tier }}</p>
     <h1 class="mt-2 font-display text-4xl font-extrabold">{{ title }}</h1>
     <p class="mt-3 text-mute">{{ blurb }}</p>
-    <UiAppButton to="/events" class="mt-8">Back to events</UiAppButton>
+    <UiAppButton :to="localePath('/events')" class="mt-8">{{ $t('site.comingSoon.back') }}</UiAppButton>
   </div>
 </template>

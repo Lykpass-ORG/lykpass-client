@@ -1,0 +1,1856 @@
+{
+  "meta": {
+    "title": "Lykpass: find real events with AI",
+    "description": "Tell Lykpass what you feel like doing and get real, bookable events that fit your budget, date and taste."
+  },
+  "lang": {
+    "label": "Language",
+    "switchTo": "Switch language"
+  },
+  "common": {
+    "free": "Free",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "done": "Done",
+    "edit": "Edit",
+    "remove": "Remove",
+    "copy": "Copy",
+    "copied": "Copied",
+    "loading": "Loading…",
+    "skipToContent": "Skip to content",
+    "home": "Lykpass home",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "enums": {
+    "category": {
+      "music": "Music",
+      "nightlife": "Nightlife",
+      "foodDrink": "Food & Drink",
+      "artsCulture": "Arts & Culture",
+      "business": "Business",
+      "tech": "Tech",
+      "wellness": "Wellness",
+      "comedy": "Comedy"
+    },
+    "format": {
+      "inPerson": "In person",
+      "online": "Online",
+      "hybrid": "Hybrid"
+    },
+    "status": {
+      "scheduled": "Scheduled",
+      "startingSoon": "Starting soon",
+      "live": "Live now",
+      "ended": "Ended",
+      "replay": "Replay available",
+      "cancelled": "Cancelled"
+    },
+    "preset": {
+      "individual": "Individual",
+      "duo": "Duo",
+      "trio": "Trio",
+      "group5": "Group of 5",
+      "table": "Table",
+      "vip": "VIP access",
+      "custom": "Custom"
+    }
+  },
+  "account": {
+    "title": "Your account",
+    "sessions": {
+      "thisBrowser": "This browser",
+      "safariIphone": "Safari on iPhone",
+      "chromeWindows": "Chrome on Windows",
+      "lagos": "Lagos, Nigeria",
+      "abuja": "Abuja, Nigeria",
+      "portHarcourt": "Port Harcourt, Nigeria",
+      "activeNow": "Active now",
+      "yesterday": "Yesterday",
+      "daysAgo": "3 days ago"
+    }
+  },
+  "builder": {
+    "pageTitle": "Create event · Lykpass",
+    "skipToForm": "Skip to the form",
+    "exit": "Save draft and exit",
+    "newEvent": "New event",
+    "savedOnDevice": "Draft saved on this device",
+    "notSaved": "Not saved yet",
+    "askBoris": "Ask Boris",
+    "toastSaved": "Draft saved. Pick it up any time from Create event.",
+    "steps": {
+      "describe": "Describe",
+      "details": "Details",
+      "tickets": "Tickets",
+      "review": "Review"
+    },
+    "stepper": {
+      "progress": "Progress"
+    },
+    "resume": {
+      "saved": "You have a saved draft:",
+      "untitled": "Untitled draft",
+      "resume": "Resume",
+      "discard": "Discard"
+    },
+    "ago": {
+      "justNow": "just now",
+      "minutes": "{n} min ago",
+      "hours": "{n} h ago"
+    },
+    "describe": {
+      "title": "Describe your event in a sentence",
+      "intro": "Boris drafts the title, description, tags, category and age guidance. You review and edit everything before it goes anywhere.",
+      "label": "Describe your event",
+      "placeholder": "A rooftop jazz night in Lagos with a live quartet, small plates and a view of the skyline",
+      "tooShort": "Add a little more detail, a sentence is enough.",
+      "drafting": "Drafting…",
+      "draft": "Draft with AI",
+      "skip": "Skip, I'll write it myself"
+    },
+    "details": {
+      "title": "Event details",
+      "aiTitle": "AI-assisted draft",
+      "aiHint": "Review before publishing",
+      "aiBody": "Boris drafted the title, description, tags, category and age guidance from your sentence. Read it through and change anything. Nothing is published until you do it yourself."
+    },
+    "fields": {
+      "title": "Title",
+      "summary": "One-line summary",
+      "description": "Description",
+      "category": "Category",
+      "ageGuidance": "Age guidance",
+      "tags": "Tags",
+      "tagsHint": "(comma separated)",
+      "format": "Format",
+      "venue": "Venue",
+      "city": "City",
+      "address": "Address",
+      "date": "Date",
+      "dateLabel": "Event date",
+      "starts": "Starts",
+      "startLabel": "Start time",
+      "ends": "Ends",
+      "endLabel": "End time",
+      "lagosTime": "All times are Lagos time (WAT).",
+      "overnight": "This event ends the next day.",
+      "venueCap": "Venue capacity",
+      "venueCapHint": "(people, optional)",
+      "venueCapPlaceholder": "e.g. 500",
+      "venueCapNote": "We'll warn you if your tickets admit more people than the room holds.",
+      "refund": "Refund policy",
+      "coverPhoto": "Cover photo"
+    },
+    "defaults": {
+      "ageAll": "All ages.",
+      "ageAdults": "18+. Valid ID at the door.",
+      "refund": "Full refund up to 7 days before the event.",
+      "groupTicket": "Group ticket",
+      "oneEntry": "One entry"
+    },
+    "stream": {
+      "title": "Stream",
+      "lykluk": "Lykluk Live (default)",
+      "lyklukBody": "Ticket holders join from their ticket.",
+      "linked": "Your Lykluk account is linked.",
+      "notLinked": "You still need to link your Lykluk account in the Stream hub.",
+      "external": "External stream link",
+      "externalBody": "Shown only to ticket holders who pass access checks.",
+      "link": "Stream link",
+      "joinOpens": "Join opens (min before)",
+      "replay": "Replay (days, 0 = none)"
+    },
+    "errors": {
+      "title": "Add a title",
+      "description": "Describe the event (at least a sentence)",
+      "date": "Pick a date in the future",
+      "endSame": "End time must be different from the start",
+      "max24h": "Events can run for up to 24 hours",
+      "venue": "Add the venue and city",
+      "streamLink": "Add the https:// link to your external stream",
+      "noTiers": "Add at least one ticket tier",
+      "tierName": "Every tier needs a name",
+      "tierNamesUnique": "Tier names must be different",
+      "aTier": "A tier",
+      "maxPerOrder": "{name}: max per order can't be more than the tickets you're selling",
+      "minOne": "{name}: people per ticket and tickets to sell must be at least 1",
+      "overCap": "Your tickets admit {people} people but the venue holds {cap}. Lower the tickets to sell or raise the venue capacity."
+    },
+    "tickets": {
+      "title": "Tickets",
+      "intro": "Offer individual tickets, group tickets or both. For group tickets the buyer enters every guest's full name and email at checkout."
+    },
+    "review": {
+      "title": "Review and publish",
+      "ticketsTotal": "Tickets · {n} person in total | Tickets · {n} people in total",
+      "tierMeta": "· admits {size} · {cap} to sell",
+      "publishNote": "Publishing is your decision only. Nothing goes live until you press Publish.",
+      "reviewedCheck": "I've read and edited the AI-assisted title and description, and they're accurate."
+    },
+    "preview": {
+      "label": "Live preview",
+      "pickDate": "Pick a date",
+      "titlePlaceholder": "Your event title",
+      "tier": "Tier",
+      "from": "From",
+      "checklistTitle": "Before you publish"
+    },
+    "checklist": {
+      "futureDate": "Date in the future",
+      "venueCity": "Venue and city",
+      "tiers": "Ticket tiers",
+      "aiReviewed": "AI-assisted text reviewed"
+    },
+    "footer": {
+      "stepOf": "Step {n} of {total}: {name}",
+      "publishing": "Publishing…",
+      "publish": "Publish event"
+    },
+    "tiers": {
+      "setup": "How do you want to set up tickets?",
+      "general": "General tiers",
+      "generalBody": "Pick from standard names: {names}. Buyers recognise them.",
+      "custom": "Custom tiers",
+      "customBody": "Name your own tiers, set how many people each admits and how many you'll sell.",
+      "add": "Add a tier",
+      "addCustom": "Add custom tier",
+      "empty": "No tiers yet. Add at least one to sell tickets.",
+      "name": "Tier name",
+      "namePlaceholder": "e.g. Squad, Birthday table, Backstage",
+      "nameRequired": "Give this tier a name",
+      "generalBadge": "General tier",
+      "remove": "Remove {name}",
+      "fallback": "tier",
+      "peoplePerTicket": "People per ticket",
+      "price": "Price per ticket (₦)",
+      "toSell": "Tickets to sell",
+      "maxPerOrder": "Max per order",
+      "free": "Free ticket.",
+      "freeNote": "Guests still add name and email.",
+      "perPerson": "That's {price} per person.",
+      "admitsTotal": "Admits {n} person in total. | Admits {n} people in total.",
+      "groupNote": "The buyer adds every guest's name and email.",
+      "suggest": "Suggest a price",
+      "suggestion": "Price suggestion",
+      "noSuggestion": "No suggestion",
+      "useSuggestion": "Use this price",
+      "perPersonShort": "{price} / person",
+      "totalTickets": "Tickets",
+      "totalPeople": "People",
+      "totalPeopleRoom": "People (room: {n})",
+      "ifAllSold": "If all sold"
+    },
+    "presets": {
+      "hints": {
+        "individual": "One person, one entry",
+        "duo": "Two people, one booking",
+        "trio": "Three people, one booking",
+        "group5": "Five people, one booking",
+        "table": "A reserved table, set the seats",
+        "vip": "Premium entry for one"
+      },
+      "perks": {
+        "entry": "Entry",
+        "entries": "{n} entries",
+        "reservedTable": "Reserved table",
+        "priorityEntry": "Priority entry",
+        "vipArea": "VIP area"
+      },
+      "admits": "Admits {n}"
+    },
+    "copilot": {
+      "untitled": "Untitled event",
+      "summary": "{title}. Tickets are limited.",
+      "summaryCity": "{title} in {city}. Tickets are limited.",
+      "descriptionTail": "Doors, schedule and what's included are listed below. Tickets are limited, so book early. Every guest gets their own ticket by email.",
+      "priceNoData": "Not enough comparable events yet to suggest a price. Set your own.",
+      "priceNote": "Median of {count} comparable {category} tiers, per person, scaled to {n} person. A suggestion, not a rule. | Median of {count} comparable {category} tiers, per person, scaled to {n} people. A suggestion, not a rule."
+    },
+    "forecast": {
+      "notEnough": "Forecasts appear once at least 20 tickets have sold, so there is a real pattern to learn from.",
+      "confidence": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "level": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high"
+      },
+      "aria": "Ticket sales forecast: {sold} sold so far, expected {lo} to {hi} by the event, {level} confidence.",
+      "capacity": "Capacity {n}",
+      "today": "Today",
+      "event": "Event",
+      "sold": "Sold so far",
+      "expected": "Expected",
+      "range": "Likely range"
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "empty": {
+      "title": "Nothing to check out yet",
+      "body": "Pick an event and choose your tickets first.",
+      "cta": "Browse events"
+    },
+    "slot": {
+      "guestOf": "Guest {n} of {total}",
+      "attendeeN": "Attendee {n}",
+      "attendee": "Attendee"
+    },
+    "stock": {
+      "unavailable": "This event is no longer available.",
+      "soldOut": "{tier} just sold out. Go back to choose another ticket.",
+      "fewLeft": "Only {n} {tier} ticket left, and you chose {qty}. Go back to change it. | Only {n} {tier} tickets left, and you chose {qty}. Go back to change it.",
+      "title": "We couldn't complete this order.",
+      "back": "Back to the event"
+    },
+    "err": {
+      "name": "Enter first and last name",
+      "email": "Enter a valid email",
+      "emailDup": "Each person needs their own email",
+      "agree": "Please accept the refund policy",
+      "age": "Please confirm everyone is {age} or older"
+    },
+    "methods": {
+      "card": {
+        "label": "Card",
+        "hint": "Paystack or Stripe, secured by the provider"
+      },
+      "transfer": {
+        "label": "Bank transfer",
+        "hint": "Pay with a one-time account number"
+      },
+      "ussd": {
+        "label": "USSD",
+        "hint": "Dial a code from your phone"
+      }
+    },
+    "buyer": {
+      "title": "Primary buyer",
+      "body": "You're booking and attending. Your receipt and ticket are sent here."
+    },
+    "fullName": "Full name",
+    "email": "Email",
+    "guests": {
+      "title": "Who else is coming?",
+      "body": "Add the full name and email of every guest. Each person gets their own ticket and entry code by email.",
+      "nameLabel": "{label}, full name"
+    },
+    "payment": {
+      "title": "Payment",
+      "note": "Card and bank details are entered on the payment provider's page. Lykpass never sees or stores them. This prototype simulates the payment."
+    },
+    "agree": "I've read the refund policy for this event: {policy}",
+    "ageConfirm": "This is a {age}+ event. Everyone attending is {age} or older and will bring valid ID. Without it, entry and Join live are refused.",
+    "tooYoung": "Your profile says you're {age}, and this event is {min}+. You can't book it. If your date of birth is wrong, fix it in {link}.",
+    "yourAccount": "your account",
+    "fixErrors": "Some details above need fixing before you can pay.",
+    "paying": "Confirming with provider…",
+    "pay": "Pay {amount}",
+    "summary": {
+      "title": "Order summary",
+      "admits": "(admits {n})",
+      "people": "{n} person attending | {n} people attending",
+      "total": "Total ({n})",
+      "recheck": "Price and availability are re-checked against the event record when you pay."
+    }
+  },
+  "discover": {
+    "home": {
+      "title": "Lykpass: find real events by describing them",
+      "hero": {
+        "eyebrow": "Tell Boris what you feel like doing",
+        "title": "Say what you want. Get real, bookable events.",
+        "sub": "Budget, date, vibe, parking: describe it in your own words. Every price and date you see comes from the event itself."
+      },
+      "prompts": {
+        "rooftop": "Rooftop jazz night under ₦15k this weekend",
+        "abuja": "Free things to do in Abuja",
+        "online": "Online events tonight under ₦5k",
+        "chill": "Chill live music with parking"
+      },
+      "categories": "Browse by category",
+      "forYou": {
+        "title": "Picked for you",
+        "edit": "Edit interests",
+        "because": "Because you like {interest}"
+      },
+      "personalize": {
+        "label": "Personalization",
+        "title": "Want picks that fit you?",
+        "body": "Optional. Turn on personalization and Boris explains why each event is shown. Search works the same either way.",
+        "cta": "Choose what to share"
+      },
+      "popular": "Popular right now",
+      "seeAll": "See all events",
+      "grounded": {
+        "eyebrow": "AI that cannot lie about your ticket",
+        "title": "The database decides what is true.",
+        "body": "AI picks, ranks and explains. Prices, dates, seats and refund status are read straight from the event record, never from AI text. If AI is off, search still works.",
+        "plain": {
+          "title": "Plain language in",
+          "body": "Describe a vibe, a budget or a day. Follow up with “cheaper” or “with parking”."
+        },
+        "real": {
+          "title": "Real events out",
+          "body": "Only published events with tickets left, matching every hard filter you set."
+        },
+        "live": {
+          "title": "Join live, gated",
+          "body": "Online events open from your ticket. Only valid tickets get in."
+        },
+        "control": {
+          "title": "You stay in control",
+          "body": "Anything touching money or people is approved by a human."
+        }
+      },
+      "soon": "Coming up",
+      "organizer": {
+        "title": "Running an event?",
+        "body": "Describe it in a sentence. Lykpass drafts the page, suggests a price from comparable events and shows a sales forecast. You approve everything before it goes live.",
+        "cta": "Create an event"
+      }
+    },
+    "events": {
+      "pageTitle": "Discover events · Lykpass",
+      "thinking": "Reading your request…",
+      "understood": "Boris understood:",
+      "standard": "Standard search",
+      "keywordMatches": "Showing keyword matches.",
+      "refine": {
+        "title": "Refine your search",
+        "cheaper": "Cheaper",
+        "parking": "Somewhere with parking",
+        "online": "Online only",
+        "plan": "Plan my weekend"
+      },
+      "aiUnavailable": "AI search is unavailable right now, so you're seeing standard keyword and filter results.",
+      "aiOff": "AI search is switched off right now, so you're seeing standard keyword and filter results.",
+      "bookingNormal": "Booking works as normal.",
+      "filters": {
+        "title": "Filters",
+        "category": "Category",
+        "city": "City",
+        "anywhere": "Anywhere",
+        "format": "Format",
+        "any": "Any",
+        "maxPrice": "Max price",
+        "maxPriceLabel": "Maximum price in naira",
+        "parking": "Parking available",
+        "clear": "Clear filters",
+        "simulateOutage": "Prototype: simulate AI outage"
+      },
+      "results": "Results",
+      "allUpcoming": "All upcoming events",
+      "count": "{n} event | {n} events",
+      "rankedNote": "Ranked with AI. Facts shown come from each event's record.",
+      "plan": {
+        "title": "Your plan",
+        "hide": "Hide",
+        "intro": "The best matches in time order, with at least 90 minutes between events. Every time and price is from the event itself.",
+        "timeRange": "{start} to {end}",
+        "daysLater": "{n} day later | {n} days later",
+        "hoursLater": "{h} h {m} min later"
+      },
+      "empty": {
+        "title": "No events match all of that",
+        "body": "Nothing available meets every filter. Try a higher budget, a wider date or fewer filters."
+      }
+    },
+    "saved": {
+      "pageTitle": "Saved events · Lykpass",
+      "title": "Saved events",
+      "intro": "Events you've kept for later. They help pick what you see on the home page, if you've turned that on.",
+      "gone": "{n} saved event is no longer available (removed or under review). | {n} saved events are no longer available (removed or under review).",
+      "clear": "Clear it | Clear them",
+      "emptyTitle": "Nothing saved yet",
+      "emptyBody": "Tap the heart on an event to keep it here.",
+      "find": "Find events",
+      "past": "Past and cancelled"
+    }
+  },
+  "event": {
+    "pageTitle": "{title} · Lykpass",
+    "fallbackTitle": "Event",
+    "notFound": {
+      "title": "Event not found",
+      "body": "It may be under review, unpublished, or the link is wrong.",
+      "cta": "Browse events"
+    },
+    "allEvents": "All events",
+    "saved": "Saved",
+    "details": {
+      "label": "Event details",
+      "time": "{start} to {end}, Lagos time",
+      "age": "Age guidance",
+      "parking": "Parking available",
+      "noParking": "No parking listed",
+      "byOrganizer": "Listed by the organizer"
+    },
+    "about": "About this event",
+    "live": {
+      "title": "Watch live from your ticket",
+      "body": "A Join live button appears on your ticket {n} minute before the start. It opens the stream in the Lykluk app, and you don't need a Lykluk account to buy. | A Join live button appears on your ticket {n} minutes before the start. It opens the stream in the Lykluk app, and you don't need a Lykluk account to buy.",
+      "replay": "Replay stays available for {n} day. | Replay stays available for {n} days."
+    },
+    "refundPolicy": "Refund policy",
+    "organizer": {
+      "label": "Organizer",
+      "verified": "Verified organizer",
+      "events": "{n} event on Lykpass | {n} events on Lykpass"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "onlyLeft": "Only {n} left",
+      "each": "{price} each",
+      "removeOne": "Remove one {name} ticket",
+      "addOne": "Add one {name} ticket",
+      "count": "{n} ticket | {n} tickets",
+      "people": "{n} person | {n} people",
+      "groupNote": "At checkout you'll add the full name and email of everyone attending. Each person gets their own ticket.",
+      "checkout": "Continue to checkout",
+      "select": "Select tickets",
+      "confirmed": "Price and availability confirmed at checkout"
+    },
+    "similar": "You might also like",
+    "qa": {
+      "title": "Ask about this event",
+      "intro": "Answers come only from this event's own details and policies.",
+      "thinking": "Checking the event details…",
+      "suggested": "Suggested questions",
+      "inputLabel": "Ask a question about this event",
+      "placeholder": "Ask anything about this event",
+      "send": "Send",
+      "suggest": {
+        "cost": "What does it cost?",
+        "parking": "Is there parking?",
+        "refund": "What's the refund policy?",
+        "stream": "How do I join the stream?",
+        "who": "Who is it for?"
+      },
+      "source": {
+        "label": "Source: {source}",
+        "group": "Group ticket rules",
+        "refund": "Refund policy",
+        "availability": "Ticket availability",
+        "tiers": "Ticket tiers",
+        "venue": "Venue details",
+        "age": "Age guidance",
+        "schedule": "Event schedule",
+        "format": "Event format",
+        "stream": "Stream settings",
+        "unknown": "Not in event details"
+      },
+      "answer": {
+        "group": "For duo, trio, group and table tickets the person booking adds the full name and email of everyone attending. Each person receives their own ticket.",
+        "soldOut": "All ticket types are sold out right now.",
+        "tierLine": "{name}{admits}: {price}{each}, {left}",
+        "admits": "(admits {n})",
+        "each": "({price} each)",
+        "left": "{n} left",
+        "parkingYes": "Yes, parking is available at {venue}.",
+        "parkingNo": "The organizer hasn't listed parking at {venue}. A ride-hailing drop-off is the safer plan.",
+        "when": "{date}, {start} to {end} (Lagos time).",
+        "noStream": "This is an in-person event with no livestream.",
+        "join": "Ticket holders get a Join live button on their ticket {n} minute before the start. | Ticket holders get a Join live button on their ticket {n} minutes before the start.",
+        "replay": "Replay access lasts {n} day for ticket holders. | Replay access lasts {n} days for ticket holders.",
+        "unknown": "I don't have that in this event's details. You can message the organizer or contact support, and I'll keep this question for them."
+      }
+    },
+    "joinLive": {
+      "title": "Join {title}",
+      "intro": "Your ticket is valid for one active stream at a time. You don't need a Lykluk account to have bought it.",
+      "openApp": "Open in the Lykluk app",
+      "noApp": "Don't have the app?",
+      "afterInstall": "After installing you're brought back to this event.",
+      "browser": "Watch in browser",
+      "fallback": "Lykluk unavailable? The organizer's backup stream link is shown here for ticket holders."
+    }
+  },
+  "faq": {
+    "topics": {
+      "tickets": {
+        "label": "Tickets and orders",
+        "blurb": "Find, change or fix a ticket"
+      },
+      "group": {
+        "label": "Group tickets",
+        "blurb": "Duo, trio, group of 5, table"
+      },
+      "refunds": {
+        "label": "Refunds",
+        "blurb": "Policies and requests"
+      },
+      "online": {
+        "label": "Online events",
+        "blurb": "Join live and replays"
+      },
+      "payments": {
+        "label": "Payments",
+        "blurb": "Methods and failed payments"
+      },
+      "privacy": {
+        "label": "Privacy and AI",
+        "blurb": "Boris, consent and your data"
+      }
+    },
+    "items": {
+      "findTicket": {
+        "q": "Where do I find my ticket?",
+        "a": "Open My tickets. Every ticket, with its QR code and entry code, is listed there. Each person on an order is also emailed their own ticket at the address entered at checkout."
+      },
+      "noEmail": {
+        "q": "I didn't get my ticket email",
+        "a": "Check your spam folder first, then check the email address on your order in My tickets. Your ticket is always available there even if the email is late. If an attendee's email was mistyped, use Change holder to correct it, or ask Boris or an agent for help."
+      },
+      "changeName": {
+        "q": "Can I change the name or email on a ticket?",
+        "a": "Yes. In My tickets choose Change holder next to the person, then enter the new holder's full name and email. The old ticket stops working straight away and the new holder gets their own ticket by email."
+      },
+      "howGroup": {
+        "q": "How do group tickets work?",
+        "a": "Duo, Trio, Group of 5, Table and custom tiers admit more than one person on a single ticket purchase. The person booking enters the full name and email of everyone attending. Each person receives their own ticket and entry code."
+      },
+      "guestAccount": {
+        "q": "Do my guests need a Lykpass account?",
+        "a": "No. Guests only need the email address you give at checkout. Their ticket arrives by email and also works for check-in and, for online events, for Join live."
+      },
+      "guestSwap": {
+        "q": "Can one guest swap out later?",
+        "a": "Yes. Use Change holder on that guest only. The rest of the group is not affected. Refund requests apply to the whole order, not to one guest."
+      },
+      "howRefund": {
+        "q": "How do refunds work?",
+        "a": "Every event has its own refund policy, shown on the event page and again at checkout. To ask for a refund, use Request refund in My tickets or ask Boris to prepare it. A person reviews every request. Boris never approves or pays a refund."
+      },
+      "refundTime": {
+        "q": "How long does a refund take?",
+        "a": "Once approved, the money goes back through your payment provider, and how long it then takes depends on your bank or card. We can't promise a date, but your order shows its status as it changes."
+      },
+      "cancelled": {
+        "q": "What if an event is cancelled?",
+        "a": "The event page and your ticket show Cancelled, access to any stream ends, and the organizer's cancellation and refund policy applies. Check My tickets for the status of your order."
+      },
+      "join": {
+        "q": "How do I join an online event?",
+        "a": "On your ticket, a Join live button opens before the start time set by the organizer. It opens the stream in the Lykluk app, or sends you to Google Play or the App Store first and then back to the event. Where the organizer allows it, you can also watch in your browser. You do not need a Lykluk account to buy a ticket."
+      },
+      "cantEnter": {
+        "q": "I can't enter the stream",
+        "a": "Check that your ticket is valid (not refunded or transferred) and that the join window is open. Only one active stream per ticket is allowed by default, so close it on other devices. Boris can check your ticket and join status, or you can chat with an agent."
+      },
+      "replay": {
+        "q": "Is there a replay?",
+        "a": "Only if the organizer turned it on. If so, ticket holders can watch for the window the organizer set, and the event page says how long."
+      },
+      "methods": {
+        "q": "Which payment methods can I use?",
+        "a": "Card, bank transfer and USSD, handled by the payment provider. Card and bank details are entered on the provider's page. Lykpass never sees or stores them."
+      },
+      "chargedNoTicket": {
+        "q": "I was charged but have no ticket",
+        "a": "Keep your payment reference and contact us. Boris or an agent can look up your order. Do not pay a second time until it is checked."
+      },
+      "madeUp": {
+        "q": "Does Boris make things up?",
+        "a": "Boris picks, ranks and explains. Prices, dates, availability and ticket or refund status are read from the event and order records, not written by AI. When Boris isn't sure, it says so and offers search results or a person."
+      },
+      "turnOff": {
+        "q": "How do I turn off personalization or delete my data?",
+        "a": "Open Privacy and AI data. You can switch personalization off, edit or reset your interests, export your data and delete your AI interaction data. Search and booking work the same either way."
+      }
+    }
+  },
+  "org": {
+    "layout": {
+      "chip": "Organizer",
+      "openSidebar": "Open sidebar",
+      "searchOrAsk": "Search or ask Boris",
+      "search": "Search",
+      "ctrlK": "Ctrl K",
+      "roleBlocked": "{role} can't open that page."
+    },
+    "nav": {
+      "overview": "Overview",
+      "events": "Events",
+      "grow": "Grow",
+      "business": "Business",
+      "dashboard": "Dashboard",
+      "createEvent": "Create event",
+      "attendees": "Attendees and guest list",
+      "marketing": "Marketing",
+      "stream": "Stream hub",
+      "payouts": "Payouts",
+      "team": "Team and roles",
+      "settings": "Profile and settings",
+      "help": "Help and support",
+      "viewSite": "View attendee site",
+      "manageEvent": "Manage event"
+    },
+    "sidebar": {
+      "label": "Organizer navigation",
+      "sections": "Sections",
+      "siteHome": "Lykpass attendee site",
+      "expand": "Expand sidebar",
+      "collapse": "Collapse sidebar",
+      "closeMenu": "Close menu"
+    },
+    "roles": {
+      "owner": {
+        "label": "Owner",
+        "blurb": "Everything, including payouts and the team.",
+        "asRole": "owner"
+      },
+      "manager": {
+        "label": "Manager",
+        "blurb": "Events, attendees, marketing and streams. No payouts or team.",
+        "asRole": "manager"
+      },
+      "door": {
+        "label": "Door staff",
+        "blurb": "Check people in at the door. Nothing else.",
+        "asRole": "door staff"
+      }
+    },
+    "account": {
+      "menu": "Account menu",
+      "label": "Account",
+      "sample": "Sample organizer account",
+      "previewAs": "Preview as (prototype)",
+      "role": {
+        "owner": "Owner",
+        "manager": "Manager",
+        "door": "Door"
+      },
+      "signOut": "Sign out"
+    },
+    "count": {
+      "tickets": "{n} ticket | {n} tickets",
+      "ticketsSold": "{n} ticket sold | {n} tickets sold",
+      "events": "{n} event | {n} events",
+      "people": "{n} person | {n} people"
+    },
+    "toast": {
+      "dismiss": "Dismiss",
+      "undo": "Undo"
+    },
+    "network": {
+      "back": "Back online",
+      "offline": "You're offline. You can keep looking, but changes won't be saved until you reconnect, and Boris is paused."
+    },
+    "idle": {
+      "title": "Still there?",
+      "text": "For your security you'll be signed out in {n} second. | For your security you'll be signed out in {n} seconds.",
+      "stay": "Stay signed in",
+      "signedOut": "You were signed out after a period of inactivity."
+    },
+    "stepUp": {
+      "title": "Confirm it's you",
+      "reason": "{action} needs a fresh two-factor code.",
+      "no2fa": "Two-factor isn't on for this account yet, so this action is blocked. Turn it on in settings, then try again.",
+      "openSettings": "Open settings",
+      "codeLabel": "6-digit code",
+      "hint": "Prototype: any 6 digits work except 000000.",
+      "confirm": "Confirm",
+      "wrong": "That code isn't right. Check the clock on your phone and try again.",
+      "enterDigits": "Enter the 6 digits from your authenticator app."
+    },
+    "ring": {
+      "sold": "{pct}% sold"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "unread": "Notifications, {n} unread",
+      "unreadDot": "Unread",
+      "markAll": "Mark all read",
+      "empty": "You're all caught up.",
+      "lowTitle": "Nearly sold out",
+      "lowText": "{tier} for {title}: {n} left.",
+      "refundTitle": "Refund requested",
+      "refundText": "{tier} order {id}. An admin decides.",
+      "streamTitle": "Stream not set up",
+      "streamText": "Link Lykluk to schedule your online events.",
+      "guestTitle": "Guest added",
+      "guestText": "{name} joined the guest list."
+    },
+    "palette": {
+      "label": "Search and actions",
+      "inputLabel": "Search pages and actions, or ask Boris",
+      "placeholder": "Search pages, actions, or ask Boris",
+      "esc": "esc",
+      "empty": "Nothing matches. Type a question to ask Boris.",
+      "pages": "Pages",
+      "actions": "Actions",
+      "createEvent": "Create an event",
+      "createEventHint": "Describe it in a sentence",
+      "addGuest": "Add to guest list",
+      "addGuestHint": "Free entry, own ticket codes",
+      "draftCampaign": "Draft a campaign",
+      "draftCampaignHint": "You approve every send",
+      "ask": "Ask Boris: “{q}”",
+      "askHint": "Answers from your own data"
+    },
+    "boris": {
+      "ask": "Ask Boris",
+      "status": "Reads your events and sales · AI-assisted",
+      "clear": "Clear conversation",
+      "close": "Close Boris",
+      "off": "Boris is switched off by Lykpass for now. Your dashboard, attendees, guest list and every other tool still work.",
+      "basedOn": "Based on: {basis}",
+      "thinking": "Boris is thinking",
+      "failTitle": "Boris couldn't answer that right now.",
+      "failText": "Your dashboard, attendees and guest list still work without it. You can try again.",
+      "retry": "Try again",
+      "suggestions": "Suggestions",
+      "placeholder": "Ask Boris anything…",
+      "send": "Send",
+      "disclaimer": "Boris answers from your data and can't publish, send or change anything.",
+      "welcome": "Hi, I'm Boris. I read your events, sales and attendees and answer from them. I can also take you to the right place to act. What would you like to know?",
+      "chips": {
+        "findAda": "Find Ada Okafor",
+        "createGuestList": "Create a guest list",
+        "groupTickets": "How many group tickets?",
+        "showUp": "Expected show-up rate?",
+        "charge": "What should I charge?",
+        "howGroups": "How do group tickets work?",
+        "createEvent": "Create an event",
+        "draftCampaign": "Draft a campaign",
+        "bestTier": "Which tier sells best?",
+        "soldOut": "Is anything sold out?",
+        "setUpStream": "How do I set up a stream?",
+        "openStream": "Open Stream hub",
+        "sales": "How are my sales?",
+        "sellOut": "Will Rooftop Jazz Night sell out?"
+      },
+      "a": {
+        "guestList": "A guest list lets you add people who get in free, each with their own ticket code.",
+        "guestListCount": "{n} person is on the guest list for {title} so far. | {n} people are on the guest list for {title} so far.",
+        "forecast": "{title}: {sold} of {capacity} tickets sold. I expect {lo} to {hi} by the event, around {mid} ({confidence} confidence). It's an estimate.",
+        "noForecast": "There isn't enough sales history for {title} yet, so I won't guess. {reason}",
+        "noAttendance": "Not enough sales yet to predict attendance for {title}.",
+        "attendance": "Expect about {lo}–{hi}% of ticket holders to show up for {title}, roughly {people} people. Plan around {n} scanner. | Expect about {lo}–{hi}% of ticket holders to show up for {title}, roughly {people} people. Plan around {n} scanners.",
+        "findHit": "{name} ({tier}, {title}, {code})",
+        "findNone": "I couldn't find anyone matching “{q}”.",
+        "campaign": "I can draft subject lines, copy and audiences for {title}. You edit and approve every send.",
+        "campaignAny": "I can draft subject lines, copy and audiences. You edit and approve every send.",
+        "stream": "Link your Lykluk account once, then schedule streams, set the replay window and a fallback link from the Stream hub.",
+        "create": "Describe the event in a sentence and I draft the page. You review it and press publish yourself.",
+        "group": "{group} of {sold} tickets ({pct}%) were group tickets: duo, trio, group of 5, table or custom.",
+        "best": "{tier} for {title} is your best seller with {n} ticket. | {tier} for {title} is your best seller with {n} tickets.",
+        "noSales": "No sales yet.",
+        "soldOut": "Sold out: {list}.",
+        "soldOutItem": "{tier} ({title})",
+        "noneSoldOut": "No tier is sold out yet.",
+        "revenue": "Gross ticket sales are {gross} from {n} ticket, before payment provider fees. Payouts follow Lykpass payout rules. | Gross ticket sales are {gross} from {n} tickets, before payment provider fees. Payouts follow Lykpass payout rules.",
+        "tickets": "{tickets} across {events}, {gross} gross.",
+        "fallback": "I can answer questions about sales, tiers, forecasts, attendance and your attendee list, and point you to the right page to draft an event, run a campaign, set up a stream or build a guest list."
+      },
+      "basis": {
+        "guestList": "guest list entries",
+        "forecast": "pace-based forecast for {title}",
+        "insufficient": "insufficient data",
+        "attendance": "attendance estimate from price and format",
+        "attendees": "attendees and guest list across your events",
+        "group": "tickets sold per tier where people per ticket > 1",
+        "best": "tickets sold per tier, ranked",
+        "soldOut": "tiers with zero tickets remaining",
+        "revenue": "price × tickets sold, across your events",
+        "tickets": "paid tickets across your events",
+        "unknown": "question not recognised"
+      },
+      "act": {
+        "openGuestList": "Open guest list",
+        "seeForecast": "See the forecast",
+        "openAttendees": "Open attendees",
+        "draftCampaign": "Draft a campaign",
+        "openStream": "Open Stream hub",
+        "createEvent": "Create an event"
+      }
+    },
+    "ops": {
+      "block": {
+        "unavailable": "This event isn't available yet.",
+        "cancelled": "This event was cancelled.",
+        "paused": "Ticket sales are paused by the organizer. Existing tickets stay valid.",
+        "ended": "This event has ended."
+      },
+      "moderation": {
+        "prohibited": "Possible prohibited content",
+        "free": "Says “free” but has priced tickets (misleading pricing)",
+        "price": "Unusually high ticket price",
+        "spam": "Looks like spam",
+        "duplicate": "Possible duplicate listing",
+        "cleared": "Cleared automatically after edits"
+      }
+    },
+    "dashboard": {
+      "loading": "Loading dashboard",
+      "empty": {
+        "title": "Create your first event",
+        "text": "Describe it in a sentence. Boris drafts the page and you publish it yourself."
+      },
+      "greeting": {
+        "morning": "Good morning, {name}",
+        "afternoon": "Good afternoon, {name}",
+        "evening": "Good evening, {name}"
+      },
+      "intro": "Here's how your events are doing. Figures are sample data in this prototype.",
+      "inReviewTitle": "{title} is in review.",
+      "inReview": "{title} A person checks flagged listings before they go live: {reasons}. You can fix it from the event page and it goes back in the queue.",
+      "published": "Your event is published and live on the attendee site.",
+      "viewIt": "View it",
+      "summary": "Summary",
+      "gross": "Gross ticket sales",
+      "grossNote": "{tickets} across {events}, before payment provider fees",
+      "byEvent": "Tickets by event: {list}",
+      "tiles": {
+        "upcoming": "Upcoming events",
+        "upcomingNote": "On the attendee site",
+        "sold": "Tickets sold",
+        "soldNote": "Paid, across events",
+        "group": "Group tickets",
+        "groupNote": "{n} duo, trio, table…",
+        "guests": "On guest lists",
+        "guestsNote": "Free entry, own codes"
+      },
+      "attention": "Needs your attention",
+      "att": {
+        "stream": "Link Lykluk to schedule the stream for {title}.",
+        "refunds": "{n} refund request waiting. Admins decide, you're kept informed. | {n} refund requests waiting. Admins decide, you're kept informed.",
+        "low": "{tier} for {title} is nearly sold out: {n} left.",
+        "noGuests": "{title} has no guest list yet.",
+        "promo": "Draft a campaign for {title}. You approve before anything is sent."
+      },
+      "yourEvents": "Your events",
+      "soldOf": "{sold} of {total} sold",
+      "underReview": "Under review",
+      "rejected": "Rejected",
+      "selected": "Selected event",
+      "byTier": "Sales by tier",
+      "tierSplit": "Tier split: {list}",
+      "stillAvailable": "Still available",
+      "finalSales": "Final sales",
+      "forecast": "Sales forecast",
+      "estimate": "Estimate",
+      "overText": "{sold} of {total} tickets sold, {gross} gross. Forecasts only run for upcoming events.",
+      "expected": "Expected {range} tickets by the event. Confidence: {confidence}.",
+      "range": "{lo} to {hi}",
+      "insufficient": "Insufficient data",
+      "soldSoFar": "{n} sold so far.",
+      "attendance": "Attendance prediction",
+      "attendanceText": "expected show-up, about {people} people through the door. Plan around {n} scanner for check-in. | expected show-up, about {people} people through the door. Plan around {n} scanners for check-in.",
+      "attendanceLater": "Available once the sales forecast has enough data."
+    },
+    "attendees": {
+      "title": "Attendees",
+      "intro": "Everyone coming, group tickets together. Search, filter by tier and build a guest list.",
+      "export": "Export",
+      "overEnded": "This event has ended. Check-in is closed and the guest list is read-only.",
+      "overCancelled": "This event was cancelled. Check-in is closed and the guest list is read-only.",
+      "loading": "Loading attendees",
+      "event": "Event",
+      "stats": {
+        "people": "People"
+      },
+      "checkedIn": "Checked in",
+      "notCheckedIn": "Not checked in",
+      "guestList": "Guest list",
+      "show": "Show",
+      "tabs": {
+        "all": "Everyone",
+        "ticket": "Ticket holders"
+      },
+      "search": "Search attendees",
+      "searchPlaceholder": "Search name, email or code",
+      "clearSearch": "Clear search",
+      "tier": "Tier",
+      "status": "Status",
+      "allTiers": "All tiers",
+      "anyStatus": "Any status",
+      "admits": "Admits {n}",
+      "sampleNote": "Rows marked Sample are made-up attendees so you can try search and filters. Tickets bought on this device and guest list entries are real in the prototype.",
+      "countMatch": "{n} person matches your filters | {n} people match your filters",
+      "emptyGuests": "No guest list yet",
+      "emptyGuestsText": "Add people who get in free. Each gets their own ticket code.",
+      "noMatch": "Nobody matches",
+      "noMatchText": "Try a different name, tier or status.",
+      "bookedBy": "booked by {name}",
+      "sample": "Sample",
+      "singles": "Individual tickets and guest list",
+      "refunded": "Refunded",
+      "refundRequested": "Refund requested",
+      "removeGuest": "Remove {name} from the guest list",
+      "checkedInSwitch": "{name} checked in",
+      "removed": "{name} removed from the guest list",
+      "added": "{n} added to the guest list. | {n} added to the guest list.",
+      "addedNotify": "{n} added to the guest list. They get their own ticket by email (simulated in this prototype). | {n} added to the guest list. Each gets their own ticket by email (simulated in this prototype).",
+      "err": {
+        "name": "Enter first and last name",
+        "email": "Enter a valid email",
+        "exists": "Already on this event",
+        "twice": "Listed twice"
+      },
+      "csv": {
+        "name": "Name",
+        "email": "Email",
+        "tier": "Tier",
+        "party": "Party",
+        "source": "Source",
+        "bookedBy": "Booked by",
+        "code": "Code",
+        "checkedIn": "Checked in",
+        "ticket": "Ticket",
+        "yes": "yes",
+        "no": "no"
+      }
+    },
+    "scan": {
+      "checkIn": "Check in",
+      "intro": "{title}. Scan or type a ticket code and press Enter.",
+      "code": "Ticket code",
+      "placeholder": "e.g. SMP-ROO-001",
+      "tip": "Tip: try a code from the list below, then the same one again to see the duplicate warning.",
+      "missing": {
+        "title": "No ticket found",
+        "text": "Nothing matches {code}. Check the code, or search by name."
+      },
+      "wrong": {
+        "title": "Wrong event",
+        "text": "This ticket is for {title}, not {current}."
+      },
+      "closed": {
+        "title": "Check-in is closed",
+        "text": "This event has ended or was cancelled."
+      },
+      "denied": {
+        "title": "Ticket not valid",
+        "refunded": "{name}'s order is refunded. Don't admit on this ticket.",
+        "pending": "{name}'s order is awaiting a refund decision. Don't admit on this ticket."
+      },
+      "already": {
+        "title": "Already checked in",
+        "text": "{name} was checked in at {time}. Possible shared or duplicated ticket."
+      },
+      "ok": {
+        "title": "{name} checked in",
+        "party": "{inn} of {total} in this party are in",
+        "age": "{age} event: check ID."
+      }
+    },
+    "guests": {
+      "intro": "{title}. Guests get in free and each gets their own ticket.",
+      "oneByOne": "One by one",
+      "paste": "Paste a list",
+      "fullName": "Full name",
+      "email": "Email",
+      "note": "Note",
+      "notePlaceholder": "Note, e.g. press, sponsor, artist plus-one",
+      "removeRow": "Remove this guest",
+      "addAnother": "Add another person",
+      "pasteLabel": "One person per line: name, email, note (optional)",
+      "pastePlaceholder": "Ada Okafor, ada{'@'}example.com, Press\nBola Adeyemi, bola{'@'}example.com",
+      "lineErr": "Line {line} ({name}): {err}",
+      "noName": "no name",
+      "found": "{n} person found. | {n} people found.",
+      "notify": "Email each guest their own ticket and entry code.",
+      "atLeastOne": "Add at least one person.",
+      "addN": "Add {n} guest | Add {n} guests",
+      "addNone": "Add guests"
+    },
+    "event": {
+      "fallbackTitle": "Event",
+      "manage": "Manage",
+      "notFound": "Event not found",
+      "notFoundText": "It may belong to another organizer or no longer exist.",
+      "backToDashboard": "Back to dashboard",
+      "soldOf": "{sold} of {total} tickets sold",
+      "salesPaused": "Sales paused",
+      "viewPublic": "View public page",
+      "inReview": "This event is in review and isn't public yet.",
+      "rejected": "This event was rejected.",
+      "reviewerNote": "Reviewer note: {note}",
+      "fixAndSave": "Edit the details below and save to send it back for review.",
+      "closedEnded": "This event has ended, so editing is closed.",
+      "closedCancelled": "This event was cancelled, so editing is closed.",
+      "details": "Details",
+      "f": {
+        "title": "Title",
+        "summary": "One-line summary",
+        "description": "Description",
+        "category": "Category",
+        "age": "Age guidance",
+        "venue": "Venue",
+        "city": "City",
+        "address": "Address",
+        "date": "Date",
+        "eventDate": "Event date",
+        "starts": "Starts",
+        "startTime": "Start time",
+        "ends": "Ends",
+        "endTime": "End time",
+        "refund": "Refund policy"
+      },
+      "refundNote": "Changing this only applies to new buyers. People who already bought keep the policy they agreed to.",
+      "rescheduleAck": "You're changing the date or time with {n} ticket sold. Ticket holders are emailed the new time and may ask for refunds. | You're changing the date or time with {n} tickets sold. Ticket holders are emailed the new time and may ask for refunds.",
+      "saveChanges": "Save changes",
+      "err": {
+        "title": "Add a title",
+        "description": "Describe the event (at least a sentence)",
+        "venue": "Add the venue and city",
+        "date": "Pick a date",
+        "future": "A new date has to be in the future",
+        "end": "End time must be different from the start",
+        "ack": "Confirm that ticket holders will be told about the new time"
+      },
+      "tickets": "Tickets",
+      "ticketsIntro": "You can change a price (new sales only) and add capacity. You can't lower capacity below what's sold, or change the name or people per ticket once tickets have sold.",
+      "admits": "admits {n}",
+      "tierSold": "{sold} sold of {total}",
+      "locked": "Name and people per ticket are locked because tickets have sold.",
+      "price": "Price per ticket (₦)",
+      "addCapacity": "Add capacity (tickets)",
+      "saveTickets": "Save tickets",
+      "actions": "Actions",
+      "dup": {
+        "title": "Duplicate this event",
+        "text": "Start a new draft with the same details and tickets. Pick a new date.",
+        "button": "Duplicate"
+      },
+      "copyTitle": "{title} (copy)",
+      "pause": {
+        "pauseTitle": "Pause ticket sales",
+        "resumeTitle": "Resume ticket sales",
+        "pauseText": "Stops new bookings and removes it from search. Existing tickets stay valid.",
+        "resumeText": "Buyers can book again.",
+        "pause": "Pause",
+        "resume": "Resume",
+        "pauseQ": "Pause sales?",
+        "resumeQ": "Resume sales?",
+        "pauseDlg": "Nobody can book while paused, and it disappears from search. People who already have tickets are not affected.",
+        "resumeDlg": "The event comes back in search and people can book.",
+        "notNow": "Not now",
+        "pauseSales": "Pause sales"
+      },
+      "cancel": {
+        "title": "Cancel this event",
+        "text": "Stops sales and moves every paid order to a refund request. An admin decides each refund.",
+        "button": "Cancel event",
+        "q": "Cancel {title}?",
+        "dlg": "This can't be undone. Sales stop and {n} paid order on this device moves to refund requests. Refunds are approved by an admin and paid through the payment provider, per your refund policy. Ticket holders are told by email. | This can't be undone. Sales stop and {n} paid orders on this device move to refund requests. Refunds are approved by an admin and paid through the payment provider, per your refund policy. Ticket holders are told by email.",
+        "type": "Type {word} to confirm",
+        "keep": "Keep event",
+        "confirmWord": "CANCEL"
+      },
+      "toast": {
+        "live": "Saved. Your event is live again.",
+        "review": "Saved and sent back for review.",
+        "rescheduled": "Saved. Ticket holders will be emailed the new time (simulated).",
+        "saved": "Changes saved.",
+        "tiers": "Tickets updated. New prices apply to new sales only.",
+        "paused": "Sales paused. Existing tickets stay valid.",
+        "resumed": "Sales resumed.",
+        "cancelled": "Event cancelled. {n} order moved to refund requests for an admin to decide. | Event cancelled. {n} orders moved to refund requests for an admin to decide."
+      }
+    },
+    "payouts": {
+      "intro": "Ticket revenue is paid out after your event. A person at Lykpass approves every payout.",
+      "account": "Payout account",
+      "accountVerified": "Verified by the payment provider.",
+      "accountMissing": "Not added yet. You can't request a payout without one.",
+      "addAccount": "Add payout account",
+      "verified": "Verified",
+      "byEvent": "By event",
+      "gross": "gross {amount}",
+      "request": "Request payout",
+      "note": "Gross is before payment provider fees and any fees in your agreement, which appear on each payout statement. Lykluk gifts and in-stream sales are paid by Lykluk and aren't part of this.",
+      "dlgTitle": "Add a payout account",
+      "dlgText": "You add your bank details on the payment provider's own page. Lykpass never sees or stores them. This prototype skips that step and marks the account verified.",
+      "continue": "Continue to provider",
+      "st": {
+        "ready": "Ready to request",
+        "approved": "Approved",
+        "hold": "On hold",
+        "requested": "Requested",
+        "nothing": "Nothing to pay out",
+        "after": "After the event",
+        "account": "Needs an account"
+      },
+      "why": {
+        "approved": "Paid out by the payment provider on its normal schedule.",
+        "held": "Held for review by Lykpass staff.",
+        "requested": "Waiting for a person at Lykpass to review.",
+        "cancelled": "Cancelled: ticket revenue goes back to buyers as refunds.",
+        "review": "The listing is under review.",
+        "after": "Opens once it ends on {date}.",
+        "refunds": "{n} refund request still open. It's decided first. | {n} refund requests still open. They're decided first.",
+        "account": "Add a payout account first."
+      },
+      "toast": {
+        "requested": "Payout requested. A person at Lykpass reviews it; you can't speed it up or approve it yourself.",
+        "verified": "Payout account verified by the payment provider (simulated)."
+      }
+    },
+    "stream": {
+      "intro": "Run online and hybrid events with Lykluk Live. Ticket holders join from their ticket, and only valid tickets get access.",
+      "account": "Lykluk creator account",
+      "linked": "Linked. You can schedule streams for your online events. You can unlink any time.",
+      "notLinked": "Not linked. Link once, with your consent, to schedule streams from here.",
+      "linkButton": "Link Lykluk account",
+      "unlink": "Unlink",
+      "none": "You have no online or hybrid events yet. Choose Online or Hybrid when you {link}.",
+      "noneLink": "create an event",
+      "src": {
+        "lyklukHint": "Join from the ticket",
+        "external": "External link",
+        "externalHint": "Fallback stream"
+      },
+      "f": {
+        "source": "Stream source",
+        "fallback": "Fallback stream link",
+        "fallbackPlaceholder": "https://, released only to valid ticket holders",
+        "https": "Use a secure link that starts with https://",
+        "joinOpens": "Join opens (minutes before start)",
+        "replay": "Replay window (days, 0 = no replay)",
+        "sessions": "Simultaneous sessions per ticket"
+      },
+      "scheduled": "Stream scheduled",
+      "notScheduled": "Not scheduled",
+      "health": "Health, start and end show here once the stream is scheduled. Live joins: — · Peak viewers: —",
+      "scheduledShort": "Scheduled",
+      "schedule": "Schedule on Lykluk",
+      "linkFirst": "Link account first",
+      "usingExternal": "Using your external link",
+      "gifts": "Lykluk gifts and in-stream sales stay in Lykluk and are not part of your Lykpass ticket revenue.",
+      "dlgTitle": "Link your Lykluk account",
+      "dlgText": "Lykpass shares only a user reference, display name, ticket validity and event identifiers with Lykluk. No payment details, bank data or ID documents. You can unlink any time. This prototype simulates the sign-in.",
+      "consent": "I agree to share this limited data with Lykluk.",
+      "linkAccount": "Link account"
+    },
+    "team": {
+      "intro": "Give door staff check-in only, managers the day-to-day, and keep payouts with owners.",
+      "invite": "Invite",
+      "previewTitle": "Preview what a role sees",
+      "previewText": "Switch role to see how the dashboard changes. Pages a role can't open send them back to where they can work.",
+      "previewRole": "Preview role",
+      "members": "Members",
+      "you": "You",
+      "invited": "Invited",
+      "role": "Role",
+      "markAccepted": "Mark accepted",
+      "removeMember": "Remove {name}",
+      "inviteTitle": "Invite a teammate",
+      "name": "Name",
+      "sendInvite": "Send invite",
+      "err": {
+        "name": "Enter their name",
+        "exists": "That email is already on the team"
+      },
+      "toast": {
+        "needOwner": "There has to be at least one owner. Make someone else an owner first.",
+        "onlyOwner": "You can't remove the only owner.",
+        "inviteCancelled": "{name} invitation cancelled",
+        "removed": "{name} removed from the team",
+        "invited": "Invitation sent to {email} (simulated). They join as {role}."
+      }
+    },
+    "marketing": {
+      "intro": "Boris drafts subject lines, copy and audiences. You edit and approve every send.",
+      "draft": "Draft campaign",
+      "drafting": "Drafting…",
+      "over": "This event has ended or was cancelled, so there is nothing to promote. Pick an upcoming event.",
+      "draftLabel": "Campaign draft",
+      "nothingSent": "Nothing is sent until you approve it below.",
+      "subject": "Subject line",
+      "suggestedSubjects": "Suggested subject lines",
+      "editSubject": "Edit subject line",
+      "copy": "Email copy",
+      "audience": "Audience",
+      "suggestedAudiences": "Suggested audiences",
+      "chosen": "{n} chosen | {n} chosen",
+      "consentNote": "Only people who agreed to receive messages are emailed, whichever audience you pick.",
+      "sent": "Approved by you. In production this queues the send through Resend to {n} audience. This prototype doesn't send anything. | Approved by you. In production this queues the send through Resend to {n} audiences. This prototype doesn't send anything.",
+      "review": "Review and approve send",
+      "chooseOne": "Choose at least one audience.",
+      "pick": "Pick an event and tap Draft campaign.",
+      "approveQ": "Approve this send?",
+      "subjectIs": "Subject: {subject}",
+      "bulkNote": "Bulk sends are always a human decision. Once sent, an email can't be recalled.",
+      "approveSend": "Approve and send",
+      "subj": {
+        "when": "{title}: {date} in {city}",
+        "from": "Tickets from {price}: {title}",
+        "almost": "{title} is almost sold out",
+        "crew": "Bring your crew: {tier} tickets for {title}",
+        "spot": "Save your spot at {title}"
+      },
+      "body": {
+        "hi": "Hi {token},",
+        "when": "When: {date}, {time}",
+        "where": "Where: {venue}, {city}",
+        "from": "Tickets from {price}.",
+        "group": "Booking with friends? {tier} tickets admit {n}, and you add everyone's name and email at checkout.",
+        "cta": "Get your tickets on Lykpass.",
+        "unsubscribe": "Unsubscribe any time using the link below."
+      },
+      "seg": {
+        "past": "People who attended {categoryLc} events with you before",
+        "saved": "People who saved this event",
+        "interest": "Fans of {categoryLc} who opted in to personalized messages",
+        "groups": "Past group-ticket buyers"
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy and AI data",
+    "intro": "Search always works without any of this. Personalization is opt-in, and you can switch it off or delete everything at any time.",
+    "toast": {
+      "persOff": "Personalization is off. Your feed is now the same for everyone, starting now.",
+      "reset": "Interest profile reset.",
+      "deleted": "Your AI interaction data and interest profile were deleted."
+    },
+    "export": {
+      "chatNote": "Support chat is kept in this browser session only in the prototype."
+    },
+    "consent": {
+      "title": "Consent",
+      "pers": {
+        "title": "Personalized picks",
+        "body": "Use your interests, saved events, past attendance and coarse location (city only) to rank your home feed. Each pick explains why it's shown."
+      },
+      "rem": {
+        "title": "Smart reminders",
+        "body": "Timing and content picked from the event type and your preferences, by email or push, within frequency caps. Unsubscribe any time."
+      }
+    },
+    "reminders": {
+      "title": "Your reminders",
+      "cap": "Reminder cap",
+      "perWeek": "{n} per week",
+      "note": "At most {n} a week. Nothing between 10pm and 7am. Turn the switch above off and they stop right away.",
+      "kind": {
+        "day": "24 hours before",
+        "hours": "2 hours before",
+        "join": "Join live opens"
+      },
+      "moved": "(moved out of quiet hours)",
+      "held": "Held back by your cap",
+      "empty": "No reminders yet. When you book an upcoming event, the ones we'd send show here."
+    },
+    "profile": {
+      "title": "Your interest profile",
+      "reset": "Reset",
+      "offNote": "Personalization is off, so these aren't used. You can still edit them.",
+      "removeAria": "Remove {name}",
+      "empty": "Nothing here yet. Add what you like.",
+      "addLabel": "Add an interest",
+      "addPlaceholder": "e.g. jazz, comedy, brunch",
+      "add": "Add"
+    },
+    "data": {
+      "title": "Your AI interaction data",
+      "body": "Chats with Boris are kept briefly to improve answers and are then deleted or anonymized. Names, emails and payment details are never put into AI prompts.",
+      "export": "Export my data",
+      "delete": "Delete my AI data",
+      "confirmTitle": "Delete your interest profile and AI interaction data?",
+      "confirmBody": "This can't be undone. Your tickets and orders are not affected.",
+      "confirmYes": "Yes, delete"
+    }
+  },
+  "search": {
+    "signal": {
+      "free": "Free",
+      "under": "Under {price}",
+      "parking": "Parking"
+    },
+    "date": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "thisWeekend": "This weekend",
+      "nextWeek": "Next week",
+      "thisWeek": "This week",
+      "december": "December"
+    },
+    "vibe": {
+      "chill": "chill",
+      "rooftop": "rooftop",
+      "beach": "beach",
+      "outdoor": "outdoor",
+      "family": "family",
+      "sunset": "sunset",
+      "dateNight": "date night",
+      "networking": "networking"
+    },
+    "reason": {
+      "matches": "Matches “{term}”",
+      "inCity": "In {city}",
+      "free": "Free to attend",
+      "withinBudget": "From {price}, within budget",
+      "parking": "Parking available",
+      "popular": "Popular right now",
+      "upcoming": "Upcoming"
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "Lykpass: find real events in Lagos, Abuja and beyond",
+      "description": "Say what you feel like doing and get real, bookable events that fit your budget, date and taste. Concerts, nightlife, food, comedy, tech and online events."
+    },
+    "events": {
+      "title": "Events and tickets in Lagos, Abuja and online · Lykpass",
+      "description": "Browse upcoming concerts, parties, food, comedy, business and online events. See real prices and book tickets in minutes.",
+      "searchTitle": "“{q}”: events and tickets · Lykpass"
+    },
+    "event": {
+      "title": "{title}: tickets, {date} · Lykpass",
+      "description": "{summary} {date}, {place}. {price}.",
+      "from": "Tickets from {price}",
+      "soldOut": "Sold out",
+      "online": "Online",
+      "notFoundTitle": "Event not found · Lykpass",
+      "notFoundDescription": "This event isn’t on Lykpass, or it’s no longer listed."
+    },
+    "crumbs": {
+      "home": "Home",
+      "events": "Events"
+    },
+    "org": {
+      "description": "Lykpass is the AI-native event app: find real events by describing them, and run them with an AI co-pilot."
+    }
+  },
+  "settings": {
+    "tabs": {
+      "title": "Profile and settings",
+      "yourAccount": "Your account",
+      "label": "Settings",
+      "profile": "Profile",
+      "security": "Security",
+      "notifications": "Notifications"
+    },
+    "profile": {
+      "err": {
+        "name": "Enter your first and last name",
+        "email": "Enter a valid email",
+        "phone": "Enter a valid phone number",
+        "dob": "Enter a real date of birth"
+      },
+      "toast": {
+        "checkEmail": "Check {email}. We sent a link to confirm the new address (simulated). Your sign-in email stays {current} until then.",
+        "saved": "Profile saved.",
+        "emailConfirmed": "Email address confirmed."
+      },
+      "yourName": "Your name",
+      "noEmail": "No email yet",
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "optional": "(optional)",
+      "dob": "Date of birth",
+      "dobHint": "Used only to check age rules on 16+, 18+ and 21+ events.",
+      "age": "You're {n}.",
+      "pending": "Waiting for you to confirm {email}.",
+      "clickedLink": "I clicked the link (prototype)",
+      "save": "Save profile"
+    },
+    "security": {
+      "rules": {
+        "length": "At least 12 characters",
+        "case": "Upper and lower case letters",
+        "numSym": "A number or a symbol",
+        "notCommon": "Not your current, a common, or an email-based password"
+      },
+      "strength": {
+        "tooWeak": "Too weak",
+        "weak": "Weak",
+        "okay": "Okay",
+        "good": "Good",
+        "strong": "Strong"
+      },
+      "pwErr": {
+        "current": "Enter your current password",
+        "rules": "The new password doesn't meet every rule yet",
+        "mismatch": "The two new passwords don't match"
+      },
+      "code": {
+        "wrong": "That code isn't right. Check the clock on your phone and try again.",
+        "enter": "Enter the 6 digits from your authenticator app."
+      },
+      "toast": {
+        "pwChanged": "Password changed. You were signed out of your other devices.",
+        "tfOn": "Two-factor is on. Keep your recovery codes somewhere safe.",
+        "regen": "New recovery codes created. The old ones no longer work.",
+        "tfOff": "Two-factor turned off.",
+        "copied": "Recovery codes copied.",
+        "copyBlocked": "Copy blocked by the browser. Download them instead.",
+        "signedOutOne": "Signed out of that device.",
+        "signedOutOthers": "Signed out everywhere else."
+      },
+      "file": {
+        "title": "Lykpass recovery codes",
+        "note": "Each works once."
+      },
+      "download": "Download",
+      "pw": {
+        "title": "Password",
+        "never": "never changed here",
+        "lastChanged": "Last changed: {date}.",
+        "current": "Current password",
+        "new": "New password",
+        "hide": "Hide passwords",
+        "show": "Show passwords",
+        "confirm": "Confirm new password",
+        "change": "Change password"
+      },
+      "tf": {
+        "title": "Two-factor authentication",
+        "app": "Authenticator app",
+        "onSince": "On since {date}.",
+        "off": "Off. Use an app like Google Authenticator or 1Password for a code at sign-in and for sensitive actions.",
+        "setUp": "Set up",
+        "viewCodes": "View recovery codes",
+        "hideCodes": "Hide recovery codes",
+        "newCodes": "Create new codes",
+        "turnOff": "Turn off",
+        "codesNote": "Each code works once if you lose your phone."
+      },
+      "sessions": {
+        "title": "Where you're signed in",
+        "signOutOthers": "Sign out everywhere else",
+        "thisDevice": "This device",
+        "signOut": "Sign out"
+      },
+      "setup": {
+        "step": "Step {n} of {total}",
+        "scanTitle": "Scan this code",
+        "scanBody": "Open your authenticator app and scan it, or type the key.",
+        "sample": "Sample code in this prototype.",
+        "codeTitle": "Enter the 6-digit code",
+        "codeBody": "From your authenticator app. It changes every 30 seconds.",
+        "codeLabel": "6-digit code",
+        "protoNote": "Prototype: any 6 digits work except 000000.",
+        "saveTitle": "Save your recovery codes",
+        "saveBody": "If you lose your phone, each code lets you in once. Store them somewhere safe, away from your phone.",
+        "saved": "I've saved these codes.",
+        "turnOn": "Turn on two-factor"
+      },
+      "confirm": {
+        "offTitle": "Turn off two-factor?",
+        "regenTitle": "Create new recovery codes?",
+        "offBody": "Your account will be less safe, and admin actions will be blocked.",
+        "regenBody": "Your old codes stop working.",
+        "enterCode": "Enter a code to confirm.",
+        "create": "Create codes"
+      }
+    },
+    "notif": {
+      "org": {
+        "sales": {
+          "label": "New sales",
+          "hint": "A summary when tickets sell."
+        },
+        "refunds": {
+          "label": "Refund requests",
+          "hint": "When a buyer asks for a refund."
+        },
+        "lowStock": {
+          "label": "Nearly sold out",
+          "hint": "When a tier is almost gone."
+        },
+        "stream": {
+          "label": "Stream problems",
+          "hint": "If Lykluk is unavailable before a live event."
+        },
+        "marketing": {
+          "label": "Tips and product news",
+          "hint": "Occasional. Never required."
+        }
+      },
+      "attendee": {
+        "tickets": {
+          "label": "Tickets and receipts",
+          "hint": "Required for your orders, so it stays on."
+        },
+        "reminders": {
+          "label": "Event reminders",
+          "hint": "Timing is chosen for the event, within your frequency cap."
+        },
+        "live": {
+          "label": "“We're live” alerts",
+          "hint": "For online events you have a ticket to."
+        },
+        "news": {
+          "label": "Picks and news",
+          "hint": "Only if you turned on personalization."
+        }
+      }
+    }
+  },
+  "site": {
+    "nav": {
+      "label": "Main",
+      "discover": "Discover",
+      "online": "Online events",
+      "saved": "Saved",
+      "tickets": "My tickets",
+      "help": "Help",
+      "createEvent": "Create event",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "footer": {
+      "attendees": "Attendees",
+      "organizers": "Organizers",
+      "tagline": "AI chooses, ranks and explains. The database decides what is true. Every price, date and ticket you see is read from real records.",
+      "prototype": "Prototype with sample events. Prices and availability shown are sample data.",
+      "links": {
+        "discover": "Discover events",
+        "saved": "Saved events",
+        "tickets": "My tickets",
+        "account": "Your account",
+        "help": "Help and support",
+        "privacy": "Privacy and AI data",
+        "create": "Create an event",
+        "pricing": "Pricing and forecasts",
+        "online": "Online events"
+      }
+    },
+    "ask": {
+      "label": "Describe what you feel like doing",
+      "placeholder": "Rooftop jazz night under ₦15k this weekend",
+      "submit": "Find events",
+      "submitLabel": "Search"
+    },
+    "card": {
+      "save": "Save {title}",
+      "unsave": "Remove {title} from saved",
+      "why": "Why this event",
+      "soldOut": "Sold out",
+      "from": "From",
+      "view": "View"
+    },
+    "aiLabel": "AI-assisted",
+    "comingSoon": {
+      "back": "Back to events"
+    }
+  },
+  "support": {
+    "title": "Help and support",
+    "hero": {
+      "title": "How can we help?",
+      "body": "Most answers are below. If not, chat with Boris for instant help, or with a person on the support team."
+    },
+    "search": {
+      "label": "Search help articles",
+      "placeholder": "Search: refund, group ticket, join stream…",
+      "clear": "Clear search"
+    },
+    "topics": "Topics",
+    "faqTitle": "Frequently asked questions",
+    "showAll": "Show all",
+    "helpful": {
+      "ask": "Did this help?",
+      "yes": "Yes",
+      "no": "No",
+      "glad": "Glad it helped.",
+      "sorry": "Sorry. {boris} or {agent}.",
+      "askBoris": "Ask Boris",
+      "chatAgent": "chat with an agent"
+    },
+    "noMatch": {
+      "title": "Nothing matches “{q}”",
+      "body": "Try different words, or ask us directly below."
+    },
+    "more": {
+      "title": "Still need help?",
+      "body": "Choose how you'd like to talk to us.",
+      "boris": {
+        "title": "Chat with Boris",
+        "paused": "Paused",
+        "off": "Switched off for now, so we'll connect you with an agent.",
+        "body": "Instant. Checks your own orders, explains refund policy, helps with transfers and joining online events. Hands over to a person when it isn't sure."
+      },
+      "agent": {
+        "title": "Chat with an agent",
+        "body": "A person on the support team. Best for refunds, money questions and anything Boris couldn't solve. Your chat with Boris can be attached."
+      }
+    },
+    "channel": "Support channel",
+    "tabBoris": "Boris",
+    "tabAgent": "Agent",
+    "send": "Send",
+    "agent": {
+      "topics": {
+        "tickets": "Tickets and orders",
+        "refund": "A refund",
+        "group": "Group tickets",
+        "online": "Joining an online event",
+        "payment": "A payment",
+        "other": "Something else"
+      },
+      "noOrder": "Not about a specific order",
+      "eventFallback": "Event",
+      "received": "Request {ref} received · {topic}. You're in the queue. An agent replies here and by email.",
+      "receivedNoTopic": "Request {ref} received. You're in the queue. An agent replies here and by email.",
+      "attached": "Your earlier chat with Boris was attached so you don't have to repeat yourself: {summary}",
+      "intro": "A person on the support team reads every request. If no agent is online right now, you'll get the reply by email. We can't see anyone else's orders or take payment details in chat.",
+      "about": "What is it about?",
+      "topicLabel": "Topic",
+      "which": "Which order?",
+      "orderLabel": "Order",
+      "tell": "Tell us what's happening",
+      "placeholder": "Describe the problem in a few words. Please don't include card numbers or passwords.",
+      "moreDetail": "Add a little more detail so the agent can help first time.",
+      "attach": "Attach my chat with Boris so I don't have to repeat myself.",
+      "start": "Start chat with an agent",
+      "queue": "In the queue · {ref}",
+      "newRequest": "New request",
+      "messageLabel": "Message the agent",
+      "messagePlaceholder": "Add more details for the agent"
+    },
+    "boris": {
+      "greeting": "Hi, I'm Boris. I can check your orders, explain refund policies and help with transfers and joining online events. What do you need?",
+      "suggestions": {
+        "ticket": "Where is my ticket?",
+        "refund": "I want a refund",
+        "stream": "I can't enter the stream",
+        "guest": "How do I change a guest on my group ticket?"
+      },
+      "handoff": "Asked Boris: {list}",
+      "refundSent": "Refund request sent for {tier} order {id}. Status: refund requested. An admin decides, and any refund is paid through your payment provider.",
+      "thinking": "Checking your records…",
+      "confirm": {
+        "title": "Confirm refund request?",
+        "body": "This submits a request for a human to review. It does not refund you automatically, and tickets stay valid until it's approved.",
+        "yes": "Yes, send request",
+        "no": "Not now"
+      },
+      "suggested": "Suggested questions",
+      "messageLabel": "Message Boris",
+      "placeholder": "Ask about an order, refund or ticket"
+    },
+    "reply": {
+      "tools": {
+        "scope": "Scope check",
+        "lookedUp": "Looked up your orders (read-only)",
+        "readPolicy": "Read refund policy and your order",
+        "joinGrant": "Checked your ticket and join grant",
+        "transferRules": "Read transfer rules",
+        "lowConfidence": "Low confidence"
+      },
+      "actions": {
+        "talk": "Talk to a person",
+        "browse": "Browse events",
+        "prepareRefund": "Prepare refund request",
+        "openTickets": "Open my tickets"
+      },
+      "orderStatus": {
+        "paid": "paid",
+        "refundRequested": "refund requested",
+        "refunded": "refunded"
+      },
+      "scope": "I can only see and talk about your own orders, and I can't change how I work. If you need help with something on someone else's account, they'll need to contact us themselves.",
+      "noOrders": "I don't see any orders on this account yet. Once you book an event, I can check its status, explain the refund policy, and help with transfers and joining online events.",
+      "refund": {
+        "already": "A refund request for {title} is already with our team. It's waiting for an admin to decide. Refunds are paid back through your payment provider once approved.",
+        "refunded": "Your order for {title} is marked refunded.",
+        "offer": "Your order for {title} ({qty} × {tier}, {total}). The event policy says: “{policy}” The event starts in {n} day. I can prepare a refund request for you to confirm, but I can't approve it. An admin decides. | Your order for {title} ({qty} × {tier}, {total}). The event policy says: “{policy}” The event starts in {n} days. I can prepare a refund request for you to confirm, but I can't approve it. An admin decides."
+      },
+      "stream": {
+        "none": "None of your orders are for an online event, so there's no stream to join. Did you mean an in-person ticket?",
+        "off": "{title}: access is off because the order is {status}.",
+        "cancelled": "{title}: the event was cancelled, so there's no stream.",
+        "open": "{title}: your ticket is valid and the Join live button is open on your ticket now.",
+        "later": "{title}: your ticket is valid. Join live opens {n} minutes before the start ({when}).",
+        "wrap": "{lines} If the button is open and it still fails, I can pass this to a person with the details."
+      },
+      "transfer": "On My tickets, each attendee on an order has a Change holder link. Enter the new person's full name and email. Their old access, including Join live, stops and they get their own ticket by email. For group tickets you can change one guest without touching the others.",
+      "status": {
+        "attendees": "{n} attendee | {n} attendees",
+        "line": "{title}: {qty} × {tier}, {attendees}, {total}, {status}.",
+        "wrap": "Here's what I can see on your account. {lines} Each attendee's ticket is emailed to the address on the order. If one hasn't arrived, check spam, or I can pass it to a person."
+      },
+      "fallback": "I'm not sure I understood that, and I'd rather not guess about your tickets or money. I can pass this to a person with a summary of our chat so you don't have to repeat yourself."
+    }
+  },
+  "tickets": {
+    "title": "My tickets",
+    "paidNotice": "Payment confirmed. Every attendee has been emailed their own ticket.",
+    "empty": {
+      "title": "No tickets yet",
+      "body": "When you book an event, your tickets and Join live button appear here.",
+      "cta": "Find an event"
+    },
+    "status": {
+      "paid": "Valid",
+      "refundRequested": "Refund requested",
+      "refunded": "Refunded"
+    },
+    "join": {
+      "revoked": "Access revoked",
+      "cancelled": "Event cancelled",
+      "ended": "Event ended",
+      "replay": "Watch replay · {n} day left | Watch replay · {n} days left",
+      "replayClosed": "Replay window closed",
+      "live": "Join live",
+      "opens": "Opens {n} min before start"
+    },
+    "groupPeople": "{tier} · {n} person | {tier} · {n} people",
+    "dl": {
+      "ticket": "Ticket",
+      "bookedBy": "Booked by",
+      "paid": "Paid"
+    },
+    "attendees": "{n} attendee | {n} attendees",
+    "you": "You",
+    "changeHolder": "Change holder",
+    "online": {
+      "title": "Online access",
+      "body": "Each attendee joins from their own emailed ticket. One active stream per ticket."
+    },
+    "requestRefund": "Request refund",
+    "askSupport": "Ask support",
+    "qrNote": "Sample code in this prototype. Guests have their own.",
+    "qrAria": "Ticket QR code (sample)",
+    "transfer": {
+      "title": "Change who holds this ticket",
+      "body": "{name}'s access, including Join live, stops. The new holder gets their own ticket by email.",
+      "name": "New holder's full name",
+      "email": "Their email",
+      "errName": "Enter the new holder's full name and a valid email.",
+      "errDup": "That email already has a ticket on this order."
+    },
+    "refund": {
+      "title": "Request a refund?",
+      "policy": "Policy: {policy}",
+      "body": "This refunds the whole order ({n} ticket). It sends a request. An admin decides, and refunds go through the payment provider. Access stays valid until it's approved. | This refunds the whole order ({n} tickets). It sends a request. An admin decides, and refunds go through the payment provider. Access stays valid until it's approved.",
+      "send": "Send request"
+    }
+  },
+  "ui": {
+    "datePicker": {
+      "choose": "Choose a date",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "today": "Today"
+    },
+    "timePicker": {
+      "choose": "Choose a time",
+      "hour": "Hour",
+      "minute": "Minute",
+      "period": "AM or PM"
+    },
+    "select": {
+      "placeholder": "Select"
+    },
+    "collapse": {
+      "show": "Show",
+      "hide": "Hide"
+    }
+  }
+}

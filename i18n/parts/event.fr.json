@@ -1,0 +1,100 @@
+{
+  "event": {
+    "pageTitle": "{title} · Lykpass",
+    "fallbackTitle": "Événement",
+    "notFound": {
+      "title": "Événement introuvable",
+      "body": "Il est peut-être en cours de vérification ou dépublié, ou le lien est erroné.",
+      "cta": "Parcourir les événements"
+    },
+    "allEvents": "Tous les événements",
+    "saved": "Enregistré",
+    "details": {
+      "label": "Détails de l’événement",
+      "time": "De {start} à {end}, heure de Lagos",
+      "age": "Âge",
+      "parking": "Parking disponible",
+      "noParking": "Aucun parking indiqué",
+      "byOrganizer": "Indiqué par l’organisateur"
+    },
+    "about": "À propos de cet événement",
+    "live": {
+      "title": "Regardez en direct depuis votre billet",
+      "body": "Un bouton Rejoindre le direct apparaît sur votre billet {n} minute avant le début. Il ouvre le stream dans l’app Lykluk, et vous n’avez pas besoin d’un compte Lykluk pour acheter. | Un bouton Rejoindre le direct apparaît sur votre billet {n} minutes avant le début. Il ouvre le stream dans l’app Lykluk, et vous n’avez pas besoin d’un compte Lykluk pour acheter.",
+      "replay": "Le replay reste disponible {n} jour. | Le replay reste disponible {n} jours."
+    },
+    "refundPolicy": "Politique de remboursement",
+    "organizer": {
+      "label": "Organisateur",
+      "verified": "Organisateur vérifié",
+      "events": "{n} événement sur Lykpass | {n} événements sur Lykpass"
+    },
+    "tickets": {
+      "title": "Billets",
+      "onlyLeft": "Plus que {n} disponible | Plus que {n} disponibles",
+      "each": "{price} par personne",
+      "removeOne": "Retirer un billet {name}",
+      "addOne": "Ajouter un billet {name}",
+      "count": "{n} billet | {n} billets",
+      "people": "{n} personne | {n} personnes",
+      "groupNote": "Au paiement, vous indiquerez le nom complet et l’e-mail de chaque participant. Chacun reçoit son propre billet.",
+      "checkout": "Passer au paiement",
+      "select": "Choisir des billets",
+      "confirmed": "Prix et disponibilité confirmés au paiement"
+    },
+    "similar": "Vous aimerez aussi",
+    "qa": {
+      "title": "Questions sur cet événement",
+      "intro": "Les réponses viennent uniquement des informations et des règles de cet événement.",
+      "thinking": "Je vérifie les détails de l’événement…",
+      "suggested": "Questions suggérées",
+      "inputLabel": "Posez une question sur cet événement",
+      "placeholder": "Posez votre question sur cet événement",
+      "send": "Envoyer",
+      "suggest": {
+        "cost": "Combien ça coûte ?",
+        "parking": "Y a-t-il un parking ?",
+        "refund": "Quelle est la politique de remboursement ?",
+        "stream": "Comment rejoindre le direct ?",
+        "who": "C’est pour qui ?"
+      },
+      "source": {
+        "label": "Source : {source}",
+        "group": "Règles des billets de groupe",
+        "refund": "Politique de remboursement",
+        "availability": "Disponibilité des billets",
+        "tiers": "Types de billets",
+        "venue": "Infos sur le lieu",
+        "age": "Âge",
+        "schedule": "Horaires",
+        "format": "Format de l’événement",
+        "stream": "Paramètres du direct",
+        "unknown": "Absent des détails de l’événement"
+      },
+      "answer": {
+        "group": "Pour les billets duo, trio, groupe et table, la personne qui réserve indique le nom complet et l’e-mail de chaque participant. Chacun reçoit son propre billet.",
+        "soldOut": "Tous les types de billets sont complets pour le moment.",
+        "tierLine": "{name}{admits} : {price}{each}, {left}",
+        "admits": "({n} entrées)",
+        "each": "(soit {price} par personne)",
+        "left": "{n} restant | {n} restants",
+        "parkingYes": "Oui, un parking est disponible à {venue}.",
+        "parkingNo": "L’organisateur n’a pas indiqué de parking à {venue}. Mieux vaut prévoir un VTC.",
+        "when": "{date}, de {start} à {end} (heure de Lagos).",
+        "noStream": "C’est un événement en présentiel, sans diffusion en direct.",
+        "join": "Les détenteurs de billets voient un bouton Rejoindre le direct sur leur billet {n} minute avant le début. | Les détenteurs de billets voient un bouton Rejoindre le direct sur leur billet {n} minutes avant le début.",
+        "replay": "Le replay reste accessible {n} jour aux détenteurs de billets. | Le replay reste accessible {n} jours aux détenteurs de billets.",
+        "unknown": "Je n’ai pas cette information dans les détails de l’événement. Vous pouvez écrire à l’organisateur ou contacter l’assistance, et je garde cette question pour eux."
+      }
+    },
+    "joinLive": {
+      "title": "Rejoindre {title}",
+      "intro": "Votre billet est valable pour un seul stream actif à la fois. Pas besoin de compte Lykluk pour l’avoir acheté.",
+      "openApp": "Ouvrir dans l’app Lykluk",
+      "noApp": "Vous n’avez pas l’app ?",
+      "afterInstall": "Après l’installation, vous revenez directement à cet événement.",
+      "browser": "Regarder dans le navigateur",
+      "fallback": "Lykluk indisponible ? Le lien de secours de l’organisateur s’affiche ici pour les détenteurs de billets."
+    }
+  }
+}

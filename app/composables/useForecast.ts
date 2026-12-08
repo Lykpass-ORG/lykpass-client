@@ -20,7 +20,7 @@ export function forecastFor(e: LykEvent, onSaleDays = 28): Forecast {
   const capacity = e.tiers.reduce((s, t) => s + t.capacity, 0)
   const sold = e.tiers.reduce((s, t) => s + (t.capacity - t.remaining), 0)
   const daysLeft = Math.max(1, Math.round((+new Date(e.startsAt) - Date.now()) / 86400000))
-  if (sold < 20) return { enough: false, reason: 'Forecasts appear once at least 20 tickets have sold, so there is a real pattern to learn from.', sold, capacity, past: [], future: [], finalLo: 0, finalMid: 0, finalHi: 0, confidence: 'Low' }
+  if (sold < 20) return { enough: false, reason: tr('builder.forecast.notEnough'), sold, capacity, past: [], future: [], finalLo: 0, finalMid: 0, finalHi: 0, confidence: 'Low' }
   const past: Forecast['past'] = []
   for (let i = 0; i <= onSaleDays; i++) past.push({ d: i - onSaleDays, v: Math.round(sold * Math.pow(i / onSaleDays, 1.6)) })
   const pace = (sold - past[onSaleDays - 3]!.v) / 3 // tickets per day over the last 3 days
@@ -35,6 +35,9 @@ export function forecastFor(e: LykEvent, onSaleDays = 28): Forecast {
   const last = future[future.length - 1]!
   return { enough: true, sold, capacity, past, future, finalLo: last.lo, finalMid: last.mid, finalHi: last.hi, confidence }
 }
+
+/** Display label for a forecast confidence ("Low" / "Faible" / ...); `level: true` gives the lowercase in-sentence form. */
+export const confidenceLabel = (c: Forecast['confidence'], level = false) => tr(`builder.forecast.${level ? 'level' : 'confidence'}.${c.toLowerCase()}`)
 
 export function attendanceFor(e: LykEvent, expectedSold: number) {
   const cheapest = Math.min(...e.tiers.map((t) => t.price))

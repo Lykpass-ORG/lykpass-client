@@ -1,0 +1,72 @@
+{
+  "checkout": {
+    "title": "Checkout",
+    "empty": {
+      "title": "Nothing to check out yet",
+      "body": "Pick an event and choose your tickets first.",
+      "cta": "Browse events"
+    },
+    "slot": {
+      "guestOf": "Guest {n} of {total}",
+      "attendeeN": "Attendee {n}",
+      "attendee": "Attendee"
+    },
+    "stock": {
+      "unavailable": "This event is no longer available.",
+      "soldOut": "{tier} just sold out. Go back to choose another ticket.",
+      "fewLeft": "Only {n} {tier} ticket left, and you chose {qty}. Go back to change it. | Only {n} {tier} tickets left, and you chose {qty}. Go back to change it.",
+      "title": "We couldn't complete this order.",
+      "back": "Back to the event"
+    },
+    "err": {
+      "name": "Enter first and last name",
+      "email": "Enter a valid email",
+      "emailDup": "Each person needs their own email",
+      "agree": "Please accept the refund policy",
+      "age": "Please confirm everyone is {age} or older"
+    },
+    "methods": {
+      "card": {
+        "label": "Card",
+        "hint": "Paystack or Stripe, secured by the provider"
+      },
+      "transfer": {
+        "label": "Bank transfer",
+        "hint": "Pay with a one-time account number"
+      },
+      "ussd": {
+        "label": "USSD",
+        "hint": "Dial a code from your phone"
+      }
+    },
+    "buyer": {
+      "title": "Primary buyer",
+      "body": "You're booking and attending. Your receipt and ticket are sent here."
+    },
+    "fullName": "Full name",
+    "email": "Email",
+    "guests": {
+      "title": "Who else is coming?",
+      "body": "Add the full name and email of every guest. Each person gets their own ticket and entry code by email.",
+      "nameLabel": "{label}, full name"
+    },
+    "payment": {
+      "title": "Payment",
+      "note": "Card and bank details are entered on the payment provider's page. Lykpass never sees or stores them. This prototype simulates the payment."
+    },
+    "agree": "I've read the refund policy for this event: {policy}",
+    "ageConfirm": "This is a {age}+ event. Everyone attending is {age} or older and will bring valid ID. Without it, entry and Join live are refused.",
+    "tooYoung": "Your profile says you're {age}, and this event is {min}+. You can't book it. If your date of birth is wrong, fix it in {link}.",
+    "yourAccount": "your account",
+    "fixErrors": "Some details above need fixing before you can pay.",
+    "paying": "Confirming with provider…",
+    "pay": "Pay {amount}",
+    "summary": {
+      "title": "Order summary",
+      "admits": "(admits {n})",
+      "people": "{n} person attending | {n} people attending",
+      "total": "Total ({n})",
+      "recheck": "Price and availability are re-checked against the event record when you pay."
+    }
+  }
+}

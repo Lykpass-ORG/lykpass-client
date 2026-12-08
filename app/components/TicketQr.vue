@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /** Sample QR-style code, deterministic per ticket. A real scannable credential comes from the API. */
 const props = defineProps<{ seed: string }>()
+const { t } = useI18n()
 const N = 21
 const cells = computed(() => {
   let h = 2166136261
@@ -15,7 +16,7 @@ const finders: [number, number][] = [[0, 0], [N - 7, 0], [0, N - 7]]
 </script>
 
 <template>
-  <svg :viewBox="`-1 -1 ${N + 2} ${N + 2}`" class="h-full w-full" role="img" aria-label="Ticket QR code (sample)">
+  <svg :viewBox="`-1 -1 ${N + 2} ${N + 2}`" class="h-full w-full" role="img" :aria-label="t('tickets.qrAria')">
     <rect x="-1" y="-1" :width="N + 2" :height="N + 2" fill="#fff" />
     <rect v-for="c in cells" :key="`${c.x}-${c.y}`" :x="c.x" :y="c.y" width="1" height="1" fill="#0e2622" />
     <g v-for="[fx, fy] in finders" :key="`${fx}${fy}`">

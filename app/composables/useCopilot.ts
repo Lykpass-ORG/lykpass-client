@@ -2,22 +2,46 @@ import { events } from '~/data/events'
 import type { Category, EventFormat, LykEvent, TierPreset } from '~/types'
 import { presetFor } from '~/data/tierPresets'
 
-/** Prototype of AI-03 describe-to-draft (L1: the organizer edits and approves everything). */
+// Brief parsing is deterministic and works for English, French, German and Spanish phrasings.
+// Plain substring tests on the lowercased brief (\b is ASCII-only, so accented stems are matched as substrings).
+const catRules: [RegExp, Category][] = [
+  [/jazz|concert|band|music|gig|live music|musique|konzert|musik|concierto|música|musica/, 'Music'],
+  [/party|club|dj|afrobeats|rave|fête|boîte|discothèque|fiesta|discoteca/, 'Nightlife'],
+  [/food|brunch|dinner|tasting|wine|dîner|diner|dégustation|degustation|\bvins?\b|cuisine|repas|\bessen\b|abendessen|verkostung|\bwein|\bcena\b|comida|degustación|degustacion|\bvinos?\b|gastronom/, 'Food & Drink'],
+  [/comedy|stand-?up|comédie|comedie|humour|humoriste|komödie|komoedie|kabarett|comedia|monólogo|monologo/, 'Comedy'],
+  [/workshop|tech|\bai\b|developer|startup|atelier|développeu|developpeu|entwickler|taller|desarrollador|hackathon|\bia\b|\bki\b|technolog|tecnolog/, 'Tech'],
+  [/yoga|wellness|sound bath|\brun\b|running|fitness|bien-être|bien-etre|méditation|meditation|course à pied|bain sonore|klangbad|\blauf|bienestar|meditación|meditacion/, 'Wellness'],
+  [/art|gallery|theatre|exhibit|galerie|théâtre|exposition|ausstellung|theater|kunst|galería|galeria|teatro|exposición|exposicion/, 'Arts & Culture'],
+]
+const hybridRe = /hybrid|hybride|híbrid|hibrid/
+const onlineRe = /online|virtual|livestream|stream|en ligne|virtuel|en línea|en linea/
+const adultsRe = /bar|club|party|wine|cocktail|night|rooftop|afrobeats|fête|boîte|\bvins?\b|nuit|soirée|wein|nacht|abend(?!essen)|dachterrasse|fiesta|\bvinos?\b|cóctel|coctel|noche|azotea|copas/
+// English articles are stripped wherever the first one appears (original behaviour); French, German and Spanish ones only at the start.
+const enArticleRe = /\b(a|an|the)\b\s+/i
+const otherArticleRe = /^(?:(?:un|une|le|la|les|des|ein|eine|einen|der|die|das|el|los|las|una|unos|unas)\s+|l['’])/i
+const placeTimeTailRe = /\s+(in|at|on|this|next|à|au|en|ce|cette|dans|am|im|auf|diesen|diese|nächsten|nächste|este|esta|el próximo|la próxima)\s+.*$/i
+const firstLetterRe = /^\p{L}/u
+const nonLetterRe = /[^\p{L} ]/gu
+const stop = new Set(['with', 'this', 'that', 'from', 'about', 'event', 'night', 'will', 'have', 'there', 'their', 'lagos', 'abuja',
+  'avec', 'pour', 'dans', 'cette', 'soirée', 'nuit', 'événement', 'evenement', 'sous', 'plus', 'entre',
+  'eine', 'einen', 'einem', 'einer', 'nach', 'diesen', 'dieser', 'abend', 'nacht', 'veranstaltung', 'über', 'unter',
+  'para', 'esta', 'este', 'noche', 'evento', 'unos', 'unas', 'sobre', 'entre', 'desde', 'hasta'])
+
+/** Prototype of AI-03 describe-to-draft (L1: the organizer edits and approves everything). Boris writes the draft in the active language. */
 export function draftFromBrief(brief: string) {
   const q = brief.toLowerCase()
-  const cat: Category = /jazz|concert|band|music|gig|live music/.test(q) ? 'Music' : /party|club|dj|afrobeats|rave/.test(q) ? 'Nightlife' : /food|brunch|dinner|tasting|wine/.test(q) ? 'Food & Drink' : /comedy|stand-?up/.test(q) ? 'Comedy' : /workshop|tech|ai|developer|startup/.test(q) ? 'Tech' : /yoga|wellness|sound bath|run|fitness/.test(q) ? 'Wellness' : /art|gallery|theatre|exhibit/.test(q) ? 'Arts & Culture' : 'Business'
-  const format: EventFormat = /hybrid/.test(q) ? 'hybrid' : /online|virtual|livestream|stream/.test(q) ? 'online' : 'in-person'
+  const cat: Category = catRules.find(([re]) => re.test(q))?.[1] ?? 'Business'
+  const format: EventFormat = hybridRe.test(q) ? 'hybrid' : onlineRe.test(q) ? 'online' : 'in-person'
   const city = ['Lagos', 'Abuja', 'Port Harcourt'].find((c) => q.includes(c.toLowerCase())) ?? (format === 'online' ? 'Online' : '')
   const first = brief.trim().split(/[.\n]/)[0]!.replace(/\s+/g, ' ').slice(0, 60)
-  const title = first.replace(/\b(a|an|the)\b\s+/i, '').replace(/^\w/, (c) => c.toUpperCase()).replace(/\s+(in|at|on|this|next)\s+.*$/i, '') || 'Untitled event'
-  const adults = /bar|club|party|wine|cocktail|night|rooftop|afrobeats/.test(q)
-  const stop = new Set(['with', 'this', 'that', 'from', 'about', 'event', 'night', 'will', 'have', 'there', 'their', 'lagos', 'abuja'])
-  const tags = [...new Set(q.replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !stop.has(w)))].slice(0, 5)
+  const title = first.replace(otherArticleRe, '').replace(enArticleRe, '').replace(firstLetterRe, (c) => c.toUpperCase()).replace(placeTimeTailRe, '') || tr('builder.copilot.untitled')
+  const adults = adultsRe.test(q)
+  const tags = [...new Set(q.replace(nonLetterRe, ' ').split(/\s+/).filter((w) => w.length > 3 && !stop.has(w)))].slice(0, 5)
   return {
     title,
-    summary: `${title}${city && city !== 'Online' ? ` in ${city}` : ''}. Tickets are limited.`,
-    description: `${brief.trim().replace(/\s+/g, ' ')}\n\nDoors, schedule and what's included are listed below. Tickets are limited, so book early. Every guest gets their own ticket by email.`,
-    category: cat, tags, format, city, ageGuidance: adults ? '18+. Valid ID at the door.' : 'All ages.',
+    summary: city && city !== 'Online' ? tr('builder.copilot.summaryCity', { title, city }) : tr('builder.copilot.summary', { title }),
+    description: `${brief.trim().replace(/\s+/g, ' ')}\n\n${tr('builder.copilot.descriptionTail')}`,
+    category: cat, tags, format, city, ageGuidance: tr(adults ? 'builder.defaults.ageAdults' : 'builder.defaults.ageAll'),
   }
 }
 
@@ -29,14 +53,15 @@ export function suggestPrice(category: Category, groupSize: number, excludeSlug 
     if (e.slug === excludeSlug || e.category !== category || e.status === 'cancelled') continue
     for (const t of e.tiers) if (t.price > 0 && t.preset !== 'vip' && t.groupSize <= 3) comps.push({ event: e.title, tier: t.name, perPerson: Math.round(t.price / t.groupSize) })
   }
-  if (comps.length < 2) return { price: null, comparables: comps, note: 'Not enough comparable events yet to suggest a price. Set your own.' }
+  if (comps.length < 2) return { price: null, comparables: comps, note: tr('builder.copilot.priceNoData') }
   const sorted = [...comps].sort((a, b) => a.perPerson - b.perPerson)
   const mid = sorted[Math.floor(sorted.length / 2)]!.perPerson
-  return { price: Math.round((mid * groupSize) / 500) * 500, comparables: sorted.slice(0, 4), note: `Median of ${comps.length} comparable ${category} tiers, per person, scaled to ${groupSize} ${groupSize === 1 ? 'person' : 'people'}. A suggestion, not a rule.` }
+  return { price: Math.round((mid * groupSize) / 500) * 500, comparables: sorted.slice(0, 4), note: trn('builder.copilot.priceNote', groupSize, { count: comps.length, category: categoryLabel(category) }) }
 }
 
 export interface DraftTier { uid: string; name: string; preset: TierPreset; groupSize: number; price: number; capacity: number; maxPerOrder: number; description: string }
 let n = 0
+/** A new tier from a preset. Its name and description are copied in the active language and become the organizer's own text. */
 export const newTier = (preset: TierPreset): DraftTier => {
   const d = presetFor(preset)
   return { uid: `d${++n}`, name: d?.name ?? '', preset, groupSize: d?.groupSize ?? 1, price: 0, capacity: 50, maxPerOrder: 4, description: d?.hint ?? '' }

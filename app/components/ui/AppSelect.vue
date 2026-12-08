@@ -2,7 +2,8 @@
 import { Check, ChevronsUpDown } from 'lucide-vue-next'
 export interface SelectOption<V> { value: V; label: string; hint?: string }
 const model = defineModel<T>({ required: true })
-const props = withDefaults(defineProps<{ options: SelectOption<T>[]; label?: string; placeholder?: string; id?: string; block?: boolean; size?: 'md' | 'sm'; icon?: Component }>(), { block: true, size: 'md', placeholder: 'Select' })
+const props = withDefaults(defineProps<{ options: SelectOption<T>[]; label?: string; placeholder?: string; id?: string; block?: boolean; size?: 'md' | 'sm'; icon?: Component }>(), { block: true, size: 'md', placeholder: undefined })
+const { t } = useI18n()
 const uid = useId()
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ matchTrigger: true, minWidth: 200, estHeight: Math.min(props.options.length * 46 + 16, 340) })
 const current = computed(() => props.options.find((o) => o.value === model.value))
@@ -25,7 +26,7 @@ const onKey = (e: KeyboardEvent) => {
       class="group flex w-full items-center justify-between gap-3 rounded-[14px] border border-line bg-surface text-left transition-[border-color,box-shadow] hover:border-mute/40 focus-visible:outline-none"
       :class="[size === 'sm' ? 'px-3.5 py-2 text-sm' : 'px-4 py-3', open ? 'border-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)]' : '']"
       @click="toggle" @keydown="onKey">
-      <span class="flex min-w-0 items-center gap-2.5"><component :is="icon" v-if="icon" class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="truncate" :class="current ? '' : 'text-mute'">{{ current?.label ?? placeholder }}</span></span>
+      <span class="flex min-w-0 items-center gap-2.5"><component :is="icon" v-if="icon" class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="truncate" :class="current ? '' : 'text-mute'">{{ current?.label ?? placeholder ?? t('ui.select.placeholder') }}</span></span>
       <ChevronsUpDown class="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" aria-hidden />
     </button>
     <Teleport to="body">

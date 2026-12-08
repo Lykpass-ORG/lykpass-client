@@ -37,6 +37,7 @@ export function attendeeRowsFor(e: LykEvent, orders: Order[], guests: GuestEntry
   const real: AttendeeRow[] = orders.filter((o) => o.eventSlug === e.slug).flatMap((o) => o.attendees.map((a) => ({
     code: a.code, name: a.name, email: a.email, tierId: o.tierId, tierName: o.tierName, party: `${o.id}#${a.group}`, partyLabel: o.groupSize > 1 || o.qty > 1 ? `${o.tierName} ${a.group}` : o.tierName, source: 'ticket' as const, bookedBy: o.buyer.name, status: (o.status === 'paid' ? 'valid' : o.status) as AttendeeRow['status'],
   })))
-  const list: AttendeeRow[] = guests.filter((g) => g.slug === e.slug).map((g) => ({ code: g.code, name: g.name, email: g.email, tierId: 'guestlist', tierName: 'Guest list', party: g.id, partyLabel: 'Guest list', source: 'guestlist' as const, note: g.note, status: 'valid' as const }))
+  const gl = tr('org.attendees.guestList')
+  const list: AttendeeRow[] = guests.filter((g) => g.slug === e.slug).map((g) => ({ code: g.code, name: g.name, email: g.email, tierId: 'guestlist', tierName: gl, party: g.id, partyLabel: gl, source: 'guestlist' as const, note: g.note, status: 'valid' as const }))
   return [...real, ...sampleAttendees(e), ...list]
 }

@@ -3,6 +3,8 @@
 const props = defineProps<{ items: string[]; label: string }>()
 const idx = defineModel<number>({ required: true })
 const ROW = 40
+// Ids come from useId(): the label is translated and may contain spaces, which would break aria-activedescendant.
+const uid = useId()
 const el = ref<HTMLElement | null>(null)
 let t: ReturnType<typeof setTimeout> | undefined
 let programmatic = false
@@ -22,9 +24,9 @@ onBeforeUnmount(() => clearTimeout(t))
 </script>
 
 <template>
-  <div ref="el" class="hide-scrollbar wheel-mask relative h-[200px] flex-1 snap-y snap-mandatory overflow-y-auto overscroll-contain text-center focus-visible:outline-none" role="listbox" :aria-label="label" tabindex="0" :aria-activedescendant="`w-${label}-${idx}`" @scroll.passive="onScroll" @keydown="onKey">
+  <div ref="el" class="hide-scrollbar wheel-mask relative h-[200px] flex-1 snap-y snap-mandatory overflow-y-auto overscroll-contain text-center focus-visible:outline-none" role="listbox" :aria-label="label" tabindex="0" :aria-activedescendant="`${uid}-${idx}`" @scroll.passive="onScroll" @keydown="onKey">
     <div :style="{ height: `${ROW * 2}px` }" aria-hidden="true" />
-    <div v-for="(it, i) in items" :id="`w-${label}-${i}`" :key="it" role="option" :aria-selected="i === idx" class="grid cursor-pointer snap-center place-items-center font-display text-xl tabular transition-[color,opacity] duration-150" :class="i === idx ? 'font-bold text-ink' : 'text-mute/70'" :style="{ height: `${ROW}px` }" @click="idx = i">{{ it }}</div>
+    <div v-for="(it, i) in items" :id="`${uid}-${i}`" :key="it" role="option" :aria-selected="i === idx" class="grid cursor-pointer snap-center place-items-center font-display text-xl tabular transition-[color,opacity] duration-150" :class="i === idx ? 'font-bold text-ink' : 'text-mute/70'" :style="{ height: `${ROW}px` }" @click="idx = i">{{ it }}</div>
     <div :style="{ height: `${ROW * 2}px` }" aria-hidden="true" />
   </div>
 </template>

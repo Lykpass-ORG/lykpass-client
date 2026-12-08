@@ -1,0 +1,58 @@
+{
+  "privacy": {
+    "title": "Privacy and AI data",
+    "intro": "Search always works without any of this. Personalization is opt-in, and you can switch it off or delete everything at any time.",
+    "toast": {
+      "persOff": "Personalization is off. Your feed is now the same for everyone, starting now.",
+      "reset": "Interest profile reset.",
+      "deleted": "Your AI interaction data and interest profile were deleted."
+    },
+    "export": {
+      "chatNote": "Support chat is kept in this browser session only in the prototype."
+    },
+    "consent": {
+      "title": "Consent",
+      "pers": {
+        "title": "Personalized picks",
+        "body": "Use your interests, saved events, past attendance and coarse location (city only) to rank your home feed. Each pick explains why it's shown."
+      },
+      "rem": {
+        "title": "Smart reminders",
+        "body": "Timing and content picked from the event type and your preferences, by email or push, within frequency caps. Unsubscribe any time."
+      }
+    },
+    "reminders": {
+      "title": "Your reminders",
+      "cap": "Reminder cap",
+      "perWeek": "{n} per week",
+      "note": "At most {n} a week. Nothing between 10pm and 7am. Turn the switch above off and they stop right away.",
+      "kind": {
+        "day": "24 hours before",
+        "hours": "2 hours before",
+        "join": "Join live opens"
+      },
+      "moved": "(moved out of quiet hours)",
+      "held": "Held back by your cap",
+      "empty": "No reminders yet. When you book an upcoming event, the ones we'd send show here."
+    },
+    "profile": {
+      "title": "Your interest profile",
+      "reset": "Reset",
+      "offNote": "Personalization is off, so these aren't used. You can still edit them.",
+      "removeAria": "Remove {name}",
+      "empty": "Nothing here yet. Add what you like.",
+      "addLabel": "Add an interest",
+      "addPlaceholder": "e.g. jazz, comedy, brunch",
+      "add": "Add"
+    },
+    "data": {
+      "title": "Your AI interaction data",
+      "body": "Chats with Boris are kept briefly to improve answers and are then deleted or anonymized. Names, emails and payment details are never put into AI prompts.",
+      "export": "Export my data",
+      "delete": "Delete my AI data",
+      "confirmTitle": "Delete your interest profile and AI interaction data?",
+      "confirmBody": "This can't be undone. Your tickets and orders are not affected.",
+      "confirmYes": "Yes, delete"
+    }
+  }
+}

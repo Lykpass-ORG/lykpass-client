@@ -3,6 +3,8 @@ import { CalendarPlus, CornerDownLeft, ListPlus, Megaphone, Radio, Search, Users
 import type { Component } from 'vue'
 const open = defineModel<boolean>({ required: true })
 const props = defineProps<{ role?: OrgRole }>()
+const { t } = useI18n()
+const localePath = useLocalePath()
 const router = useRouter()
 const borisOpen = useBorisOpen()
 const pending = useBorisPending()
@@ -12,22 +14,23 @@ const panel = ref<HTMLElement | null>(null)
 const input = ref<HTMLInputElement | null>(null)
 useFocusTrap(panel, open)
 interface Item { id: string; label: string; hint?: string; icon: Component; group: string; run: () => void }
-const go = (to: string) => () => { router.push(to) }
+const go = (to: string) => () => { router.push(localePath(to)) }
+// Labels, hints and groups are i18n keys, translated when the list is built (inside `items`), so a language switch re-renders them.
 const base: Item[] = [
-  { id: 'p-dash', label: 'Dashboard', icon: LayoutDashboard, group: 'Pages', run: go('/organizer') },
-  { id: 'p-att', label: 'Attendees and guest list', icon: Users, group: 'Pages', run: go('/organizer/attendees') },
-  { id: 'p-mkt', label: 'Marketing', icon: Megaphone, group: 'Pages', run: go('/organizer/marketing') },
-  { id: 'p-str', label: 'Stream hub', icon: Radio, group: 'Pages', run: go('/organizer/stream') },
-  { id: 'a-new', label: 'Create an event', hint: 'Describe it in a sentence', icon: CalendarPlus, group: 'Actions', run: go('/organizer/new') },
-  { id: 'a-gl', label: 'Add to guest list', hint: 'Free entry, own ticket codes', icon: ListPlus, group: 'Actions', run: go('/organizer/attendees?tab=guestlist') },
-  { id: 'a-camp', label: 'Draft a campaign', hint: 'You approve every send', icon: Megaphone, group: 'Actions', run: go('/organizer/marketing') },
+  { id: 'p-dash', label: 'org.nav.dashboard', icon: LayoutDashboard, group: 'org.palette.pages', run: go('/organizer') },
+  { id: 'p-att', label: 'org.nav.attendees', icon: Users, group: 'org.palette.pages', run: go('/organizer/attendees') },
+  { id: 'p-mkt', label: 'org.nav.marketing', icon: Megaphone, group: 'org.palette.pages', run: go('/organizer/marketing') },
+  { id: 'p-str', label: 'org.nav.stream', icon: Radio, group: 'org.palette.pages', run: go('/organizer/stream') },
+  { id: 'a-new', label: 'org.palette.createEvent', hint: 'org.palette.createEventHint', icon: CalendarPlus, group: 'org.palette.actions', run: go('/organizer/new') },
+  { id: 'a-gl', label: 'org.palette.addGuest', hint: 'org.palette.addGuestHint', icon: ListPlus, group: 'org.palette.actions', run: go('/organizer/attendees?tab=guestlist') },
+  { id: 'a-camp', label: 'org.palette.draftCampaign', hint: 'org.palette.draftCampaignHint', icon: Megaphone, group: 'org.palette.actions', run: go('/organizer/marketing') },
 ]
 const doorOk = new Set(['p-att'])
 const items = computed<Item[]>(() => {
   const s = q.value.trim().toLowerCase()
-  const src = props.role === 'door' ? base.filter((i) => doorOk.has(i.id)) : base
+  const src = (props.role === 'door' ? base.filter((i) => doorOk.has(i.id)) : base).map((i) => ({ ...i, label: t(i.label), hint: i.hint && t(i.hint), group: t(i.group) }))
   const hits = src.filter((i) => !s || i.label.toLowerCase().includes(s) || i.hint?.toLowerCase().includes(s))
-  if (s.length >= 2) if (props.role !== 'door') hits.push({ id: 'ask', label: `Ask Boris: “${q.value.trim()}”`, hint: 'Answers from your own data', icon: Search, group: 'Boris', run: () => { pending.value = q.value.trim(); borisOpen.value = true } })
+  if (s.length >= 2) if (props.role !== 'door') hits.push({ id: 'ask', label: t('org.palette.ask', { q: q.value.trim() }), hint: t('org.palette.askHint'), icon: Search, group: 'Boris', run: () => { pending.value = q.value.trim(); borisOpen.value = true } })
   return hits
 })
 watch(items, () => (active.value = 0))
@@ -46,12 +49,12 @@ const groups = computed(() => { const m = new Map<string, { item: Item; i: numbe
 <template>
   <Teleport to="body">
     <Transition name="pop">
-      <div v-if="open" class="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Search and actions">
+      <div v-if="open" class="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" :aria-label="t('org.palette.label')">
         <div class="absolute inset-0 bg-night/40 backdrop-blur-[2px]" aria-hidden="true" @click="open = false" />
         <div ref="panel" class="pop-panel relative w-full max-w-xl overflow-hidden rounded-[22px] border border-sep bg-surface/95 shadow-lift backdrop-blur-2xl" @keydown="onKey">
-          <div class="flex items-center gap-3 border-b border-sep px-4"><Search class="h-5 w-5 shrink-0 text-mute" aria-hidden /><label for="cp-in" class="sr-only">Search pages and actions, or ask Boris</label><input id="cp-in" ref="input" v-model="q" data-autofocus type="text" autocomplete="off" placeholder="Search pages, actions, or ask Boris" class="field-bare w-full bg-transparent py-4 text-base" /><kbd class="shrink-0 rounded-md bg-tint px-1.5 py-0.5 text-[0.7rem] font-semibold text-mute">esc</kbd></div>
+          <div class="flex items-center gap-3 border-b border-sep px-4"><Search class="h-5 w-5 shrink-0 text-mute" aria-hidden /><label for="cp-in" class="sr-only">{{ t('org.palette.inputLabel') }}</label><input id="cp-in" ref="input" v-model="q" data-autofocus type="text" autocomplete="off" :placeholder="t('org.palette.placeholder')" class="field-bare w-full bg-transparent py-4 text-base" /><kbd class="shrink-0 rounded-md bg-tint px-1.5 py-0.5 text-[0.7rem] font-semibold text-mute">{{ t('org.palette.esc') }}</kbd></div>
           <div class="max-h-[50vh] overflow-y-auto p-2" role="listbox">
-            <p v-if="!items.length" class="px-3 py-8 text-center text-sm text-mute">Nothing matches. Type a question to ask Boris.</p>
+            <p v-if="!items.length" class="px-3 py-8 text-center text-sm text-mute">{{ t('org.palette.empty') }}</p>
             <div v-for="[g, list] in groups" :key="g" class="pb-1">
               <p class="px-3 pb-1 pt-2 text-xs font-semibold text-mute">{{ g }}</p>
               <button v-for="{ item, i } in list" :key="item.id" type="button" role="option" :aria-selected="i === active" :data-on="i === active" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors" :class="i === active ? 'bg-brand text-on-brand' : 'hover:bg-tint'" @mouseenter="active = i" @click="choose(item)">

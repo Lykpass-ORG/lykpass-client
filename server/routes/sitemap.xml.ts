@@ -1,0 +1,31 @@
+// One <url> per page and language, each listing every language version (hreflang) plus x-default.
+export default defineEventHandler((event) => {
+  const origin = siteOrigin()
+  const pages: { path: string; lastmod?: string; priority: string; changefreq: string; image?: string }[] = [
+    { path: '', priority: '1.0', changefreq: 'daily' },
+    { path: '/events', priority: '0.9', changefreq: 'hourly' },
+    ...indexableEvents().map((e) => ({ path: `/events/${e.slug}`, lastmod: e.startsAt.slice(0, 10), priority: '0.8', changefreq: 'daily', image: e.image })),
+  ]
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  const urls = pages.flatMap((p) => seoLocales.map((l) => {
+    const alternates = seoLocales.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${esc(`${origin}/${a}${p.path}`)}"/>`).join('\n')
+    return [
+      '  <url>',
+      `    <loc>${esc(`${origin}/${l}${p.path}`)}</loc>`,
+      alternates,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(`${origin}/en${p.path}`)}"/>`,
+      p.lastmod ? `    <lastmod>${p.lastmod}</lastmod>` : '',
+      `    <changefreq>${p.changefreq}</changefreq>`,
+      `    <priority>${p.priority}</priority>`,
+      p.image ? `    <image:image><image:loc>${esc(origin + p.image)}</image:loc></image:image>` : '',
+      '  </url>',
+    ].filter(Boolean).join('\n')
+  }))
+  setHeader(event, 'Content-Type', 'application/xml; charset=utf-8')
+  setHeader(event, 'Cache-Control', 'public, max-age=3600, s-maxage=3600')
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.join('\n')}
+</urlset>
+`
+})

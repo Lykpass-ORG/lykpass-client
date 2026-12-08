@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Lykpass : trouvez de vrais événements grâce à l’IA",
+    "description": "Dites à Lykpass ce qui vous fait envie et obtenez de vrais événements réservables, adaptés à votre budget, vos dates et vos goûts."
+  },
+  "lang": {
+    "label": "Langue",
+    "switchTo": "Changer de langue"
+  },
+  "common": {
+    "free": "Gratuit",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "back": "Retour",
+    "next": "Suivant",
+    "continue": "Continuer",
+    "done": "Terminé",
+    "edit": "Modifier",
+    "remove": "Supprimer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "loading": "Chargement…",
+    "skipToContent": "Aller au contenu",
+    "home": "Accueil Lykpass",
+    "toDark": "Passer en mode sombre",
+    "toLight": "Passer en mode clair"
+  },
+  "enums": {
+    "category": {
+      "music": "Musique",
+      "nightlife": "Vie nocturne",
+      "foodDrink": "Gastronomie",
+      "artsCulture": "Arts et culture",
+      "business": "Business",
+      "tech": "Tech",
+      "wellness": "Bien-être",
+      "comedy": "Humour"
+    },
+    "format": {
+      "inPerson": "En présentiel",
+      "online": "En ligne",
+      "hybrid": "Hybride"
+    },
+    "status": {
+      "scheduled": "Programmé",
+      "startingSoon": "Commence bientôt",
+      "live": "En direct",
+      "ended": "Terminé",
+      "replay": "Replay disponible",
+      "cancelled": "Annulé"
+    },
+    "preset": {
+      "individual": "Individuel",
+      "duo": "Duo",
+      "trio": "Trio",
+      "group5": "Groupe de 5",
+      "table": "Table",
+      "vip": "Accès VIP",
+      "custom": "Personnalisé"
+    }
+  }
+}

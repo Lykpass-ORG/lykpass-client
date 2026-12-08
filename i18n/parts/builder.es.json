@@ -1,0 +1,220 @@
+{
+  "builder": {
+    "pageTitle": "Crear evento · Lykpass",
+    "skipToForm": "Ir al formulario",
+    "exit": "Guardar borrador y salir",
+    "newEvent": "Nuevo evento",
+    "savedOnDevice": "Borrador guardado en este dispositivo",
+    "notSaved": "Aún no guardado",
+    "askBoris": "Pregunta a Boris",
+    "toastSaved": "Borrador guardado. Retómalo cuando quieras desde Crear evento.",
+    "steps": {
+      "describe": "Describir",
+      "details": "Detalles",
+      "tickets": "Entradas",
+      "review": "Revisar"
+    },
+    "stepper": {
+      "progress": "Progreso"
+    },
+    "resume": {
+      "saved": "Tienes un borrador guardado:",
+      "untitled": "Borrador sin título",
+      "resume": "Continuar",
+      "discard": "Descartar"
+    },
+    "ago": {
+      "justNow": "ahora mismo",
+      "minutes": "hace {n} min",
+      "hours": "hace {n} h"
+    },
+    "describe": {
+      "title": "Describe tu evento en una frase",
+      "intro": "Boris redacta el título, la descripción, las etiquetas, la categoría y la edad recomendada. Tú lo revisas y editas todo antes de que se publique nada.",
+      "label": "Describe tu evento",
+      "placeholder": "Una noche de jazz en una azotea de Lagos con un cuarteto en directo, platos para picar y vistas a la ciudad",
+      "tooShort": "Añade algo más de detalle, basta con una frase.",
+      "drafting": "Redactando…",
+      "draft": "Redactar con IA",
+      "skip": "Omitir, lo escribo yo"
+    },
+    "details": {
+      "title": "Detalles del evento",
+      "aiTitle": "Borrador asistido por IA",
+      "aiHint": "Revisar antes de publicar",
+      "aiBody": "Boris ha redactado el título, la descripción, las etiquetas, la categoría y la edad recomendada a partir de tu frase. Léelo y cambia lo que quieras. No se publica nada hasta que lo hagas tú."
+    },
+    "fields": {
+      "title": "Título",
+      "summary": "Resumen en una línea",
+      "description": "Descripción",
+      "category": "Categoría",
+      "ageGuidance": "Edad recomendada",
+      "tags": "Etiquetas",
+      "tagsHint": "(separadas por comas)",
+      "format": "Formato",
+      "venue": "Lugar",
+      "city": "Ciudad",
+      "address": "Dirección",
+      "date": "Fecha",
+      "dateLabel": "Fecha del evento",
+      "starts": "Empieza",
+      "startLabel": "Hora de inicio",
+      "ends": "Termina",
+      "endLabel": "Hora de fin",
+      "lagosTime": "Todas las horas son de Lagos (WAT).",
+      "overnight": "Este evento termina al día siguiente.",
+      "venueCap": "Aforo del lugar",
+      "venueCapHint": "(personas, opcional)",
+      "venueCapPlaceholder": "p. ej., 500",
+      "venueCapNote": "Te avisaremos si tus entradas admiten a más personas de las que caben en el lugar.",
+      "refund": "Política de reembolso",
+      "coverPhoto": "Foto de portada"
+    },
+    "defaults": {
+      "ageAll": "Todas las edades.",
+      "ageAdults": "Mayores de 18. Se pide documento de identidad en la puerta.",
+      "refund": "Reembolso completo hasta 7 días antes del evento.",
+      "groupTicket": "Entrada de grupo",
+      "oneEntry": "Un acceso"
+    },
+    "stream": {
+      "title": "Streaming",
+      "lykluk": "Lykluk Live (predeterminado)",
+      "lyklukBody": "Quienes tienen entrada se unen desde ella.",
+      "linked": "Tu cuenta de Lykluk está vinculada.",
+      "notLinked": "Aún tienes que vincular tu cuenta de Lykluk en el centro de streaming.",
+      "external": "Enlace de streaming externo",
+      "externalBody": "Solo lo ven quienes tienen entrada y superan el control de acceso.",
+      "link": "Enlace del streaming",
+      "joinOpens": "Acceso desde (min antes)",
+      "replay": "Repetición (días, 0 = ninguna)"
+    },
+    "errors": {
+      "title": "Añade un título",
+      "description": "Describe el evento (al menos una frase)",
+      "date": "Elige una fecha futura",
+      "endSame": "La hora de fin debe ser distinta de la de inicio",
+      "max24h": "Los eventos pueden durar como máximo 24 horas",
+      "venue": "Añade el lugar y la ciudad",
+      "streamLink": "Añade el enlace https:// de tu streaming externo",
+      "noTiers": "Añade al menos un tipo de entrada",
+      "tierName": "Cada tipo de entrada necesita un nombre",
+      "tierNamesUnique": "Los tipos de entrada deben tener nombres distintos",
+      "aTier": "Un tipo de entrada",
+      "maxPerOrder": "{name}: el máximo por pedido no puede superar las entradas a la venta",
+      "minOne": "{name}: las personas por entrada y las entradas a la venta deben ser al menos 1",
+      "overCap": "Tus entradas admiten a {people} personas, pero el aforo del lugar es de {cap}. Reduce las entradas a la venta o aumenta el aforo."
+    },
+    "tickets": {
+      "title": "Entradas",
+      "intro": "Ofrece entradas individuales, de grupo o ambas. En las de grupo, quien compra indica el nombre completo y el email de cada invitado al pagar."
+    },
+    "review": {
+      "title": "Revisar y publicar",
+      "ticketsTotal": "Entradas · {n} persona en total | Entradas · {n} personas en total",
+      "tierMeta": "· para {size} · {cap} a la venta",
+      "publishNote": "Publicar es solo decisión tuya. Nada se publica hasta que pulses Publicar.",
+      "reviewedCheck": "He leído y editado el título y la descripción asistidos por IA, y son correctos."
+    },
+    "preview": {
+      "label": "Vista previa en directo",
+      "pickDate": "Elige una fecha",
+      "titlePlaceholder": "Título de tu evento",
+      "tier": "Tipo",
+      "from": "Desde",
+      "checklistTitle": "Antes de publicar"
+    },
+    "checklist": {
+      "futureDate": "Fecha futura",
+      "venueCity": "Lugar y ciudad",
+      "tiers": "Tipos de entrada",
+      "aiReviewed": "Texto asistido por IA revisado"
+    },
+    "footer": {
+      "stepOf": "Paso {n} de {total}: {name}",
+      "publishing": "Publicando…",
+      "publish": "Publicar evento"
+    },
+    "tiers": {
+      "setup": "¿Cómo quieres configurar las entradas?",
+      "general": "Tipos estándar",
+      "generalBody": "Elige entre nombres estándar: {names}. Los compradores los reconocen.",
+      "custom": "Tipos personalizados",
+      "customBody": "Pon nombre a tus propios tipos y define cuántas personas admite cada uno y cuántas entradas venderás.",
+      "add": "Añadir un tipo",
+      "addCustom": "Añadir tipo personalizado",
+      "empty": "Aún no hay tipos de entrada. Añade al menos uno para vender entradas.",
+      "name": "Nombre del tipo",
+      "namePlaceholder": "p. ej., Squad, Mesa de cumpleaños, Backstage",
+      "nameRequired": "Ponle un nombre a este tipo",
+      "generalBadge": "Tipo estándar",
+      "remove": "Quitar {name}",
+      "fallback": "el tipo",
+      "peoplePerTicket": "Personas por entrada",
+      "price": "Precio por entrada (₦)",
+      "toSell": "Entradas a la venta",
+      "maxPerOrder": "Máx. por pedido",
+      "free": "Entrada gratuita.",
+      "freeNote": "Los invitados igualmente indican nombre y email.",
+      "perPerson": "Son {price} por persona.",
+      "admitsTotal": "Admite a {n} persona en total. | Admite a {n} personas en total.",
+      "groupNote": "Quien compra añade el nombre y el email de cada invitado.",
+      "suggest": "Sugerir un precio",
+      "suggestion": "Precio sugerido",
+      "noSuggestion": "Sin sugerencia",
+      "useSuggestion": "Usar este precio",
+      "perPersonShort": "{price} / persona",
+      "totalTickets": "Entradas",
+      "totalPeople": "Personas",
+      "totalPeopleRoom": "Personas (aforo: {n})",
+      "ifAllSold": "Si se vende todo"
+    },
+    "presets": {
+      "hints": {
+        "individual": "Una persona, un acceso",
+        "duo": "Dos personas, una reserva",
+        "trio": "Tres personas, una reserva",
+        "group5": "Cinco personas, una reserva",
+        "table": "Una mesa reservada, tú eliges las plazas",
+        "vip": "Acceso premium para una persona"
+      },
+      "perks": {
+        "entry": "Acceso",
+        "entries": "{n} accesos",
+        "reservedTable": "Mesa reservada",
+        "priorityEntry": "Acceso prioritario",
+        "vipArea": "Zona VIP"
+      },
+      "admits": "Para {n} persona | Para {n} personas"
+    },
+    "copilot": {
+      "untitled": "Evento sin título",
+      "summary": "{title}. Entradas limitadas.",
+      "summaryCity": "{title} en {city}. Entradas limitadas.",
+      "descriptionTail": "La apertura de puertas, el programa y lo que incluye están más abajo. Las entradas son limitadas, así que reserva pronto. Cada invitado recibe su propia entrada por email.",
+      "priceNoData": "Aún no hay suficientes eventos comparables para sugerir un precio. Pon el tuyo.",
+      "priceNote": "Mediana por persona de {count} tipos de entrada comparables ({category}), ajustada a {n} persona. Una sugerencia, no una regla. | Mediana por persona de {count} tipos de entrada comparables ({category}), ajustada a {n} personas. Una sugerencia, no una regla."
+    },
+    "forecast": {
+      "notEnough": "Las previsiones aparecen cuando se han vendido al menos 20 entradas, para que haya un patrón real del que aprender.",
+      "confidence": {
+        "low": "Baja",
+        "medium": "Media",
+        "high": "Alta"
+      },
+      "level": {
+        "low": "baja",
+        "medium": "media",
+        "high": "alta"
+      },
+      "aria": "Previsión de venta de entradas: {sold} vendidas hasta ahora, se esperan de {lo} a {hi} para el evento, confianza {level}.",
+      "capacity": "Aforo {n}",
+      "today": "Hoy",
+      "event": "Evento",
+      "sold": "Vendidas hasta ahora",
+      "expected": "Previsto",
+      "range": "Rango probable"
+    }
+  }
+}
