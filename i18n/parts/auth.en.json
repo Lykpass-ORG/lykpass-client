@@ -1,0 +1,144 @@
+{
+  "auth": {
+    "optional": "(optional)",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full name",
+    "passwordHint": "At least 8 characters, with letters and a number or symbol.",
+    "working": "One moment…",
+    "orEmail": "or use your email",
+    "signOut": "Sign out",
+    "err": {
+      "network": "We can't reach Lykpass right now. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "email": "Enter a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "name": "Enter your name.",
+      "code": "Enter the 6-digit code from your email.",
+      "password": {
+        "short": "Use at least 8 characters.",
+        "weak": "Add a number or symbol so it isn’t only letters or only digits."
+      }
+    },
+    "footer": {
+      "help": "Help",
+      "privacy": "Privacy"
+    },
+    "nav": {
+      "signIn": "Sign in",
+      "account": "Your account",
+      "dashboard": "Organizer dashboard"
+    },
+    "aside": {
+      "label": "Why organizers use Lykpass",
+      "eyebrow": "Lykpass for organizers",
+      "title": "Your next event, on sale in minutes.",
+      "tickets": {
+        "title": "Tickets your way",
+        "body": "Single, duo, table and group tiers, each with its own price and capacity."
+      },
+      "boris": {
+        "title": "Boris, your AI co-pilot",
+        "body": "Drafts your event page, forecasts sales and answers attendee questions from your real data."
+      },
+      "door": {
+        "title": "Everything at the door",
+        "body": "Guest lists, check-in and payouts live in one dashboard."
+      }
+    },
+    "login": {
+      "title": "Welcome back",
+      "sub": "Sign in to your Lykpass account.",
+      "subOrganizer": "Sign in to manage your events.",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "noAccount": "New to Lykpass?",
+      "toSignup": "Create an account"
+    },
+    "signup": {
+      "title": "Create your account",
+      "titleOrganizer": "Start hosting on Lykpass",
+      "sub": "Find events, keep your tickets in one place.",
+      "subOrganizer": "Create your account now. Setting up as an organizer takes about a minute.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "toLogin": "Sign in",
+      "kind": {
+        "label": "What brings you to Lykpass?",
+        "organizer": "I host events",
+        "attendee": "I attend events"
+      }
+    },
+    "verify": {
+      "title": "Check your email",
+      "sub": "We sent a 6-digit code to {email}. Enter it below to confirm it’s you.",
+      "code": "Verification code",
+      "submit": "Verify and continue",
+      "resendIn": "You can ask for a new code in {n}s.",
+      "noCode": "Didn’t get it?",
+      "resend": "Send a new code",
+      "resent": "A new code is on its way.",
+      "wrongEmail": "Use a different email",
+      "welcome": "Welcome to Lykpass, {name}."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "sub": "Enter the email you signed up with and we’ll send you a 6-digit code.",
+      "send": "Send reset code",
+      "back": "Back to sign in",
+      "resetTitle": "Choose a new password",
+      "resetSub": "If {email} has an account, a 6-digit code is in its inbox. Enter it with your new password.",
+      "newPassword": "New password",
+      "save": "Save and sign in",
+      "done": "Password changed. You’re signed in."
+    },
+    "country": {
+      "search": "Search countries",
+      "none": "No country matches that."
+    },
+    "onboarding": {
+      "pageTitle": "Set up your organizer account",
+      "progress": "Step {n} of {total}",
+      "signedInAs": "Signed in as {email}.",
+      "type": {
+        "title": "How do you run your events?",
+        "sub": "Pick the one that fits how you run events today.",
+        "label": "Organizer type",
+        "note": "Either way, you can publish your first event as soon as you finish.",
+        "individual": {
+          "title": "Individual",
+          "body": "It’s just me. I host under my own name or a stage name."
+        },
+        "corporate": {
+          "title": "Corporate",
+          "body": "A registered business: a company, venue, agency or organisation."
+        }
+      },
+      "details": {
+        "titleIndividual": "What should people call you?",
+        "titleCorporate": "Tell us about your business",
+        "sub": "This is all we need to open your dashboard.",
+        "name": "Organizer name",
+        "brand": "Brand name",
+        "nameHint": "Shown on your event pages and tickets.",
+        "legal": "Registered business name",
+        "legalHint": "Exactly as it appears on your registration documents.",
+        "country": "Country",
+        "countryPlaceholder": "Choose your country",
+        "more": "Add phone and website",
+        "phone": "Phone number",
+        "reg": "Registration number",
+        "website": "Website",
+        "submit": "Finish setup",
+        "payoutNote": "No bank details needed yet. We ask for them when you request your first payout."
+      },
+      "err": {
+        "name": "Enter the name people will see.",
+        "legal": "Enter your registered business name.",
+        "country": "Choose your country."
+      }
+    }
+  }
+}

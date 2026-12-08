@@ -21,7 +21,9 @@ const fc = computed(() => (sel.value ? forecastFor(sel.value) : null))
 const att = computed(() => (sel.value && fc.value?.enough ? attendanceFor(sel.value, fc.value.finalMid) : null))
 
 const now = new Date()
-const hello = computed(() => t(`org.dashboard.greeting.${now.getHours() < 12 ? 'morning' : now.getHours() < 17 ? 'afternoon' : 'evening'}`, { name: 'Blue Hour' }))
+const auth = useAuth()
+const helloName = computed(() => auth.state.value.organizer?.display_name || auth.state.value.user?.full_name?.split(' ')[0] || 'Lykpass')
+const hello = computed(() => t(`org.dashboard.greeting.${now.getHours() < 12 ? 'morning' : now.getHours() < 17 ? 'afternoon' : 'evening'}`, { name: helloName.value }))
 const today = computed(() => fmtDate(now, { weekday: 'long', day: 'numeric', month: 'long' }))
 
 const totals = computed(() => {

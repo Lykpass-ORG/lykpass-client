@@ -11,7 +11,15 @@ const links = computed(() => [
   { id: 'tickets', to: localePath('/tickets'), label: t('site.nav.tickets') },
   { id: 'help', to: localePath('/support'), label: t('site.nav.help') },
 ])
-const menuLinks = computed(() => [...links.value, { id: 'create', to: localePath('/organizer'), label: t('site.nav.createEvent') }])
+// The session lives in the browser, so the header shows it only once mounted (the server always renders "Sign in").
+const auth = useAuth()
+const mounted = ref(false)
+onMounted(() => (mounted.value = true))
+const me = computed(() => (mounted.value && auth.signedIn.value ? auth.state.value.user : null))
+const account = computed(() => (me.value
+  ? { id: 'account', to: localePath(auth.isOrganizer.value ? '/organizer' : '/account'), label: auth.isOrganizer.value ? t('auth.nav.dashboard') : t('auth.nav.account') }
+  : { id: 'signin', to: localePath('/auth/login'), label: t('auth.nav.signIn') }))
+const menuLinks = computed(() => [...links.value, { id: 'create', to: localePath('/organizer'), label: t('site.nav.createEvent') }, account.value])
 watch(() => route.fullPath, () => (open.value = false))
 watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 'hidden' : '' })
 </script>
@@ -29,6 +37,8 @@ watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 
         <LanguageSwitcher class="hidden sm:block" />
         <ThemeToggle />
         <NuxtLink :to="localePath('/organizer')" class="hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[0.93rem] font-semibold text-ink hover:bg-tint md:inline-flex">{{ t('site.nav.createEvent') }}</NuxtLink>
+        <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="hidden h-11 w-11 shrink-0 place-items-center rounded-full bg-night font-display text-sm font-extrabold text-white transition-colors hover:bg-night-2 md:grid">{{ (me.full_name || me.email).charAt(0).toUpperCase() }}</NuxtLink>
+        <NuxtLink v-else :to="account.to" class="hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[0.93rem] font-semibold text-ink hover:bg-tint lg:inline-flex">{{ account.label }}</NuxtLink>
         <span class="hidden md:block"><UiAppButton :to="localePath('/tickets')"><Ticket class="h-4 w-4" aria-hidden /> {{ t('site.nav.tickets') }}</UiAppButton></span>
         <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-night text-white xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">
           <X v-if="open" class="h-5 w-5" aria-hidden /><Menu v-else class="h-5 w-5" aria-hidden />

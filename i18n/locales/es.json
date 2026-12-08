@@ -74,6 +74,148 @@
       "daysAgo": "Hace 3 días"
     }
   },
+  "auth": {
+    "optional": "(opcional)",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "fullName": "Nombre completo",
+    "passwordHint": "Al menos 8 caracteres, con letras y un número o símbolo.",
+    "working": "Un momento…",
+    "orEmail": "o usa tu correo electrónico",
+    "signOut": "Cerrar sesión",
+    "err": {
+      "network": "Ahora mismo no podemos conectar con Lykpass. Revisa tu conexión e inténtalo de nuevo.",
+      "generic": "Algo ha salido mal. Inténtalo de nuevo.",
+      "email": "Introduce un correo electrónico válido.",
+      "passwordRequired": "Introduce tu contraseña.",
+      "name": "Introduce tu nombre.",
+      "code": "Introduce el código de 6 dígitos que recibiste por correo.",
+      "password": {
+        "short": "Usa al menos 8 caracteres.",
+        "weak": "Añade un número o un símbolo: no solo letras ni solo dígitos."
+      }
+    },
+    "footer": {
+      "help": "Ayuda",
+      "privacy": "Privacidad"
+    },
+    "nav": {
+      "signIn": "Iniciar sesión",
+      "account": "Tu cuenta",
+      "dashboard": "Panel de organizador"
+    },
+    "aside": {
+      "label": "Por qué los organizadores usan Lykpass",
+      "eyebrow": "Lykpass para organizadores",
+      "title": "Tu próximo evento, a la venta en minutos.",
+      "tickets": {
+        "title": "Entradas a tu manera",
+        "body": "Entradas individuales, dúo, mesa y grupo, cada una con su precio y su aforo."
+      },
+      "boris": {
+        "title": "Boris, tu copiloto de IA",
+        "body": "Redacta la página de tu evento, prevé las ventas y responde a los asistentes con tus datos reales."
+      },
+      "door": {
+        "title": "Todo listo en la puerta",
+        "body": "Listas de invitados, control de acceso y pagos en un solo panel."
+      }
+    },
+    "login": {
+      "title": "Hola de nuevo",
+      "sub": "Inicia sesión en tu cuenta de Lykpass.",
+      "subOrganizer": "Inicia sesión para gestionar tus eventos.",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "submit": "Iniciar sesión",
+      "noAccount": "¿Nuevo en Lykpass?",
+      "toSignup": "Crear una cuenta"
+    },
+    "signup": {
+      "title": "Crea tu cuenta",
+      "titleOrganizer": "Organiza tus eventos en Lykpass",
+      "sub": "Encuentra eventos y guarda tus entradas en un solo lugar.",
+      "subOrganizer": "Crea tu cuenta ahora. Configurarte como organizador lleva más o menos un minuto.",
+      "submit": "Crear cuenta",
+      "haveAccount": "¿Ya tienes una cuenta?",
+      "toLogin": "Iniciar sesión",
+      "kind": {
+        "label": "¿Qué te trae a Lykpass?",
+        "organizer": "Organizo eventos",
+        "attendee": "Asisto a eventos"
+      }
+    },
+    "verify": {
+      "title": "Revisa tu correo",
+      "sub": "Hemos enviado un código de 6 dígitos a {email}. Introdúcelo abajo para confirmar que eres tú.",
+      "code": "Código de verificación",
+      "submit": "Verificar y continuar",
+      "resendIn": "Podrás pedir un código nuevo en {n} s.",
+      "noCode": "¿No te ha llegado?",
+      "resend": "Enviar un código nuevo",
+      "resent": "Un código nuevo va en camino.",
+      "wrongEmail": "Usar otro correo electrónico",
+      "welcome": "Te damos la bienvenida a Lykpass, {name}."
+    },
+    "forgot": {
+      "title": "Restablece tu contraseña",
+      "sub": "Introduce el correo con el que te registraste y te enviaremos un código de 6 dígitos.",
+      "send": "Enviar código",
+      "back": "Volver a iniciar sesión",
+      "resetTitle": "Elige una contraseña nueva",
+      "resetSub": "Si {email} tiene una cuenta, ya hay un código de 6 dígitos en su bandeja de entrada. Introdúcelo junto con tu contraseña nueva.",
+      "newPassword": "Contraseña nueva",
+      "save": "Guardar e iniciar sesión",
+      "done": "Contraseña cambiada. Ya has iniciado sesión."
+    },
+    "country": {
+      "search": "Buscar países",
+      "none": "Ningún país coincide."
+    },
+    "onboarding": {
+      "pageTitle": "Configura tu cuenta de organizador",
+      "progress": "Paso {n} de {total}",
+      "signedInAs": "Sesión iniciada como {email}.",
+      "type": {
+        "title": "¿Cómo organizas tus eventos?",
+        "sub": "Elige lo que mejor encaje hoy con tus eventos.",
+        "label": "Tipo de organizador",
+        "note": "En ambos casos podrás publicar tu primer evento en cuanto termines.",
+        "individual": {
+          "title": "Particular",
+          "body": "Solo yo. Organizo con mi propio nombre o un nombre artístico."
+        },
+        "corporate": {
+          "title": "Empresa",
+          "body": "Un negocio registrado: una empresa, sala, agencia u organización."
+        }
+      },
+      "details": {
+        "titleIndividual": "¿Cómo quieres que te llamen?",
+        "titleCorporate": "Cuéntanos sobre tu empresa",
+        "sub": "Es todo lo que necesitamos para abrir tu panel.",
+        "name": "Nombre de organizador",
+        "brand": "Nombre de marca",
+        "nameHint": "Aparece en las páginas de tus eventos y en las entradas.",
+        "legal": "Razón social",
+        "legalHint": "Tal como figura en tus documentos de registro.",
+        "country": "País",
+        "countryPlaceholder": "Elige tu país",
+        "more": "Añadir teléfono y sitio web",
+        "phone": "Número de teléfono",
+        "reg": "Número de registro",
+        "website": "Sitio web",
+        "submit": "Terminar configuración",
+        "payoutNote": "Todavía no hacen falta datos bancarios. Te los pediremos cuando solicites tu primer pago."
+      },
+      "err": {
+        "name": "Introduce el nombre que verá la gente.",
+        "legal": "Introduce la razón social de tu empresa.",
+        "country": "Elige tu país."
+      }
+    }
+  },
   "builder": {
     "pageTitle": "Crear evento · Lykpass",
     "skipToForm": "Ir al formulario",

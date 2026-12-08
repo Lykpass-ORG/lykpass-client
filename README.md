@@ -6,7 +6,22 @@ Lykpass web client (Nuxt 4, Tailwind 4, TypeScript). A UI prototype of the AI-na
 - **Organizer app** `/organizer`: dashboard, full-screen create-event flow with tier builder, attendees and guest list, check-in, marketing drafts, stream hub, payouts, team and roles, settings.
 - **Admin app** `/admin`: moderation, refunds, payouts and risk queues, analytics, AI controls (kill switches), quality gates, audit log, admins and roles, settings.
 
-All data is sample data held in the browser. Nothing talks to a backend yet.
+Accounts are real: sign up, sign in, email verification, password reset and organizer onboarding talk to the Lykpass API (`lykpass-api`). Events, tickets and dashboards are still sample data held in the browser.
+
+## Configuration
+
+Copy `.env.example` to `.env`:
+
+| Variable | What it is |
+| --- | --- |
+| `NUXT_PUBLIC_API_BASE` | The API, including `/api/v1`. Defaults to `http://localhost:8000/api/v1`. The API's `CORS_ORIGINS` must list this site's origin. |
+| `NUXT_PUBLIC_GOOGLE_CLIENT_ID` | Google OAuth web client ID for "Continue with Google" (also listed in the API's `GOOGLE_CLIENT_IDS`). Leave empty to hide the button. |
+
+## Accounts and organizer onboarding
+
+- `/auth/signup` → `/auth/verify` (6-digit email code) → signed in. Also `/auth/login` and `/auth/forgot`.
+- `/organizer/**` needs a signed-in account. A new organizer lands on `/organizer/onboarding`: choose **Individual** or **Corporate**, add a name and country, done. Bank details are not asked until the first payout.
+- The session (access token + rotating refresh token) is kept in `localStorage`; `app/composables/useApi.ts` refreshes it silently.
 
 ## Run
 

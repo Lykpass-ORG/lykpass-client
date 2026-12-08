@@ -20,8 +20,8 @@ const cssDevSourcemapCompat = (): Plugin => ({
 const localeCodes = ['en', 'fr', 'de', 'es']
 
 // Personal pages: rendered in the browser only (they read per-device prototype state) and never indexed.
-const privatePages = ['/tickets', '/checkout', '/support', '/privacy', '/saved', '/account', '/organizer', '/organizer/**']
-const clientOnly = new Set(['/tickets', '/checkout', '/support', '/privacy', '/organizer', '/organizer/**'])
+const privatePages = ['/tickets', '/checkout', '/support', '/privacy', '/saved', '/account', '/organizer', '/organizer/**', '/auth/**']
+const clientOnly = new Set(['/tickets', '/checkout', '/support', '/privacy', '/organizer', '/organizer/**', '/auth/**'])
 const noindex = { 'X-Robots-Tag': 'noindex, nofollow' }
 
 export default defineNuxtConfig({
@@ -34,6 +34,10 @@ export default defineNuxtConfig({
       // Set NUXT_PUBLIC_INDEXABLE=false on staging and previews: robots.txt disallows everything and
       // every response gets X-Robots-Tag: noindex, so only production is ever indexed.
       indexable: true,
+      // The Lykpass API (lykpass-api), including its /api/v1 prefix. Set NUXT_PUBLIC_API_BASE per environment.
+      apiBase: 'http://localhost:8000/api/v1',
+      // Google sign-in: the OAuth web client ID (must also be in the API's GOOGLE_CLIENT_IDS). Empty hides the button.
+      googleClientId: '',
     },
   },
   routeRules: Object.fromEntries(

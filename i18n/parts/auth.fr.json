@@ -1,0 +1,144 @@
+{
+  "auth": {
+    "optional": "(facultatif)",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "fullName": "Nom complet",
+    "passwordHint": "Au moins 8 caractères, avec des lettres et un chiffre ou un symbole.",
+    "working": "Un instant…",
+    "orEmail": "ou utilisez votre e-mail",
+    "signOut": "Se déconnecter",
+    "err": {
+      "network": "Impossible de joindre Lykpass pour le moment. Vérifiez votre connexion et réessayez.",
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "passwordRequired": "Saisissez votre mot de passe.",
+      "name": "Saisissez votre nom.",
+      "code": "Saisissez le code à 6 chiffres reçu par e-mail.",
+      "password": {
+        "short": "Utilisez au moins 8 caractères.",
+        "weak": "Ajoutez un chiffre ou un symbole : pas uniquement des lettres ou des chiffres."
+      }
+    },
+    "footer": {
+      "help": "Aide",
+      "privacy": "Confidentialité"
+    },
+    "nav": {
+      "signIn": "Se connecter",
+      "account": "Votre compte",
+      "dashboard": "Tableau de bord organisateur"
+    },
+    "aside": {
+      "label": "Pourquoi les organisateurs choisissent Lykpass",
+      "eyebrow": "Lykpass pour les organisateurs",
+      "title": "Votre prochain événement, en vente en quelques minutes.",
+      "tickets": {
+        "title": "Des billets à votre façon",
+        "body": "Billets solo, duo, table ou groupe, chacun avec son prix et sa capacité."
+      },
+      "boris": {
+        "title": "Boris, votre copilote IA",
+        "body": "Il rédige votre page d’événement, prévoit vos ventes et répond aux participants à partir de vos vraies données."
+      },
+      "door": {
+        "title": "Tout pour le jour J",
+        "body": "Listes d’invités, contrôle des entrées et versements dans un seul tableau de bord."
+      }
+    },
+    "login": {
+      "title": "Bon retour",
+      "sub": "Connectez-vous à votre compte Lykpass.",
+      "subOrganizer": "Connectez-vous pour gérer vos événements.",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "noAccount": "Nouveau sur Lykpass ?",
+      "toSignup": "Créer un compte"
+    },
+    "signup": {
+      "title": "Créez votre compte",
+      "titleOrganizer": "Organisez vos événements sur Lykpass",
+      "sub": "Trouvez des événements et gardez vos billets au même endroit.",
+      "subOrganizer": "Créez votre compte maintenant. La configuration organisateur prend environ une minute.",
+      "submit": "Créer le compte",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "toLogin": "Se connecter",
+      "kind": {
+        "label": "Qu’est-ce qui vous amène sur Lykpass ?",
+        "organizer": "J’organise des événements",
+        "attendee": "Je participe à des événements"
+      }
+    },
+    "verify": {
+      "title": "Consultez vos e-mails",
+      "sub": "Nous avons envoyé un code à 6 chiffres à {email}. Saisissez-le ci-dessous pour confirmer votre identité.",
+      "code": "Code de vérification",
+      "submit": "Vérifier et continuer",
+      "resendIn": "Vous pourrez demander un nouveau code dans {n} s.",
+      "noCode": "Vous ne l’avez pas reçu ?",
+      "resend": "Envoyer un nouveau code",
+      "resent": "Un nouveau code est en route.",
+      "wrongEmail": "Utiliser une autre adresse e-mail",
+      "welcome": "Bienvenue sur Lykpass, {name}."
+    },
+    "forgot": {
+      "title": "Réinitialisez votre mot de passe",
+      "sub": "Saisissez l’e-mail utilisé à l’inscription et nous vous enverrons un code à 6 chiffres.",
+      "send": "Envoyer le code",
+      "back": "Retour à la connexion",
+      "resetTitle": "Choisissez un nouveau mot de passe",
+      "resetSub": "Si {email} correspond à un compte, un code à 6 chiffres vient d’y être envoyé. Saisissez-le avec votre nouveau mot de passe.",
+      "newPassword": "Nouveau mot de passe",
+      "save": "Enregistrer et se connecter",
+      "done": "Mot de passe modifié. Vous êtes connecté."
+    },
+    "country": {
+      "search": "Rechercher un pays",
+      "none": "Aucun pays ne correspond."
+    },
+    "onboarding": {
+      "pageTitle": "Configurez votre compte organisateur",
+      "progress": "Étape {n} sur {total}",
+      "signedInAs": "Connecté en tant que {email}.",
+      "type": {
+        "title": "Comment organisez-vous vos événements ?",
+        "sub": "Choisissez ce qui correspond à votre activité aujourd’hui.",
+        "label": "Type d’organisateur",
+        "note": "Dans les deux cas, vous pourrez publier votre premier événement dès la fin de la configuration.",
+        "individual": {
+          "title": "Particulier",
+          "body": "Je suis seul. J’organise sous mon propre nom ou un nom de scène."
+        },
+        "corporate": {
+          "title": "Entreprise",
+          "body": "Une structure enregistrée : société, salle, agence ou association."
+        }
+      },
+      "details": {
+        "titleIndividual": "Comment doit-on vous appeler ?",
+        "titleCorporate": "Parlez-nous de votre entreprise",
+        "sub": "C’est tout ce qu’il nous faut pour ouvrir votre tableau de bord.",
+        "name": "Nom d’organisateur",
+        "brand": "Nom de marque",
+        "nameHint": "Affiché sur vos pages d’événement et vos billets.",
+        "legal": "Raison sociale",
+        "legalHint": "Telle qu’elle figure sur vos documents d’immatriculation.",
+        "country": "Pays",
+        "countryPlaceholder": "Choisissez votre pays",
+        "more": "Ajouter un téléphone et un site web",
+        "phone": "Numéro de téléphone",
+        "reg": "Numéro d’immatriculation",
+        "website": "Site web",
+        "submit": "Terminer la configuration",
+        "payoutNote": "Aucune coordonnée bancaire pour l’instant. Nous vous les demanderons lors de votre premier versement."
+      },
+      "err": {
+        "name": "Saisissez le nom que verra le public.",
+        "legal": "Saisissez la raison sociale de votre entreprise.",
+        "country": "Choisissez votre pays."
+      }
+    }
+  }
+}

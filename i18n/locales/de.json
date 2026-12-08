@@ -74,6 +74,148 @@
       "daysAgo": "Vor 3 Tagen"
     }
   },
+  "auth": {
+    "optional": "(optional)",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "fullName": "Vollständiger Name",
+    "passwordHint": "Mindestens 8 Zeichen, mit Buchstaben und einer Zahl oder einem Sonderzeichen.",
+    "working": "Einen Moment…",
+    "orEmail": "oder mit deiner E-Mail",
+    "signOut": "Abmelden",
+    "err": {
+      "network": "Wir erreichen Lykpass gerade nicht. Prüf deine Verbindung und versuch es noch mal.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuch es noch mal.",
+      "email": "Gib eine gültige E-Mail-Adresse ein.",
+      "passwordRequired": "Gib dein Passwort ein.",
+      "name": "Gib deinen Namen ein.",
+      "code": "Gib den 6-stelligen Code aus der E-Mail ein.",
+      "password": {
+        "short": "Nimm mindestens 8 Zeichen.",
+        "weak": "Füg eine Zahl oder ein Sonderzeichen hinzu, nicht nur Buchstaben oder nur Ziffern."
+      }
+    },
+    "footer": {
+      "help": "Hilfe",
+      "privacy": "Datenschutz"
+    },
+    "nav": {
+      "signIn": "Anmelden",
+      "account": "Dein Konto",
+      "dashboard": "Veranstalter-Dashboard"
+    },
+    "aside": {
+      "label": "Warum Veranstalter Lykpass nutzen",
+      "eyebrow": "Lykpass für Veranstalter",
+      "title": "Dein nächstes Event, in Minuten im Verkauf.",
+      "tickets": {
+        "title": "Tickets nach deinem Plan",
+        "body": "Einzel-, Duo-, Tisch- und Gruppentickets, jedes mit eigenem Preis und eigener Kapazität."
+      },
+      "boris": {
+        "title": "Boris, dein KI-Copilot",
+        "body": "Entwirft deine Eventseite, prognostiziert den Verkauf und beantwortet Gästefragen aus deinen echten Daten."
+      },
+      "door": {
+        "title": "Alles für den Einlass",
+        "body": "Gästelisten, Check-in und Auszahlungen in einem Dashboard."
+      }
+    },
+    "login": {
+      "title": "Willkommen zurück",
+      "sub": "Melde dich bei deinem Lykpass-Konto an.",
+      "subOrganizer": "Melde dich an, um deine Events zu verwalten.",
+      "forgot": "Passwort vergessen?",
+      "submit": "Anmelden",
+      "noAccount": "Neu bei Lykpass?",
+      "toSignup": "Konto erstellen"
+    },
+    "signup": {
+      "title": "Erstell dein Konto",
+      "titleOrganizer": "Veranstalte mit Lykpass",
+      "sub": "Finde Events und behalte deine Tickets an einem Ort.",
+      "subOrganizer": "Erstell jetzt dein Konto. Die Einrichtung als Veranstalter dauert etwa eine Minute.",
+      "submit": "Konto erstellen",
+      "haveAccount": "Du hast schon ein Konto?",
+      "toLogin": "Anmelden",
+      "kind": {
+        "label": "Was führt dich zu Lykpass?",
+        "organizer": "Ich veranstalte Events",
+        "attendee": "Ich besuche Events"
+      }
+    },
+    "verify": {
+      "title": "Schau in dein Postfach",
+      "sub": "Wir haben einen 6-stelligen Code an {email} geschickt. Gib ihn unten ein, um zu bestätigen, dass du es bist.",
+      "code": "Bestätigungscode",
+      "submit": "Bestätigen und weiter",
+      "resendIn": "In {n} s kannst du einen neuen Code anfordern.",
+      "noCode": "Nichts angekommen?",
+      "resend": "Neuen Code senden",
+      "resent": "Ein neuer Code ist unterwegs.",
+      "wrongEmail": "Andere E-Mail-Adresse verwenden",
+      "welcome": "Willkommen bei Lykpass, {name}."
+    },
+    "forgot": {
+      "title": "Passwort zurücksetzen",
+      "sub": "Gib die E-Mail-Adresse deines Kontos ein und wir schicken dir einen 6-stelligen Code.",
+      "send": "Code senden",
+      "back": "Zurück zur Anmeldung",
+      "resetTitle": "Wähl ein neues Passwort",
+      "resetSub": "Falls es zu {email} ein Konto gibt, liegt dort jetzt ein 6-stelliger Code. Gib ihn zusammen mit deinem neuen Passwort ein.",
+      "newPassword": "Neues Passwort",
+      "save": "Speichern und anmelden",
+      "done": "Passwort geändert. Du bist angemeldet."
+    },
+    "country": {
+      "search": "Land suchen",
+      "none": "Kein passendes Land gefunden."
+    },
+    "onboarding": {
+      "pageTitle": "Richte dein Veranstalterkonto ein",
+      "progress": "Schritt {n} von {total}",
+      "signedInAs": "Angemeldet als {email}.",
+      "type": {
+        "title": "Wie veranstaltest du deine Events?",
+        "sub": "Wähl, was heute zu deinen Events passt.",
+        "label": "Veranstaltertyp",
+        "note": "So oder so kannst du dein erstes Event veröffentlichen, sobald du fertig bist.",
+        "individual": {
+          "title": "Privatperson",
+          "body": "Nur ich. Ich veranstalte unter meinem eigenen Namen oder einem Künstlernamen."
+        },
+        "corporate": {
+          "title": "Unternehmen",
+          "body": "Ein eingetragenes Unternehmen: Firma, Location, Agentur oder Organisation."
+        }
+      },
+      "details": {
+        "titleIndividual": "Wie sollen dich die Leute nennen?",
+        "titleCorporate": "Erzähl uns von deinem Unternehmen",
+        "sub": "Mehr brauchen wir nicht, um dein Dashboard zu öffnen.",
+        "name": "Veranstaltername",
+        "brand": "Markenname",
+        "nameHint": "Erscheint auf deinen Eventseiten und Tickets.",
+        "legal": "Eingetragener Firmenname",
+        "legalHint": "Genau so, wie er in deinen Registerunterlagen steht.",
+        "country": "Land",
+        "countryPlaceholder": "Wähl dein Land",
+        "more": "Telefon und Website hinzufügen",
+        "phone": "Telefonnummer",
+        "reg": "Registernummer",
+        "website": "Website",
+        "submit": "Einrichtung abschließen",
+        "payoutNote": "Bankdaten brauchen wir noch nicht. Wir fragen danach, wenn du deine erste Auszahlung anforderst."
+      },
+      "err": {
+        "name": "Gib den Namen ein, den die Leute sehen sollen.",
+        "legal": "Gib den eingetragenen Namen deines Unternehmens ein.",
+        "country": "Wähl dein Land."
+      }
+    }
+  },
   "builder": {
     "pageTitle": "Event erstellen · Lykpass",
     "skipToForm": "Zum Formular springen",

@@ -40,6 +40,16 @@ const prefixRe = /^\/(en|fr|de|es)(?=\/|$)/
 /** A path without its language prefix: "/de/organizer/team" -> "/organizer/team". Use before comparing routes. */
 export const stripLocale = (path: string) => path.replace(prefixRe, '') || '/'
 
+/**
+ * A `?next=` value we are willing to follow after sign-in: a path on this site, or ''.
+ * Rejects absolute and protocol-relative URLs ("//evil.example", "/\evil.example") so a crafted link can
+ * never bounce a freshly signed-in person to another site.
+ */
+export const safeNext = (value: unknown) => {
+  const n = typeof value === 'string' ? value : ''
+  return n.startsWith('/') && !n.startsWith('//') && !n.includes('\\') ? n : ''
+}
+
 /** A path in the active language: "/events" -> "/en/events" or "/de/events". Use for navigateTo/router.push. */
 export const localize = (path: string) => {
   const lp = tryUseNuxtApp()?.$localePath
