@@ -1,0 +1,8 @@
+{
+  "auth": {
+    "signOutConfirm": {
+      "title": "Von Lykpass abmelden?",
+      "body": "Du musst dich erneut anmelden, um auf diesem Gerät wieder auf dein Konto zuzugreifen."
+    }
+  }
+}

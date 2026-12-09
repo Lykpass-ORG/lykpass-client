@@ -52,7 +52,8 @@ const submit = async () => {
     if (fields.value.phone || fields.value.website || fields.value.registration_number) more.value = true
   } finally { busy.value = false }
 }
-const signOut = async () => { await auth.logout(); await navigateTo(localePath('/auth/login'), { replace: true }) }
+const confirming = ref(false)
+const signedOut = () => navigateTo(localePath('/auth/login'), { replace: true })
 </script>
 
 <template>
@@ -104,6 +105,7 @@ const signOut = async () => { await auth.logout(); await navigateTo(localePath('
         </form>
       </section>
     </Transition>
-    <p class="mt-6 text-center text-[0.85rem] text-mute">{{ t('auth.onboarding.signedInAs', { email: user?.email ?? '' }) }} <button type="button" class="font-semibold hover:text-ink hover:underline" @click="signOut">{{ t('auth.signOut') }}</button></p>
+    <p class="mt-6 text-center text-[0.85rem] text-mute">{{ t('auth.onboarding.signedInAs', { email: user?.email ?? '' }) }} <button type="button" class="font-semibold hover:text-ink hover:underline" aria-haspopup="dialog" @click="confirming = true">{{ t('auth.signOut') }}</button></p>
+    <AuthSignOutDialog v-model:open="confirming" @done="signedOut" />
   </div>
 </template>

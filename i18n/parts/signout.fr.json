@@ -1,0 +1,8 @@
+{
+  "auth": {
+    "signOutConfirm": {
+      "title": "Se déconnecter de Lykpass ?",
+      "body": "Vous devrez vous reconnecter pour retrouver votre compte sur cet appareil."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "auth": {
+    "signOutConfirm": {
+      "title": "Sign out of Lykpass?",
+      "body": "You’ll need to sign in again to get back to your account on this device."
+    }
+  }
+}

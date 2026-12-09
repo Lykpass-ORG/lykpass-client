@@ -12,7 +12,10 @@ const auth = useAuth()
 const name = computed(() => props.name ?? auth.state.value.organizer?.display_name ?? auth.state.value.user?.full_name ?? auth.state.value.user?.email ?? '')
 const sub = computed(() => props.sub ?? auth.state.value.user?.email ?? t('org.account.sample'))
 const initial = computed(() => props.initial ?? (name.value.trim().charAt(0).toUpperCase() || 'L'))
-const signOut = async () => { close(); await auth.logout(); await navigateTo(localePath('/')) }
+// Signing out is confirmed first: one stray tap in this menu shouldn't end the session.
+const confirming = ref(false)
+const askSignOut = () => { close(); confirming.value = true }
+const signedOut = () => navigateTo(localePath('/'))
 </script>
 
 <template>
@@ -29,11 +32,12 @@ const signOut = async () => { close(); await auth.logout(); await navigateTo(loc
               <button type="button" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-tint" @click="go('/organizer/settings')"><Settings class="h-4 w-4 text-mute" aria-hidden /> {{ t('org.nav.settings') }}</button>
               <button type="button" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-tint" @click="go('/')"><ExternalLink class="h-4 w-4 text-mute" aria-hidden /> {{ t('org.nav.viewSite') }}</button>
               <button type="button" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-tint" @click="go('/support')"><LifeBuoy class="h-4 w-4 text-mute" aria-hidden /> {{ t('org.nav.help') }}</button>
-              <button type="button" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-bad hover:bg-bad-tint" @click="signOut"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.account.signOut') }}</button>
+              <button type="button" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-bad hover:bg-bad-tint" aria-haspopup="dialog" @click="askSignOut"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.account.signOut') }}</button>
             </div>
           </div>
         </div>
       </Transition>
     </Teleport>
+    <AuthSignOutDialog v-model:open="confirming" @done="signedOut" />
   </div>
 </template>

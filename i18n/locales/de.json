@@ -214,6 +214,10 @@
         "legal": "Gib den eingetragenen Namen deines Unternehmens ein.",
         "country": "Wähl dein Land."
       }
+    },
+    "signOutConfirm": {
+      "title": "Von Lykpass abmelden?",
+      "body": "Du musst dich erneut anmelden, um auf diesem Gerät wieder auf dein Konto zuzugreifen."
     }
   },
   "builder": {

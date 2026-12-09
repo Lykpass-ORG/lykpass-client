@@ -1,0 +1,8 @@
+{
+  "auth": {
+    "signOutConfirm": {
+      "title": "¿Cerrar sesión en Lykpass?",
+      "body": "Tendrás que volver a iniciar sesión para acceder a tu cuenta en este dispositivo."
+    }
+  }
+}

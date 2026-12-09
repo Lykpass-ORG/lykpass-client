@@ -214,6 +214,10 @@
         "legal": "Saisissez la raison sociale de votre entreprise.",
         "country": "Choisissez votre pays."
       }
+    },
+    "signOutConfirm": {
+      "title": "Se déconnecter de Lykpass ?",
+      "body": "Vous devrez vous reconnecter pour retrouver votre compte sur cet appareil."
     }
   },
   "builder": {
