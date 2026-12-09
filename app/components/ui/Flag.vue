@@ -7,5 +7,5 @@ const country = computed(() => props.language?.split('-')[1]?.toLowerCase())
 
 <template>
   <img v-if="country" :src="`https://flagcdn.com/${country}.svg`" alt="" width="20" height="15" loading="lazy" decoding="async"
-    class="h-[15px] w-5 shrink-0 rounded-[2px] object-cover" :class="plain ? '' : 'ring-1 ring-ink/15'">
+    class="h-[15px] w-5 shrink-0 rounded-[2px] object-cover" :class="plain ? '[[data-theme=dark]_&]:ring-1 [[data-theme=dark]_&]:ring-white/30' : 'ring-1 ring-ink/15'">
 </template>
