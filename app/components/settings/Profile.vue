@@ -3,6 +3,8 @@ import type { AccountScope } from '~/composables/useAccount'
 const props = defineProps<{ scope: AccountScope }>()
 const a = useAccount(props.scope)
 const toast = useToast()
+// Signed in for real: show the person's own avatar, with the picker to change it.
+const auth = useAuth()
 const { t } = useI18n()
 const f = reactive({ name: a.value.name, email: a.value.emailPending ?? a.value.email, phone: a.value.phone, dob: a.value.dob })
 const touched = ref(false)
@@ -28,7 +30,8 @@ const cls = (e: string) => ['mt-1.5 w-full rounded-[14px] border bg-paper px-4 p
 
 <template>
   <form class="space-y-5" novalidate @submit.prevent="save">
-    <div class="flex items-center gap-4"><span class="grid h-16 w-16 place-items-center rounded-full bg-brand font-display text-2xl font-extrabold text-on-brand" aria-hidden="true">{{ (f.name || a.email).slice(0, 1).toUpperCase() }}</span><div><p class="font-semibold">{{ a.name || t('settings.profile.yourName') }}</p><p class="text-sm text-mute">{{ a.email || t('settings.profile.noEmail') }}</p></div></div>
+    <SettingsAvatarCard v-if="auth.signedIn.value" />
+    <div v-else class="flex items-center gap-4"><span class="grid h-16 w-16 place-items-center rounded-full bg-brand font-display text-2xl font-extrabold text-on-brand" aria-hidden="true">{{ (f.name || a.email).slice(0, 1).toUpperCase() }}</span><div><p class="font-semibold">{{ a.name || t('settings.profile.yourName') }}</p><p class="text-sm text-mute">{{ a.email || t('settings.profile.noEmail') }}</p></div></div>
     <div class="grid gap-4 sm:grid-cols-2">
       <div><label for="pf-n" class="text-sm font-semibold">{{ t('settings.profile.fullName') }}</label><input id="pf-n" v-model="f.name" autocomplete="name" :class="cls(errs.name)" /><p v-if="touched && errs.name" class="mt-1 text-sm text-bad">{{ errs.name }}</p></div>
       <div><label for="pf-e" class="text-sm font-semibold">{{ t('settings.profile.email') }}</label><input id="pf-e" v-model="f.email" type="email" autocomplete="email" :class="cls(errs.email)" /><p v-if="touched && errs.email" class="mt-1 text-sm text-bad">{{ errs.email }}</p></div>

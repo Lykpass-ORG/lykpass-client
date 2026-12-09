@@ -37,7 +37,7 @@ watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 
         <LanguageSwitcher class="hidden sm:block" />
         <ThemeToggle />
         <NuxtLink :to="localePath('/organizer')" class="hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[0.93rem] font-semibold text-ink hover:bg-tint md:inline-flex">{{ t('site.nav.createEvent') }}</NuxtLink>
-        <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="hidden h-11 w-11 shrink-0 place-items-center rounded-full bg-night font-display text-sm font-extrabold text-white transition-colors hover:bg-night-2 md:grid">{{ (me.full_name || me.email).charAt(0).toUpperCase() }}</NuxtLink>
+        <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="shrink-0 rounded-full ring-2 ring-transparent transition-shadow hover:ring-brand/40"><UiAvatar :avatar="me.avatar" :name="me.full_name || me.email" class="h-11 w-11 text-sm" /></NuxtLink>
         <NuxtLink v-else :to="account.to" class="hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[0.93rem] font-semibold text-ink hover:bg-tint lg:inline-flex">{{ account.label }}</NuxtLink>
         <span class="hidden md:block"><UiAppButton :to="localePath('/tickets')"><Ticket class="h-4 w-4" aria-hidden /> {{ t('site.nav.tickets') }}</UiAppButton></span>
         <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-night text-white xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">
@@ -49,7 +49,7 @@ watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 
       :class="open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'" :aria-hidden="!open">
       <ul>
         <li v-for="l in menuLinks" :key="l.id">
-          <NuxtLink :to="l.to" :tabindex="open ? 0 : -1" class="block border-b border-white/10 py-4 font-display text-2xl font-bold tracking-[-0.03em]">{{ l.label }}</NuxtLink>
+          <NuxtLink :to="l.to" :tabindex="open ? 0 : -1" class="flex items-center gap-3 border-b border-white/10 py-4 font-display text-2xl font-bold tracking-[-0.03em]"><UiAvatar v-if="me && l.id === 'account'" :avatar="me.avatar" :name="me.full_name || me.email" class="h-9 w-9 text-sm" />{{ l.label }}</NuxtLink>
         </li>
       </ul>
       <div class="mt-5 flex items-center justify-between gap-3 sm:hidden" :inert="!open">

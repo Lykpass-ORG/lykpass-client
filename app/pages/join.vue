@@ -103,7 +103,7 @@ const switchAccount = async () => {
         <p v-if="wrongAccount" class="rounded-2xl bg-warn-tint p-3.5 text-sm text-warn" role="status">{{ t('join.forEmail', { email: invite.email_hint }) }}</p>
         <UiAppButton v-if="!wrongAccount" size="lg" block :disabled="busy" @click="accept">{{ busy ? t('auth.working') : t('join.accept') }}</UiAppButton>
         <UiAppButton v-else size="lg" block :disabled="busy" @click="switchAccount">{{ t('join.switch') }}</UiAppButton>
-        <p class="text-center text-sm text-mute"><span class="[overflow-wrap:anywhere]">{{ t('join.signedInAs', { email: user.email }) }}</span><template v-if="!wrongAccount"> · <button type="button" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-ink disabled:opacity-50" :disabled="busy" @click="switchAccount">{{ t('join.switch') }}</button></template></p>
+        <p class="text-center text-sm text-mute"><UiAvatar :avatar="user.avatar" :name="user.full_name || user.email" class="mr-1.5 inline-grid h-6 w-6 align-middle text-[0.65rem]" /><span class="[overflow-wrap:anywhere]">{{ t('join.signedInAs', { email: user.email }) }}</span><template v-if="!wrongAccount"> · <button type="button" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-ink disabled:opacity-50" :disabled="busy" @click="switchAccount">{{ t('join.switch') }}</button></template></p>
       </div>
       <div v-else class="mt-6 space-y-2.5">
         <p class="text-sm text-mute">{{ t('join.forEmail', { email: invite.email_hint }) }}</p>
