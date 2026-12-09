@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Banknote, Info, Lock } from 'lucide-vue-next'
+import { Info } from 'lucide-vue-next'
 import { isOver } from '~/composables/useEventOps'
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
@@ -8,7 +8,8 @@ const org = useOrganizer()
 const orders = useOrders()
 const list = useOrgEvents()
 const toast = useToast()
-const dlg = ref(false)
+// The real payout account, verified by the payment provider (see <OrgPayoutAccountCard>).
+const { ready: accountReady } = usePayouts()
 const rows = computed(() => list.value.map((e) => {
   const open = orders.value.filter((o) => o.eventSlug === e.slug && o.status === 'refund-requested').length
   const req = org.value.payouts[e.slug]
@@ -18,23 +19,18 @@ const rows = computed(() => list.value.map((e) => {
   else if (e.moderation && e.moderation.state !== 'clear') status = { tone: 'warn', label: t('org.payouts.st.hold'), why: t('org.payouts.why.review'), can: false }
   else if (!isOver(e)) status = { tone: 'mute', label: t('org.payouts.st.after'), why: t('org.payouts.why.after', { date: fmtDate(e.endsAt) }), can: false }
   else if (open) status = { tone: 'warn', label: t('org.payouts.st.hold'), why: t('org.payouts.why.refunds', { n: open }, open), can: false }
-  else if (org.value.payoutAccount !== 'verified') status = { tone: 'warn', label: t('org.payouts.st.account'), why: t('org.payouts.why.account'), can: false }
+  else if (!accountReady.value) status = { tone: 'warn', label: t('org.payouts.st.account'), why: t('org.payouts.why.account'), can: false }
   return { e, status, gross: grossOf(e), open }
 }))
 const request = (slug: string) => { org.value.payouts[slug] = { state: 'requested', at: Date.now() }; toast.push(t('org.payouts.toast.requested')) }
 const tones = { ok: 'bg-ok-tint text-ok', warn: 'bg-warn-tint text-warn', mute: 'bg-line text-mute', bad: 'bg-bad-tint text-bad' }
-const link = () => { org.value.payoutAccount = 'verified'; dlg.value = false; toast.push(t('org.payouts.toast.verified')) }
 </script>
 
 <template>
   <div class="max-w-4xl space-y-8">
     <header><h2 class="font-display text-3xl font-semibold">{{ t('org.nav.payouts') }}</h2><p class="mt-1 text-mute">{{ t('org.payouts.intro') }}</p></header>
 
-    <section class="flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface ring-1 ring-sep p-5" aria-labelledby="acc-h">
-      <div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl" :class="org.payoutAccount === 'verified' ? 'bg-ok-tint text-ok' : 'bg-warn-tint text-warn'"><Banknote class="h-5 w-5" aria-hidden /></span><div><h3 id="acc-h" class="font-semibold">{{ t('org.payouts.account') }}</h3><p class="text-sm text-mute">{{ org.payoutAccount === 'verified' ? t('org.payouts.accountVerified') : t('org.payouts.accountMissing') }}</p></div></div>
-      <UiAppButton v-if="org.payoutAccount !== 'verified'" @click="dlg = true">{{ t('org.payouts.addAccount') }}</UiAppButton>
-      <span v-else class="rounded-tag bg-ok-tint px-3 py-1.5 text-sm font-semibold text-ok">{{ t('org.payouts.verified') }}</span>
-    </section>
+    <OrgPayoutAccountCard />
 
     <section aria-labelledby="ev-h"><h3 id="ev-h" class="mb-3 px-0.5 font-display text-xl font-semibold">{{ t('org.payouts.byEvent') }}</h3>
       <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
@@ -46,10 +42,5 @@ const link = () => { org.value.payoutAccount = 'verified'; dlg.value = false; to
       </ul>
     </section>
     <div class="flex items-start gap-3 rounded-card bg-surface ring-1 ring-sep p-4 text-sm text-mute"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><p>{{ t('org.payouts.note') }}</p></div>
-
-    <Teleport to="body"><div v-if="dlg" class="fixed inset-0 z-[85] grid place-items-end bg-night/50 backdrop-blur-sm sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pa-h" @click.self="dlg = false">
-      <div class="w-full max-w-md rounded-t-panel bg-surface p-6 shadow-lift sm:rounded-panel"><h2 id="pa-h" class="font-display text-2xl font-semibold">{{ t('org.payouts.dlgTitle') }}</h2>
-        <p class="mt-2 flex items-start gap-2 text-sm text-mute"><Lock class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.payouts.dlgText') }}</p>
-        <div class="mt-6 flex gap-3"><UiAppButton variant="soft" block @click="dlg = false">{{ t('common.cancel') }}</UiAppButton><UiAppButton block @click="link">{{ t('org.payouts.continue') }}</UiAppButton></div></div></div></Teleport>
   </div>
 </template>

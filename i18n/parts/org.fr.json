@@ -497,8 +497,37 @@
       "request": "Demander le virement",
       "note": "Le brut s’entend avant les frais du prestataire de paiement et ceux prévus dans votre contrat, détaillés sur chaque relevé de virement. Les cadeaux Lykluk et les ventes pendant le stream sont versés par Lykluk et n’en font pas partie.",
       "dlgTitle": "Ajouter un compte de virement",
-      "dlgText": "Vous saisissez vos coordonnées bancaires sur la page du prestataire de paiement. Lykpass ne les voit ni ne les conserve jamais. Ce prototype saute cette étape et marque le compte comme vérifié.",
+      "dlgText": "Vous saisissez votre identité et vos coordonnées bancaires sur les pages sécurisées du prestataire de paiement. Lykpass ne les voit ni ne les conserve jamais.",
       "continue": "Continuer chez le prestataire",
+      "setup": {
+        "loadError": "Impossible de charger votre compte de virement.",
+        "retry": "Réessayer",
+        "ownerOnly": "Seul un propriétaire peut gérer le compte de virement.",
+        "unavailable": "Les virements ne sont pas encore ouverts dans votre pays. Nous vous préviendrons dès qu'ils le seront.",
+        "s": {
+          "ACTION_REQUIRED": "Le prestataire de paiement a besoin de quelques informations supplémentaires.",
+          "IN_REVIEW": "Le prestataire de paiement vérifie vos informations. Vous n'avez rien à faire.",
+          "REJECTED": "Le prestataire de paiement n'a pas pu approuver ce compte. Contactez l'assistance, nous vous aiderons."
+        },
+        "deadline": "Fournissez-les avant le {date} pour continuer à recevoir vos virements.",
+        "inReview": "En cours de vérification",
+        "notApproved": "Non approuvé",
+        "a": {
+          "continue": "Continuer la configuration",
+          "update": "Modifier les informations",
+          "check": "Vérifier à nouveau",
+          "support": "Contacter l'assistance"
+        },
+        "agree": "J'accepte les {terms} et le {agreement}, et j'ai lu la {privacy}.",
+        "termsLink": "conditions de virement Lykpass",
+        "agreementLink": "contrat de compte connecté {provider}",
+        "privacyLink": "politique de confidentialité de {provider}",
+        "back": {
+          "ACTIVE": "Compte de virement vérifié.",
+          "IN_REVIEW": "Informations reçues. Le prestataire de paiement les vérifie.",
+          "ACTION_REQUIRED": "La configuration n'est pas terminée. Reprenez-la quand vous voulez."
+        }
+      },
       "st": {
         "ready": "Prêt à demander",
         "approved": "Validé",
@@ -519,8 +548,7 @@
         "account": "Ajoutez d’abord un compte de virement."
       },
       "toast": {
-        "requested": "Virement demandé. Une personne chez Lykpass le vérifie ; vous ne pouvez ni l’accélérer ni le valider vous-même.",
-        "verified": "Compte de virement vérifié par le prestataire de paiement (simulé)."
+        "requested": "Virement demandé. Une personne chez Lykpass le vérifie ; vous ne pouvez ni l’accélérer ni le valider vous-même."
       }
     },
     "stream": {

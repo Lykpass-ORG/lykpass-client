@@ -497,8 +497,37 @@
       "request": "Solicitar pago",
       "note": "El bruto es antes de las comisiones del proveedor de pagos y de las que figuren en tu contrato, que aparecen en cada liquidación. Los regalos de Lykluk y las ventas durante el streaming los paga Lykluk y no se incluyen aquí.",
       "dlgTitle": "Añadir una cuenta para pagos",
-      "dlgText": "Introduces tus datos bancarios en la página del propio proveedor de pagos. Lykpass nunca los ve ni los guarda. Este prototipo se salta ese paso y marca la cuenta como verificada.",
+      "dlgText": "Introduces tus datos de identidad y bancarios en las páginas seguras del proveedor de pagos. Lykpass nunca los ve ni los guarda.",
       "continue": "Continuar al proveedor",
+      "setup": {
+        "loadError": "No hemos podido cargar tu cuenta para pagos.",
+        "retry": "Reintentar",
+        "ownerOnly": "Solo un propietario puede gestionar la cuenta para pagos.",
+        "unavailable": "Los pagos aún no están disponibles en tu país. Te avisaremos cuando lo estén.",
+        "s": {
+          "ACTION_REQUIRED": "El proveedor de pagos necesita algunos datos más.",
+          "IN_REVIEW": "El proveedor de pagos está comprobando tus datos. No tienes que hacer nada.",
+          "REJECTED": "El proveedor de pagos no ha podido aprobar esta cuenta. Contacta con soporte y te ayudaremos."
+        },
+        "deadline": "Facilítalos antes del {date} para seguir recibiendo pagos.",
+        "inReview": "En revisión",
+        "notApproved": "No aprobada",
+        "a": {
+          "continue": "Continuar la configuración",
+          "update": "Actualizar datos",
+          "check": "Comprobar de nuevo",
+          "support": "Contactar con soporte"
+        },
+        "agree": "Acepto las {terms} y el {agreement}, y he leído la {privacy}.",
+        "termsLink": "condiciones de pago de Lykpass",
+        "agreementLink": "acuerdo de cuenta conectada de {provider}",
+        "privacyLink": "política de privacidad de {provider}",
+        "back": {
+          "ACTIVE": "Cuenta para pagos verificada.",
+          "IN_REVIEW": "Datos recibidos. El proveedor de pagos los está comprobando.",
+          "ACTION_REQUIRED": "La configuración no ha terminado. Continúa cuando quieras."
+        }
+      },
       "st": {
         "ready": "Listo para solicitar",
         "approved": "Aprobado",
@@ -519,8 +548,7 @@
         "account": "Añade primero una cuenta para pagos."
       },
       "toast": {
-        "requested": "Pago solicitado. Lo revisa una persona de Lykpass; no puedes acelerarlo ni aprobarlo tú.",
-        "verified": "Cuenta para pagos verificada por el proveedor de pagos (simulado)."
+        "requested": "Pago solicitado. Lo revisa una persona de Lykpass; no puedes acelerarlo ni aprobarlo tú."
       }
     },
     "stream": {

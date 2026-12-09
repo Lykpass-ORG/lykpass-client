@@ -497,8 +497,37 @@
       "request": "Auszahlung beantragen",
       "note": "Brutto heißt vor Gebühren des Zahlungsanbieters und etwaigen Gebühren aus deinem Vertrag, die auf jeder Auszahlungsabrechnung stehen. Lykluk-Geschenke und Verkäufe im Stream zahlt Lykluk aus, sie gehören nicht dazu.",
       "dlgTitle": "Auszahlungskonto hinzufügen",
-      "dlgText": "Deine Bankdaten gibst du auf der Seite des Zahlungsanbieters ein. Lykpass sieht oder speichert sie nie. Dieser Prototyp überspringt den Schritt und markiert das Konto als verifiziert.",
+      "dlgText": "Deine Identitäts- und Bankdaten gibst du auf den sicheren Seiten des Zahlungsanbieters ein. Lykpass sieht oder speichert sie nie.",
       "continue": "Weiter zum Anbieter",
+      "setup": {
+        "loadError": "Dein Auszahlungskonto konnte nicht geladen werden.",
+        "retry": "Erneut versuchen",
+        "ownerOnly": "Nur Inhaber können das Auszahlungskonto verwalten.",
+        "unavailable": "Auszahlungen sind in deinem Land noch nicht verfügbar. Wir sagen dir Bescheid, sobald es so weit ist.",
+        "s": {
+          "ACTION_REQUIRED": "Der Zahlungsanbieter braucht noch ein paar Angaben von dir.",
+          "IN_REVIEW": "Der Zahlungsanbieter prüft deine Angaben. Du musst nichts weiter tun.",
+          "REJECTED": "Der Zahlungsanbieter konnte dieses Konto nicht genehmigen. Melde dich beim Support, wir helfen dir."
+        },
+        "deadline": "Reiche sie bis zum {date} nach, damit Auszahlungen weiterlaufen.",
+        "inReview": "In Prüfung",
+        "notApproved": "Nicht genehmigt",
+        "a": {
+          "continue": "Einrichtung fortsetzen",
+          "update": "Angaben ändern",
+          "check": "Erneut prüfen",
+          "support": "Support kontaktieren"
+        },
+        "agree": "Ich stimme den {terms} und der {agreement} zu und habe die {privacy} gelesen.",
+        "termsLink": "Lykpass-Auszahlungsbedingungen",
+        "agreementLink": "{provider}-Vereinbarung für verbundene Konten",
+        "privacyLink": "Datenschutzerklärung von {provider}",
+        "back": {
+          "ACTIVE": "Auszahlungskonto verifiziert.",
+          "IN_REVIEW": "Angaben erhalten. Der Zahlungsanbieter prüft sie.",
+          "ACTION_REQUIRED": "Die Einrichtung ist noch nicht abgeschlossen. Mach weiter, wann du willst."
+        }
+      },
       "st": {
         "ready": "Bereit zur Anfrage",
         "approved": "Freigegeben",
@@ -519,8 +548,7 @@
         "account": "Füg zuerst ein Auszahlungskonto hinzu."
       },
       "toast": {
-        "requested": "Auszahlung beantragt. Ein Mensch bei Lykpass prüft sie; du kannst sie weder beschleunigen noch selbst freigeben.",
-        "verified": "Auszahlungskonto vom Zahlungsanbieter verifiziert (simuliert)."
+        "requested": "Auszahlung beantragt. Ein Mensch bei Lykpass prüft sie; du kannst sie weder beschleunigen noch selbst freigeben."
       }
     },
     "stream": {

@@ -31,6 +31,17 @@ export interface OrganizerProfileInput {
 }
 export interface OrganizerNotifications { sales: boolean; refunds: boolean; low_stock: boolean; stream: boolean; marketing: boolean }
 export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; notifications: OrganizerNotifications; created_at: string; updated_at: string }
+/** NOT_STARTED → offer setup; ACTION_REQUIRED → the provider needs details; IN_REVIEW → nothing to do; ACTIVE → can be paid. */
+export type PayoutSetupStatus = 'NOT_STARTED' | 'ACTION_REQUIRED' | 'IN_REVIEW' | 'ACTIVE' | 'REJECTED'
+/** What the organizer agrees to before a payout account is opened. Send `version` back when they tick the box. */
+export interface ApiPayoutTerms { version: string; accepted: boolean; accepted_at: string | null; platform_terms_url: string; provider_agreement_url: string | null; provider_privacy_url: string | null }
+/** Where payout setup stands (GET /organizers/me/payouts). `available` is false where payouts aren't open yet. */
+export interface ApiPayoutSetup {
+  available: boolean; provider: 'STRIPE' | 'PAYSTACK' | 'STARTBUTTON' | null; status: PayoutSetupStatus; can_receive_payouts: boolean
+  status_reason: string | null; requirements_deadline: string | null; terms: ApiPayoutTerms; synced_at: string | null
+}
+/** A single-use link to the payment provider's own pages. Redirect to it straight away. */
+export interface ApiPayoutLink { url: string; expires_at: string }
 /** A team role, as the API names it. */
 export type TeamRole = 'OWNER' | 'MANAGER' | 'DOOR'
 /** ACTIVE = joined; INVITED = waiting for them to accept; EXPIRED = the emailed link ran out. */

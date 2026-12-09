@@ -497,8 +497,37 @@
       "request": "Request payout",
       "note": "Gross is before payment provider fees and any fees in your agreement, which appear on each payout statement. Lykluk gifts and in-stream sales are paid by Lykluk and aren't part of this.",
       "dlgTitle": "Add a payout account",
-      "dlgText": "You add your bank details on the payment provider's own page. Lykpass never sees or stores them. This prototype skips that step and marks the account verified.",
+      "dlgText": "You enter your identity and bank details on the payment provider's own secure pages. Lykpass never sees or stores them.",
       "continue": "Continue to provider",
+      "setup": {
+        "loadError": "We couldn't load your payout account.",
+        "retry": "Try again",
+        "ownerOnly": "Only an owner can manage the payout account.",
+        "unavailable": "Payouts aren't open in your country yet. We'll let you know when they are.",
+        "s": {
+          "ACTION_REQUIRED": "The payment provider needs a few more details from you.",
+          "IN_REVIEW": "The payment provider is checking your details. There's nothing you need to do.",
+          "REJECTED": "The payment provider couldn't approve this account. Contact support and we'll help."
+        },
+        "deadline": "Provide them by {date} to keep payouts running.",
+        "inReview": "In review",
+        "notApproved": "Not approved",
+        "a": {
+          "continue": "Continue setup",
+          "update": "Update details",
+          "check": "Check again",
+          "support": "Contact support"
+        },
+        "agree": "I agree to the {terms} and the {agreement}, and I've read the {privacy}.",
+        "termsLink": "Lykpass payout terms",
+        "agreementLink": "{provider} Connected Account Agreement",
+        "privacyLink": "{provider} privacy policy",
+        "back": {
+          "ACTIVE": "Payout account verified.",
+          "IN_REVIEW": "Details received. The payment provider is checking them.",
+          "ACTION_REQUIRED": "Setup isn't finished yet. Continue when you're ready."
+        }
+      },
       "st": {
         "ready": "Ready to request",
         "approved": "Approved",
@@ -519,8 +548,7 @@
         "account": "Add a payout account first."
       },
       "toast": {
-        "requested": "Payout requested. A person at Lykpass reviews it; you can't speed it up or approve it yourself.",
-        "verified": "Payout account verified by the payment provider (simulated)."
+        "requested": "Payout requested. A person at Lykpass reviews it; you can't speed it up or approve it yourself."
       }
     },
     "stream": {
