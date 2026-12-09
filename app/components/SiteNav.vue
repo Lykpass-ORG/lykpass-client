@@ -24,7 +24,16 @@ const menuTop = computed(() => links.value.filter((l) => l.id !== 'saved' && l.i
 // The desktop bar names only the two ways to browse; tickets has its own button there, and Saved and Help are in the footer.
 const barLinks = computed(() => links.value.filter((l) => l.id === 'discover' || l.id === 'online'))
 watch(() => route.fullPath, () => (open.value = false))
-watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 'hidden' : '' })
+// While the menu is open the page behind it must not move. The lock goes on <html>, the element that scrolls
+// (it has its own overflow rule, so one on <body> never reaches the viewport).
+const lock = (v: boolean) => { if (import.meta.client) document.documentElement.style.overflow = v ? 'hidden' : '' }
+watch(open, lock)
+const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') open.value = false }
+// Past the menu's breakpoint it no longer exists, so it must not stay open and keep the page locked.
+const wide = import.meta.client ? matchMedia('(min-width: 80rem)') : null
+const onWide = () => { if (wide?.matches) open.value = false }
+onMounted(() => { addEventListener('keydown', onKey); wide?.addEventListener('change', onWide) })
+onBeforeUnmount(() => { removeEventListener('keydown', onKey); wide?.removeEventListener('change', onWide); lock(false) })
 </script>
 
 <template>
@@ -56,9 +65,11 @@ watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 
         </button>
       </div>
     </nav>
-    <div id="mobile-menu" class="fixed inset-x-0 top-16 flex h-[calc(100dvh-4rem)] flex-col bg-paper transition-[opacity,transform] duration-300 ease-expo motion-reduce:transition-none sm:left-auto sm:w-[24rem] sm:border-l sm:border-line xl:hidden"
+    <!-- On wider phones and tablets the menu is a side sheet; this covers the rest of the page so only the menu reads. -->
+    <div class="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] touch-none bg-paper/90 backdrop-blur-sm transition-opacity duration-300 ease-expo motion-reduce:transition-none max-sm:hidden xl:hidden" :class="open ? 'opacity-100' : 'pointer-events-none opacity-0'" aria-hidden="true" @click="open = false" />
+    <div id="mobile-menu" class="fixed inset-x-0 top-16 flex h-[calc(100dvh-4rem)] flex-col overscroll-contain bg-paper transition-[opacity,transform] duration-300 ease-expo motion-reduce:transition-none sm:left-auto sm:w-[24rem] sm:border-l sm:border-line xl:hidden"
       :class="open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'" :inert="!open">
-      <ul class="min-h-0 flex-1 overflow-y-auto px-5 pt-2">
+      <ul class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-2">
         <li v-for="(l, i) in menuTop" :key="l.id" class="transition-[opacity,transform] duration-500 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'" :style="{ transitionDelay: open ? `${60 + i * 45}ms` : '0ms' }">
           <NuxtLink :to="l.to" class="block border-b border-line py-4 font-display text-[2.5rem] font-semibold leading-none transition-colors duration-150 hover:text-brand-ink" :class="route.fullPath === l.to ? 'text-brand-ink' : ''" :aria-current="route.fullPath === l.to ? 'page' : undefined">{{ l.label }}</NuxtLink>
         </li>
