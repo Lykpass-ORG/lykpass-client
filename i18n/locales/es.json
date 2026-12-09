@@ -170,6 +170,8 @@
       "done": "Contraseña cambiada. Ya has iniciado sesión."
     },
     "country": {
+      "failed": "No se pudieron cargar los países.",
+      "retry": "Reintentar",
       "search": "Buscar países",
       "none": "Ningún país coincide."
     },

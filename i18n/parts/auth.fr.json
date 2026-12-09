@@ -95,6 +95,8 @@
       "done": "Mot de passe modifié. Vous êtes connecté."
     },
     "country": {
+      "failed": "Impossible de charger les pays.",
+      "retry": "Réessayer",
       "search": "Rechercher un pays",
       "none": "Aucun pays ne correspond."
     },

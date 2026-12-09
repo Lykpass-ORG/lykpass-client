@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheck, BriefcaseBusiness, Save, UserRound } from 'lucide-vue-next'
+import { BadgeCheck, Landmark, Save, UserRound } from 'lucide-vue-next'
 import type { OrganizerAccountType } from '~/utils/api'
 // The organizer's real account: who signs in, and the profile attendees see. Both save to the API.
 const { t } = useI18n()
@@ -37,7 +37,7 @@ const busy = ref(false)
 const corporate = computed(() => f.value.type === 'CORPORATE')
 const types = computed(() => [
   { id: 'INDIVIDUAL' as const, icon: UserRound, title: t('auth.onboarding.type.individual.title') },
-  { id: 'CORPORATE' as const, icon: BriefcaseBusiness, title: t('auth.onboarding.type.corporate.title') },
+  { id: 'CORPORATE' as const, icon: Landmark, title: t('auth.onboarding.type.corporate.title') },
 ])
 /** Going back to Individual drops the registered-business details on save, so say so before it happens. */
 const losesBusiness = computed(() => !corporate.value && profile.value?.account_type === 'CORPORATE')
@@ -96,7 +96,7 @@ const saveOrganizer = async () => {
         <div class="grid gap-4 sm:grid-cols-2">
           <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('auth.onboarding.details.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" />
           <UiAppField v-if="corporate" v-model="f.legal" :label="t('auth.onboarding.details.legal')" :hint="t('auth.onboarding.details.legalHint')" :maxlength="160" :error="fields.legal_name" />
-          <UiCountrySelect v-model="f.country" :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
+          <UiCountrySelect v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
           <UiAppField v-model="f.phone" :label="t('auth.onboarding.details.phone')" type="tel" inputmode="tel" autocomplete="tel" placeholder="+234 801 234 5678" optional :error="fields.phone" />
           <UiAppField v-if="corporate" v-model="f.reg" :label="t('auth.onboarding.details.reg')" :maxlength="60" optional :error="fields.registration_number" />
           <UiAppField v-model="f.site" :label="t('auth.onboarding.details.website')" type="url" inputmode="url" autocomplete="url" placeholder="https://" optional :error="fields.website" />

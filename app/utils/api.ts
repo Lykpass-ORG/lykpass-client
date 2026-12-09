@@ -22,6 +22,8 @@ export interface TokenPair { access_token: string; access_token_expires_at: stri
 export interface AuthResult { user: ApiUser; tokens: TokenPair; is_new_user: boolean }
 export interface VerificationPending { email: string; code_expires_in: number | null; resend_available_in: number }
 
+/** A country LykPass is open in (GET /countries). `name` is English; render `code` with Intl for the reader's language. */
+export interface ApiCountry { code: string; name: string; continent: string; currency: string; tax_percent: number; platform_fee: { type: 'PERCENT' | 'FLAT'; percent: number | null; flat_amount: number | null } }
 export type OrganizerAccountType = 'INDIVIDUAL' | 'CORPORATE'
 export interface OrganizerProfileInput {
   account_type: OrganizerAccountType; display_name: string; country: string

@@ -1,12 +1,25 @@
 <script setup lang="ts">
 import { Check, ChevronsUpDown, Globe, Search } from 'lucide-vue-next'
-/** A searchable country picker (same popover/bottom-sheet behaviour as AppSelect). The value is the ISO code. */
+/** A searchable country picker (same popover/bottom-sheet behaviour as AppSelect). The value is the ISO code.
+ *  With `supported`, it offers only the countries LykPass is open in, read from the API (see useCountries). */
 const model = defineModel<string>({ required: true })
-const props = defineProps<{ label: string; error?: string; placeholder?: string }>()
+const props = defineProps<{ label: string; error?: string; placeholder?: string; supported?: boolean }>()
 const { t, locale } = useI18n()
 const uid = useId()
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ matchTrigger: true, minWidth: 260, estHeight: 360 })
-const all = computed(() => countryOptions(locale.value))
+const everywhere = computed(() => countryOptions(locale.value))
+const api = useCountries()
+// Started as soon as the field is on screen, so the list is usually there before it is opened.
+onMounted(() => { if (props.supported) api.load() })
+const pending = computed(() => !!props.supported && api.loading.value)
+const failed = computed(() => !!props.supported && api.failed.value)
+// Names come from Intl, in the reader's language; the API decides which countries are offered.
+// A country saved earlier stays in the list even if it is no longer offered, so the field never shows a blank.
+const all = computed(() => {
+  if (!props.supported) return everywhere.value
+  const open = new Set((api.countries.value ?? []).map((c) => c.code))
+  return everywhere.value.filter((c) => open.has(c.code) || c.code === model.value)
+})
 const q = ref('')
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 // Names that start with what was typed come first: "gha" should offer Ghana before Afghanistan.
@@ -16,11 +29,11 @@ const list = computed(() => {
   const hits = all.value.filter((c) => fold(c.name).includes(n) || c.code.toLowerCase() === n)
   return [...hits.filter((c) => fold(c.name).startsWith(n)), ...hits.filter((c) => !fold(c.name).startsWith(n))]
 })
-const current = computed(() => all.value.find((c) => c.code === model.value))
+const current = computed(() => everywhere.value.find((c) => c.code === model.value))
 const active = ref(0)
 const search = ref<HTMLInputElement | null>(null)
 const reveal = () => nextTick(() => panel.value?.querySelector<HTMLElement>('[data-active=true]')?.scrollIntoView({ block: 'nearest' }))
-watch(open, (v) => { if (!v) return; q.value = ''; active.value = Math.max(0, all.value.findIndex((c) => c.code === model.value)); nextTick(() => { search.value?.focus({ preventScroll: true }); reveal() }) })
+watch(open, (v) => { if (!v) return; if (props.supported) api.load(); q.value = ''; active.value = Math.max(0, all.value.findIndex((c) => c.code === model.value)); nextTick(() => { search.value?.focus({ preventScroll: true }); reveal() }) })
 watch(q, () => { active.value = 0 })
 const choose = (code: string) => { model.value = code; close(true) }
 const onKey = (e: KeyboardEvent) => {
@@ -61,7 +74,12 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
                 class="flex min-h-11 cursor-pointer items-center gap-3 rounded-ctl px-3 py-2 text-[0.95rem]" :class="[i === active ? 'bg-tint' : '', c.code === model ? 'font-medium' : '']" @mouseenter="active = i" @click="choose(c.code)">
                 <UiFlag :country="c.code" /><span class="min-w-0 flex-1 truncate">{{ c.name }}</span><Check v-if="c.code === model" class="h-4 w-4 shrink-0 text-brand-ink" :stroke-width="1.5" aria-hidden />
               </li>
-              <li v-if="!list.length" class="px-3 py-6 text-center text-sm text-mute" role="presentation">{{ t('auth.country.none') }}</li>
+              <li v-if="pending" class="px-3 py-6 text-center text-sm text-mute" role="presentation" aria-live="polite">{{ t('common.loading') }}</li>
+              <li v-else-if="failed" class="px-3 py-6 text-center text-sm text-mute" role="presentation">
+                <p role="alert">{{ t('auth.country.failed') }}</p>
+                <button type="button" class="mt-3 inline-flex min-h-11 items-center rounded-ctl border border-ink/25 px-4 text-sm font-medium text-ink transition-colors duration-150 hover:border-ink hover:bg-tint" @click="api.load(true)">{{ t('auth.country.retry') }}</button>
+              </li>
+              <li v-else-if="!list.length" class="px-3 py-6 text-center text-sm text-mute" role="presentation">{{ t('auth.country.none') }}</li>
             </ul>
           </div>
         </div>

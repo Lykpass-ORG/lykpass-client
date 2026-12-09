@@ -95,6 +95,8 @@
       "done": "Password changed. You’re signed in."
     },
     "country": {
+      "failed": "We couldn't load the countries.",
+      "retry": "Try again",
       "search": "Search countries",
       "none": "No country matches that."
     },

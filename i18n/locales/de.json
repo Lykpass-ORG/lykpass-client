@@ -170,6 +170,8 @@
       "done": "Passwort geändert. Du bist angemeldet."
     },
     "country": {
+      "failed": "Die Länder konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
       "search": "Land suchen",
       "none": "Kein passendes Land gefunden."
     },
