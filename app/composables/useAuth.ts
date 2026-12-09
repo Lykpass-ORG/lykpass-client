@@ -212,7 +212,7 @@ export function useAuth() {
   }
 
   return {
-    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, leaveWorkspace,
+    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, leaveWorkspace, refreshUser,
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
     updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,

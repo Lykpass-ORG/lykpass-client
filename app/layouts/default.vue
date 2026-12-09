@@ -4,5 +4,6 @@
     <SiteNav />
     <main id="main"><slot /></main>
     <SiteFooter />
+    <OrgToaster />
   </div>
 </template>

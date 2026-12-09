@@ -1,0 +1,11 @@
+{
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "unread": "Benachrichtigungen, {n} ungelesen",
+    "unreadDot": "Ungelesen",
+    "markAll": "Alle als gelesen markieren",
+    "empty": "Du bist auf dem neuesten Stand.",
+    "more": "Ältere anzeigen",
+    "now": "Gerade eben"
+  }
+}

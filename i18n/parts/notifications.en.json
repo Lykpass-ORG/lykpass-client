@@ -1,0 +1,11 @@
+{
+  "notifications": {
+    "title": "Notifications",
+    "unread": "Notifications, {n} unread",
+    "unreadDot": "Unread",
+    "markAll": "Mark all read",
+    "empty": "You're all caught up.",
+    "more": "Show older",
+    "now": "Just now"
+  }
+}

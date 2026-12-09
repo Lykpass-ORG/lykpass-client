@@ -1115,6 +1115,15 @@
       "home": "Aller sur Lykpass"
     }
   },
+  "notifications": {
+    "title": "Notifications",
+    "unread": "Notifications, {n} non lues",
+    "unreadDot": "Non lue",
+    "markAll": "Tout marquer comme lu",
+    "empty": "Vous êtes à jour.",
+    "more": "Afficher les plus anciennes",
+    "now": "À l’instant"
+  },
   "org": {
     "layout": {
       "chip": "Organisateur",
@@ -1213,11 +1222,6 @@
       "sold": "{pct} % vendus"
     },
     "notifications": {
-      "title": "Notifications",
-      "unread": "Notifications, {n} non lues",
-      "unreadDot": "Non lue",
-      "markAll": "Tout marquer comme lu",
-      "empty": "Vous êtes à jour.",
       "lowTitle": "Presque épuisé",
       "lowText": "{tier} pour {title} : plus que {n}.",
       "refundTitle": "Remboursement demandé",

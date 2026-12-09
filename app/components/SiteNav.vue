@@ -37,7 +37,9 @@ watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 
         <LanguageSwitcher class="hidden sm:block" />
         <ThemeToggle />
         <NuxtLink :to="localePath('/organizer')" class="hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[0.93rem] font-semibold text-ink hover:bg-tint md:inline-flex">{{ t('site.nav.createEvent') }}</NuxtLink>
-        <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="shrink-0 rounded-full ring-2 ring-transparent transition-shadow hover:ring-brand/40"><UiAvatar :avatar="me.avatar" :name="me.full_name || me.email" class="h-11 w-11 text-sm" /></NuxtLink>
+        <NotificationBell v-if="me" button-class="h-11 w-11" />
+        <!-- On the narrowest phones the bell takes the avatar's place (the account is in the menu), so the bar never overflows. -->
+        <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="shrink-0 rounded-full max-[379px]:hidden ring-2 ring-transparent transition-shadow hover:ring-brand/40"><UiAvatar :avatar="me.avatar" :name="me.full_name || me.email" class="h-11 w-11 text-sm" /></NuxtLink>
         <NuxtLink v-else :to="account.to" class="hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[0.93rem] font-semibold text-ink hover:bg-tint lg:inline-flex">{{ account.label }}</NuxtLink>
         <span class="hidden md:block"><UiAppButton :to="localePath('/tickets')"><Ticket class="h-4 w-4" aria-hidden /> {{ t('site.nav.tickets') }}</UiAppButton></span>
         <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-night text-white xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">

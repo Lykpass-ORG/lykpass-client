@@ -1,0 +1,215 @@
+import type { ApiNotification, UnreadCount } from '~/utils/api'
+
+/**
+ * The signed-in person's notifications, kept live.
+ *
+ * The list and the unread count come from the API; a WebSocket (lykpass-api: /notifications/ws) then
+ * pushes what changes: a new notification, or one read or deleted on another tab or device. The API
+ * is the truth and the socket only makes it immediate, so every (re)connection starts by reading the
+ * list again and nothing is lost while offline.
+ *
+ * One socket per tab, shared by every component through useState and the module-level handles below.
+ */
+interface NotificationsState {
+  items: ApiNotification[]
+  unread: number
+  /** More unread than `unread` says: show "99+". */
+  capped: boolean
+  /** Where the next page starts; null when everything is loaded. */
+  cursor: string | null
+  loaded: boolean
+  loadingMore: boolean
+  /** The socket is open and signed in. */
+  live: boolean
+}
+const PAGE = 20
+const MAX_UNREAD = 99
+const empty = (): NotificationsState => ({ items: [], unread: 0, capped: false, cursor: null, loaded: false, loadingMore: false, live: false })
+
+/** Close codes the API uses (see socket.py there). */
+const REPLACED = 4409 // too many tabs: this one was closed to make room
+
+let socket: WebSocket | null = null
+/** Signed in, so a socket should exist. */
+let wanted = false
+/** Closed as REPLACED: stay quiet until the tab is looked at again, or tabs would evict each other in a loop. */
+let parked = false
+let connecting = false
+let attempt = 0
+let retryTimer: ReturnType<typeof setTimeout> | undefined
+let steadyTimer: ReturnType<typeof setTimeout> | undefined
+let pingTimer: ReturnType<typeof setInterval> | undefined
+let pongTimer: ReturnType<typeof setTimeout> | undefined
+let wired = false
+
+export function useNotifications() {
+  const state = useState<NotificationsState>('notifications', empty)
+  const api = useApi()
+  const auth = useAuth()
+  const session = useSessionState()
+  const toast = useToast()
+  const nuxt = useNuxtApp()
+  const lang = () => String(unref(nuxt.$i18n?.locale) ?? 'en')
+  const base = String(useRuntimeConfig().public.apiBase).replace(/\/$/, '')
+
+  // The language is named in the address: the list must match the page even before the account's saved language catches up.
+  const page = (cursor?: string | null) => api.get<ApiNotification[]>(`/notifications?limit=${PAGE}&lang=${lang()}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
+  const count = async () => {
+    const { data } = await api.get<UnreadCount>('/notifications/unread-count', true)
+    state.value.unread = data.count
+    state.value.capped = data.capped
+  }
+  /** Read the first page and the unread count again. */
+  const sync = async () => {
+    const [list] = await Promise.all([page(), count()])
+    state.value.items = list.data
+    state.value.cursor = list.meta.pagination?.next_cursor ?? null
+    state.value.loaded = true
+  }
+  const loadMore = async () => {
+    if (!state.value.cursor || state.value.loadingMore) return
+    state.value.loadingMore = true
+    try {
+      const list = await page(state.value.cursor)
+      const have = new Set(state.value.items.map((n) => n.id))
+      state.value.items = [...state.value.items, ...list.data.filter((n) => !have.has(n.id))]
+      state.value.cursor = list.meta.pagination?.next_cursor ?? null
+    } finally { state.value.loadingMore = false }
+  }
+
+  const setUnread = (n: number) => { state.value.unread = Math.max(0, Math.min(MAX_UNREAD, n)); if (n > MAX_UNREAD) state.value.capped = true; else if (n <= 0) state.value.capped = false }
+  const applyRead = (id: string) => {
+    const item = state.value.items.find((n) => n.id === id)
+    if (item?.is_read) return // this tab did it: already counted
+    if (item) { item.is_read = true; item.read_at = new Date().toISOString() }
+    setUnread(state.value.unread - 1)
+  }
+  const applyReadAll = () => {
+    const now = new Date().toISOString()
+    for (const n of state.value.items) if (!n.is_read) { n.is_read = true; n.read_at = now }
+    setUnread(0)
+  }
+
+  /** Shown straight away; if the API refuses, the truth is read back. */
+  const markRead = async (id: string) => {
+    const item = state.value.items.find((n) => n.id === id)
+    if (!item || item.is_read) return
+    applyRead(id)
+    try { await api.post(`/notifications/${id}/read`, undefined, true) } catch { void sync().catch(() => {}) }
+  }
+  const markAllRead = async () => {
+    if (!state.value.unread && state.value.items.every((n) => n.is_read)) return
+    applyReadAll()
+    try { await api.post('/notifications/read-all', undefined, true) } catch { void sync().catch(() => {}) }
+  }
+
+  /* ---- the socket ---- */
+  const send = (message: unknown) => { if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message)) }
+  const clearTimers = () => { clearTimeout(retryTimer); clearTimeout(steadyTimer); clearInterval(pingTimer); clearTimeout(pongTimer) }
+  /** Let go of the socket without waiting for it to say goodbye (a dead connection never does). */
+  const drop = () => {
+    clearTimers()
+    const ws = socket
+    socket = null
+    state.value.live = false
+    if (ws) { ws.onopen = ws.onmessage = ws.onclose = ws.onerror = null; try { ws.close() } catch { /* already gone */ } }
+  }
+  // First retry is quick (the usual reason is an access token that just expired); after that, back off with jitter.
+  const retry = () => {
+    const wait = attempt === 0 ? 300 : Math.min(30_000, 1000 * 2 ** attempt)
+    attempt++
+    clearTimeout(retryTimer)
+    retryTimer = setTimeout(() => void connect(), wait + Math.random() * 500)
+  }
+
+  const onCreated = (n: ApiNotification, own: boolean) => {
+    if (state.value.items.some((x) => x.id === n.id)) return
+    state.value.items = [n, ...state.value.items]
+    setUnread(state.value.unread + 1)
+    // What this very session did was already confirmed on screen; everything else is news.
+    if (!own) toast.push(n.title, { tone: n.category === 'security' ? 'warn' : 'ok', ms: 7000 })
+    // Being added to, moved within or removed from a team changes where this person can work.
+    if (n.category === 'team') void auth.loadWorkspaces()
+    if (n.type.startsWith('account.role_')) void auth.refreshUser().catch(() => {})
+  }
+  const onMessage = (m: { type?: string; data?: ApiNotification; id?: string; own?: boolean }) => {
+    if (m.type === 'ready') {
+      state.value.live = true
+      steadyTimer = setTimeout(() => { attempt = 0 }, 10_000) // a connection that lasts resets the back-off
+      pingTimer = setInterval(() => {
+        send({ type: 'ping' })
+        clearTimeout(pongTimer)
+        pongTimer = setTimeout(() => { drop(); retry() }, 10_000) // silence: the connection is dead
+      }, 30_000)
+      void sync().catch(() => {}) // catch up on whatever happened while not connected
+    } else if (m.type === 'pong') clearTimeout(pongTimer)
+    else if (m.type === 'notification.created' && m.data) onCreated(m.data, !!m.own)
+    else if (m.type === 'notification.read' && m.id) applyRead(m.id)
+    else if (m.type === 'notification.read_all') applyReadAll()
+    else if (m.type === 'notification.deleted' && m.id) {
+      state.value.items = state.value.items.filter((n) => n.id !== m.id)
+      void count().catch(() => {})
+    }
+  }
+
+  const connect = async () => {
+    if (!import.meta.client || !wanted || parked || socket || connecting) return
+    connecting = true
+    try {
+      // A signed-in call first: it renews an access token that has run out, and ends a session that can't be renewed.
+      await count()
+    } catch {
+      connecting = false
+      if (wanted && session.value.tokens) retry() // offline or the API is down: try again later
+      return
+    }
+    connecting = false
+    const token = session.value.tokens?.access_token
+    if (!wanted || !token || socket) return
+    const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/notifications/ws`)
+    socket = ws
+    // The token goes in the first message, never in the address (addresses end up in logs and history).
+    ws.onopen = () => ws.send(JSON.stringify({ type: 'auth', token, lang: lang() }))
+    ws.onmessage = (e) => { try { onMessage(JSON.parse(String(e.data))) } catch { /* not for us */ } }
+    ws.onclose = (e) => {
+      if (socket !== ws) return
+      socket = null
+      clearTimers()
+      state.value.live = false
+      if (!wanted) return
+      if (e.code === REPLACED) { parked = true; return }
+      retry()
+    }
+  }
+  const wake = () => { if (!wanted || socket) return; parked = false; attempt = 0; clearTimeout(retryTimer); void connect() }
+
+  /** Signed in: load and go live. */
+  const start = () => {
+    if (!import.meta.client || wanted) return
+    wanted = true
+    parked = false
+    attempt = 0
+    if (!wired) {
+      wired = true
+      // Back in view or back online: reconnect now rather than at the end of a back-off.
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake() })
+      window.addEventListener('online', wake)
+    }
+    void connect()
+  }
+  /** Signed out: forget everything. */
+  const stop = () => {
+    wanted = false
+    connecting = false
+    drop()
+    state.value = empty()
+  }
+  /** The language was switched: ask for the texts again, and for the next ones in that language. */
+  const relocalize = () => {
+    if (!wanted) return
+    send({ type: 'locale', lang: lang() })
+    if (state.value.loaded) void sync().catch(() => {})
+  }
+
+  return { state, sync, loadMore, markRead, markAllRead, start, stop, relocalize }
+}

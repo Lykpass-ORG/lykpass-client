@@ -8,8 +8,10 @@ export interface ApiEnvelope<T> {
   message: string
   data: T
   errors: ApiFieldError[] | null
-  meta: { request_id: string | null; locale: string; timestamp: string }
+  meta: { request_id: string | null; locale: string; timestamp: string; pagination?: ApiPagination | null }
 }
+/** Lists are cursor-paginated: pass `next_cursor` back as `cursor` for the next page. */
+export interface ApiPagination { limit: number; has_more: boolean; next_cursor: string | null }
 
 export type UserRole = 'CUSTOMER' | 'ORGANIZER' | 'ADMIN'
 export interface ApiUser {
@@ -50,6 +52,18 @@ export interface ApiWorkspace { organizer_id: string; organizer_name: string; ro
 export interface InvitationPreview { organizer_name: string; role: TeamRole; invited_by: string | null; email_hint: string; expires_at: string }
 /** A device signed in to the account. */
 export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean }
+
+/** Something that happened on the account. `title` and `body` arrive already in the reader's language. */
+export interface ApiNotification {
+  id: string
+  /** What happened, e.g. "security.new_sign_in". Branch on this, never on the text. */
+  type: string
+  /** "security" | "account" | "organizer" | "team": picks the icon. */
+  category: string
+  title: string; body: string; data: Record<string, unknown>; is_read: boolean; read_at: string | null; created_at: string
+}
+/** Unread notifications, counted up to 99; `capped` means there are more ("99+"). */
+export interface UnreadCount { count: number; capped: boolean }
 
 /** A failed API call. Branch on `code`; show `message` (localized by the API) or a field's own message. */
 export class ApiError extends Error {

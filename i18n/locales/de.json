@@ -1115,6 +1115,15 @@
       "home": "Zu Lykpass"
     }
   },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "unread": "Benachrichtigungen, {n} ungelesen",
+    "unreadDot": "Ungelesen",
+    "markAll": "Alle als gelesen markieren",
+    "empty": "Du bist auf dem neuesten Stand.",
+    "more": "Ältere anzeigen",
+    "now": "Gerade eben"
+  },
   "org": {
     "layout": {
       "chip": "Veranstalter",
@@ -1213,11 +1222,6 @@
       "sold": "{pct} % verkauft"
     },
     "notifications": {
-      "title": "Benachrichtigungen",
-      "unread": "Benachrichtigungen, {n} ungelesen",
-      "unreadDot": "Ungelesen",
-      "markAll": "Alle als gelesen markieren",
-      "empty": "Du bist auf dem neuesten Stand.",
       "lowTitle": "Fast ausverkauft",
       "lowText": "{tier} für {title}: noch {n} übrig.",
       "refundTitle": "Erstattung beantragt",

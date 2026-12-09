@@ -1115,6 +1115,15 @@
       "home": "Go to Lykpass"
     }
   },
+  "notifications": {
+    "title": "Notifications",
+    "unread": "Notifications, {n} unread",
+    "unreadDot": "Unread",
+    "markAll": "Mark all read",
+    "empty": "You're all caught up.",
+    "more": "Show older",
+    "now": "Just now"
+  },
   "org": {
     "layout": {
       "chip": "Organizer",
@@ -1213,11 +1222,6 @@
       "sold": "{pct}% sold"
     },
     "notifications": {
-      "title": "Notifications",
-      "unread": "Notifications, {n} unread",
-      "unreadDot": "Unread",
-      "markAll": "Mark all read",
-      "empty": "You're all caught up.",
       "lowTitle": "Nearly sold out",
       "lowText": "{tier} for {title}: {n} left.",
       "refundTitle": "Refund requested",
