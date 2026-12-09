@@ -1,0 +1,56 @@
+{
+  "legal": {
+    "payoutTerms": {
+      "title": "Payout terms",
+      "description": "How and when Lykpass pays ticket revenue to organizers, what is deducted, and when a payout can be held.",
+      "intro": "These terms explain how Lykpass pays your ticket revenue to you. You accept them before a payout account is opened.",
+      "version": "Version {version}",
+      "providerDocs": "The payment provider's own documents:",
+      "agreement": "Stripe Connected Account Agreement",
+      "privacy": "Stripe privacy policy",
+      "help": "Contact support",
+      "s": {
+        "scope": {
+          "title": "What these terms cover",
+          "body": "These terms apply to every organizer who receives ticket revenue through Lykpass. They apply together with the agreement of the payment provider that holds your payout account. Only an owner of the organizer account can accept them and manage the payout account."
+        },
+        "account": {
+          "title": "Your payout account",
+          "body": "Your payout account is opened with our payment provider in the name of your organizer account. You enter your identity and bank details on the provider's own pages. Lykpass never sees or stores them. We keep the account's reference and its status. You must give accurate information and keep it up to date. The provider may ask for more details at any time and can pause payouts until it has them."
+        },
+        "timing": {
+          "title": "When you are paid",
+          "body": "Ticket revenue for an event can be paid out once the event has ended. You request the payout, and a person at Lykpass reviews every request before it is approved. After approval the payment provider sends the money to your bank account on its normal schedule. How long your bank takes is outside our control."
+        },
+        "deductions": {
+          "title": "What is deducted",
+          "body": "Before a payout we deduct the Lykpass platform fee that applies in your country, payment provider fees, any tax we are required to collect, and any refunds and disputed payments for the event. Each deduction is shown on the payout statement."
+        },
+        "refunds": {
+          "title": "Refunds, cancellations and disputes",
+          "body": "If an event is cancelled, its ticket revenue goes back to the buyers as refunds. Open refund requests are decided before the event is paid out. If a buyer disputes a payment with their bank after you have been paid, the disputed amount and any dispute fee may be deducted from your later payouts, or we may ask you to pay it back."
+        },
+        "holds": {
+          "title": "When a payout can be held",
+          "body": "We may hold a payout while an event listing is under review, while refund requests are open, when we suspect fraud or a breach of our rules, or when the payment provider or the law requires it. We tell you the reason unless the law stops us from doing so."
+        },
+        "taxes": {
+          "title": "Taxes",
+          "body": "You are responsible for your own taxes on what you earn through Lykpass, and for giving us and the payment provider correct tax information."
+        },
+        "consent": {
+          "title": "Record of your acceptance",
+          "body": "When you accept these terms we record the version, the date and time, your account, your IP address and your browser. We keep this as proof that you agreed."
+        },
+        "changes": {
+          "title": "Changes to these terms",
+          "body": "When these terms change we publish a new version here and ask you to accept it the next time you open payout setup. The version in force is shown at the top of this page."
+        },
+        "contact": {
+          "title": "Questions",
+          "body": "If anything here is unclear, or you disagree with a deduction or a hold, contact Lykpass support and a person will look at it."
+        }
+      }
+    }
+  }
+}

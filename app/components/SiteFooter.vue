@@ -3,7 +3,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const cols = computed(() => [
   { id: 'attendees', title: t('site.footer.attendees'), links: [['discover', '/events'], ['saved', '/saved'], ['tickets', '/tickets'], ['account', '/account'], ['help', '/support'], ['privacy', '/privacy']] },
-  { id: 'organizers', title: t('site.footer.organizers'), links: [['create', '/organizer'], ['pricing', '/organizer'], ['online', '/organizer']] },
+  { id: 'organizers', title: t('site.footer.organizers'), links: [['create', '/organizer'], ['pricing', '/organizer'], ['online', '/organizer'], ['payoutTerms', '/legal/payout-terms']] },
 ].map((c) => ({ ...c, links: c.links.map(([id, to]) => ({ id: id!, label: t(`site.footer.links.${id}`), to: localePath(to!) })) })))
 </script>
 

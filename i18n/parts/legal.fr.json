@@ -1,0 +1,56 @@
+{
+  "legal": {
+    "payoutTerms": {
+      "title": "Conditions de virement",
+      "description": "Comment et quand Lykpass verse les recettes de billetterie aux organisateurs, ce qui est déduit et quand un virement peut être suspendu.",
+      "intro": "Ces conditions expliquent comment Lykpass vous verse vos recettes de billetterie. Vous les acceptez avant l'ouverture d'un compte de virement.",
+      "version": "Version {version}",
+      "providerDocs": "Les documents du prestataire de paiement :",
+      "agreement": "Contrat de compte connecté Stripe",
+      "privacy": "Politique de confidentialité de Stripe",
+      "help": "Contacter l'assistance",
+      "s": {
+        "scope": {
+          "title": "Ce que couvrent ces conditions",
+          "body": "Ces conditions s'appliquent à tout organisateur qui reçoit des recettes de billetterie via Lykpass. Elles s'ajoutent au contrat du prestataire de paiement qui détient votre compte de virement. Seul un propriétaire du compte organisateur peut les accepter et gérer le compte de virement."
+        },
+        "account": {
+          "title": "Votre compte de virement",
+          "body": "Votre compte de virement est ouvert auprès de notre prestataire de paiement, au nom de votre compte organisateur. Vous saisissez votre identité et vos coordonnées bancaires sur les pages du prestataire. Lykpass ne les voit ni ne les conserve jamais. Nous conservons la référence du compte et son statut. Vous devez fournir des informations exactes et les tenir à jour. Le prestataire peut demander des informations supplémentaires à tout moment et suspendre les virements tant qu'il ne les a pas reçues."
+        },
+        "timing": {
+          "title": "Quand vous êtes payé",
+          "body": "Les recettes d'un événement peuvent être versées une fois l'événement terminé. Vous demandez le virement, et une personne chez Lykpass examine chaque demande avant de la valider. Après validation, le prestataire de paiement envoie l'argent sur votre compte bancaire selon son calendrier habituel. Le délai de votre banque ne dépend pas de nous."
+        },
+        "deductions": {
+          "title": "Ce qui est déduit",
+          "body": "Avant un virement, nous déduisons les frais de plateforme Lykpass applicables dans votre pays, les frais du prestataire de paiement, les taxes que nous sommes tenus de collecter, ainsi que les remboursements et les paiements contestés liés à l'événement. Chaque déduction figure sur le relevé de virement."
+        },
+        "refunds": {
+          "title": "Remboursements, annulations et litiges",
+          "body": "Si un événement est annulé, ses recettes sont remboursées aux acheteurs. Les demandes de remboursement en cours sont traitées avant le versement de l'événement. Si un acheteur conteste un paiement auprès de sa banque après votre virement, le montant contesté et les éventuels frais de litige peuvent être déduits de vos virements suivants, ou nous pouvons vous demander de les rembourser."
+        },
+        "holds": {
+          "title": "Quand un virement peut être suspendu",
+          "body": "Nous pouvons suspendre un virement pendant l'examen d'une annonce, tant que des demandes de remboursement sont en cours, en cas de soupçon de fraude ou de non-respect de nos règles, ou lorsque le prestataire de paiement ou la loi l'exige. Nous vous en indiquons la raison, sauf si la loi nous l'interdit."
+        },
+        "taxes": {
+          "title": "Impôts et taxes",
+          "body": "Vous êtes responsable de vos propres impôts sur ce que vous gagnez via Lykpass, et de l'exactitude des informations fiscales que vous nous fournissez ainsi qu'au prestataire de paiement."
+        },
+        "consent": {
+          "title": "Preuve de votre acceptation",
+          "body": "Lorsque vous acceptez ces conditions, nous enregistrons la version, la date et l'heure, votre compte, votre adresse IP et votre navigateur. Nous conservons ces éléments comme preuve de votre accord."
+        },
+        "changes": {
+          "title": "Modification de ces conditions",
+          "body": "Lorsque ces conditions changent, nous publions une nouvelle version ici et vous demandons de l'accepter à votre prochaine visite de la configuration des virements. La version en vigueur est indiquée en haut de cette page."
+        },
+        "contact": {
+          "title": "Questions",
+          "body": "Si un point n'est pas clair, ou si vous contestez une déduction ou une suspension, contactez l'assistance Lykpass et une personne examinera votre demande."
+        }
+      }
+    }
+  }
+}
