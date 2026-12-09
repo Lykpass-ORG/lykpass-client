@@ -527,7 +527,9 @@
           "IN_REVIEW": "Details received. The payment provider is checking them.",
           "ACTION_REQUIRED": "Setup isn't finished yet. Continue when you're ready."
         },
-        "provider": "Payment provider: {provider}"
+        "provider": "Payment provider: {provider}",
+        "invited": "{provider} has emailed you an invitation. Open it to finish setting up your payout account.",
+        "providerTermsLink": "{provider} terms and conditions"
       },
       "st": {
         "ready": "Ready to request",

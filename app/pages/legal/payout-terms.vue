@@ -7,6 +7,8 @@ const sections = ['scope', 'account', 'timing', 'deductions', 'refunds', 'holds'
 const providerDocs = [
   { key: 'agreement', href: 'https://stripe.com/connect-account/legal/full' },
   { key: 'privacy', href: 'https://stripe.com/privacy' },
+  { key: 'xenditTerms', href: 'https://www.xendit.co/en/terms-and-conditions/' },
+  { key: 'xenditPrivacy', href: 'https://www.xendit.co/en/privacy-policy/' },
 ]
 const { t } = useI18n()
 const localePath = useLocalePath()

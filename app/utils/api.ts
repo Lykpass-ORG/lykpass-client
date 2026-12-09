@@ -37,11 +37,15 @@ export type PayoutSetupStatus = 'NOT_STARTED' | 'ACTION_REQUIRED' | 'IN_REVIEW' 
 export interface ApiPayoutTerms { version: string; accepted: boolean; accepted_at: string | null; platform_terms_url: string; provider_agreement_url: string | null; provider_privacy_url: string | null }
 /** Where payout setup stands (GET /organizers/me/payouts). `available` is false where payouts aren't open yet. */
 export interface ApiPayoutSetup {
-  available: boolean; provider: 'STRIPE' | 'PAYSTACK' | 'STARTBUTTON' | null; status: PayoutSetupStatus; can_receive_payouts: boolean
+  available: boolean; provider: 'STRIPE' | 'XENDIT' | 'PAYSTACK' | 'STARTBUTTON' | null; status: PayoutSetupStatus; can_receive_payouts: boolean
   status_reason: string | null; requirements_deadline: string | null; terms: ApiPayoutTerms; synced_at: string | null
 }
-/** A single-use link to the payment provider's own pages. Redirect to it straight away. */
-export interface ApiPayoutLink { url: string; expires_at: string }
+/**
+ * A single-use link to the payment provider's own pages: redirect to it straight away.
+ * `url` is null for a provider that has no such page (Xendit); `by_email` then says the provider
+ * emailed the organizer an invitation to finish on its own site.
+ */
+export interface ApiPayoutLink { url: string | null; expires_at: string | null; by_email: boolean }
 /** A team role, as the API names it. */
 export type TeamRole = 'OWNER' | 'MANAGER' | 'DOOR'
 /** ACTIVE = joined; INVITED = waiting for them to accept; EXPIRED = the emailed link ran out. */

@@ -527,7 +527,9 @@
           "IN_REVIEW": "Angaben erhalten. Der Zahlungsanbieter prüft sie.",
           "ACTION_REQUIRED": "Die Einrichtung ist noch nicht abgeschlossen. Mach weiter, wann du willst."
         },
-        "provider": "Zahlungsanbieter: {provider}"
+        "provider": "Zahlungsanbieter: {provider}",
+        "invited": "{provider} hat dir eine Einladung per E-Mail geschickt. Öffne sie, um dein Auszahlungskonto fertig einzurichten.",
+        "providerTermsLink": "Geschäftsbedingungen von {provider}"
       },
       "st": {
         "ready": "Bereit zur Anfrage",

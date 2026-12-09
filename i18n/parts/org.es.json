@@ -527,7 +527,9 @@
           "IN_REVIEW": "Datos recibidos. El proveedor de pagos los está comprobando.",
           "ACTION_REQUIRED": "La configuración no ha terminado. Continúa cuando quieras."
         },
-        "provider": "Proveedor de pagos: {provider}"
+        "provider": "Proveedor de pagos: {provider}",
+        "invited": "{provider} te ha enviado una invitación por correo. Ábrela para terminar de configurar tu cuenta para pagos.",
+        "providerTermsLink": "términos y condiciones de {provider}"
       },
       "st": {
         "ready": "Listo para solicitar",

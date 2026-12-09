@@ -50,7 +50,9 @@
           "title": "Fragen",
           "body": "Wenn etwas unklar ist oder du mit einem Abzug oder einer zurückgehaltenen Auszahlung nicht einverstanden bist, melde dich beim Lykpass-Support. Ein Mensch sieht sich das an."
         }
-      }
+      },
+      "xenditTerms": "Geschäftsbedingungen von Xendit",
+      "xenditPrivacy": "Datenschutzerklärung von Xendit"
     }
   }
 }

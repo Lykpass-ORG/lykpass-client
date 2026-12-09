@@ -50,7 +50,9 @@
           "title": "Questions",
           "body": "If anything here is unclear, or you disagree with a deduction or a hold, contact Lykpass support and a person will look at it."
         }
-      }
+      },
+      "xenditTerms": "Xendit terms and conditions",
+      "xenditPrivacy": "Xendit privacy policy"
     }
   }
 }

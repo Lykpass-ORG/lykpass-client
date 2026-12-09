@@ -23,8 +23,18 @@ const agree = ref(false)
 const go = async (acceptedVersion?: string) => {
   if (busy.value) return
   busy.value = true
-  // On success the browser leaves for the provider, so `busy` stays on until the page is gone.
-  try { window.location.assign((await link(acceptedVersion)).url) } catch (e) { busy.value = false; failToast(e) }
+  try {
+    const { url, by_email } = await link(acceptedVersion)
+    // The browser leaves for the provider, so `busy` stays on until the page is gone.
+    if (url) return window.location.assign(url)
+    // No page to go to (Xendit): the provider emails an invitation and the account is read at once.
+    dlg.value = false
+    await load()
+    busy.value = false
+    const status = setup.value?.status
+    if (status === 'ACTIVE' || status === 'IN_REVIEW') toast.push(t(`org.payouts.setup.back.${status}`), { tone: 'ok' })
+    else if (by_email) toast.push(t('org.payouts.setup.invited', { provider: provider.value }), { tone: 'ok' })
+  } catch (e) { busy.value = false; failToast(e) }
 }
 // The terms are agreed to once per version; after that the button goes straight to the provider.
 const start = () => { if (setup.value?.terms.accepted) void go(); else { agree.value = false; dlg.value = true } }
@@ -65,7 +75,9 @@ const view = computed(() => {
   return { ...v, text: t(v.text), badge: v.badge && t(v.badge) }
 })
 const deadline = computed(() => (setup.value?.status === 'ACTION_REQUIRED' && setup.value.requirements_deadline ? fmtDate(setup.value.requirements_deadline, { day: 'numeric', month: 'long' }) : ''))
-const provider = computed(() => ({ STRIPE: 'Stripe', PAYSTACK: 'Paystack', STARTBUTTON: 'StartButton' })[setup.value?.provider ?? 'STRIPE'])
+const provider = computed(() => ({ STRIPE: 'Stripe', XENDIT: 'Xendit', PAYSTACK: 'Paystack', STARTBUTTON: 'StartButton' })[setup.value?.provider ?? 'STRIPE'])
+// Stripe names its agreement; the others have plain terms and conditions.
+const agreementKey = computed(() => (setup.value?.provider === 'STRIPE' ? 'org.payouts.setup.agreementLink' : 'org.payouts.setup.providerTermsLink'))
 const tones: Record<Tone, string> = { ok: 'bg-ok-tint text-ok', warn: 'bg-warn-tint text-warn', bad: 'bg-bad-tint text-bad', mute: 'bg-line text-mute' }
 const actionLabel = (a: string) => (a === 'addAccount' ? t('org.payouts.addAccount') : t(`org.payouts.setup.a.${a}`))
 </script>
@@ -99,7 +111,7 @@ const actionLabel = (a: string) => (a === 'addAccount' ? t('org.payouts.addAccou
             <input v-model="agree" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" />
             <i18n-t keypath="org.payouts.setup.agree" tag="span" scope="global" class="min-w-0 [overflow-wrap:anywhere]">
               <template #terms><a :href="setup.terms.platform_terms_url" target="_blank" rel="noopener" class="font-medium underline underline-offset-2">{{ t('org.payouts.setup.termsLink') }}</a></template>
-              <template #agreement><a :href="setup.terms.provider_agreement_url ?? undefined" target="_blank" rel="noopener" class="font-medium underline underline-offset-2">{{ t('org.payouts.setup.agreementLink', { provider }) }}</a></template>
+              <template #agreement><a :href="setup.terms.provider_agreement_url ?? undefined" target="_blank" rel="noopener" class="font-medium underline underline-offset-2">{{ t(agreementKey, { provider }) }}</a></template>
               <template #privacy><a :href="setup.terms.provider_privacy_url ?? undefined" target="_blank" rel="noopener" class="font-medium underline underline-offset-2">{{ t('org.payouts.setup.privacyLink', { provider }) }}</a></template>
             </i18n-t>
           </label>

@@ -1184,7 +1184,9 @@
           "title": "Fragen",
           "body": "Wenn etwas unklar ist oder du mit einem Abzug oder einer zurückgehaltenen Auszahlung nicht einverstanden bist, melde dich beim Lykpass-Support. Ein Mensch sieht sich das an."
         }
-      }
+      },
+      "xenditTerms": "Geschäftsbedingungen von Xendit",
+      "xenditPrivacy": "Datenschutzerklärung von Xendit"
     }
   },
   "notifications": {
@@ -1724,7 +1726,9 @@
           "IN_REVIEW": "Angaben erhalten. Der Zahlungsanbieter prüft sie.",
           "ACTION_REQUIRED": "Die Einrichtung ist noch nicht abgeschlossen. Mach weiter, wann du willst."
         },
-        "provider": "Zahlungsanbieter: {provider}"
+        "provider": "Zahlungsanbieter: {provider}",
+        "invited": "{provider} hat dir eine Einladung per E-Mail geschickt. Öffne sie, um dein Auszahlungskonto fertig einzurichten.",
+        "providerTermsLink": "Geschäftsbedingungen von {provider}"
       },
       "st": {
         "ready": "Bereit zur Anfrage",
