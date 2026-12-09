@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Heart, BadgeCheck, Calendar, Car, Clock, MapPin, Minus, Plus, Radio, RotateCcw, Users, ArrowLeft } from 'lucide-vue-next'
+import { Heart, BadgeCheck, Calendar, SquareParking, Clock, MapPin, Minus, Plus, Radio, RotateCcw, Users, ArrowLeft } from 'lucide-vue-next'
 import { events, getEvent } from '~/data/events'
 import { admitsLabel } from '~/data/tierPresets'
 import { bookingBlock, bookingBlockKind, isPublic } from '~/composables/useEventOps'
@@ -118,7 +118,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
           <li class="flex gap-3 border-b border-line py-4"><Calendar class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ fmtDate(event.startsAt, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }}</p><p class="text-sm text-mute">{{ t('event.details.time', { start: fmtTime(event.startsAt), end: fmtTime(event.endsAt) }) }}</p></div></li>
           <li class="flex gap-3 border-b border-line py-4"><MapPin class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ event.venue }}</p><p class="text-sm text-mute">{{ [event.address, event.city].filter(Boolean).join(', ') }}</p></div></li>
           <li class="flex gap-3 border-b border-line py-4"><Users class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ t('event.details.age') }}</p><p class="text-sm text-mute">{{ event.ageGuidance }}</p></div></li>
-          <li class="flex gap-3 border-b border-line py-4"><Car class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ event.parking ? t('event.details.parking') : t('event.details.noParking') }}</p><p class="text-sm text-mute">{{ t('event.details.byOrganizer') }}</p></div></li>
+          <li class="flex gap-3 border-b border-line py-4"><SquareParking class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ event.parking ? t('event.details.parking') : t('event.details.noParking') }}</p><p class="text-sm text-mute">{{ t('event.details.byOrganizer') }}</p></div></li>
         </ul>
 
         <section aria-labelledby="about-h">
