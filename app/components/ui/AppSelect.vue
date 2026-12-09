@@ -23,8 +23,8 @@ const onKey = (e: KeyboardEvent) => {
 <template>
   <div :class="block ? 'block' : 'inline-block'">
     <button :id="id" ref="trigger" type="button" role="combobox" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :aria-label="label"
-      class="group flex w-full items-center justify-between gap-3 rounded-card border border-line bg-surface text-left transition-[border-color,box-shadow] hover:border-mute/40 focus-visible:outline-none"
-      :class="[size === 'sm' ? 'px-3.5 py-2 text-sm' : 'px-4 py-3', open ? 'border-ink bg-tint' : '']"
+      class="group flex w-full items-center justify-between gap-3 rounded-card border border-line bg-surface text-left field-draw hover:border-mute/40 focus-visible:outline-none"
+      :class="[size === 'sm' ? 'px-3.5 py-2 text-sm' : 'px-4 py-3', open ? 'is-drawn bg-tint' : '']"
       @click="toggle" @keydown="onKey">
       <span class="flex min-w-0 items-center gap-2.5"><component :is="icon" v-if="icon" class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="truncate" :class="current ? '' : 'text-mute'">{{ current?.label ?? placeholder ?? t('ui.select.placeholder') }}</span></span>
       <ChevronsUpDown class="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" aria-hidden />

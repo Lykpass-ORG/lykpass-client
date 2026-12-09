@@ -24,8 +24,8 @@ defineExpose({ focus: () => input.value?.focus() })
         :aria-invalid="props.error ? 'true' : undefined" :aria-describedby="props.error ? `${id}-e` : undefined"
         class="field-bare absolute inset-0 h-full w-full cursor-text rounded-card bg-transparent text-transparent caret-transparent" @input="onInput" @focus="focused = true" @blur="focused = false">
       <div class="pointer-events-none grid grid-cols-6 gap-2 sm:gap-2.5" aria-hidden="true">
-        <span v-for="i in 6" :key="i" class="tabular grid h-14 place-items-center rounded-ctl border bg-surface font-display text-2xl font-semibold transition-[border-color,box-shadow] sm:h-16"
-          :class="[props.error ? 'border-bad' : focused && (i - 1 === model.length || (i === 6 && model.length === 6)) ? 'border-ink bg-tint' : 'border-line', disabled ? 'opacity-60' : '']">
+        <span v-for="i in 6" :key="i" class="tabular grid h-14 place-items-center rounded-ctl border bg-surface field-draw font-display text-2xl font-semibold sm:h-16"
+          :class="[props.error ? 'border-bad' : focused && (i - 1 === model.length || (i === 6 && model.length === 6)) ? 'is-drawn bg-tint' : 'border-line', disabled ? 'opacity-60' : '']">
           {{ model[i - 1] ?? '' }}<span v-if="focused && i - 1 === model.length" class="type-caret h-6 w-0.5 bg-ink" />
         </span>
       </div>

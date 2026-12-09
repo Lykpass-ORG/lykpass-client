@@ -36,8 +36,8 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
   <div>
     <label :id="`${uid}-l`" :for="`${uid}-b`" class="text-sm font-medium">{{ label }}</label>
     <button :id="`${uid}-b`" ref="trigger" type="button" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :aria-invalid="props.error ? 'true' : undefined" :aria-describedby="props.error ? `${uid}-e` : undefined"
-      class="group mt-1.5 flex w-full items-center justify-between gap-3 rounded-ctl border bg-surface px-3.5 py-3 text-left transition-[border-color,box-shadow] focus-visible:border-ink focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--ink)_12%,transparent)] focus-visible:outline-none"
-      :class="open ? 'border-ink bg-tint' : props.error ? 'border-bad' : 'border-line hover:border-mute/40'" @click="toggle" @keydown="openKey">
+      class="group mt-1.5 flex w-full items-center justify-between gap-3 rounded-ctl border bg-surface px-3.5 py-3 text-left field-draw focus-visible:outline-none"
+      :class="open ? 'is-drawn bg-tint' : props.error ? 'border-bad' : 'border-line hover:border-mute/40'" @click="toggle" @keydown="openKey">
       <span class="truncate" :class="current ? '' : 'text-mute/70'">{{ current?.name ?? placeholder ?? t('ui.select.placeholder') }}</span>
       <ChevronsUpDown class="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" aria-hidden />
     </button>

@@ -30,8 +30,8 @@ const display = computed(() => {
 <template>
   <div>
     <button :id="id" ref="trigger" type="button" aria-haspopup="dialog" :aria-expanded="open" :aria-label="label"
-      class="group flex w-full items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3 text-left transition-[border-color,box-shadow] hover:border-mute/40 focus-visible:outline-none"
-      :class="open ? 'border-ink bg-tint' : ''" @click="toggle">
+      class="group flex w-full items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3 text-left field-draw hover:border-mute/40 focus-visible:outline-none"
+      :class="open ? 'is-drawn bg-tint' : ''" @click="toggle">
       <span class="tabular">{{ display }}</span><Clock class="h-4 w-4 shrink-0 text-mute group-hover:text-ink" aria-hidden />
     </button>
     <Teleport to="body">
