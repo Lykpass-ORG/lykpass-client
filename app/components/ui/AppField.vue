@@ -19,7 +19,7 @@ defineExpose({ focus: () => input.value?.focus() })
     <label :for="id" class="text-sm font-semibold">{{ label }} <span v-if="optional" class="font-normal text-mute">{{ t('auth.optional') }}</span></label>
     <div class="relative mt-1.5">
       <input :id="id" ref="input" v-model="model" :type="type === 'password' && shown ? 'text' : type" :autocomplete="autocomplete" :placeholder="placeholder" :inputmode="inputmode" :maxlength="maxlength"
-        :aria-invalid="error ? 'true' : undefined" :aria-describedby="error ? `${id}-e` : hint ? `${id}-h` : undefined" autocapitalize="off" :spellcheck="false"
+        :aria-required="optional ? undefined : 'true'" :aria-invalid="error ? 'true' : undefined" :aria-describedby="error ? `${id}-e` : hint ? `${id}-h` : undefined" autocapitalize="off" :spellcheck="false"
         class="w-full rounded-[14px] border bg-surface px-4 py-3 transition-[border-color,box-shadow] placeholder:text-mute/70 focus:border-brand focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)] focus:outline-none"
         :class="[error ? 'border-bad' : 'border-line hover:border-mute/40', type === 'password' ? 'pr-12' : '']">
       <button v-if="type === 'password'" type="button" class="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink" :aria-label="shown ? t('auth.hidePassword') : t('auth.showPassword')" :aria-pressed="shown" @click="shown = !shown">
