@@ -904,6 +904,18 @@
     }
   },
   "event": {
+    "closed": {
+      "stamp": {
+        "ended": "Terminé",
+        "cancelled": "Annulé",
+        "paused": "Ventes suspendues",
+        "unavailable": "Pas encore en vente"
+      },
+      "endedOn": "Il s’est terminé le {date}.",
+      "prices": "Prix des billets",
+      "haveTicket": "Vous avez acheté un billet ?",
+      "next": "Voir les prochains événements"
+    },
     "pageTitle": "{title} · Lykpass",
     "fallbackTitle": "Événement",
     "notFound": {

@@ -4,6 +4,16 @@ import type { LykEvent, Moderation, Order } from '~/types'
 export const isPublic = (e: LykEvent) => !e.moderation || e.moderation.state === 'clear'
 export const isOver = (e: Pick<LykEvent, 'status' | 'endsAt'>) => ['ended', 'cancelled'].includes(e.status) || new Date(e.endsAt) < new Date()
 
+export type BlockKind = 'unavailable' | 'cancelled' | 'paused' | 'ended'
+/** Which kind of block bookingBlock() reports, for pages that show more than its sentence. Keep the order the same. */
+export function bookingBlockKind(e: LykEvent): BlockKind | null {
+  if (!isPublic(e)) return 'unavailable'
+  if (e.status === 'cancelled') return 'cancelled'
+  if (e.salesPaused) return 'paused'
+  if (new Date(e.endsAt) < new Date()) return 'ended'
+  return null
+}
+
 /** Why an event can't take bookings right now, or null when it can. */
 export function bookingBlock(e: LykEvent): string | null {
   if (!isPublic(e)) return tr('org.ops.block.unavailable')

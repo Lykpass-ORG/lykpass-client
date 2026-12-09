@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Heart, BadgeCheck, Calendar, Car, Clock, MapPin, Minus, Plus, Radio, RotateCcw, ShieldAlert, Users, ArrowLeft } from 'lucide-vue-next'
+import { Heart, BadgeCheck, Calendar, Car, Clock, MapPin, Minus, Plus, Radio, RotateCcw, Users, ArrowLeft } from 'lucide-vue-next'
 import { events, getEvent } from '~/data/events'
 import { admitsLabel } from '~/data/tierPresets'
-import { bookingBlock, isPublic } from '~/composables/useEventOps'
+import { bookingBlock, bookingBlockKind, isPublic } from '~/composables/useEventOps'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -82,6 +82,7 @@ const toggleSaved = useToggleSaved()
 const isSaved = computed(() => !!event.value && savedList.value.includes(event.value.slug))
 const block = computed(() => (event.value ? bookingBlock(event.value) : null))
 const bookable = computed(() => !block.value)
+const blockKind = computed(() => (event.value ? bookingBlockKind(event.value) : null))
 const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== event.value!.id && (e.category === event.value!.category || e.city === event.value!.city)).slice(0, 3))
 </script>
 
@@ -148,10 +149,31 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
       </div>
 
       <aside class="lg:sticky lg:top-24 lg:self-start" aria-labelledby="tix-h">
-        <div class="relative rounded-card bg-surface shadow-soft ring-1 ring-line">
+        <!-- Not bookable: the panel is a spent ticket. A rubber stamp says why, the prices stay as a record, and the stub says where to go next. -->
+        <div v-if="!bookable && blockKind" class="relative rounded-card bg-tint ring-1 ring-line">
+          <div class="px-5 pb-6 pt-5">
+            <h2 id="tix-h" class="font-sans text-sm font-medium text-mute">{{ t('event.tickets.title') }}</h2>
+            <p class="mt-5 inline-block max-w-full -rotate-3 rounded-tag border-2 border-current px-3 py-1.5 font-display text-4xl font-semibold leading-none opacity-80 shadow-[0_0_0_2px_var(--tint),0_0_0_3px_currentColor] [overflow-wrap:anywhere]" :class="blockKind === 'cancelled' ? 'text-bad' : 'text-ink'">{{ t(`event.closed.stamp.${blockKind}`) }}</p>
+            <p class="mt-6 text-ink-2">{{ block }}</p>
+            <p v-if="blockKind === 'ended'" class="meta mt-1">{{ t('event.closed.endedOn', { date: fmtDate(event.endsAt, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) }) }}</p>
+          </div>
+          <template v-if="blockKind !== 'unavailable'">
+            <p class="meta px-5 pb-2">{{ t('event.closed.prices') }}</p>
+            <ul>
+              <li v-for="t in event.tiers" :key="t.id" class="flex items-baseline justify-between gap-4 border-t border-line px-5 py-3 text-sm text-mute">
+                <span class="min-w-0 [overflow-wrap:anywhere]">{{ t.name }}</span><span class="tabular shrink-0" :class="blockKind === 'paused' ? '' : 'line-through decoration-ink/30'">{{ naira(t.price) }}</span>
+              </li>
+            </ul>
+          </template>
+          <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
+          <div class="p-5">
+            <p class="text-sm text-mute">{{ t('event.closed.haveTicket') }} <NuxtLink :to="localePath('/tickets')" class="font-medium text-ink underline underline-offset-4 hover:text-brand-ink">{{ t('site.nav.tickets') }}</NuxtLink></p>
+            <UiAppButton variant="outline" block class="mt-4" :to="localePath('/events')">{{ t('event.closed.next') }}</UiAppButton>
+          </div>
+        </div>
+        <div v-else class="relative rounded-card bg-surface shadow-soft ring-1 ring-line">
           <h2 id="tix-h" class="px-5 pt-5 font-display text-3xl font-semibold">{{ t('event.tickets.title') }}</h2>
-          <div v-if="!bookable" class="m-5 flex gap-3 rounded-ctl bg-bad-tint p-4 text-sm text-bad"><ShieldAlert class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden /> {{ block }}</div>
-          <ul v-else class="mt-3">
+          <ul class="mt-3">
             <li v-for="t in event.tiers" :key="t.id" class="border-t border-line px-5 py-4 transition-[background-color,box-shadow] duration-150" :class="(qty[t.id] ?? 0) > 0 ? 'bg-tint shadow-[inset_3px_0_0_var(--brand)]' : ''">
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
@@ -177,7 +199,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
               </div>
             </li>
           </ul>
-          <template v-if="bookable">
+          <template v-if="event">
             <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
             <div class="p-5">
               <div class="flex items-baseline justify-between gap-3"><span class="text-sm text-mute">{{ t('event.tickets.count', count) }}, {{ t('event.tickets.people', people) }}</span><span class="tabular font-display text-4xl font-semibold leading-none">{{ count ? naira(total) : fmtNaira(0) }}</span></div>

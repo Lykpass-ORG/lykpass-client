@@ -1,5 +1,12 @@
 {
   "event": {
+    "closed": {
+      "stamp": { "ended": "Finalizado", "cancelled": "Cancelado", "paused": "Venta pausada", "unavailable": "Aún no a la venta" },
+      "endedOn": "Terminó el {date}.",
+      "prices": "Precios de las entradas",
+      "haveTicket": "¿Compraste una entrada?",
+      "next": "Ver próximos eventos"
+    },
     "pageTitle": "{title} · Lykpass",
     "fallbackTitle": "Evento",
     "notFound": {
