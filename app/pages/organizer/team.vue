@@ -31,6 +31,9 @@ const load = async () => {
 // Loads for whoever may manage this team, and again when they switch to another organizer.
 watch([() => workspace.value?.organizer_id, canManageTeam], () => { members.value = null; if (canManageTeam.value) void load() }, { immediate: true })
 const leave = () => { if (workspace.value && !working.value) void leaveTeam(workspace.value) }
+const auth = useAuth()
+// Your own row follows the avatar you have right now, even if you changed it a moment ago.
+const avatarOf = (m: ApiTeamMember) => (m.is_you ? auth.state.value.user?.avatar ?? m.avatar : m.avatar) ?? null
 const full = computed(() => (members.value?.length ?? 0) >= max.value)
 const replace = (m: ApiTeamMember) => { members.value = (members.value ?? []).map((x) => (x.id === m.id ? m : x)) }
 const meta = (m: ApiTeamMember) => {
@@ -141,7 +144,9 @@ const send = async () => {
 
         <ul v-else-if="members" class="overflow-hidden rounded-[20px] bg-grp">
           <li v-for="(m, i) in members" :key="m.id" class="flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3.5" :class="i ? 'border-t border-sep' : ''">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" :class="m.status === 'ACTIVE' ? 'bg-tint-2 text-brand-ink' : 'bg-surface text-mute ring-1 ring-dashed ring-line'" aria-hidden="true">{{ (m.name || m.email).slice(0, 1).toUpperCase() }}</span>
+            <!-- A joined member shows their avatar; an invitation is only an address, so it keeps a dashed initial. -->
+            <UiAvatar v-if="avatarOf(m)" :avatar="avatarOf(m)" :name="m.name || m.email" class="h-10 w-10 text-sm" />
+            <span v-else class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" :class="m.status === 'ACTIVE' ? 'bg-tint-2 text-brand-ink' : 'bg-surface text-mute ring-1 ring-dashed ring-line'" aria-hidden="true">{{ (m.name || m.email).slice(0, 1).toUpperCase() }}</span>
             <div class="min-w-0 flex-1 basis-48">
               <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
                 <span class="min-w-0 truncate">{{ m.name }}</span>

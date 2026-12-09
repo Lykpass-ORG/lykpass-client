@@ -37,6 +37,8 @@ export interface ApiTeamMember {
   is_account_owner: boolean
   /** This row is the signed-in person: they leave the team instead of being changed or removed. */
   is_you: boolean
+  /** Their avatar key once they have joined; an invitation has none yet. */
+  avatar?: string | null
   invited_at: string | null; invite_expires_at: string | null; joined_at: string | null
 }
 export interface ApiTeam { members: ApiTeamMember[]; max_members: number }
