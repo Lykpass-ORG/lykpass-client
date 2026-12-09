@@ -75,7 +75,7 @@ const actionLabel = (a: string) => (a === 'addAccount' ? t('org.payouts.addAccou
     <div class="flex min-w-0 flex-1 items-start gap-3">
       <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl" :class="tones[view?.tone ?? 'mute']"><Banknote class="h-5 w-5" aria-hidden /></span>
       <div class="min-w-0">
-        <h3 id="acc-h" class="font-semibold">{{ t('org.payouts.account') }}</h3>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1"><h3 id="acc-h" class="font-semibold">{{ t('org.payouts.account') }}</h3><OrgProviderBadge v-if="allowed && setup?.provider" :provider="setup.provider" /></div>
         <p v-if="loadFailed" class="text-sm text-mute" role="alert">{{ t('org.payouts.setup.loadError') }}</p>
         <template v-else-if="view"><p class="text-sm text-mute">{{ view.text }}</p><p v-if="deadline" class="mt-0.5 text-sm font-medium text-warn">{{ t('org.payouts.setup.deadline', { date: deadline }) }}</p></template>
         <span v-else class="mt-1.5 block h-4 w-56 max-w-full animate-pulse rounded bg-line" />

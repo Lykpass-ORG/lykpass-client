@@ -1723,7 +1723,8 @@
           "ACTIVE": "Cuenta para pagos verificada.",
           "IN_REVIEW": "Datos recibidos. El proveedor de pagos los está comprobando.",
           "ACTION_REQUIRED": "La configuración no ha terminado. Continúa cuando quieras."
-        }
+        },
+        "provider": "Proveedor de pagos: {provider}"
       },
       "st": {
         "ready": "Listo para solicitar",

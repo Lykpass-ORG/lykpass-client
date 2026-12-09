@@ -526,7 +526,8 @@
           "ACTIVE": "Compte de virement vérifié.",
           "IN_REVIEW": "Informations reçues. Le prestataire de paiement les vérifie.",
           "ACTION_REQUIRED": "La configuration n'est pas terminée. Reprenez-la quand vous voulez."
-        }
+        },
+        "provider": "Prestataire de paiement : {provider}"
       },
       "st": {
         "ready": "Prêt à demander",
