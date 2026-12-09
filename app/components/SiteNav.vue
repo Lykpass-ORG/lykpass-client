@@ -21,6 +21,8 @@ const account = computed(() => (me.value
   : { id: 'signin', to: localePath('/auth/login'), label: t('auth.nav.signIn') }))
 // The phone menu is a ticket: places to go on the body; the account and languages on the stub.
 const menuTop = links
+// The desktop bar names only the two ways to browse; tickets has its own button there, and Saved and Help are in the footer.
+const barLinks = computed(() => links.value.filter((l) => l.id === 'discover' || l.id === 'online'))
 watch(() => route.fullPath, () => (open.value = false))
 watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 'hidden' : '' })
 </script>
@@ -31,7 +33,7 @@ watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 
       <div class="flex min-w-0 items-center gap-6">
         <NuxtLink :to="localePath('/')" :aria-label="t('common.home')" class="shrink-0 rounded-tag"><BrandLogo /></NuxtLink>
         <ul class="hidden items-center xl:flex">
-          <li v-for="l in links" :key="l.id">
+          <li v-for="l in barLinks" :key="l.id">
             <NuxtLink :to="l.to" class="whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-mute transition-colors duration-150 hover:text-ink" exact-active-class="!text-ink">{{ l.label }}</NuxtLink>
           </li>
         </ul>
