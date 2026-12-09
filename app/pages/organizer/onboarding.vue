@@ -17,7 +17,14 @@ const f = reactive({ type: '' as OrganizerAccountType | '', name: '', legal: '',
 const more = ref(false)
 const { fields, form, reset, fail } = useFormErrors()
 const busy = ref(false)
-onMounted(() => { f.country = guessCountry() })
+// The guess is only offered when LykPass is open in that country, and never over a choice already made.
+const supported = useCountries()
+onMounted(async () => {
+  const guess = guessCountry()
+  if (!guess) return
+  await supported.load()
+  if (!f.country && supported.countries.value?.some((c) => c.code === guess)) f.country = guess
+})
 
 const types = computed(() => [
   { id: 'INDIVIDUAL' as const, icon: UserRound, title: t('auth.onboarding.type.individual.title'), body: t('auth.onboarding.type.individual.body') },
@@ -84,7 +91,7 @@ const signedOut = () => navigateTo(localePath('/auth/login'), { replace: true })
           <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
           <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('auth.onboarding.details.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" autofocus />
           <UiAppField v-if="corporate" v-model="f.legal" :label="t('auth.onboarding.details.legal')" :hint="t('auth.onboarding.details.legalHint')" :maxlength="160" :error="fields.legal_name" />
-          <UiCountrySelect v-model="f.country" :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
+          <UiCountrySelect v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
           <div>
             <button type="button" class="flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink" :aria-expanded="more" aria-controls="ob-more" @click="more = !more"><ChevronDown class="h-4 w-4 transition-transform duration-300" :class="more ? 'rotate-180' : ''" aria-hidden />{{ t('auth.onboarding.details.more') }}</button>
             <div id="ob-more" class="grid transition-[grid-template-rows] duration-300 ease-expo" :class="more ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
