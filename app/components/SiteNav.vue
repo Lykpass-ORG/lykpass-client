@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Ticket, X } from 'lucide-vue-next'
+import { Ticket } from 'lucide-vue-next'
 const { t } = useI18n()
 const localePath = useLocalePath()
 const open = ref(false)
@@ -19,7 +19,8 @@ const me = computed(() => (mounted.value && auth.signedIn.value ? auth.state.val
 const account = computed(() => (me.value
   ? { id: 'account', to: localePath(auth.isOrganizer.value ? '/organizer' : '/account'), label: auth.isOrganizer.value ? t('auth.nav.dashboard') : t('auth.nav.account') }
   : { id: 'signin', to: localePath('/auth/login'), label: t('auth.nav.signIn') }))
-const menuLinks = computed(() => [...links.value, { id: 'create', to: localePath('/organizer'), label: t('site.nav.createEvent') }, account.value])
+// The phone menu is a ticket: places to go on the body; the account, Create event and languages on the stub.
+const menuTop = links
 watch(() => route.fullPath, () => (open.value = false))
 watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 'hidden' : '' })
 </script>
@@ -36,29 +37,38 @@ watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 
         </ul>
       </div>
       <div class="flex items-center gap-1 sm:gap-2">
-        <LanguageSwitcher class="hidden sm:block" />
-        <ThemeToggle />
+        <LanguageSwitcher compact class="md:hidden" />
+        <LanguageSwitcher class="max-md:hidden" />
+        <ThemeToggle class="max-md:hidden" />
         <NuxtLink :to="localePath('/organizer')" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint md:inline-flex">{{ t('site.nav.createEvent') }}</NuxtLink>
         <NotificationBell v-if="me" button-class="h-11 w-11" />
-        <!-- On the narrowest phones the bell takes the avatar's place (the account is in the menu), so the bar never overflows. -->
-        <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="shrink-0 rounded-full max-[379px]:hidden ring-2 ring-transparent transition-shadow hover:ring-ink/25"><UiAvatar :avatar="me.avatar" :name="me.full_name || me.email" class="h-10 w-10 text-sm" /></NuxtLink>
+        <!-- On phones the bar keeps only language, tickets and the bell; the account, theme and Create event live in the menu or on wider screens. -->
+        <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="shrink-0 rounded-full max-md:hidden ring-2 ring-transparent transition-shadow hover:ring-ink/25"><UiAvatar :avatar="me.avatar" :name="me.full_name || me.email" class="h-10 w-10 text-sm" /></NuxtLink>
         <NuxtLink v-else :to="account.to" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint lg:inline-flex">{{ account.label }}</NuxtLink>
-        <span class="hidden md:block"><UiAppButton :to="localePath('/tickets')"><Ticket class="h-[1.125rem] w-[1.125rem]" :stroke-width="1.5" aria-hidden /> {{ t('site.nav.tickets') }}</UiAppButton></span>
-        <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-ctl text-ink transition-colors duration-150 hover:bg-tint xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">
-          <X v-if="open" class="h-5 w-5" :stroke-width="1.5" aria-hidden /><Menu v-else class="h-5 w-5" :stroke-width="1.5" aria-hidden />
+        <UiAppButton :to="localePath('/tickets')" class="shrink-0 max-[439px]:!px-3"><Ticket class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden /><span class="max-[439px]:sr-only">{{ t('site.nav.tickets') }}</span></UiAppButton>
+        <button type="button" class="group grid h-11 w-11 shrink-0 place-items-center rounded-ctl text-ink xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">
+          <span class="relative block h-3 w-5" aria-hidden="true">
+            <span class="absolute inset-x-0 top-0 h-[2px] rounded-full bg-current transition-transform duration-300 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-[5px] rotate-45' : ''" />
+            <span class="absolute inset-x-0 bottom-0 block h-[2px] transition-transform duration-300 ease-expo motion-reduce:transition-none" :class="open ? '-translate-y-[5px] -rotate-45' : ''"><span class="block h-full origin-right rounded-full bg-current transition-transform duration-300 ease-expo motion-reduce:transition-none" :class="open ? '' : 'scale-x-[0.55] group-hover:scale-x-100'" /></span>
+          </span>
         </button>
       </div>
     </nav>
-    <div id="mobile-menu" class="fixed inset-x-0 top-16 max-h-[calc(100dvh-4rem)] origin-top overflow-y-auto border-b border-line bg-paper px-5 pb-6 shadow-lift transition-[opacity,transform] duration-300 ease-expo xl:hidden"
-      :class="open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'" :aria-hidden="!open">
-      <ul>
-        <li v-for="l in menuLinks" :key="l.id">
-          <NuxtLink :to="l.to" :tabindex="open ? 0 : -1" class="flex items-center gap-3 border-b border-line py-4 font-display text-3xl font-semibold leading-none"><UiAvatar v-if="me && l.id === 'account'" :avatar="me.avatar" :name="me.full_name || me.email" class="h-9 w-9 font-sans text-sm" />{{ l.label }}</NuxtLink>
+    <div id="mobile-menu" class="fixed inset-x-0 top-16 flex h-[calc(100dvh-4rem)] flex-col bg-paper transition-[opacity,transform] duration-300 ease-expo motion-reduce:transition-none sm:left-auto sm:w-[24rem] sm:border-l sm:border-line xl:hidden"
+      :class="open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'" :inert="!open">
+      <ul class="min-h-0 flex-1 overflow-y-auto px-5 pt-2">
+        <li v-for="(l, i) in menuTop" :key="l.id" class="transition-[opacity,transform] duration-500 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'" :style="{ transitionDelay: open ? `${60 + i * 45}ms` : '0ms' }">
+          <NuxtLink :to="l.to" class="block border-b border-line py-4 font-display text-[2.5rem] font-semibold leading-none transition-colors duration-150 hover:text-brand-ink" :class="route.fullPath === l.to ? 'text-brand-ink' : ''" :aria-current="route.fullPath === l.to ? 'page' : undefined">{{ l.label }}</NuxtLink>
         </li>
       </ul>
-      <div class="mt-5 flex items-center justify-between gap-3 sm:hidden" :inert="!open">
-        <span class="text-sm text-mute">{{ t('lang.label') }}</span>
-        <LanguageSwitcher />
+      <div class="on-ink relative shrink-0 bg-night px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-7 text-white transition-[opacity,transform] duration-500 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'" :style="{ transitionDelay: open ? '200ms' : '0ms' }">
+        <span class="ticket-notch ticket-notch-l -top-[7px]" aria-hidden="true" /><span class="ticket-notch ticket-notch-r -top-[7px]" aria-hidden="true" />
+        <span class="absolute inset-x-4 top-0 border-t-[1.5px] border-dashed border-white/25" aria-hidden="true" />
+        <div class="grid grid-cols-2 gap-2">
+          <NuxtLink :to="localePath('/organizer')" class="flex min-h-12 items-center justify-center rounded-ctl px-3 py-2 text-center text-sm font-medium leading-tight ring-1 ring-inset ring-white/20 transition-colors duration-150 hover:bg-white/10">{{ t('site.nav.createEvent') }}</NuxtLink>
+          <NuxtLink :to="account.to" class="flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-ctl bg-white px-3 py-2 text-center text-sm font-medium leading-tight text-night transition-colors duration-150 hover:bg-white/90"><UiAvatar v-if="me" :avatar="me.avatar" :name="me.full_name || me.email" class="h-6 w-6 shrink-0 text-[0.65rem]" /><span class="min-w-0 [overflow-wrap:anywhere]">{{ account.label }}</span></NuxtLink>
+        </div>
+        <LanguageSwitcher inline on-ink class="mt-5" />
       </div>
     </div>
   </header>
