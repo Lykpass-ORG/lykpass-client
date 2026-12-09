@@ -71,9 +71,9 @@ const readAll = () => { void markAllRead(); emit('readAll') }
         <div v-if="open" class="fixed inset-0 z-[90] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
           <div ref="panel" role="dialog" :aria-label="t('notifications.title')" class="pop-panel pointer-events-auto flex flex-col overflow-hidden border border-sep bg-surface/95 text-ink shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 max-h-[75vh] rounded-t-[28px]' : 'rounded-[20px]'" :style="sheet ? undefined : style">
-            <div class="flex shrink-0 items-center justify-between gap-2 px-4 pb-2 pt-3.5">
-              <h2 class="min-w-0 truncate font-display text-lg font-bold">{{ t('notifications.title') }}</h2>
-              <button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold text-brand-ink hover:bg-tint disabled:opacity-40" :disabled="!unread" @click="readAll"><CheckCheck class="h-4 w-4" aria-hidden /> {{ t('notifications.markAll') }}</button>
+            <div class="flex shrink-0 flex-wrap items-center justify-between gap-x-2 px-4 pb-2 pt-3.5">
+              <h2 class="font-display text-lg font-bold">{{ t('notifications.title') }}</h2>
+              <button type="button" class="-ml-2.5 inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold text-brand-ink hover:bg-tint disabled:opacity-40" :disabled="!unread" @click="readAll"><CheckCheck class="h-4 w-4" aria-hidden /> {{ t('notifications.markAll') }}</button>
             </div>
             <ul v-if="any" class="min-h-0 flex-1 divide-y divide-sep overflow-y-auto" aria-live="polite">
               <li v-for="n in state.items" :key="n.id"><button type="button" class="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-tint/60" @click="openItem(n)">

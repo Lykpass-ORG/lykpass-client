@@ -13,9 +13,9 @@ export function usePopover(opts: { minWidth?: number; matchTrigger?: boolean; es
     const t = trigger.value
     if (!t) return
     const r = t.getBoundingClientRect()
-    const vw = window.innerWidth
+    const vw = document.documentElement.clientWidth // without the scrollbar, so a panel never slides under it
     const vh = window.innerHeight
-    sheet.value = vw < 640
+    sheet.value = window.innerWidth < 640
     if (sheet.value) { style.value = {}; return }
     const width = opts.matchTrigger ? Math.max(r.width, opts.minWidth ?? 0) : (opts.minWidth ?? r.width)
     const est = opts.estHeight ?? 320
