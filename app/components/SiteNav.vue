@@ -37,15 +37,15 @@ watch(open, (v) => { if (import.meta.client) document.body.style.overflow = v ? 
         </ul>
       </div>
       <div class="flex items-center gap-1 sm:gap-2">
-        <LanguageSwitcher compact class="md:hidden" />
+        <LanguageSwitcher bare class="md:hidden" />
         <LanguageSwitcher class="max-md:hidden" />
         <ThemeToggle class="max-md:hidden" />
         <NuxtLink :to="localePath('/organizer')" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint md:inline-flex">{{ t('site.nav.createEvent') }}</NuxtLink>
         <NotificationBell v-if="me" button-class="h-11 w-11" />
-        <!-- On phones the bar keeps only language, tickets and the bell; the account, theme and Create event live in the menu or on wider screens. -->
+        <!-- On phones the bar keeps only the language flag and the bell; tickets, the account, theme and Create event live in the menu or on wider screens. -->
         <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="shrink-0 rounded-full max-md:hidden ring-2 ring-transparent transition-shadow hover:ring-ink/25"><UiAvatar :avatar="me.avatar" :name="me.full_name || me.email" class="h-10 w-10 text-sm" /></NuxtLink>
         <NuxtLink v-else :to="account.to" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint lg:inline-flex">{{ account.label }}</NuxtLink>
-        <UiAppButton :to="localePath('/tickets')" class="shrink-0 max-[439px]:!px-3"><Ticket class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden /><span class="max-[439px]:sr-only">{{ t('site.nav.tickets') }}</span></UiAppButton>
+        <UiAppButton :to="localePath('/tickets')" class="shrink-0 max-md:!hidden"><Ticket class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden />{{ t('site.nav.tickets') }}</UiAppButton>
         <button type="button" class="group grid h-11 w-11 shrink-0 place-items-center rounded-ctl text-ink xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">
           <span class="relative block h-3 w-5" aria-hidden="true">
             <span class="absolute inset-x-0 top-0 h-[2px] rounded-full bg-current transition-transform duration-300 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-[5px] rotate-45' : ''" />

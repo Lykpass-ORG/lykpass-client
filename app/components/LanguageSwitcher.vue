@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Check } from 'lucide-vue-next'
-const props = defineProps<{ onInk?: boolean; compact?: boolean; inline?: boolean }>()
+const props = defineProps<{ onInk?: boolean; compact?: boolean; inline?: boolean; bare?: boolean }>()
 const { locale, locales, t } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ minWidth: 200, estHeight: 220 })
@@ -28,8 +28,8 @@ const move = (e: KeyboardEvent) => {
   <div v-else class="relative">
     <button ref="trigger" type="button" :aria-label="`${t('lang.switchTo')} (${current?.name})`" aria-haspopup="true" :aria-expanded="open"
       class="flex h-11 shrink-0 items-center gap-2 rounded-ctl px-3 text-[0.85rem] font-medium uppercase transition-colors duration-150"
-      :class="[props.onInk ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-tint text-ink hover:bg-tint-2', props.compact ? '!h-9 px-2.5' : '']" @click="toggle">
-      <UiFlag :language="current?.language" /><span class="max-[359px]:hidden">{{ locale }}</span>
+      :class="[props.bare ? 'w-11 justify-center !px-0' : props.onInk ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-tint text-ink hover:bg-tint-2', props.compact ? '!h-9 px-2.5' : '']" @click="toggle">
+      <UiFlag :language="current?.language" :plain="props.bare" :class="props.bare ? '!h-[18px] !w-6' : ''" /><span v-if="!props.bare">{{ locale }}</span>
     </button>
     <Teleport to="body">
       <div v-if="open && sheet" class="fixed inset-0 z-[130] bg-night/40" @click="close()" />
