@@ -43,7 +43,7 @@ const ask = (q: string) => {
       <li v-for="s in suggestions" :key="s"><button type="button" class="rounded-ctl bg-surface px-3.5 py-2 text-sm font-medium ring-1 ring-line hover:bg-tint-2" @click="ask(s)">{{ s }}</button></li>
     </ul>
     </UiCollapse>
-    <form class="mt-4 flex items-center gap-2 rounded-ctl bg-surface p-1.5 pl-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-brand" @submit.prevent="ask(text)">
+    <form class="mt-4 flex items-center gap-2 rounded-ctl bg-surface p-1.5 pl-4 border border-line field-draw" @submit.prevent="ask(text)">
       <label for="qa-in" class="sr-only">{{ t('event.qa.inputLabel') }}</label>
       <input id="qa-in" v-model="text" class="field-bare min-w-0 flex-1 bg-transparent py-2 text-[0.95rem]" :placeholder="t('event.qa.placeholder')" autocomplete="off" />
       <button type="submit" class="grid h-10 w-10 place-items-center rounded-full bg-brand text-on-brand hover:bg-brand-deep" :aria-label="t('event.qa.send')"><ArrowUp class="h-4 w-4" aria-hidden /></button>

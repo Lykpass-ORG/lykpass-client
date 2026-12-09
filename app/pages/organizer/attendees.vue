@@ -125,7 +125,7 @@ const scan = () => {
   push('ok', t('org.scan.ok.title', { name: hit.r.name }), `${hit.r.tierName}${party.length > 1 ? ` · ${t('org.scan.ok.party', { inn, total: party.length })}` : ''}.${age ? ` ${t('org.scan.ok.age', { age: age[0] })}` : ''}`)
 }
 const over = computed(() => !!ev.value && (['ended', 'cancelled'].includes(ev.value.status) || new Date(ev.value.endsAt) < new Date()))
-const inputCls = 'w-full rounded-card border border-line bg-paper px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none'
+const inputCls = 'w-full rounded-card border border-line bg-paper px-3.5 py-2.5 text-sm field-draw focus:outline-none'
 const tabs = computed(() => [['all', t('org.attendees.tabs.all')], ['ticket', t('org.attendees.tabs.ticket')], ['guestlist', t('org.attendees.guestList')]] as const)
 </script>
 

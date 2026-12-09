@@ -82,7 +82,7 @@ const toggleCls = (on: boolean) => on ? 'bg-brand' : 'bg-line'
       </ul>
       <form class="mt-4 flex gap-2" @submit.prevent="add(newInterest)">
         <label for="int" class="sr-only">{{ t('privacy.profile.addLabel') }}</label>
-        <input id="int" v-model="newInterest" class="min-w-0 flex-1 rounded-ctl border border-line bg-surface px-5 py-3 focus:border-ink focus:outline-none" :placeholder="t('privacy.profile.addPlaceholder')" />
+        <input id="int" v-model="newInterest" class="min-w-0 flex-1 rounded-ctl border border-line bg-surface px-5 py-3 field-draw focus:outline-none" :placeholder="t('privacy.profile.addPlaceholder')" />
         <UiAppButton type="submit" variant="night"><Plus class="h-4 w-4" aria-hidden /> {{ t('privacy.profile.add') }}</UiAppButton>
       </form>
       <ul class="mt-3 flex flex-wrap gap-2"><li v-for="s in suggested" :key="s"><button type="button" class="rounded-tag border border-line px-3 py-1.5 text-sm hover:bg-tint" @click="add(s)">+ {{ interestLabel(s) }}</button></li></ul>

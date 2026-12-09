@@ -26,7 +26,7 @@ const useSuggestion = (tier: DraftTier) => { const s = sugg.value[tier.uid]; if 
 
 const nameErr = (tier: DraftTier) => (!tier.name.trim() ? t('builder.tiers.nameRequired') : tiers.value.filter((x) => x.name.trim().toLowerCase() === tier.name.trim().toLowerCase()).length > 1 ? t('builder.errors.tierNamesUnique') : '')
 const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputElement).value) || 0))
-const inputCls = 'mt-1 w-full rounded-card border border-line bg-paper px-3 py-2.5 text-sm focus:border-ink focus:outline-none'
+const inputCls = 'mt-1 w-full rounded-card border border-line bg-paper px-3 py-2.5 text-sm field-draw focus:outline-none'
 const presetNames = computed(() => tierPresets.map((p) => p.name).join(', '))
 const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.capacity, 0), people: tiers.value.reduce((s, t) => s + t.capacity * t.groupSize, 0), max: tiers.value.reduce((s, t) => s + t.capacity * t.price, 0) }))
 </script>

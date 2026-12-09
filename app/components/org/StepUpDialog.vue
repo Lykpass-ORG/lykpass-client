@@ -29,7 +29,7 @@ const settingsHref = computed(() => localePath('/organizer/settings'))
           </template>
           <form v-else class="mt-4" @submit.prevent="submit">
             <label for="su-c" class="text-sm font-medium">{{ t('org.stepUp.codeLabel') }}</label>
-            <input id="su-c" v-model="code" data-autofocus inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="tabular mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 text-center text-2xl tracking-[0.5em] focus:border-ink focus:outline-none" placeholder="······" />
+            <input id="su-c" v-model="code" data-autofocus inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="tabular mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 text-center text-2xl tracking-[0.5em] field-draw focus:outline-none" placeholder="······" />
             <p v-if="err" class="mt-1.5 text-sm text-bad" role="alert">{{ err }}</p>
             <p class="mt-2 text-xs text-mute">{{ t('org.stepUp.hint') }}</p>
             <div class="mt-5 flex gap-3"><UiAppButton variant="soft" block @click="done(false)">{{ t('common.cancel') }}</UiAppButton><UiAppButton type="submit" block>{{ t('org.stepUp.confirm') }}</UiAppButton></div>

@@ -54,7 +54,7 @@ const confirmRefund = () => {
       <div class="mt-3 flex gap-2"><UiAppButton @click="confirmRefund">{{ t('support.boris.confirm.yes') }}</UiAppButton><UiAppButton variant="soft" @click="pendingRefund = null">{{ t('support.boris.confirm.no') }}</UiAppButton></div>
     </div>
     <UiCollapse id="support-suggestions" :title="t('support.boris.suggested')" class="mt-4"><ul class="flex flex-wrap gap-2"><li v-for="s in suggestions" :key="s"><button type="button" class="rounded-ctl bg-surface px-3.5 py-2 text-sm font-medium ring-1 ring-line hover:bg-tint-2" @click="send(s)">{{ s }}</button></li></ul></UiCollapse>
-    <form class="mt-3 flex items-center gap-2 rounded-ctl bg-surface p-1.5 pl-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-brand" @submit.prevent="send(text)">
+    <form class="mt-3 flex items-center gap-2 rounded-ctl bg-surface p-1.5 pl-4 border border-line field-draw" @submit.prevent="send(text)">
       <label for="sup" class="sr-only">{{ t('support.boris.messageLabel') }}</label>
       <input id="sup" v-model="text" class="field-bare min-w-0 flex-1 bg-transparent py-2 text-[0.95rem]" :placeholder="t('support.boris.placeholder')" autocomplete="off" />
       <button type="submit" class="grid h-10 w-10 place-items-center rounded-full bg-brand text-on-brand hover:bg-brand-deep" :aria-label="t('support.send')"><ArrowUp class="h-4 w-4" aria-hidden /></button>

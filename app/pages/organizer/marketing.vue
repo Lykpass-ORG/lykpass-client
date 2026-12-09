@@ -43,7 +43,7 @@ const gen = () => {
 }
 const chosen = computed(() => draft.value?.segments.filter((s) => s.on) ?? [])
 const approve = () => { confirm.value = false; sent.value = true }
-const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 focus:border-ink focus:outline-none'
+const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none'
 </script>
 
 <template>

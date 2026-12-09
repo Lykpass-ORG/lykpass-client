@@ -20,7 +20,7 @@ defineExpose({ focus: () => input.value?.focus() })
     <div class="relative mt-1.5">
       <input :id="id" ref="input" v-model="model" :type="type === 'password' && shown ? 'text' : type" :autocomplete="autocomplete" :placeholder="placeholder" :inputmode="inputmode" :maxlength="maxlength"
         :aria-required="optional ? undefined : 'true'" :aria-invalid="error ? 'true' : undefined" :aria-describedby="error ? `${id}-e` : hint ? `${id}-h` : undefined" autocapitalize="off" :spellcheck="false"
-        class="w-full rounded-ctl border bg-surface px-3.5 py-3 transition-[border-color,box-shadow] placeholder:text-mute/70 focus:border-ink focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--ink)_12%,transparent)] focus:outline-none"
+        class="w-full rounded-ctl border bg-surface px-3.5 py-3 placeholder:text-mute/70 field-draw focus:outline-none"
         :class="[error ? 'border-bad' : 'border-line hover:border-mute/40', type === 'password' ? 'pr-12' : '']">
       <button v-if="type === 'password'" type="button" class="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink" :aria-label="shown ? t('auth.hidePassword') : t('auth.showPassword')" :aria-pressed="shown" @click="shown = !shown">
         <EyeOff v-if="shown" class="h-[1.1rem] w-[1.1rem]" aria-hidden /><Eye v-else class="h-[1.1rem] w-[1.1rem]" aria-hidden />

@@ -90,7 +90,7 @@ const duplicate = () => {
   try { localStorage.setItem('org:draft', JSON.stringify(snap)) } catch { /* private mode */ }
   navigateTo(localePath('/organizer/new'))
 }
-const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 focus:border-ink focus:outline-none'
+const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none'
 const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputElement).value) || 0))
 </script>
 

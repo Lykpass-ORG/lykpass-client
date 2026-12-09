@@ -92,7 +92,7 @@ const pay = async () => {
   await navigateTo(localePath({ path: '/tickets', query: { new: id } }))
 }
 const methods = computed(() => (['card', 'transfer', 'ussd'] as const).map((v) => [v, t(`checkout.methods.${v}.label`), t(`checkout.methods.${v}.hint`)] as const))
-const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 focus:border-ink focus:outline-none'
+const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-draw focus:outline-none'
 </script>
 
 <template>

@@ -155,7 +155,7 @@ const publish = async () => {
   try { localStorage.removeItem(DRAFT_KEY) } catch { /* ignore */ }
   await navigateTo({ path: localePath('/organizer'), query: { published: slug } })
 }
-const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 focus:border-ink focus:outline-none'
+const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none'
 
 </script>
 
@@ -180,7 +180,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
       <h2 id="s0" class="flex items-center gap-3 font-display text-2xl font-semibold"><BrandBoris :size="40" :thinking="thinking" /> {{ t('builder.describe.title') }}</h2>
       <p class="mt-2 text-mute">{{ t('builder.describe.intro') }}</p>
       <label for="brief" class="sr-only">{{ t('builder.describe.label') }}</label>
-      <textarea id="brief" v-model="brief" rows="4" class="mt-4 w-full rounded-panel border border-line bg-surface p-4 focus:border-ink focus:outline-none" :placeholder="t('builder.describe.placeholder')" />
+      <textarea id="brief" v-model="brief" rows="4" class="mt-4 w-full rounded-panel border border-line bg-surface p-4 field-draw focus:outline-none" :placeholder="t('builder.describe.placeholder')" />
       <p v-if="touched && brief.trim().length < 12" class="mt-1 text-sm text-bad">{{ t('builder.describe.tooShort') }}</p>
       <div class="mt-4 flex flex-wrap items-center gap-3">
         <UiAppButton size="lg" :disabled="thinking" @click="generate"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('builder.describe.drafting') : t('builder.describe.draft') }}</UiAppButton>
@@ -223,7 +223,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
           <label class="flex cursor-pointer gap-3 rounded-card bg-white/10 p-3 has-[:checked]:ring-2 has-[:checked]:ring-white"><input v-model="d.streamSource" type="radio" value="lykluk" class="mt-1 accent-[var(--brand)]" /><span><span class="block font-semibold">{{ t('builder.stream.lykluk') }}</span><span class="block text-sm text-mute-on-ink">{{ t('builder.stream.lyklukBody') }} {{ org.lyklukLinked ? t('builder.stream.linked') : t('builder.stream.notLinked') }}</span></span></label>
           <label class="flex cursor-pointer gap-3 rounded-card bg-white/10 p-3 has-[:checked]:ring-2 has-[:checked]:ring-white"><input v-model="d.streamSource" type="radio" value="external" class="mt-1 accent-[var(--brand)]" /><span><span class="block font-semibold">{{ t('builder.stream.external') }}</span><span class="block text-sm text-mute-on-ink">{{ t('builder.stream.externalBody') }}</span></span></label>
         </div>
-        <div v-if="d.streamSource === 'external'" class="mt-3"><label for="fl" class="text-sm font-medium">{{ t('builder.stream.link') }}</label><input id="fl" v-model="d.fallbackLink" class="mt-1.5 w-full rounded-card border border-white/20 bg-white/10 px-4 py-3 text-white focus:border-ink focus:outline-none" placeholder="https://" /></div>
+        <div v-if="d.streamSource === 'external'" class="mt-3"><label for="fl" class="text-sm font-medium">{{ t('builder.stream.link') }}</label><input id="fl" v-model="d.fallbackLink" class="mt-1.5 w-full rounded-card border border-white/20 bg-white/10 px-4 py-3 text-white field-draw focus:outline-none" placeholder="https://" /></div>
         <div class="mt-3 grid grid-cols-2 gap-3"><div><label for="jo" class="text-sm font-medium">{{ t('builder.stream.joinOpens') }}</label><input id="jo" v-model.number="d.joinOpens" type="number" min="0" class="mt-1.5 w-full rounded-card border border-white/20 bg-white/10 px-4 py-3 text-white" /></div><div><label for="rp" class="text-sm font-medium">{{ t('builder.stream.replay') }}</label><input id="rp" v-model.number="d.replayDays" type="number" min="0" class="mt-1.5 w-full rounded-card border border-white/20 bg-white/10 px-4 py-3 text-white" /></div></div>
       </section>
 

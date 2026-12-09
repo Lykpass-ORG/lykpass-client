@@ -52,7 +52,7 @@ const statusMap = computed<Record<Order['status'], { l: string; c: string }>>(()
   'refund-requested': { l: t('tickets.status.refundRequested'), c: 'bg-warn-tint text-warn' },
   refunded: { l: t('tickets.status.refunded'), c: 'bg-line text-mute' },
 }))
-const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3.5 focus:border-ink focus:outline-none'
+const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3.5 field-draw focus:outline-none'
 </script>
 
 <template>

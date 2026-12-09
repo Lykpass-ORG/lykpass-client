@@ -13,7 +13,7 @@ const showLink = ref(false)
 const s = (slug: string, e: (typeof list.value)[number]) => (org.value.streams[slug] ??= streamDefaults(e))
 const link = () => { org.value.lyklukLinked = true; showLink.value = false; consent.value = false }
 const unlink = () => { org.value.lyklukLinked = false; for (const k in org.value.streams) org.value.streams[k]!.scheduled = false }
-const inputCls = 'mt-1 w-full rounded-card border border-line bg-paper px-3 py-2.5 text-sm focus:border-ink focus:outline-none'
+const inputCls = 'mt-1 w-full rounded-card border border-line bg-paper px-3 py-2.5 text-sm field-draw focus:outline-none'
 </script>
 
 <template>

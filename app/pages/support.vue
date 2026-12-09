@@ -28,7 +28,7 @@ const handoff = (s: string) => { summary.value = s; openChat('agent') }
     <header>
       <h1 class="border-b-2 border-ink pb-4 font-display text-4xl font-semibold sm:text-5xl">{{ t('support.hero.title') }}</h1>
       <p class="mt-3 max-w-xl text-mute">{{ t('support.hero.body') }}</p>
-      <div class="relative mt-6 flex max-w-xl items-center rounded-card bg-surface ring-1 ring-line focus-within:ring-2 focus-within:ring-ink">
+      <div class="relative mt-6 flex max-w-xl items-center rounded-card bg-surface border border-line field-draw">
         <Search class="pointer-events-none absolute left-4 h-[1.125rem] w-[1.125rem] text-mute" :stroke-width="1.5" aria-hidden />
         <label for="faq-q" class="sr-only">{{ t('support.search.label') }}</label>
         <input id="faq-q" v-model="q" type="search" autocomplete="off" :placeholder="t('support.search.placeholder')" class="field-bare w-full rounded-ctl bg-transparent py-3.5 pl-11 pr-12" />

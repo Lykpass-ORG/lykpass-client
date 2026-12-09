@@ -9,7 +9,7 @@ const submit = () => { const v = text.value.trim(); if (v) emit('submit', v) }
 </script>
 
 <template>
-  <form role="search" class="flex items-center gap-2 rounded-card bg-surface p-1.5 pl-4 shadow-lift ring-1 ring-line focus-within:ring-2 focus-within:ring-ink" :class="size === 'lg' ? 'sm:p-2 sm:pl-5' : ''" @submit.prevent="submit">
+  <form role="search" class="flex items-center gap-2 rounded-card bg-surface p-1.5 pl-4 shadow-lift border border-line field-draw" :class="size === 'lg' ? 'sm:p-2 sm:pl-5' : ''" @submit.prevent="submit">
     <Search class="h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden />
     <label for="ask" class="sr-only">{{ t('site.ask.label') }}</label>
     <input id="ask" v-model="text" type="search" autocomplete="off" :placeholder="t('site.ask.placeholder')"

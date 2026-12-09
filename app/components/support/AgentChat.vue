@@ -38,7 +38,7 @@ const lineText = (l: Line) => {
 }
 const send = () => { const v = text.value.trim(); if (!v) return; st.value.lines.push({ id: ++n, role: 'you', text: v }); text.value = '' }
 const reset = () => { st.value = { started: false, ref: '', topic: 'tickets', orderId: 'none', note: '', lines: [] }; message.value = ''; touched.value = false }
-const inputCls = 'w-full rounded-card border border-line bg-paper px-4 py-3 focus:border-ink focus:outline-none'
+const inputCls = 'w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none'
 </script>
 
 <template>
@@ -61,7 +61,7 @@ const inputCls = 'w-full rounded-card border border-line bg-paper px-4 py-3 focu
           <p v-else class="max-w-[88%] rounded-panel rounded-br-md bg-night px-4 py-3 text-[0.95rem] text-white">{{ l.text }}</p>
         </div>
       </div>
-      <form class="mt-3 flex items-center gap-2 rounded-ctl bg-surface p-1.5 pl-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-brand" @submit.prevent="send">
+      <form class="mt-3 flex items-center gap-2 rounded-ctl bg-surface p-1.5 pl-4 border border-line field-draw" @submit.prevent="send">
         <label for="as" class="sr-only">{{ t('support.agent.messageLabel') }}</label>
         <input id="as" v-model="text" class="field-bare min-w-0 flex-1 bg-transparent py-2 text-[0.95rem]" :placeholder="t('support.agent.messagePlaceholder')" autocomplete="off" />
         <button type="submit" class="grid h-10 w-10 place-items-center rounded-full bg-brand text-on-brand hover:bg-brand-deep" :aria-label="t('support.send')"><ArrowUp class="h-4 w-4" aria-hidden /></button>

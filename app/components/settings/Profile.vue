@@ -25,7 +25,7 @@ const save = () => {
   else { a.value.emailPending = undefined; toast.push(t('settings.profile.toast.saved')) }
 }
 const confirmEmail = () => { if (a.value.emailPending) { a.value.email = a.value.emailPending; a.value.emailPending = undefined; toast.push(t('settings.profile.toast.emailConfirmed')) } }
-const cls = (e: string) => ['mt-1.5 w-full rounded-card border bg-paper px-4 py-3 focus:border-ink focus:outline-none', touched.value && e ? 'border-bad' : 'border-line']
+const cls = (e: string) => ['mt-1.5 w-full rounded-card border bg-paper px-4 py-3 field-draw focus:outline-none', touched.value && e ? 'border-bad' : 'border-line']
 </script>
 
 <template>
