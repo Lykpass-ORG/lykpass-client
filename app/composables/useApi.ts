@@ -94,5 +94,7 @@ export function useApi() {
     get: <T>(path: string, auth = false) => call<T>(path, { auth }),
     post: <T>(path: string, body?: unknown, auth = false) => call<T>(path, { method: 'POST', body, auth }),
     put: <T>(path: string, body?: unknown, auth = true) => call<T>(path, { method: 'PUT', body, auth }),
+    patch: <T>(path: string, body?: unknown, auth = true) => call<T>(path, { method: 'PATCH', body, auth }),
+    del: <T>(path: string, auth = true) => call<T>(path, { method: 'DELETE', auth }),
   }
 }

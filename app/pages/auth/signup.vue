@@ -35,10 +35,10 @@ const google = async (idToken: string) => {
 
 <template>
   <div>
-    <h1 class="font-display text-[2rem] font-extrabold leading-tight sm:text-[2.4rem]">{{ kind === 'organizer' ? t('auth.signup.titleOrganizer') : t('auth.signup.title') }}</h1>
+    <h1 class="font-display auth-title font-extrabold">{{ kind === 'organizer' ? t('auth.signup.titleOrganizer') : t('auth.signup.title') }}</h1>
     <p class="mt-2 text-mute">{{ kind === 'organizer' ? t('auth.signup.subOrganizer') : t('auth.signup.sub') }}</p>
     <div class="mt-6 flex rounded-full bg-tint p-1" role="radiogroup" :aria-label="t('auth.signup.kind.label')">
-      <button v-for="k in kinds" :key="k.id" type="button" role="radio" :aria-checked="kind === k.id" class="flex-1 rounded-full px-3 py-2.5 text-sm font-semibold transition-colors duration-300" :class="kind === k.id ? 'bg-night text-white' : 'text-mute hover:text-ink'" @click="kind = k.id">{{ k.label }}</button>
+      <button v-for="k in kinds" :key="k.id" type="button" role="radio" :aria-checked="kind === k.id" class="flex-1 rounded-full px-3 py-2.5 text-sm font-semibold leading-tight transition-colors duration-300" :class="kind === k.id ? 'bg-night text-white' : 'text-mute hover:text-ink'" @click="kind = k.id">{{ k.label }}</button>
     </div>
     <div class="mt-6">
       <AuthGoogleButton :divider="t('auth.orEmail')" @credential="google" />

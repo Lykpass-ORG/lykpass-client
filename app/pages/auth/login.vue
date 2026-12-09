@@ -30,9 +30,9 @@ const google = async (idToken: string) => {
 
 <template>
   <div>
-    <h1 class="font-display text-[2rem] font-extrabold leading-tight sm:text-[2.4rem]">{{ t('auth.login.title') }}</h1>
+    <h1 class="font-display auth-title font-extrabold">{{ t('auth.login.title') }}</h1>
     <p class="mt-2 text-mute">{{ kind === 'organizer' ? t('auth.login.subOrganizer') : t('auth.login.sub') }}</p>
-    <div class="mt-8">
+    <div class="mt-7">
       <AuthGoogleButton :divider="t('auth.orEmail')" @credential="google" />
       <form class="space-y-4" novalidate @submit.prevent="submit">
         <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>

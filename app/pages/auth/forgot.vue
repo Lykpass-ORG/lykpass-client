@@ -35,17 +35,17 @@ const save = async () => {
 <template>
   <div>
     <NuxtLink :to="{ path: localePath('/auth/login'), query }" class="inline-flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink"><ArrowLeft class="h-4 w-4" aria-hidden /> {{ t('auth.forgot.back') }}</NuxtLink>
-    <h1 class="mt-5 font-display text-[2rem] font-extrabold leading-tight sm:text-[2.4rem]">{{ step === 'email' ? t('auth.forgot.title') : t('auth.forgot.resetTitle') }}</h1>
+    <h1 class="mt-5 font-display auth-title font-extrabold">{{ step === 'email' ? t('auth.forgot.title') : t('auth.forgot.resetTitle') }}</h1>
     <p class="mt-2 text-mute">
       <template v-if="step === 'email'">{{ t('auth.forgot.sub') }}</template>
-      <i18n-t v-else keypath="auth.forgot.resetSub" scope="global"><template #email><strong class="break-all font-semibold text-ink">{{ f.email.trim() }}</strong></template></i18n-t>
+      <i18n-t v-else keypath="auth.forgot.resetSub" scope="global"><template #email><strong class="[overflow-wrap:anywhere] font-semibold text-ink">{{ f.email.trim() }}</strong></template></i18n-t>
     </p>
-    <form v-if="step === 'email'" class="mt-8 space-y-4" novalidate @submit.prevent="send">
+    <form v-if="step === 'email'" class="mt-7 space-y-4" novalidate @submit.prevent="send">
       <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
       <UiAppField v-model="f.email" :label="t('auth.email')" type="email" inputmode="email" autocomplete="email" :error="fields.email" autofocus />
       <UiAppButton type="submit" size="lg" block :disabled="busy">{{ busy ? t('auth.working') : t('auth.forgot.send') }}</UiAppButton>
     </form>
-    <form v-else class="mt-8 space-y-5" novalidate @submit.prevent="save">
+    <form v-else class="mt-7 space-y-5" novalidate @submit.prevent="save">
       <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
       <AuthCodeInput v-model="f.code" :label="t('auth.verify.code')" :error="fields.code" :disabled="busy" />
       <UiAppField v-model="f.password" :label="t('auth.forgot.newPassword')" type="password" autocomplete="new-password" :error="fields.new_password" :hint="t('auth.passwordHint')" />

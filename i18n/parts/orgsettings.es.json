@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "org": {
+      "account": {
+        "title": "Tu cuenta",
+        "sub": "Cómo inicias sesión y cómo te llamamos.",
+        "verified": "Verificado",
+        "emailHint": "Inicias sesión con este correo. Todavía no se puede cambiar aquí.",
+        "save": "Guardar cuenta"
+      },
+      "organizer": {
+        "title": "Perfil de organizador",
+        "sub": "Lo que ven los asistentes en las páginas de tus eventos y en las entradas.",
+        "switchNote": "Al guardar como Particular se eliminan tu razón social y tu número de registro.",
+        "save": "Guardar perfil de organizador",
+        "saved": "Perfil de organizador guardado."
+      },
+      "password": {
+        "sub": "Al cambiarla se cierra la sesión en tus otros dispositivos.",
+        "subSet": "Inicias sesión con Google. Añade una contraseña para entrar también con tu correo.",
+        "set": "Establecer contraseña",
+        "err": {
+          "current": "Introduce tu contraseña actual.",
+          "same": "Elige una contraseña que no estés usando ahora."
+        }
+      },
+      "sessions": {
+        "sub": "Cierra la sesión en cualquier dispositivo que no reconozcas.",
+        "browserOn": "{browser} en {os}",
+        "unknown": "Dispositivo desconocido",
+        "lastActive": "Última actividad: {date}",
+        "loadError": "No hemos podido cargar tus dispositivos."
+      },
+      "notif": {
+        "sub": "Elige qué correos te envía Lykpass. Los cambios se guardan al instante."
+      },
+      "retry": "Reintentar"
+    }
+  }
+}

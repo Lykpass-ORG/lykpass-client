@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "org": {
+      "account": {
+        "title": "Dein Konto",
+        "sub": "Wie du dich anmeldest und wie wir dich nennen.",
+        "verified": "Bestätigt",
+        "emailHint": "Mit dieser E-Mail meldest du dich an. Sie lässt sich hier noch nicht ändern.",
+        "save": "Konto speichern"
+      },
+      "organizer": {
+        "title": "Veranstalterprofil",
+        "sub": "Was Gäste auf deinen Eventseiten und Tickets sehen.",
+        "switchNote": "Wenn du als Privatperson speicherst, werden dein eingetragener Firmenname und deine Registernummer entfernt.",
+        "save": "Veranstalterprofil speichern",
+        "saved": "Veranstalterprofil gespeichert."
+      },
+      "password": {
+        "sub": "Wenn du es änderst, wirst du auf deinen anderen Geräten abgemeldet.",
+        "subSet": "Du meldest dich mit Google an. Lege ein Passwort fest, um dich auch mit deiner E-Mail anzumelden.",
+        "set": "Passwort festlegen",
+        "err": {
+          "current": "Gib dein aktuelles Passwort ein.",
+          "same": "Wähl ein Passwort, das du gerade nicht verwendest."
+        }
+      },
+      "sessions": {
+        "sub": "Melde jedes Gerät ab, das du nicht erkennst.",
+        "browserOn": "{browser} auf {os}",
+        "unknown": "Unbekanntes Gerät",
+        "lastActive": "Zuletzt aktiv: {date}",
+        "loadError": "Deine Geräte konnten nicht geladen werden."
+      },
+      "notif": {
+        "sub": "Wähl aus, welche E-Mails Lykpass dir schickt. Änderungen werden sofort gespeichert."
+      },
+      "retry": "Erneut versuchen"
+    }
+  }
+}

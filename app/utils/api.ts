@@ -25,7 +25,10 @@ export interface OrganizerProfileInput {
   account_type: OrganizerAccountType; display_name: string; country: string
   phone?: string | null; legal_name?: string | null; registration_number?: string | null; website?: string | null
 }
-export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; created_at: string; updated_at: string }
+export interface OrganizerNotifications { sales: boolean; refunds: boolean; low_stock: boolean; stream: boolean; marketing: boolean }
+export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; notifications: OrganizerNotifications; created_at: string; updated_at: string }
+/** A device signed in to the account. */
+export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean }
 
 /** A failed API call. Branch on `code`; show `message` (localized by the API) or a field's own message. */
 export class ApiError extends Error {

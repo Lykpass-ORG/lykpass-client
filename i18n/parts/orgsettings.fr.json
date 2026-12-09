@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "org": {
+      "account": {
+        "title": "Votre compte",
+        "sub": "Comment vous vous connectez et comment nous vous appelons.",
+        "verified": "Vérifié",
+        "emailHint": "Vous vous connectez avec cet e-mail. Il ne peut pas encore être modifié ici.",
+        "save": "Enregistrer le compte"
+      },
+      "organizer": {
+        "title": "Profil organisateur",
+        "sub": "Ce que les participants voient sur vos pages d’événement et vos billets.",
+        "switchNote": "Enregistrer en tant que Particulier supprime votre raison sociale et votre numéro d’immatriculation.",
+        "save": "Enregistrer le profil organisateur",
+        "saved": "Profil organisateur enregistré."
+      },
+      "password": {
+        "sub": "Le modifier vous déconnecte de vos autres appareils.",
+        "subSet": "Vous vous connectez avec Google. Ajoutez un mot de passe pour vous connecter aussi avec votre e-mail.",
+        "set": "Définir le mot de passe",
+        "err": {
+          "current": "Saisissez votre mot de passe actuel.",
+          "same": "Choisissez un mot de passe que vous n’utilisez pas déjà."
+        }
+      },
+      "sessions": {
+        "sub": "Déconnectez tout appareil que vous ne reconnaissez pas.",
+        "browserOn": "{browser} sur {os}",
+        "unknown": "Appareil inconnu",
+        "lastActive": "Dernière activité : {date}",
+        "loadError": "Impossible de charger vos appareils."
+      },
+      "notif": {
+        "sub": "Choisissez les e-mails que Lykpass vous envoie. Les changements sont enregistrés aussitôt."
+      },
+      "retry": "Réessayer"
+    }
+  }
+}

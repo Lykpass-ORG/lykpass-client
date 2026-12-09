@@ -63,7 +63,7 @@ const signOut = async () => { await auth.logout(); await navigateTo(localePath('
     </p>
     <Transition :name="dir" mode="out-in">
       <section v-if="step === 0" key="type" class="mt-5">
-        <h1 class="font-display text-[2rem] font-extrabold leading-tight sm:text-[2.4rem]">{{ t('auth.onboarding.type.title') }}</h1>
+        <h1 class="font-display auth-title font-extrabold">{{ t('auth.onboarding.type.title') }}</h1>
         <p class="mt-2 text-mute">{{ t('auth.onboarding.type.sub') }}</p>
         <div class="mt-7 space-y-3" role="group" :aria-label="t('auth.onboarding.type.label')">
           <button v-for="o in types" :key="o.id" type="button" :aria-pressed="f.type === o.id" class="group flex w-full items-center gap-4 rounded-[20px] border bg-surface p-4 text-left transition-[border-color,box-shadow,transform] duration-300 ease-expo hover:border-brand hover:shadow-soft active:scale-[0.99] sm:p-5"
@@ -77,7 +77,7 @@ const signOut = async () => { await auth.logout(); await navigateTo(localePath('
       </section>
 
       <section v-else key="details" class="mt-5">
-        <h1 class="font-display text-[2rem] font-extrabold leading-tight sm:text-[2.4rem]">{{ corporate ? t('auth.onboarding.details.titleCorporate') : t('auth.onboarding.details.titleIndividual') }}</h1>
+        <h1 class="font-display auth-title font-extrabold">{{ corporate ? t('auth.onboarding.details.titleCorporate') : t('auth.onboarding.details.titleIndividual') }}</h1>
         <p class="mt-2 text-mute">{{ t('auth.onboarding.details.sub') }}</p>
         <form class="mt-7 space-y-4" novalidate @submit.prevent="submit">
           <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
@@ -104,6 +104,6 @@ const signOut = async () => { await auth.logout(); await navigateTo(localePath('
         </form>
       </section>
     </Transition>
-    <p class="mt-8 text-center text-[0.85rem] text-mute">{{ t('auth.onboarding.signedInAs', { email: user?.email ?? '' }) }} <button type="button" class="font-semibold hover:text-ink hover:underline" @click="signOut">{{ t('auth.signOut') }}</button></p>
+    <p class="mt-6 text-center text-[0.85rem] text-mute">{{ t('auth.onboarding.signedInAs', { email: user?.email ?? '' }) }} <button type="button" class="font-semibold hover:text-ink hover:underline" @click="signOut">{{ t('auth.signOut') }}</button></p>
   </div>
 </template>

@@ -1,4 +1,4 @@
-import type { ApiUser, AuthResult, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
+import type { ApiSession, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
 import { ApiError, NETWORK_ERROR } from '~/utils/api'
 
 const STORE = 'lyk-auth'
@@ -128,6 +128,38 @@ export function useAuth() {
     return res
   }
 
+  /* ---- account settings ---- */
+  const updateUser = async (patch: { full_name?: string; locale?: string }) => {
+    const res = await api.patch<ApiUser>('/users/me', patch)
+    state.value.user = res.data
+    save()
+    return res
+  }
+  /**
+   * The language someone is using is the language their account should speak: the API answers a signed-in
+   * user in their saved language, so keep it in step with the one on screen.
+   */
+  const syncLocale = async () => {
+    const user = state.value.user
+    if (!user || !session.value.tokens || user.locale === locale.value) return
+    try { await updateUser({ locale: locale.value }) } catch { /* not worth interrupting anyone; retried on the next change */ }
+  }
+  /** Google-only accounts have no current password and set their first one here. */
+  const changePassword = async (current: string, next: string) => {
+    const res = await api.post<null>('/auth/password/change', { current_password: current || null, new_password: next }, true)
+    if (state.value.user && !state.value.user.has_password) { state.value.user = { ...state.value.user, has_password: true }; save() }
+    return res
+  }
+  const listSessions = async () => (await api.get<ApiSession[]>('/auth/sessions', true)).data
+  const revokeSession = (id: string) => api.del<null>(`/auth/sessions/${id}`)
+  const revokeOtherSessions = () => api.del<null>('/auth/sessions')
+  const saveNotifications = async (patch: Partial<OrganizerNotifications>) => {
+    const res = await api.patch<OrganizerProfile>('/organizers/me/notifications', patch)
+    state.value.organizer = res.data
+    save()
+    return res
+  }
+
   const logout = async () => {
     // Tell the API, but never keep someone signed in on this device because the call failed.
     try { if (session.value.tokens) await api.post('/auth/logout', undefined, true) } catch { /* signed out locally regardless */ }
@@ -138,6 +170,7 @@ export function useAuth() {
     state, pending, signedIn, isOrganizer, onboarded,
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
+    updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,
   }
 }
 

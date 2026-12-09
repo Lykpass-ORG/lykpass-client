@@ -142,8 +142,8 @@
       "toLogin": "Se connecter",
       "kind": {
         "label": "Qu’est-ce qui vous amène sur Lykpass ?",
-        "organizer": "J’organise des événements",
-        "attendee": "Je participe à des événements"
+        "organizer": "J’organise",
+        "attendee": "Je participe"
       }
     },
     "verify": {
@@ -1449,124 +1449,43 @@
       }
     }
   },
-  "privacy": {
-    "title": "Confidentialité et données IA",
-    "intro": "La recherche fonctionne toujours sans tout cela. La personnalisation est facultative, et vous pouvez la désactiver ou tout supprimer à tout moment.",
-    "toast": {
-      "persOff": "Personnalisation désactivée. Dès maintenant, votre fil est le même pour tout le monde.",
-      "reset": "Profil d’intérêts réinitialisé.",
-      "deleted": "Vos données d’interaction avec l’IA et votre profil d’intérêts ont été supprimés."
-    },
-    "export": {
-      "chatNote": "Dans ce prototype, la conversation avec le support n’est conservée que dans cette session du navigateur."
-    },
-    "consent": {
-      "title": "Consentement",
-      "pers": {
-        "title": "Suggestions personnalisées",
-        "body": "Utilise vos centres d’intérêt, vos événements enregistrés, vos participations passées et une localisation approximative (ville uniquement) pour classer votre fil d’accueil. Chaque suggestion explique pourquoi elle apparaît."
-      },
-      "rem": {
-        "title": "Rappels intelligents",
-        "body": "Moment et contenu choisis selon le type d’événement et vos préférences, par e-mail ou notification, dans la limite d’une fréquence maximale. Désabonnement possible à tout moment."
-      }
-    },
-    "reminders": {
-      "title": "Vos rappels",
-      "cap": "Limite de rappels",
-      "perWeek": "{n} par semaine",
-      "note": "{n} par semaine au maximum. Rien entre 22 h et 7 h. Désactivez l’interrupteur ci-dessus et ils s’arrêtent aussitôt.",
-      "kind": {
-        "day": "24 heures avant",
-        "hours": "2 heures avant",
-        "join": "Ouverture du direct"
-      },
-      "moved": "(décalé hors des heures calmes)",
-      "held": "Retenu par votre limite",
-      "empty": "Aucun rappel pour l’instant. Quand vous réservez un événement à venir, ceux que nous enverrions s’affichent ici."
-    },
-    "profile": {
-      "title": "Votre profil d’intérêts",
-      "reset": "Réinitialiser",
-      "offNote": "La personnalisation est désactivée, ils ne sont donc pas utilisés. Vous pouvez quand même les modifier.",
-      "removeAria": "Retirer {name}",
-      "empty": "Rien pour l’instant. Ajoutez ce que vous aimez.",
-      "addLabel": "Ajouter un centre d’intérêt",
-      "addPlaceholder": "ex. jazz, humour, brunch",
-      "add": "Ajouter"
-    },
-    "data": {
-      "title": "Vos données d’interaction avec l’IA",
-      "body": "Les conversations avec Boris sont conservées brièvement pour améliorer les réponses, puis supprimées ou anonymisées. Les noms, e-mails et données de paiement ne sont jamais inclus dans les requêtes envoyées à l’IA.",
-      "export": "Exporter mes données",
-      "delete": "Supprimer mes données IA",
-      "confirmTitle": "Supprimer votre profil d’intérêts et vos données d’interaction avec l’IA ?",
-      "confirmBody": "Cette action est irréversible. Vos billets et commandes ne sont pas concernés.",
-      "confirmYes": "Oui, supprimer"
-    }
-  },
-  "search": {
-    "signal": {
-      "free": "Gratuit",
-      "under": "Moins de {price}",
-      "parking": "Parking"
-    },
-    "date": {
-      "today": "Aujourd’hui",
-      "tomorrow": "Demain",
-      "thisWeekend": "Ce week-end",
-      "nextWeek": "Semaine prochaine",
-      "thisWeek": "Cette semaine",
-      "december": "Décembre"
-    },
-    "vibe": {
-      "chill": "détente",
-      "rooftop": "rooftop",
-      "beach": "plage",
-      "outdoor": "plein air",
-      "family": "famille",
-      "sunset": "coucher de soleil",
-      "dateNight": "en amoureux",
-      "networking": "networking"
-    },
-    "reason": {
-      "matches": "Correspond à « {term} »",
-      "inCity": "À {city}",
-      "free": "Entrée gratuite",
-      "withinBudget": "Dès {price}, dans votre budget",
-      "parking": "Parking disponible",
-      "popular": "Populaire en ce moment",
-      "upcoming": "À venir"
-    }
-  },
-  "seo": {
-    "home": {
-      "title": "Lykpass : de vrais événements à Lagos, Abuja et ailleurs",
-      "description": "Dites ce qui vous fait envie et obtenez de vrais événements réservables, adaptés à votre budget, vos dates et vos goûts. Concerts, soirées, gastronomie, humour, tech et événements en ligne."
-    },
-    "events": {
-      "title": "Événements et billets à Lagos, Abuja et en ligne · Lykpass",
-      "description": "Parcourez les prochains concerts, soirées, événements gastronomiques, spectacles d’humour, rencontres pro et événements en ligne. Prix réels, billets réservés en quelques minutes.",
-      "searchTitle": "« {q} » : événements et billets · Lykpass"
-    },
-    "event": {
-      "title": "{title} : billets, {date} · Lykpass",
-      "description": "{summary} {date}, {place}. {price}.",
-      "from": "Billets à partir de {price}",
-      "soldOut": "Complet",
-      "online": "En ligne",
-      "notFoundTitle": "Événement introuvable · Lykpass",
-      "notFoundDescription": "Cet événement n’est pas sur Lykpass, ou il n’est plus en ligne."
-    },
-    "crumbs": {
-      "home": "Accueil",
-      "events": "Événements"
-    },
-    "org": {
-      "description": "Lykpass est l’application événementielle native IA : trouvez de vrais événements en les décrivant, et organisez-les avec un copilote IA."
-    }
-  },
   "settings": {
+    "org": {
+      "account": {
+        "title": "Votre compte",
+        "sub": "Comment vous vous connectez et comment nous vous appelons.",
+        "verified": "Vérifié",
+        "emailHint": "Vous vous connectez avec cet e-mail. Il ne peut pas encore être modifié ici.",
+        "save": "Enregistrer le compte"
+      },
+      "organizer": {
+        "title": "Profil organisateur",
+        "sub": "Ce que les participants voient sur vos pages d’événement et vos billets.",
+        "switchNote": "Enregistrer en tant que Particulier supprime votre raison sociale et votre numéro d’immatriculation.",
+        "save": "Enregistrer le profil organisateur",
+        "saved": "Profil organisateur enregistré."
+      },
+      "password": {
+        "sub": "Le modifier vous déconnecte de vos autres appareils.",
+        "subSet": "Vous vous connectez avec Google. Ajoutez un mot de passe pour vous connecter aussi avec votre e-mail.",
+        "set": "Définir le mot de passe",
+        "err": {
+          "current": "Saisissez votre mot de passe actuel.",
+          "same": "Choisissez un mot de passe que vous n’utilisez pas déjà."
+        }
+      },
+      "sessions": {
+        "sub": "Déconnectez tout appareil que vous ne reconnaissez pas.",
+        "browserOn": "{browser} sur {os}",
+        "unknown": "Appareil inconnu",
+        "lastActive": "Dernière activité : {date}",
+        "loadError": "Impossible de charger vos appareils."
+      },
+      "notif": {
+        "sub": "Choisissez les e-mails que Lykpass vous envoie. Les changements sont enregistrés aussitôt."
+      },
+      "retry": "Réessayer"
+    },
     "tabs": {
       "title": "Profil et paramètres",
       "yourAccount": "Votre compte",
@@ -1731,6 +1650,123 @@
           "hint": "Seulement si vous avez activé la personnalisation."
         }
       }
+    }
+  },
+  "privacy": {
+    "title": "Confidentialité et données IA",
+    "intro": "La recherche fonctionne toujours sans tout cela. La personnalisation est facultative, et vous pouvez la désactiver ou tout supprimer à tout moment.",
+    "toast": {
+      "persOff": "Personnalisation désactivée. Dès maintenant, votre fil est le même pour tout le monde.",
+      "reset": "Profil d’intérêts réinitialisé.",
+      "deleted": "Vos données d’interaction avec l’IA et votre profil d’intérêts ont été supprimés."
+    },
+    "export": {
+      "chatNote": "Dans ce prototype, la conversation avec le support n’est conservée que dans cette session du navigateur."
+    },
+    "consent": {
+      "title": "Consentement",
+      "pers": {
+        "title": "Suggestions personnalisées",
+        "body": "Utilise vos centres d’intérêt, vos événements enregistrés, vos participations passées et une localisation approximative (ville uniquement) pour classer votre fil d’accueil. Chaque suggestion explique pourquoi elle apparaît."
+      },
+      "rem": {
+        "title": "Rappels intelligents",
+        "body": "Moment et contenu choisis selon le type d’événement et vos préférences, par e-mail ou notification, dans la limite d’une fréquence maximale. Désabonnement possible à tout moment."
+      }
+    },
+    "reminders": {
+      "title": "Vos rappels",
+      "cap": "Limite de rappels",
+      "perWeek": "{n} par semaine",
+      "note": "{n} par semaine au maximum. Rien entre 22 h et 7 h. Désactivez l’interrupteur ci-dessus et ils s’arrêtent aussitôt.",
+      "kind": {
+        "day": "24 heures avant",
+        "hours": "2 heures avant",
+        "join": "Ouverture du direct"
+      },
+      "moved": "(décalé hors des heures calmes)",
+      "held": "Retenu par votre limite",
+      "empty": "Aucun rappel pour l’instant. Quand vous réservez un événement à venir, ceux que nous enverrions s’affichent ici."
+    },
+    "profile": {
+      "title": "Votre profil d’intérêts",
+      "reset": "Réinitialiser",
+      "offNote": "La personnalisation est désactivée, ils ne sont donc pas utilisés. Vous pouvez quand même les modifier.",
+      "removeAria": "Retirer {name}",
+      "empty": "Rien pour l’instant. Ajoutez ce que vous aimez.",
+      "addLabel": "Ajouter un centre d’intérêt",
+      "addPlaceholder": "ex. jazz, humour, brunch",
+      "add": "Ajouter"
+    },
+    "data": {
+      "title": "Vos données d’interaction avec l’IA",
+      "body": "Les conversations avec Boris sont conservées brièvement pour améliorer les réponses, puis supprimées ou anonymisées. Les noms, e-mails et données de paiement ne sont jamais inclus dans les requêtes envoyées à l’IA.",
+      "export": "Exporter mes données",
+      "delete": "Supprimer mes données IA",
+      "confirmTitle": "Supprimer votre profil d’intérêts et vos données d’interaction avec l’IA ?",
+      "confirmBody": "Cette action est irréversible. Vos billets et commandes ne sont pas concernés.",
+      "confirmYes": "Oui, supprimer"
+    }
+  },
+  "search": {
+    "signal": {
+      "free": "Gratuit",
+      "under": "Moins de {price}",
+      "parking": "Parking"
+    },
+    "date": {
+      "today": "Aujourd’hui",
+      "tomorrow": "Demain",
+      "thisWeekend": "Ce week-end",
+      "nextWeek": "Semaine prochaine",
+      "thisWeek": "Cette semaine",
+      "december": "Décembre"
+    },
+    "vibe": {
+      "chill": "détente",
+      "rooftop": "rooftop",
+      "beach": "plage",
+      "outdoor": "plein air",
+      "family": "famille",
+      "sunset": "coucher de soleil",
+      "dateNight": "en amoureux",
+      "networking": "networking"
+    },
+    "reason": {
+      "matches": "Correspond à « {term} »",
+      "inCity": "À {city}",
+      "free": "Entrée gratuite",
+      "withinBudget": "Dès {price}, dans votre budget",
+      "parking": "Parking disponible",
+      "popular": "Populaire en ce moment",
+      "upcoming": "À venir"
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "Lykpass : de vrais événements à Lagos, Abuja et ailleurs",
+      "description": "Dites ce qui vous fait envie et obtenez de vrais événements réservables, adaptés à votre budget, vos dates et vos goûts. Concerts, soirées, gastronomie, humour, tech et événements en ligne."
+    },
+    "events": {
+      "title": "Événements et billets à Lagos, Abuja et en ligne · Lykpass",
+      "description": "Parcourez les prochains concerts, soirées, événements gastronomiques, spectacles d’humour, rencontres pro et événements en ligne. Prix réels, billets réservés en quelques minutes.",
+      "searchTitle": "« {q} » : événements et billets · Lykpass"
+    },
+    "event": {
+      "title": "{title} : billets, {date} · Lykpass",
+      "description": "{summary} {date}, {place}. {price}.",
+      "from": "Billets à partir de {price}",
+      "soldOut": "Complet",
+      "online": "En ligne",
+      "notFoundTitle": "Événement introuvable · Lykpass",
+      "notFoundDescription": "Cet événement n’est pas sur Lykpass, ou il n’est plus en ligne."
+    },
+    "crumbs": {
+      "home": "Accueil",
+      "events": "Événements"
+    },
+    "org": {
+      "description": "Lykpass est l’application événementielle native IA : trouvez de vrais événements en les décrivant, et organisez-les avec un copilote IA."
     }
   },
   "site": {

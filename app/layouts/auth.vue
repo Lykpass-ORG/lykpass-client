@@ -2,6 +2,7 @@
 import { CalendarCheck, Sparkles, Ticket } from 'lucide-vue-next'
 import type { ArtSlide } from '~/components/auth/ArtSlides.vue'
 // Sign in, sign up and organizer onboarding: a photo panel on the left, one quiet column for the form on the right.
+// The photo stays put at screen height; only the form column scrolls when a form is taller than the screen.
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
@@ -31,25 +32,25 @@ const point = computed(() => slide.value % points.value.length)
   <div class="grid min-h-dvh bg-paper text-ink lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)]">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">{{ t('common.skipToContent') }}</a>
     <div class="flex min-h-dvh min-w-0 flex-col px-5 sm:px-8">
-      <header class="flex h-[4.5rem] shrink-0 items-center justify-between gap-3">
+      <header class="flex h-16 shrink-0 items-center justify-between gap-3">
         <NuxtLink :to="localePath('/')" :aria-label="t('common.home')" class="rounded-full"><BrandLogo /></NuxtLink>
         <div class="flex items-center gap-1.5"><LanguageSwitcher compact /><ThemeToggle class="!h-9 !w-9" /></div>
       </header>
-      <main id="main" class="mx-auto flex w-full max-w-[26rem] flex-1 flex-col justify-center py-8 sm:py-12"><slot /></main>
-      <footer class="flex h-14 shrink-0 items-center justify-center gap-5 text-[0.82rem] text-mute">
+      <main id="main" class="mx-auto flex w-full max-w-[26rem] flex-1 flex-col justify-center py-6"><slot /></main>
+      <footer class="flex h-12 shrink-0 items-center justify-center gap-5 text-[0.82rem] text-mute">
         <NuxtLink :to="localePath('/support')" class="hover:text-ink">{{ t('auth.footer.help') }}</NuxtLink>
         <NuxtLink :to="localePath('/privacy')" class="hover:text-ink">{{ t('auth.footer.privacy') }}</NuxtLink>
       </footer>
     </div>
-    <aside class="on-ink relative isolate m-3 hidden overflow-hidden rounded-[var(--radius-panel)] bg-night text-white lg:order-first lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-14" :aria-label="t('auth.aside.label')">
+    <aside class="on-ink isolate m-3 hidden overflow-hidden rounded-[var(--radius-panel)] bg-night text-white lg:sticky lg:top-3 lg:order-first lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col lg:justify-between lg:self-start lg:p-10 xl:p-12" :aria-label="t('auth.aside.label')">
       <Transition name="art-swap">
         <AuthArtSlides :key="artKey" v-model:index="slide" :slides="slides" :interval="INTERVAL" class="-z-20" />
       </Transition>
       <span class="art-scrim pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <p class="flex items-center gap-2.5 text-sm font-semibold text-white/85"><BrandBoris :size="28" :delay="0.4" /> {{ t('auth.aside.eyebrow') }}</p>
       <div>
-        <h2 class="max-w-[14ch] font-display text-[clamp(2.4rem,3.6vw,3.6rem)] font-extrabold leading-[1.02]">{{ t('auth.aside.title') }}</h2>
-        <ul class="mt-8 grid">
+        <h2 class="max-w-[14ch] text-balance font-display text-[clamp(2rem,min(3.6vw,6.4vh),3.6rem)] font-extrabold leading-[1.02]">{{ t('auth.aside.title') }}</h2>
+        <ul class="mt-6 grid xl:mt-8">
           <li v-for="(p, i) in points" :key="p.title" class="art-point col-start-1 row-start-1 flex gap-4" :class="{ on: i === point }" :aria-hidden="i !== point">
             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15 text-brand-soft backdrop-blur-sm"><component :is="p.icon" class="h-5 w-5" aria-hidden /></span>
             <span><span class="block font-semibold">{{ p.title }}</span><span class="mt-0.5 block max-w-[34ch] text-[0.95rem] leading-relaxed text-white/80">{{ p.body }}</span></span>

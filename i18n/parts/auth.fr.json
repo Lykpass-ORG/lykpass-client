@@ -67,8 +67,8 @@
       "toLogin": "Se connecter",
       "kind": {
         "label": "Qu’est-ce qui vous amène sur Lykpass ?",
-        "organizer": "J’organise des événements",
-        "attendee": "Je participe à des événements"
+        "organizer": "J’organise",
+        "attendee": "Je participe"
       }
     },
     "verify": {

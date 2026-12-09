@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "org": {
+      "account": {
+        "title": "Your account",
+        "sub": "How you sign in and what we call you.",
+        "verified": "Verified",
+        "emailHint": "You sign in with this email. It can’t be changed here yet.",
+        "save": "Save account"
+      },
+      "organizer": {
+        "title": "Organizer profile",
+        "sub": "What attendees see on your event pages and tickets.",
+        "switchNote": "Saving as Individual removes your registered business name and registration number.",
+        "save": "Save organizer profile",
+        "saved": "Organizer profile saved."
+      },
+      "password": {
+        "sub": "Changing it signs you out of your other devices.",
+        "subSet": "You sign in with Google. Add a password to sign in with your email as well.",
+        "set": "Set password",
+        "err": {
+          "current": "Enter your current password.",
+          "same": "Choose a password you aren’t using now."
+        }
+      },
+      "sessions": {
+        "sub": "Sign out any device you don’t recognise.",
+        "browserOn": "{browser} on {os}",
+        "unknown": "Unknown device",
+        "lastActive": "Last active {date}",
+        "loadError": "We couldn’t load your devices."
+      },
+      "notif": {
+        "sub": "Choose which emails Lykpass sends you. Changes save straight away."
+      },
+      "retry": "Try again"
+    }
+  }
+}

@@ -1449,124 +1449,43 @@
       }
     }
   },
-  "privacy": {
-    "title": "Privacidad y datos de IA",
-    "intro": "La búsqueda siempre funciona sin nada de esto. La personalización es opcional, y puedes desactivarla o borrarlo todo cuando quieras.",
-    "toast": {
-      "persOff": "Personalización desactivada. Desde ahora, tu feed es el mismo para todo el mundo.",
-      "reset": "Perfil de intereses reiniciado.",
-      "deleted": "Se borraron tus datos de interacción con la IA y tu perfil de intereses."
-    },
-    "export": {
-      "chatNote": "En el prototipo, el chat de soporte solo se guarda en esta sesión del navegador."
-    },
-    "consent": {
-      "title": "Consentimiento",
-      "pers": {
-        "title": "Sugerencias personalizadas",
-        "body": "Usa tus intereses, eventos guardados, asistencias anteriores y una ubicación aproximada (solo la ciudad) para ordenar tu feed. Cada sugerencia explica por qué aparece."
-      },
-      "rem": {
-        "title": "Recordatorios inteligentes",
-        "body": "Momento y contenido según el tipo de evento y tus preferencias, por correo o notificación, con un límite de frecuencia. Puedes darte de baja cuando quieras."
-      }
-    },
-    "reminders": {
-      "title": "Tus recordatorios",
-      "cap": "Límite de recordatorios",
-      "perWeek": "{n} por semana",
-      "note": "Como máximo {n} por semana. Nada entre las 22:00 y las 7:00. Desactiva el interruptor de arriba y se detienen al momento.",
-      "kind": {
-        "day": "24 horas antes",
-        "hours": "2 horas antes",
-        "join": "Se abre el directo"
-      },
-      "moved": "(movido fuera del horario de descanso)",
-      "held": "Retenido por tu límite",
-      "empty": "Aún no hay recordatorios. Cuando reserves un evento próximo, aquí verás los que enviaríamos."
-    },
-    "profile": {
-      "title": "Tu perfil de intereses",
-      "reset": "Reiniciar",
-      "offNote": "La personalización está desactivada, así que no se usan. Aun así, puedes editarlos.",
-      "removeAria": "Quitar {name}",
-      "empty": "Aún no hay nada. Añade lo que te gusta.",
-      "addLabel": "Añadir un interés",
-      "addPlaceholder": "p. ej. jazz, comedia, brunch",
-      "add": "Añadir"
-    },
-    "data": {
-      "title": "Tus datos de interacción con la IA",
-      "body": "Los chats con Boris se guardan poco tiempo para mejorar las respuestas y luego se borran o se anonimizan. Los nombres, correos y datos de pago nunca se incluyen en las instrucciones enviadas a la IA.",
-      "export": "Exportar mis datos",
-      "delete": "Borrar mis datos de IA",
-      "confirmTitle": "¿Borrar tu perfil de intereses y tus datos de interacción con la IA?",
-      "confirmBody": "No se puede deshacer. Tus entradas y pedidos no se ven afectados.",
-      "confirmYes": "Sí, borrar"
-    }
-  },
-  "search": {
-    "signal": {
-      "free": "Gratis",
-      "under": "Menos de {price}",
-      "parking": "Parking"
-    },
-    "date": {
-      "today": "Hoy",
-      "tomorrow": "Mañana",
-      "thisWeekend": "Este finde",
-      "nextWeek": "La próxima semana",
-      "thisWeek": "Esta semana",
-      "december": "Diciembre"
-    },
-    "vibe": {
-      "chill": "tranquilo",
-      "rooftop": "azotea",
-      "beach": "playa",
-      "outdoor": "al aire libre",
-      "family": "familia",
-      "sunset": "atardecer",
-      "dateNight": "cita",
-      "networking": "networking"
-    },
-    "reason": {
-      "matches": "Coincide con «{term}»",
-      "inCity": "En {city}",
-      "free": "Entrada gratuita",
-      "withinBudget": "Desde {price}, dentro del presupuesto",
-      "parking": "Con parking",
-      "popular": "Lo más popular ahora",
-      "upcoming": "Próximamente"
-    }
-  },
-  "seo": {
-    "home": {
-      "title": "Lykpass: eventos reales en Lagos, Abuja y más allá",
-      "description": "Di lo que te apetece y obtén eventos reales y reservables que encajan con tu presupuesto, tus fechas y tus gustos. Conciertos, fiesta, comida, comedia, tecnología y eventos online."
-    },
-    "events": {
-      "title": "Eventos y entradas en Lagos, Abuja y online · Lykpass",
-      "description": "Descubre próximos conciertos, fiestas, eventos gastronómicos, comedia, negocios y eventos online. Precios reales y entradas reservadas en minutos.",
-      "searchTitle": "«{q}»: eventos y entradas · Lykpass"
-    },
-    "event": {
-      "title": "{title}: entradas, {date} · Lykpass",
-      "description": "{summary} {date}, {place}. {price}.",
-      "from": "Entradas desde {price}",
-      "soldOut": "Agotado",
-      "online": "Online",
-      "notFoundTitle": "Evento no encontrado · Lykpass",
-      "notFoundDescription": "Este evento no está en Lykpass o ya no está publicado."
-    },
-    "crumbs": {
-      "home": "Inicio",
-      "events": "Eventos"
-    },
-    "org": {
-      "description": "Lykpass es la app de eventos nativa de IA: encuentra eventos reales describiéndolos y organízalos con un copiloto de IA."
-    }
-  },
   "settings": {
+    "org": {
+      "account": {
+        "title": "Tu cuenta",
+        "sub": "Cómo inicias sesión y cómo te llamamos.",
+        "verified": "Verificado",
+        "emailHint": "Inicias sesión con este correo. Todavía no se puede cambiar aquí.",
+        "save": "Guardar cuenta"
+      },
+      "organizer": {
+        "title": "Perfil de organizador",
+        "sub": "Lo que ven los asistentes en las páginas de tus eventos y en las entradas.",
+        "switchNote": "Al guardar como Particular se eliminan tu razón social y tu número de registro.",
+        "save": "Guardar perfil de organizador",
+        "saved": "Perfil de organizador guardado."
+      },
+      "password": {
+        "sub": "Al cambiarla se cierra la sesión en tus otros dispositivos.",
+        "subSet": "Inicias sesión con Google. Añade una contraseña para entrar también con tu correo.",
+        "set": "Establecer contraseña",
+        "err": {
+          "current": "Introduce tu contraseña actual.",
+          "same": "Elige una contraseña que no estés usando ahora."
+        }
+      },
+      "sessions": {
+        "sub": "Cierra la sesión en cualquier dispositivo que no reconozcas.",
+        "browserOn": "{browser} en {os}",
+        "unknown": "Dispositivo desconocido",
+        "lastActive": "Última actividad: {date}",
+        "loadError": "No hemos podido cargar tus dispositivos."
+      },
+      "notif": {
+        "sub": "Elige qué correos te envía Lykpass. Los cambios se guardan al instante."
+      },
+      "retry": "Reintentar"
+    },
     "tabs": {
       "title": "Perfil y ajustes",
       "yourAccount": "Tu cuenta",
@@ -1731,6 +1650,123 @@
           "hint": "Solo si activaste la personalización."
         }
       }
+    }
+  },
+  "privacy": {
+    "title": "Privacidad y datos de IA",
+    "intro": "La búsqueda siempre funciona sin nada de esto. La personalización es opcional, y puedes desactivarla o borrarlo todo cuando quieras.",
+    "toast": {
+      "persOff": "Personalización desactivada. Desde ahora, tu feed es el mismo para todo el mundo.",
+      "reset": "Perfil de intereses reiniciado.",
+      "deleted": "Se borraron tus datos de interacción con la IA y tu perfil de intereses."
+    },
+    "export": {
+      "chatNote": "En el prototipo, el chat de soporte solo se guarda en esta sesión del navegador."
+    },
+    "consent": {
+      "title": "Consentimiento",
+      "pers": {
+        "title": "Sugerencias personalizadas",
+        "body": "Usa tus intereses, eventos guardados, asistencias anteriores y una ubicación aproximada (solo la ciudad) para ordenar tu feed. Cada sugerencia explica por qué aparece."
+      },
+      "rem": {
+        "title": "Recordatorios inteligentes",
+        "body": "Momento y contenido según el tipo de evento y tus preferencias, por correo o notificación, con un límite de frecuencia. Puedes darte de baja cuando quieras."
+      }
+    },
+    "reminders": {
+      "title": "Tus recordatorios",
+      "cap": "Límite de recordatorios",
+      "perWeek": "{n} por semana",
+      "note": "Como máximo {n} por semana. Nada entre las 22:00 y las 7:00. Desactiva el interruptor de arriba y se detienen al momento.",
+      "kind": {
+        "day": "24 horas antes",
+        "hours": "2 horas antes",
+        "join": "Se abre el directo"
+      },
+      "moved": "(movido fuera del horario de descanso)",
+      "held": "Retenido por tu límite",
+      "empty": "Aún no hay recordatorios. Cuando reserves un evento próximo, aquí verás los que enviaríamos."
+    },
+    "profile": {
+      "title": "Tu perfil de intereses",
+      "reset": "Reiniciar",
+      "offNote": "La personalización está desactivada, así que no se usan. Aun así, puedes editarlos.",
+      "removeAria": "Quitar {name}",
+      "empty": "Aún no hay nada. Añade lo que te gusta.",
+      "addLabel": "Añadir un interés",
+      "addPlaceholder": "p. ej. jazz, comedia, brunch",
+      "add": "Añadir"
+    },
+    "data": {
+      "title": "Tus datos de interacción con la IA",
+      "body": "Los chats con Boris se guardan poco tiempo para mejorar las respuestas y luego se borran o se anonimizan. Los nombres, correos y datos de pago nunca se incluyen en las instrucciones enviadas a la IA.",
+      "export": "Exportar mis datos",
+      "delete": "Borrar mis datos de IA",
+      "confirmTitle": "¿Borrar tu perfil de intereses y tus datos de interacción con la IA?",
+      "confirmBody": "No se puede deshacer. Tus entradas y pedidos no se ven afectados.",
+      "confirmYes": "Sí, borrar"
+    }
+  },
+  "search": {
+    "signal": {
+      "free": "Gratis",
+      "under": "Menos de {price}",
+      "parking": "Parking"
+    },
+    "date": {
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "thisWeekend": "Este finde",
+      "nextWeek": "La próxima semana",
+      "thisWeek": "Esta semana",
+      "december": "Diciembre"
+    },
+    "vibe": {
+      "chill": "tranquilo",
+      "rooftop": "azotea",
+      "beach": "playa",
+      "outdoor": "al aire libre",
+      "family": "familia",
+      "sunset": "atardecer",
+      "dateNight": "cita",
+      "networking": "networking"
+    },
+    "reason": {
+      "matches": "Coincide con «{term}»",
+      "inCity": "En {city}",
+      "free": "Entrada gratuita",
+      "withinBudget": "Desde {price}, dentro del presupuesto",
+      "parking": "Con parking",
+      "popular": "Lo más popular ahora",
+      "upcoming": "Próximamente"
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "Lykpass: eventos reales en Lagos, Abuja y más allá",
+      "description": "Di lo que te apetece y obtén eventos reales y reservables que encajan con tu presupuesto, tus fechas y tus gustos. Conciertos, fiesta, comida, comedia, tecnología y eventos online."
+    },
+    "events": {
+      "title": "Eventos y entradas en Lagos, Abuja y online · Lykpass",
+      "description": "Descubre próximos conciertos, fiestas, eventos gastronómicos, comedia, negocios y eventos online. Precios reales y entradas reservadas en minutos.",
+      "searchTitle": "«{q}»: eventos y entradas · Lykpass"
+    },
+    "event": {
+      "title": "{title}: entradas, {date} · Lykpass",
+      "description": "{summary} {date}, {place}. {price}.",
+      "from": "Entradas desde {price}",
+      "soldOut": "Agotado",
+      "online": "Online",
+      "notFoundTitle": "Evento no encontrado · Lykpass",
+      "notFoundDescription": "Este evento no está en Lykpass o ya no está publicado."
+    },
+    "crumbs": {
+      "home": "Inicio",
+      "events": "Eventos"
+    },
+    "org": {
+      "description": "Lykpass es la app de eventos nativa de IA: encuentra eventos reales describiéndolos y organízalos con un copiloto de IA."
     }
   },
   "site": {
