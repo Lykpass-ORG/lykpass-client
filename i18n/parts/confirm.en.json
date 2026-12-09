@@ -1,0 +1,57 @@
+{
+  "confirm": {
+    "team": {
+      "role": {
+        "title": "Change {name}’s role to {role}?",
+        "action": "Change role"
+      },
+      "resend": {
+        "title": "Send {name} a new invitation?",
+        "body": "We’ll email a new link to {email}. The link we sent before stops working."
+      },
+      "invite": {
+        "title": "Invite {name} to your team?",
+        "body": "We’ll email an invitation to {email}. They join as {role}."
+      }
+    },
+    "settings": {
+      "account": {
+        "title": "Save your account details?",
+        "body": "Your name will be shown as {name}."
+      },
+      "organizer": {
+        "title": "Update your organizer profile?",
+        "body": "Attendees will see the new details on your event pages and tickets."
+      },
+      "password": {
+        "change": {
+          "title": "Change your password?",
+          "body": "Your other devices will be signed out. This device stays signed in."
+        },
+        "set": {
+          "title": "Set this password?",
+          "body": "You’ll be able to sign in with your email and this password, as well as with Google."
+        }
+      },
+      "device": {
+        "title": "Sign out this device?",
+        "body": "{device} will have to sign in again."
+      },
+      "devices": {
+        "title": "Sign out all other devices?",
+        "body": "Every device except this one will have to sign in again."
+      },
+      "notif": {
+        "onTitle": "Turn on “{label}”?",
+        "offTitle": "Turn off “{label}”?",
+        "on": "Turn on",
+        "off": "Turn off"
+      }
+    },
+    "join": {
+      "body": "You’ll join the team as {role}.",
+      "switchTitle": "Sign out to use a different account?",
+      "switchBody": "You’ll be signed out of {email} on this device."
+    }
+  }
+}

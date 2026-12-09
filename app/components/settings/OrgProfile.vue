@@ -1,21 +1,25 @@
 <script setup lang="ts">
-import { BadgeCheck, Building2, UserRound } from 'lucide-vue-next'
+import { BadgeCheck, Building2, Save, UserRound } from 'lucide-vue-next'
 import type { OrganizerAccountType } from '~/utils/api'
 // The organizer's real account: who signs in, and the profile attendees see. Both save to the API.
 const { t } = useI18n()
 const auth = useAuth()
 const toast = useToast()
+const { confirm } = useConfirm()
 const user = computed(() => auth.state.value.user)
 const profile = computed(() => auth.state.value.organizer)
 
 /* ---- your account ---- */
 const acct = reactive({ name: user.value?.full_name ?? '' })
+// The stored copy is shown first and refreshed in the background: pick up a newer name unless they are typing one.
+watch(() => user.value?.full_name, (now, was) => { if (acct.name.trim() === (was ?? '')) acct.name = now ?? '' })
 const acctErr = useFormErrors()
 const acctBusy = ref(false)
 const acctDirty = computed(() => acct.name.trim() !== (user.value?.full_name ?? ''))
 const saveAccount = async () => {
   acctErr.reset()
   if (!acct.name.trim()) { acctErr.fields.value.full_name = t('auth.err.name'); return }
+  if (!(await confirm({ icon: Save, tone: 'neutral', title: t('confirm.settings.account.title'), body: t('confirm.settings.account.body', { name: acct.name.trim() }), confirmLabel: t('common.save') }))) return
   acctBusy.value = true
   try { toast.push((await auth.updateUser({ full_name: acct.name.trim() })).message) } catch (e) { acctErr.fail(e) } finally { acctBusy.value = false }
 }
@@ -43,6 +47,7 @@ const saveOrganizer = async () => {
   if (corporate.value && f.value.legal.trim().length < 2) fields.value.legal_name = t('auth.onboarding.err.legal')
   if (!f.value.country) fields.value.country = t('auth.onboarding.err.country')
   if (Object.keys(fields.value).length) return
+  if (!(await confirm({ icon: Save, tone: 'neutral', title: t('confirm.settings.organizer.title'), body: losesBusiness.value ? t('settings.org.organizer.switchNote') : t('confirm.settings.organizer.body'), confirmLabel: t('common.save') }))) return
   busy.value = true
   try {
     await auth.saveOrganizer({
@@ -74,7 +79,8 @@ const saveOrganizer = async () => {
       </form>
     </section>
 
-    <section aria-labelledby="so-h">
+    <!-- Only for people with an organizer account of their own; a teammate of someone else's has no profile to edit. -->
+    <section v-if="profile" aria-labelledby="so-h">
       <h3 id="so-h" class="font-display text-xl font-bold">{{ t('settings.org.organizer.title') }}</h3>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.organizer.sub') }}</p>
       <form class="mt-4 space-y-4" novalidate @submit.prevent="saveOrganizer">

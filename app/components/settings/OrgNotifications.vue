@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { BellOff, BellRing } from 'lucide-vue-next'
 import type { OrganizerNotifications } from '~/utils/api'
-// Each switch saves on its own as soon as it is flipped; a failed save flips it back.
+// Each switch asks first, then saves on its own; a failed save flips it back.
 const { t } = useI18n()
 const auth = useAuth()
 const toast = useToast()
+const { confirm } = useConfirm()
 const DEFAULTS: OrganizerNotifications = { sales: true, refunds: true, low_stock: true, stream: true, marketing: false }
 const prefs = computed(() => ({ ...DEFAULTS, ...(auth.state.value.organizer?.notifications ?? {}) }))
 // Copy keys predate the API (lowStock); the API speaks snake_case.
@@ -16,6 +18,9 @@ const on = (k: keyof OrganizerNotifications) => pending.value[k] ?? prefs.value[
 const toggle = async (k: keyof OrganizerNotifications) => {
   if (k in pending.value) return
   const next = !prefs.value[k]
+  const item = items.value.find((i) => i.key === k)!
+  if (!(await confirm({ icon: next ? BellRing : BellOff, tone: 'neutral', title: t(next ? 'confirm.settings.notif.onTitle' : 'confirm.settings.notif.offTitle', { label: item.label }), body: item.hint, confirmLabel: t(next ? 'confirm.settings.notif.on' : 'confirm.settings.notif.off') }))) return
+  if (k in pending.value) return
   pending.value = { ...pending.value, [k]: next }
   try { await auth.saveNotifications({ [k]: next }) } catch (e) { toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' }) } finally {
     const { [k]: _done, ...rest } = pending.value

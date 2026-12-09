@@ -64,6 +64,7 @@ const point = computed(() => slide.value % points.value.length)
       </div>
     </aside>
     <OrgToaster />
+    <UiConfirmHost />
   </div>
 </template>
 

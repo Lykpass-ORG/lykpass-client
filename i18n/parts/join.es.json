@@ -1,0 +1,22 @@
+{
+  "join": {
+    "head": "Invitación al equipo",
+    "loading": "Comprobando tu invitación…",
+    "title": "Únete a {organizer}",
+    "sub": "{inviter} te ha invitado al equipo como {role}.",
+    "subPlain": "Te han invitado al equipo como {role}.",
+    "forEmail": "Esta invitación es para {email}. Usa ese correo para aceptarla.",
+    "expires": "Válida hasta el {date}",
+    "signIn": "Inicia sesión para aceptar",
+    "create": "Crear una cuenta",
+    "accept": "Unirme al equipo",
+    "signedInAs": "Sesión iniciada como {email}",
+    "switch": "Usar otra cuenta",
+    "invalid": {
+      "title": "Esta invitación no se puede usar",
+      "missing": "Este enlace está incompleto. Vuelve a abrir el enlace del correo de invitación.",
+      "network": "No hemos podido comprobar esta invitación. Revisa tu conexión e inténtalo de nuevo.",
+      "home": "Ir a Lykpass"
+    }
+  }
+}

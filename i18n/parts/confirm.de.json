@@ -1,0 +1,57 @@
+{
+  "confirm": {
+    "team": {
+      "role": {
+        "title": "Rolle von {name} zu {role} ändern?",
+        "action": "Rolle ändern"
+      },
+      "resend": {
+        "title": "{name} eine neue Einladung senden?",
+        "body": "Wir senden einen neuen Link an {email}. Der bisherige Link funktioniert dann nicht mehr."
+      },
+      "invite": {
+        "title": "{name} in dein Team einladen?",
+        "body": "Wir senden eine Einladung an {email}. Die Person tritt als {role} bei."
+      }
+    },
+    "settings": {
+      "account": {
+        "title": "Kontodaten speichern?",
+        "body": "Dein Name wird als {name} angezeigt."
+      },
+      "organizer": {
+        "title": "Veranstalterprofil aktualisieren?",
+        "body": "Gäste sehen die neuen Angaben auf deinen Eventseiten und Tickets."
+      },
+      "password": {
+        "change": {
+          "title": "Passwort ändern?",
+          "body": "Deine anderen Geräte werden abgemeldet. Dieses Gerät bleibt angemeldet."
+        },
+        "set": {
+          "title": "Dieses Passwort festlegen?",
+          "body": "Du kannst dich dann mit deiner E-Mail und diesem Passwort anmelden, zusätzlich zu Google."
+        }
+      },
+      "device": {
+        "title": "Dieses Gerät abmelden?",
+        "body": "{device} muss sich erneut anmelden."
+      },
+      "devices": {
+        "title": "Alle anderen Geräte abmelden?",
+        "body": "Alle Geräte außer diesem müssen sich erneut anmelden."
+      },
+      "notif": {
+        "onTitle": "„{label}“ einschalten?",
+        "offTitle": "„{label}“ ausschalten?",
+        "on": "Einschalten",
+        "off": "Ausschalten"
+      }
+    },
+    "join": {
+      "body": "Du trittst dem Team als {role} bei.",
+      "switchTitle": "Abmelden, um ein anderes Konto zu verwenden?",
+      "switchBody": "Du wirst auf diesem Gerät von {email} abgemeldet."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "confirm": {
+    "team": {
+      "role": {
+        "title": "¿Cambiar el rol de {name} a {role}?",
+        "action": "Cambiar rol"
+      },
+      "resend": {
+        "title": "¿Enviar una nueva invitación a {name}?",
+        "body": "Enviaremos un nuevo enlace a {email}. El enlace anterior dejará de funcionar."
+      },
+      "invite": {
+        "title": "¿Invitar a {name} a tu equipo?",
+        "body": "Enviaremos una invitación a {email}. Se unirá como {role}."
+      }
+    },
+    "settings": {
+      "account": {
+        "title": "¿Guardar los datos de tu cuenta?",
+        "body": "Tu nombre se mostrará como {name}."
+      },
+      "organizer": {
+        "title": "¿Actualizar tu perfil de organizador?",
+        "body": "Los asistentes verán los nuevos datos en tus páginas de evento y entradas."
+      },
+      "password": {
+        "change": {
+          "title": "¿Cambiar tu contraseña?",
+          "body": "Se cerrará la sesión en tus otros dispositivos. Este seguirá con la sesión iniciada."
+        },
+        "set": {
+          "title": "¿Establecer esta contraseña?",
+          "body": "Podrás iniciar sesión con tu correo y esta contraseña, además de con Google."
+        }
+      },
+      "device": {
+        "title": "¿Cerrar sesión en este dispositivo?",
+        "body": "{device} tendrá que volver a iniciar sesión."
+      },
+      "devices": {
+        "title": "¿Cerrar sesión en todos los demás dispositivos?",
+        "body": "Todos los dispositivos, salvo este, tendrán que volver a iniciar sesión."
+      },
+      "notif": {
+        "onTitle": "¿Activar «{label}»?",
+        "offTitle": "¿Desactivar «{label}»?",
+        "on": "Activar",
+        "off": "Desactivar"
+      }
+    },
+    "join": {
+      "body": "Te unirás al equipo como {role}.",
+      "switchTitle": "¿Cerrar sesión para usar otra cuenta?",
+      "switchBody": "Se cerrará la sesión de {email} en este dispositivo."
+    }
+  }
+}

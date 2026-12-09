@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ to?: string; variant?: 'brand' | 'night' | 'soft' | 'ghost' | 'outline'; size?: 'md' | 'lg'; block?: boolean; type?: 'button' | 'submit'; disabled?: boolean }>(), {
+import type { RouteLocationRaw } from 'vue-router'
+const props = withDefaults(defineProps<{ to?: RouteLocationRaw; variant?: 'brand' | 'night' | 'soft' | 'ghost' | 'outline'; size?: 'md' | 'lg'; block?: boolean; type?: 'button' | 'submit'; disabled?: boolean }>(), {
   variant: 'brand', size: 'md', type: 'button',
 })
 const cls = computed(() => [

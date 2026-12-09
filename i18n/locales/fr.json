@@ -508,6 +508,61 @@
       "recheck": "Le prix et la disponibilité sont revérifiés auprès de la fiche de l’événement au moment du paiement."
     }
   },
+  "confirm": {
+    "team": {
+      "role": {
+        "title": "Passer {name} au rôle {role} ?",
+        "action": "Changer le rôle"
+      },
+      "resend": {
+        "title": "Envoyer une nouvelle invitation à {name} ?",
+        "body": "Nous envoyons un nouveau lien à {email}. Le lien précédent ne fonctionnera plus."
+      },
+      "invite": {
+        "title": "Inviter {name} dans votre équipe ?",
+        "body": "Nous envoyons une invitation à {email}. Cette personne rejoindra l’équipe en tant que {role}."
+      }
+    },
+    "settings": {
+      "account": {
+        "title": "Enregistrer les informations de votre compte ?",
+        "body": "Votre nom s’affichera ainsi${N}: {name}."
+      },
+      "organizer": {
+        "title": "Mettre à jour votre profil d’organisateur ?",
+        "body": "Les participants verront ces informations sur vos pages d’événement et vos billets."
+      },
+      "password": {
+        "change": {
+          "title": "Changer votre mot de passe ?",
+          "body": "Vos autres appareils seront déconnectés. Cet appareil reste connecté."
+        },
+        "set": {
+          "title": "Définir ce mot de passe ?",
+          "body": "Vous pourrez vous connecter avec votre e-mail et ce mot de passe, en plus de Google."
+        }
+      },
+      "device": {
+        "title": "Déconnecter cet appareil ?",
+        "body": "{device} devra se reconnecter."
+      },
+      "devices": {
+        "title": "Déconnecter tous les autres appareils ?",
+        "body": "Tous les appareils, sauf celui-ci, devront se reconnecter."
+      },
+      "notif": {
+        "onTitle": "Activer « {label} » ?",
+        "offTitle": "Désactiver « {label} » ?",
+        "on": "Activer",
+        "off": "Désactiver"
+      }
+    },
+    "join": {
+      "body": "Vous rejoindrez l’équipe en tant que {role}.",
+      "switchTitle": "Se déconnecter pour utiliser un autre compte ?",
+      "switchBody": "Vous serez déconnecté de {email} sur cet appareil."
+    }
+  },
   "discover": {
     "home": {
       "title": "Lykpass : trouvez de vrais événements en les décrivant",
@@ -814,6 +869,26 @@
       }
     }
   },
+  "join": {
+    "head": "Invitation d’équipe",
+    "loading": "Vérification de votre invitation…",
+    "title": "Rejoignez {organizer}",
+    "sub": "{inviter} vous invite dans l’équipe en tant que {role}.",
+    "subPlain": "Vous êtes invité dans l’équipe en tant que {role}.",
+    "forEmail": "Cette invitation est destinée à {email}. Utilisez cette adresse e-mail pour l’accepter.",
+    "expires": "Valable jusqu’au {date}",
+    "signIn": "Se connecter pour accepter",
+    "create": "Créer un compte",
+    "accept": "Rejoindre l’équipe",
+    "signedInAs": "Connecté en tant que {email}",
+    "switch": "Utiliser un autre compte",
+    "invalid": {
+      "title": "Cette invitation ne peut pas être utilisée",
+      "missing": "Ce lien est incomplet. Rouvrez le lien reçu dans votre e-mail d’invitation.",
+      "network": "Impossible de vérifier cette invitation. Vérifiez votre connexion et réessayez.",
+      "home": "Aller sur Lykpass"
+    }
+  },
   "org": {
     "layout": {
       "chip": "Organisateur",
@@ -869,7 +944,7 @@
       "menu": "Menu du compte",
       "label": "Compte",
       "sample": "Compte organisateur de démonstration",
-      "previewAs": "Aperçu en tant que (prototype)",
+      "previewAs": "Aperçu en tant que",
       "role": {
         "owner": "Propriétaire",
         "manager": "Gestion",
@@ -1380,31 +1455,58 @@
       "linkAccount": "Associer le compte"
     },
     "team": {
-      "intro": "Donnez le check-in à l’accueil, le quotidien aux gestionnaires, et gardez les virements pour les propriétaires.",
+      "intro": "Donnez l’accueil aux agents d’entrée, le quotidien aux gestionnaires, et gardez les versements pour les propriétaires.",
       "invite": "Inviter",
-      "previewTitle": "Voir ce que voit un rôle",
-      "previewText": "Changez de rôle pour voir comment le tableau de bord évolue. Un rôle qui ouvre une page interdite est renvoyé là où il peut travailler.",
-      "previewRole": "Rôle de l’aperçu",
+      "seats": "{n} places utilisées sur {max}",
       "members": "Membres",
       "you": "Vous",
+      "accountOwner": "Titulaire du compte",
       "invited": "Invité",
+      "expired": "Lien expiré",
       "role": "Rôle",
-      "markAccepted": "Marquer comme acceptée",
+      "roleFor": "Rôle de {name}",
+      "resend": "Renvoyer",
+      "resendFor": "Renvoyer l’invitation à {name}",
       "removeMember": "Retirer {name}",
+      "cancelInviteFor": "Annuler l’invitation de {name}",
+      "meta": {
+        "invited": "Invité le {date} · lien valable jusqu’au {until}",
+        "expired": "Invité le {date} · le lien a expiré",
+        "joined": "A rejoint l’équipe le {date}"
+      },
+      "empty": {
+        "title": "Vous êtes seul pour l’instant",
+        "body": "Invitez les personnes qui vous aident à organiser vos événements. Chacune ne voit que ce que son rôle autorise."
+      },
+      "loadError": "Impossible de charger votre équipe.",
+      "retry": "Réessayer",
+      "full": "Votre équipe est complète ({max} personnes). Retirez quelqu’un pour inviter une autre personne.",
+      "memberOnly": {
+        "title": "Seul le titulaire du compte gère l’équipe",
+        "body": "Demandez à la personne qui vous a invité chez {org} d’ajouter ou de retirer des membres."
+      },
       "inviteTitle": "Inviter un membre",
+      "inviteSub": "Nous lui envoyons un lien valable 7 jours. La personne rejoint l’équipe en se connectant avec cette adresse e-mail.",
       "name": "Nom",
+      "email": "E-mail",
       "sendInvite": "Envoyer l’invitation",
       "err": {
         "name": "Saisissez son nom",
-        "exists": "Cet e-mail fait déjà partie de l’équipe"
+        "email": "Saisissez une adresse e-mail valide",
+        "exists": "Cette adresse fait déjà partie de l’équipe"
       },
-      "toast": {
-        "needOwner": "Il faut au moins un propriétaire. Nommez d’abord quelqu’un d’autre propriétaire.",
-        "onlyOwner": "Impossible de retirer le seul propriétaire.",
-        "inviteCancelled": "Invitation de {name} annulée",
-        "removed": "{name} a été retiré de l’équipe",
-        "invited": "Invitation envoyée à {email} (simulé). Cette personne rejoindra l’équipe en tant que {role}."
-      }
+      "confirm": {
+        "removeTitle": "Retirer {name} de l’équipe ?",
+        "removeBody": "Cette personne perd immédiatement son accès. Vous pourrez la réinviter à tout moment.",
+        "removeAction": "Retirer",
+        "cancelTitle": "Annuler l’invitation de {name} ?",
+        "cancelBody": "Le lien envoyé par e-mail ne fonctionnera plus. Vous pourrez réinviter cette personne plus tard.",
+        "cancelAction": "Annuler l’invitation",
+        "keep": "Conserver"
+      },
+      "previewTitle": "Aperçu de ce que voit un rôle",
+      "previewText": "Changez de rôle pour voir le tableau de bord comme un membre de l’équipe. Vous seul voyez cet aperçu ; revenez à Propriétaire une fois terminé.",
+      "previewRole": "Rôle en aperçu"
     },
     "marketing": {
       "intro": "Boris rédige objets, textes et audiences. Vous modifiez et validez chaque envoi.",

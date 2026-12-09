@@ -54,7 +54,7 @@
       "menu": "Kontomenü",
       "label": "Konto",
       "sample": "Beispielkonto für Veranstalter",
-      "previewAs": "Vorschau als (Prototyp)",
+      "previewAs": "Vorschau als",
       "role": {
         "owner": "Inhaber",
         "manager": "Manager",
@@ -567,29 +567,56 @@
     "team": {
       "intro": "Gib dem Einlass nur den Check-in, Managern das Tagesgeschäft und lass Auszahlungen bei den Inhabern.",
       "invite": "Einladen",
-      "previewTitle": "Ansicht einer Rolle testen",
-      "previewText": "Wechsle die Rolle und sieh, wie sich das Dashboard ändert. Seiten, die eine Rolle nicht öffnen darf, leiten dorthin zurück, wo sie arbeiten kann.",
-      "previewRole": "Rolle für die Vorschau",
+      "seats": "{n} von {max} Plätzen belegt",
       "members": "Mitglieder",
       "you": "Du",
+      "accountOwner": "Kontoinhaber",
       "invited": "Eingeladen",
+      "expired": "Link abgelaufen",
       "role": "Rolle",
-      "markAccepted": "Als angenommen markieren",
+      "roleFor": "Rolle von {name}",
+      "resend": "Erneut senden",
+      "resendFor": "Einladung an {name} erneut senden",
       "removeMember": "{name} entfernen",
+      "cancelInviteFor": "Einladung für {name} zurückziehen",
+      "meta": {
+        "invited": "Eingeladen am {date} · Link gültig bis {until}",
+        "expired": "Eingeladen am {date} · der Link ist abgelaufen",
+        "joined": "Beigetreten am {date}"
+      },
+      "empty": {
+        "title": "Bisher bist nur du hier",
+        "body": "Lade die Menschen ein, die dir bei deinen Events helfen. Jede Person sieht nur, was ihre Rolle erlaubt."
+      },
+      "loadError": "Dein Team konnte nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "full": "Dein Team ist voll ({max} Personen). Entferne jemanden, um eine weitere Person einzuladen.",
+      "memberOnly": {
+        "title": "Nur der Kontoinhaber verwaltet das Team",
+        "body": "Bitte die Person, die dich zu {org} eingeladen hat, Mitglieder hinzuzufügen oder zu entfernen."
+      },
       "inviteTitle": "Teammitglied einladen",
+      "inviteSub": "Wir senden einen Link, der 7 Tage gültig ist. Die Person tritt bei, indem sie sich mit dieser E-Mail-Adresse anmeldet.",
       "name": "Name",
+      "email": "E-Mail",
       "sendInvite": "Einladung senden",
       "err": {
         "name": "Gib den Namen ein",
-        "exists": "Diese E-Mail ist schon im Team"
+        "email": "Gib eine gültige E-Mail-Adresse ein",
+        "exists": "Diese E-Mail-Adresse ist bereits im Team"
       },
-      "toast": {
-        "needOwner": "Es muss mindestens einen Inhaber geben. Mach zuerst jemand anderen zum Inhaber.",
-        "onlyOwner": "Den einzigen Inhaber kannst du nicht entfernen.",
-        "inviteCancelled": "Einladung für {name} zurückgezogen",
-        "removed": "{name} aus dem Team entfernt",
-        "invited": "Einladung an {email} gesendet (simuliert). Die Person kommt als {role} dazu."
-      }
+      "confirm": {
+        "removeTitle": "{name} aus dem Team entfernen?",
+        "removeBody": "Die Person verliert sofort den Zugriff. Du kannst sie jederzeit wieder einladen.",
+        "removeAction": "Entfernen",
+        "cancelTitle": "Einladung für {name} zurückziehen?",
+        "cancelBody": "Der per E-Mail gesendete Link funktioniert dann nicht mehr. Du kannst die Person später erneut einladen.",
+        "cancelAction": "Einladung zurückziehen",
+        "keep": "Behalten"
+      },
+      "previewTitle": "Vorschau: Was eine Rolle sieht",
+      "previewText": "Wechsle die Rolle, um das Dashboard so zu sehen wie ein Teammitglied. Nur du siehst diese Vorschau; wechsle danach zurück zu Inhaber.",
+      "previewRole": "Vorschau-Rolle"
     },
     "marketing": {
       "intro": "Boris entwirft Betreffzeilen, Texte und Zielgruppen. Du bearbeitest und gibst jeden Versand frei.",

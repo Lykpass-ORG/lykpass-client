@@ -27,6 +27,21 @@ export interface OrganizerProfileInput {
 }
 export interface OrganizerNotifications { sales: boolean; refunds: boolean; low_stock: boolean; stream: boolean; marketing: boolean }
 export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; notifications: OrganizerNotifications; created_at: string; updated_at: string }
+/** A team role, as the API names it. */
+export type TeamRole = 'OWNER' | 'MANAGER' | 'DOOR'
+/** ACTIVE = joined; INVITED = waiting for them to accept; EXPIRED = the emailed link ran out. */
+export type TeamMemberStatus = 'ACTIVE' | 'INVITED' | 'EXPIRED'
+export interface ApiTeamMember {
+  id: string; name: string; email: string; role: TeamRole; status: TeamMemberStatus
+  /** The account behind the organizer profile: always an owner, can't be changed or removed. */
+  is_account_owner: boolean
+  invited_at: string | null; invite_expires_at: string | null; joined_at: string | null
+}
+export interface ApiTeam { members: ApiTeamMember[]; max_members: number }
+export interface TeamInviteInput { email: string; name: string; role: TeamRole }
+/** A team the signed-in person joined by accepting an invitation. */
+export interface ApiMembership { organizer_id: string; organizer_name: string; role: TeamRole; joined_at: string | null }
+export interface InvitationPreview { organizer_name: string; role: TeamRole; invited_by: string | null; email_hint: string; expires_at: string }
 /** A device signed in to the account. */
 export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean }
 

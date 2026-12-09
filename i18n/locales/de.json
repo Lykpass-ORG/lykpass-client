@@ -508,6 +508,61 @@
       "recheck": "Preis und Verfügbarkeit werden beim Bezahlen noch einmal mit dem Event-Eintrag abgeglichen."
     }
   },
+  "confirm": {
+    "team": {
+      "role": {
+        "title": "Rolle von {name} zu {role} ändern?",
+        "action": "Rolle ändern"
+      },
+      "resend": {
+        "title": "{name} eine neue Einladung senden?",
+        "body": "Wir senden einen neuen Link an {email}. Der bisherige Link funktioniert dann nicht mehr."
+      },
+      "invite": {
+        "title": "{name} in dein Team einladen?",
+        "body": "Wir senden eine Einladung an {email}. Die Person tritt als {role} bei."
+      }
+    },
+    "settings": {
+      "account": {
+        "title": "Kontodaten speichern?",
+        "body": "Dein Name wird als {name} angezeigt."
+      },
+      "organizer": {
+        "title": "Veranstalterprofil aktualisieren?",
+        "body": "Gäste sehen die neuen Angaben auf deinen Eventseiten und Tickets."
+      },
+      "password": {
+        "change": {
+          "title": "Passwort ändern?",
+          "body": "Deine anderen Geräte werden abgemeldet. Dieses Gerät bleibt angemeldet."
+        },
+        "set": {
+          "title": "Dieses Passwort festlegen?",
+          "body": "Du kannst dich dann mit deiner E-Mail und diesem Passwort anmelden, zusätzlich zu Google."
+        }
+      },
+      "device": {
+        "title": "Dieses Gerät abmelden?",
+        "body": "{device} muss sich erneut anmelden."
+      },
+      "devices": {
+        "title": "Alle anderen Geräte abmelden?",
+        "body": "Alle Geräte außer diesem müssen sich erneut anmelden."
+      },
+      "notif": {
+        "onTitle": "„{label}“ einschalten?",
+        "offTitle": "„{label}“ ausschalten?",
+        "on": "Einschalten",
+        "off": "Ausschalten"
+      }
+    },
+    "join": {
+      "body": "Du trittst dem Team als {role} bei.",
+      "switchTitle": "Abmelden, um ein anderes Konto zu verwenden?",
+      "switchBody": "Du wirst auf diesem Gerät von {email} abgemeldet."
+    }
+  },
   "discover": {
     "home": {
       "title": "Lykpass: Echte Events finden, indem du sie beschreibst",
@@ -814,6 +869,26 @@
       }
     }
   },
+  "join": {
+    "head": "Team-Einladung",
+    "loading": "Deine Einladung wird geprüft…",
+    "title": "Tritt {organizer} bei",
+    "sub": "{inviter} hat dich als {role} ins Team eingeladen.",
+    "subPlain": "Du wurdest als {role} ins Team eingeladen.",
+    "forEmail": "Diese Einladung ist für {email}. Nimm sie mit dieser E-Mail-Adresse an.",
+    "expires": "Gültig bis {date}",
+    "signIn": "Anmelden und annehmen",
+    "create": "Konto erstellen",
+    "accept": "Dem Team beitreten",
+    "signedInAs": "Angemeldet als {email}",
+    "switch": "Anderes Konto verwenden",
+    "invalid": {
+      "title": "Diese Einladung kann nicht verwendet werden",
+      "missing": "Dieser Link ist unvollständig. Öffne den Link aus deiner Einladungs-E-Mail erneut.",
+      "network": "Diese Einladung konnte nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut.",
+      "home": "Zu Lykpass"
+    }
+  },
   "org": {
     "layout": {
       "chip": "Veranstalter",
@@ -869,7 +944,7 @@
       "menu": "Kontomenü",
       "label": "Konto",
       "sample": "Beispielkonto für Veranstalter",
-      "previewAs": "Vorschau als (Prototyp)",
+      "previewAs": "Vorschau als",
       "role": {
         "owner": "Inhaber",
         "manager": "Manager",
@@ -1382,29 +1457,56 @@
     "team": {
       "intro": "Gib dem Einlass nur den Check-in, Managern das Tagesgeschäft und lass Auszahlungen bei den Inhabern.",
       "invite": "Einladen",
-      "previewTitle": "Ansicht einer Rolle testen",
-      "previewText": "Wechsle die Rolle und sieh, wie sich das Dashboard ändert. Seiten, die eine Rolle nicht öffnen darf, leiten dorthin zurück, wo sie arbeiten kann.",
-      "previewRole": "Rolle für die Vorschau",
+      "seats": "{n} von {max} Plätzen belegt",
       "members": "Mitglieder",
       "you": "Du",
+      "accountOwner": "Kontoinhaber",
       "invited": "Eingeladen",
+      "expired": "Link abgelaufen",
       "role": "Rolle",
-      "markAccepted": "Als angenommen markieren",
+      "roleFor": "Rolle von {name}",
+      "resend": "Erneut senden",
+      "resendFor": "Einladung an {name} erneut senden",
       "removeMember": "{name} entfernen",
+      "cancelInviteFor": "Einladung für {name} zurückziehen",
+      "meta": {
+        "invited": "Eingeladen am {date} · Link gültig bis {until}",
+        "expired": "Eingeladen am {date} · der Link ist abgelaufen",
+        "joined": "Beigetreten am {date}"
+      },
+      "empty": {
+        "title": "Bisher bist nur du hier",
+        "body": "Lade die Menschen ein, die dir bei deinen Events helfen. Jede Person sieht nur, was ihre Rolle erlaubt."
+      },
+      "loadError": "Dein Team konnte nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "full": "Dein Team ist voll ({max} Personen). Entferne jemanden, um eine weitere Person einzuladen.",
+      "memberOnly": {
+        "title": "Nur der Kontoinhaber verwaltet das Team",
+        "body": "Bitte die Person, die dich zu {org} eingeladen hat, Mitglieder hinzuzufügen oder zu entfernen."
+      },
       "inviteTitle": "Teammitglied einladen",
+      "inviteSub": "Wir senden einen Link, der 7 Tage gültig ist. Die Person tritt bei, indem sie sich mit dieser E-Mail-Adresse anmeldet.",
       "name": "Name",
+      "email": "E-Mail",
       "sendInvite": "Einladung senden",
       "err": {
         "name": "Gib den Namen ein",
-        "exists": "Diese E-Mail ist schon im Team"
+        "email": "Gib eine gültige E-Mail-Adresse ein",
+        "exists": "Diese E-Mail-Adresse ist bereits im Team"
       },
-      "toast": {
-        "needOwner": "Es muss mindestens einen Inhaber geben. Mach zuerst jemand anderen zum Inhaber.",
-        "onlyOwner": "Den einzigen Inhaber kannst du nicht entfernen.",
-        "inviteCancelled": "Einladung für {name} zurückgezogen",
-        "removed": "{name} aus dem Team entfernt",
-        "invited": "Einladung an {email} gesendet (simuliert). Die Person kommt als {role} dazu."
-      }
+      "confirm": {
+        "removeTitle": "{name} aus dem Team entfernen?",
+        "removeBody": "Die Person verliert sofort den Zugriff. Du kannst sie jederzeit wieder einladen.",
+        "removeAction": "Entfernen",
+        "cancelTitle": "Einladung für {name} zurückziehen?",
+        "cancelBody": "Der per E-Mail gesendete Link funktioniert dann nicht mehr. Du kannst die Person später erneut einladen.",
+        "cancelAction": "Einladung zurückziehen",
+        "keep": "Behalten"
+      },
+      "previewTitle": "Vorschau: Was eine Rolle sieht",
+      "previewText": "Wechsle die Rolle, um das Dashboard so zu sehen wie ein Teammitglied. Nur du siehst diese Vorschau; wechsle danach zurück zu Inhaber.",
+      "previewRole": "Vorschau-Rolle"
     },
     "marketing": {
       "intro": "Boris entwirft Betreffzeilen, Texte und Zielgruppen. Du bearbeitest und gibst jeden Versand frei.",

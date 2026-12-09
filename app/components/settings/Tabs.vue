@@ -2,28 +2,49 @@
 import type { AccountScope } from '~/composables/useAccount'
 const props = defineProps<{ scope: AccountScope }>()
 const route = useRoute()
-const tab = ref<'profile' | 'security' | 'notifications'>((['profile', 'security', 'notifications'].includes(String(route.query.tab)) ? route.query.tab : 'profile') as 'profile')
+const router = useRouter()
 const { t } = useI18n()
-const tabs = computed(() => (['profile', 'security', 'notifications'] as const).map((k) => [k, t(`settings.tabs.${k}`)] as const))
 const a = useAccount(props.scope)
 // Organizers have a real account behind these tabs; the attendee side is still the prototype.
 const auth = useAuth()
 const email = computed(() => (props.scope === 'org' ? auth.state.value.user?.email : a.value.email))
+type Tab = 'profile' | 'security' | 'notifications'
+// Organizer emails belong to the organizer profile; someone who only joined a team has none to choose.
+const keys = computed<Tab[]>(() => (props.scope === 'org' && !auth.state.value.organizer ? ['profile', 'security'] : ['profile', 'security', 'notifications']))
+const tabs = computed(() => keys.value.map((k) => [k, t(`settings.tabs.${k}`)] as const))
+// The open tab lives in the address (?tab=security), so a reload, the back button and shared links keep it.
+const tab = computed<Tab>({
+  get: () => (keys.value.includes(route.query.tab as Tab) ? (route.query.tab as Tab) : 'profile'),
+  set: (k) => { void router.replace({ query: { ...route.query, tab: k === 'profile' ? undefined : k } }) },
+})
+const list = ref<HTMLElement | null>(null)
+/** Arrow keys move between tabs, as the tablist pattern expects. */
+const onKey = (e: KeyboardEvent) => {
+  const i = keys.value.indexOf(tab.value)
+  const to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? keys.value.length - 1 : -2
+  if (to === -2) return
+  e.preventDefault()
+  const next = keys.value[(to + keys.value.length) % keys.value.length]!
+  tab.value = next
+  void nextTick(() => list.value?.querySelector<HTMLElement>(`#tab-${next}`)?.focus())
+}
 </script>
 
 <template>
   <div class="mx-auto max-w-3xl">
     <header class="mb-6"><h2 class="font-display text-3xl font-bold tracking-tight">{{ t('settings.tabs.title') }}</h2><p class="mt-1 truncate text-mute" :title="email || undefined">{{ email || t('settings.tabs.yourAccount') }}</p></header>
-    <div role="tablist" :aria-label="t('settings.tabs.label')" class="mb-6 inline-flex max-w-full overflow-x-auto rounded-full bg-grp p-1"><button v-for="[k, l] in tabs" :key="k" type="button" role="tab" :aria-selected="tab === k" class="shrink-0 whitespace-nowrap rounded-full px-3 py-2 sm:px-4 text-sm font-semibold transition-all" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ l }}</button></div>
-    <template v-if="scope === 'org'">
-      <SettingsOrgProfile v-if="tab === 'profile'" />
-      <SettingsOrgSecurity v-else-if="tab === 'security'" />
-      <SettingsOrgNotifications v-else />
-    </template>
-    <template v-else>
-      <SettingsProfile v-if="tab === 'profile'" :scope="scope" />
-      <SettingsSecurity v-else-if="tab === 'security'" :scope="scope" />
-      <SettingsNotifications v-else :scope="scope" />
-    </template>
+    <div ref="list" role="tablist" :aria-label="t('settings.tabs.label')" class="mb-6 inline-flex max-w-full overflow-x-auto rounded-full bg-grp p-1" @keydown="onKey"><button v-for="[k, l] in tabs" :id="`tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="settings-panel" :tabindex="tab === k ? 0 : -1" class="shrink-0 whitespace-nowrap rounded-full px-3 py-2 sm:px-4 text-sm font-semibold transition-all" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ l }}</button></div>
+    <div id="settings-panel" role="tabpanel" :aria-labelledby="`tab-${tab}`">
+      <template v-if="scope === 'org'">
+        <SettingsOrgProfile v-if="tab === 'profile'" />
+        <SettingsOrgSecurity v-else-if="tab === 'security'" />
+        <SettingsOrgNotifications v-else />
+      </template>
+      <template v-else>
+        <SettingsProfile v-if="tab === 'profile'" :scope="scope" />
+        <SettingsSecurity v-else-if="tab === 'security'" :scope="scope" />
+        <SettingsNotifications v-else :scope="scope" />
+      </template>
+    </div>
   </div>
 </template>

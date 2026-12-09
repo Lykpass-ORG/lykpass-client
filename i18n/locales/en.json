@@ -508,6 +508,61 @@
       "recheck": "Price and availability are re-checked against the event record when you pay."
     }
   },
+  "confirm": {
+    "team": {
+      "role": {
+        "title": "Change {name}’s role to {role}?",
+        "action": "Change role"
+      },
+      "resend": {
+        "title": "Send {name} a new invitation?",
+        "body": "We’ll email a new link to {email}. The link we sent before stops working."
+      },
+      "invite": {
+        "title": "Invite {name} to your team?",
+        "body": "We’ll email an invitation to {email}. They join as {role}."
+      }
+    },
+    "settings": {
+      "account": {
+        "title": "Save your account details?",
+        "body": "Your name will be shown as {name}."
+      },
+      "organizer": {
+        "title": "Update your organizer profile?",
+        "body": "Attendees will see the new details on your event pages and tickets."
+      },
+      "password": {
+        "change": {
+          "title": "Change your password?",
+          "body": "Your other devices will be signed out. This device stays signed in."
+        },
+        "set": {
+          "title": "Set this password?",
+          "body": "You’ll be able to sign in with your email and this password, as well as with Google."
+        }
+      },
+      "device": {
+        "title": "Sign out this device?",
+        "body": "{device} will have to sign in again."
+      },
+      "devices": {
+        "title": "Sign out all other devices?",
+        "body": "Every device except this one will have to sign in again."
+      },
+      "notif": {
+        "onTitle": "Turn on “{label}”?",
+        "offTitle": "Turn off “{label}”?",
+        "on": "Turn on",
+        "off": "Turn off"
+      }
+    },
+    "join": {
+      "body": "You’ll join the team as {role}.",
+      "switchTitle": "Sign out to use a different account?",
+      "switchBody": "You’ll be signed out of {email} on this device."
+    }
+  },
   "discover": {
     "home": {
       "title": "Lykpass: find real events by describing them",
@@ -814,6 +869,26 @@
       }
     }
   },
+  "join": {
+    "head": "Team invitation",
+    "loading": "Checking your invitation…",
+    "title": "Join {organizer}",
+    "sub": "{inviter} invited you to the team as {role}.",
+    "subPlain": "You’ve been invited to the team as {role}.",
+    "forEmail": "This invitation is for {email}. Use that email address to accept it.",
+    "expires": "Valid until {date}",
+    "signIn": "Sign in to accept",
+    "create": "Create an account",
+    "accept": "Join the team",
+    "signedInAs": "Signed in as {email}",
+    "switch": "Use a different account",
+    "invalid": {
+      "title": "This invitation can’t be used",
+      "missing": "This link is incomplete. Open the link in your invitation email again.",
+      "network": "We couldn’t check this invitation. Check your connection and try again.",
+      "home": "Go to Lykpass"
+    }
+  },
   "org": {
     "layout": {
       "chip": "Organizer",
@@ -869,7 +944,7 @@
       "menu": "Account menu",
       "label": "Account",
       "sample": "Sample organizer account",
-      "previewAs": "Preview as (prototype)",
+      "previewAs": "Preview as",
       "role": {
         "owner": "Owner",
         "manager": "Manager",
@@ -1382,29 +1457,56 @@
     "team": {
       "intro": "Give door staff check-in only, managers the day-to-day, and keep payouts with owners.",
       "invite": "Invite",
-      "previewTitle": "Preview what a role sees",
-      "previewText": "Switch role to see how the dashboard changes. Pages a role can't open send them back to where they can work.",
-      "previewRole": "Preview role",
+      "seats": "{n} of {max} seats used",
       "members": "Members",
       "you": "You",
+      "accountOwner": "Account owner",
       "invited": "Invited",
+      "expired": "Link expired",
       "role": "Role",
-      "markAccepted": "Mark accepted",
+      "roleFor": "Role for {name}",
+      "resend": "Send again",
+      "resendFor": "Send the invitation to {name} again",
       "removeMember": "Remove {name}",
+      "cancelInviteFor": "Cancel the invitation for {name}",
+      "meta": {
+        "invited": "Invited {date} · link valid until {until}",
+        "expired": "Invited {date} · the link has expired",
+        "joined": "Joined {date}"
+      },
+      "empty": {
+        "title": "It’s just you so far",
+        "body": "Invite the people who help you run events. Each person only sees what their role allows."
+      },
+      "loadError": "We couldn’t load your team.",
+      "retry": "Try again",
+      "full": "Your team is full ({max} people). Remove someone to invite another.",
+      "memberOnly": {
+        "title": "Only the account owner manages the team",
+        "body": "Ask the person who invited you to {org} to add or remove people."
+      },
       "inviteTitle": "Invite a teammate",
+      "inviteSub": "We’ll email them a link that works for 7 days. They join by signing in with this email address.",
       "name": "Name",
+      "email": "Email",
       "sendInvite": "Send invite",
       "err": {
         "name": "Enter their name",
+        "email": "Enter a valid email address",
         "exists": "That email is already on the team"
       },
-      "toast": {
-        "needOwner": "There has to be at least one owner. Make someone else an owner first.",
-        "onlyOwner": "You can't remove the only owner.",
-        "inviteCancelled": "{name} invitation cancelled",
-        "removed": "{name} removed from the team",
-        "invited": "Invitation sent to {email} (simulated). They join as {role}."
-      }
+      "confirm": {
+        "removeTitle": "Remove {name} from the team?",
+        "removeBody": "They lose access straight away. You can invite them again whenever you like.",
+        "removeAction": "Remove",
+        "cancelTitle": "Cancel the invitation for {name}?",
+        "cancelBody": "The link we emailed stops working. You can invite them again later.",
+        "cancelAction": "Cancel invitation",
+        "keep": "Keep"
+      },
+      "previewTitle": "Preview what a role sees",
+      "previewText": "Switch role to see the dashboard the way a teammate does. Only you see this preview; switch back to Owner when you’re done.",
+      "previewRole": "Preview role"
     },
     "marketing": {
       "intro": "Boris drafts subject lines, copy and audiences. You edit and approve every send.",

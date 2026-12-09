@@ -9,7 +9,8 @@ const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ minWi
 const go = (to: string) => { close(); navigateTo(localePath(to)) }
 // The signed-in organizer: brand name first, the person's own name as a fallback.
 const auth = useAuth()
-const name = computed(() => props.name ?? auth.state.value.organizer?.display_name ?? auth.state.value.user?.full_name ?? auth.state.value.user?.email ?? '')
+const { workspaceName } = useOrgRole()
+const name = computed(() => props.name ?? (workspaceName.value || null) ?? auth.state.value.user?.full_name ?? auth.state.value.user?.email ?? '')
 const sub = computed(() => props.sub ?? auth.state.value.user?.email ?? t('org.account.sample'))
 const initial = computed(() => props.initial ?? (name.value.trim().charAt(0).toUpperCase() || 'L'))
 // Signing out is confirmed first: one stray tap in this menu shouldn't end the session.

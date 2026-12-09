@@ -1,4 +1,4 @@
-import type { ApiSession, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
+import type { ApiMembership, ApiSession, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
 import { ApiError, NETWORK_ERROR } from '~/utils/api'
 
 const STORE = 'lyk-auth'
@@ -9,12 +9,15 @@ interface AuthState {
   user: ApiUser | null
   /** undefined = not loaded yet, null = onboarding not done. */
   organizer: OrganizerProfile | null | undefined
+  /** Other organizers' teams this person has joined. */
+  memberships: ApiMembership[]
   /** True once the stored session has been read (client only). */
   ready: boolean
 }
 /** An email waiting for its 6-digit code. Kept out of the URL; survives a reload of the code screen. */
 export interface PendingVerification { email: string; resendAt: number; kind: SignupKind }
 
+interface Stored { tokens: TokenPair; user: ApiUser; organizer: OrganizerProfile | null; memberships?: ApiMembership[] }
 const read = <T>(store: Storage, key: string): T | null => { try { const v = store.getItem(key); return v ? (JSON.parse(v) as T) : null } catch { return null } }
 const write = (store: Storage, key: string, v: unknown) => { try { if (v === null) store.removeItem(key); else store.setItem(key, JSON.stringify(v)) } catch { /* private mode */ } }
 
@@ -22,7 +25,7 @@ let restoring: Promise<void> | null = null
 let wired = false
 
 export function useAuth() {
-  const state = useState<AuthState>('auth', () => ({ user: null, organizer: undefined, ready: false }))
+  const state = useState<AuthState>('auth', () => ({ user: null, organizer: undefined, memberships: [], ready: false }))
   const pending = useState<PendingVerification | null>('auth-pending', () => null)
   const session = useSessionState()
   const api = useApi()
@@ -31,9 +34,11 @@ export function useAuth() {
   const signedIn = computed(() => !!state.value.user && !!session.value.tokens)
   const isOrganizer = computed(() => !!state.value.user?.roles.includes('ORGANIZER'))
   const onboarded = computed(() => !!state.value.organizer)
+  /** Has somewhere to work: their own organizer profile, or a team they were invited to. */
+  const hasWorkspace = computed(() => onboarded.value || state.value.memberships.length > 0)
 
-  const save = () => write(localStorage, STORE, session.value.tokens ? { tokens: session.value.tokens, user: state.value.user, organizer: state.value.organizer ?? null } : null)
-  const clear = () => { session.value.tokens = null; state.value.user = null; state.value.organizer = undefined; if (import.meta.client) write(localStorage, STORE, null) }
+  const save = () => write(localStorage, STORE, session.value.tokens ? { tokens: session.value.tokens, user: state.value.user, organizer: state.value.organizer ?? null, memberships: state.value.memberships } : null)
+  const clear = () => { session.value.tokens = null; state.value.user = null; state.value.organizer = undefined; state.value.memberships = []; if (import.meta.client) write(localStorage, STORE, null) }
   const setPending = (p: PendingVerification | null) => { pending.value = p; if (import.meta.client) write(sessionStorage, PENDING, p) }
 
   if (import.meta.client && !wired) {
@@ -43,10 +48,11 @@ export function useAuth() {
     // Signing out (or in) in one tab applies to the others straight away.
     window.addEventListener('storage', (e) => {
       if (e.key !== STORE) return
-      const s = read<{ tokens: TokenPair; user: ApiUser; organizer: OrganizerProfile | null }>(localStorage, STORE)
+      const s = read<Stored>(localStorage, STORE)
       session.value.tokens = s?.tokens ?? null
       state.value.user = s?.user ?? null
       state.value.organizer = s ? s.organizer : undefined
+      state.value.memberships = s?.memberships ?? []
     })
   }
 
@@ -54,6 +60,11 @@ export function useAuth() {
     state.value.organizer = (await api.get<OrganizerProfile | null>('/organizers/me', true)).data
     save()
     return state.value.organizer
+  }
+  /** Never fatal: someone with no team (or an API that can't answer) simply has no memberships. */
+  const loadMemberships = async () => {
+    try { state.value.memberships = (await api.get<ApiMembership[]>('/organizers/memberships', true)).data ?? []; save() } catch { /* keep what we had */ }
+    return state.value.memberships
   }
   const refreshUser = async () => {
     state.value.user = (await api.get<ApiUser>('/users/me', true)).data
@@ -68,12 +79,13 @@ export function useAuth() {
     if (import.meta.server) return Promise.resolve()
     restoring ??= (async () => {
       pending.value = read<PendingVerification>(sessionStorage, PENDING)
-      const s = read<{ tokens: TokenPair; user: ApiUser; organizer: OrganizerProfile | null }>(localStorage, STORE)
+      const s = read<Stored>(localStorage, STORE)
       if (s?.tokens && s.user) {
         session.value.tokens = s.tokens
         state.value.user = s.user
         state.value.organizer = s.organizer ?? undefined
-        const recheck = Promise.all([refreshUser(), loadOrganizer()]).catch(() => { /* offline: keep the stored copy; a dead session is cleared by onSessionLost */ })
+        state.value.memberships = s.memberships ?? []
+        const recheck = Promise.all([refreshUser(), loadOrganizer(), loadMemberships()]).catch(() => { /* offline: keep the stored copy; a dead session is cleared by onSessionLost */ })
         // Without a stored profile we can't tell dashboard from onboarding, so wait for the answer.
         if (!s.organizer) await recheck
       }
@@ -87,10 +99,11 @@ export function useAuth() {
     session.value.tokens = result.tokens
     state.value.user = result.user
     state.value.organizer = undefined
+    state.value.memberships = []
     state.value.ready = true
     setPending(null)
     save()
-    try { await loadOrganizer() } catch (e) { if (!(e instanceof ApiError) || e.code !== NETWORK_ERROR) state.value.organizer = null }
+    try { await Promise.all([loadOrganizer(), loadMemberships()]) } catch (e) { if (!(e instanceof ApiError) || e.code !== NETWORK_ERROR) state.value.organizer = null }
     return result
   }
   const awaitCode = (p: VerificationPending, kind: SignupKind) => setPending({ email: p.email, resendAt: Date.now() + p.resend_available_in * 1000, kind })
@@ -167,7 +180,7 @@ export function useAuth() {
   }
 
   return {
-    state, pending, signedIn, isOrganizer, onboarded,
+    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, loadMemberships,
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
     updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,
@@ -184,8 +197,10 @@ export function useAuthRedirect() {
   const kind = computed<SignupKind>(() => (route.query.as === 'organizer' || (route.query.as !== 'attendee' && stripLocale(next.value).startsWith('/organizer')) ? 'organizer' : 'attendee'))
   const query = computed(() => ({ ...(route.query.as ? { as: String(route.query.as) } : {}), ...(next.value ? { next: next.value } : {}) }))
   const go = (wantOrganizer = kind.value === 'organizer') => {
+    // Accepting a team invitation comes first: that page is why they signed in.
+    if (stripLocale(next.value).startsWith('/join')) return navigateTo(next.value, { replace: true })
     if (wantOrganizer || auth.isOrganizer.value) {
-      if (!auth.onboarded.value) return navigateTo(localePath('/organizer/onboarding'), { replace: true })
+      if (!auth.hasWorkspace.value) return navigateTo(localePath('/organizer/onboarding'), { replace: true })
       return navigateTo(next.value || localePath('/organizer'), { replace: true })
     }
     return navigateTo(next.value || localePath('/'), { replace: true })

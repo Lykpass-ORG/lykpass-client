@@ -1,0 +1,22 @@
+{
+  "join": {
+    "head": "Team-Einladung",
+    "loading": "Deine Einladung wird geprüft…",
+    "title": "Tritt {organizer} bei",
+    "sub": "{inviter} hat dich als {role} ins Team eingeladen.",
+    "subPlain": "Du wurdest als {role} ins Team eingeladen.",
+    "forEmail": "Diese Einladung ist für {email}. Nimm sie mit dieser E-Mail-Adresse an.",
+    "expires": "Gültig bis {date}",
+    "signIn": "Anmelden und annehmen",
+    "create": "Konto erstellen",
+    "accept": "Dem Team beitreten",
+    "signedInAs": "Angemeldet als {email}",
+    "switch": "Anderes Konto verwenden",
+    "invalid": {
+      "title": "Diese Einladung kann nicht verwendet werden",
+      "missing": "Dieser Link ist unvollständig. Öffne den Link aus deiner Einladungs-E-Mail erneut.",
+      "network": "Diese Einladung konnte nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut.",
+      "home": "Zu Lykpass"
+    }
+  }
+}

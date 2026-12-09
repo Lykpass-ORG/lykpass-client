@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Laptop, RefreshCw, Smartphone } from 'lucide-vue-next'
+import { KeyRound, Laptop, LogOut, RefreshCw, Smartphone } from 'lucide-vue-next'
 import type { ApiSession } from '~/utils/api'
 // Password and signed-in devices, straight from the API. Changing the password signs the other devices out.
 const { t } = useI18n()
 const auth = useAuth()
 const toast = useToast()
+const { confirm } = useConfirm()
 const user = computed(() => auth.state.value.user)
 const hasPassword = computed(() => user.value?.has_password !== false)
 
@@ -19,6 +20,8 @@ const changePassword = async () => {
   if (problem) fields.value.new_password = t(`auth.err.password.${problem}`)
   else if (hasPassword.value && pw.next === pw.cur) fields.value.new_password = t('settings.org.password.err.same')
   if (Object.keys(fields.value).length) return
+  const kind = hasPassword.value ? 'change' : 'set'
+  if (!(await confirm({ icon: KeyRound, tone: 'neutral', title: t(`confirm.settings.password.${kind}.title`), body: t(`confirm.settings.password.${kind}.body`), confirmLabel: hasPassword.value ? t('settings.security.pw.change') : t('settings.org.password.set') }))) return
   busy.value = true
   try {
     const res = await auth.changePassword(pw.cur, pw.next)
@@ -49,10 +52,12 @@ const name = (s: ApiSession) => {
 const when = (s: ApiSession) => fmtDate(s.last_used_at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 const failToast = (e: unknown) => toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' })
 const signOut = async (s: ApiSession) => {
+  if (!(await confirm({ icon: LogOut, title: t('confirm.settings.device.title'), body: t('confirm.settings.device.body', { device: name(s) }), confirmLabel: t('settings.security.sessions.signOut') }))) return
   working.value = s.id
   try { const res = await auth.revokeSession(s.id); sessions.value = (sessions.value ?? []).filter((x) => x.id !== s.id); toast.push(res.message) } catch (e) { failToast(e); void load() } finally { working.value = '' }
 }
 const signOutOthers = async () => {
+  if (!(await confirm({ icon: LogOut, title: t('confirm.settings.devices.title'), body: t('confirm.settings.devices.body'), confirmLabel: t('settings.security.sessions.signOutOthers') }))) return
   working.value = 'all'
   try { const res = await auth.revokeOtherSessions(); sessions.value = (sessions.value ?? []).filter((x) => x.is_current); toast.push(res.message) } catch (e) { failToast(e) } finally { working.value = '' }
 }

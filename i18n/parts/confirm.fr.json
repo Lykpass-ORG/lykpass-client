@@ -1,0 +1,57 @@
+{
+  "confirm": {
+    "team": {
+      "role": {
+        "title": "Passer {name} au rôle {role} ?",
+        "action": "Changer le rôle"
+      },
+      "resend": {
+        "title": "Envoyer une nouvelle invitation à {name} ?",
+        "body": "Nous envoyons un nouveau lien à {email}. Le lien précédent ne fonctionnera plus."
+      },
+      "invite": {
+        "title": "Inviter {name} dans votre équipe ?",
+        "body": "Nous envoyons une invitation à {email}. Cette personne rejoindra l’équipe en tant que {role}."
+      }
+    },
+    "settings": {
+      "account": {
+        "title": "Enregistrer les informations de votre compte ?",
+        "body": "Votre nom s’affichera ainsi${N}: {name}."
+      },
+      "organizer": {
+        "title": "Mettre à jour votre profil d’organisateur ?",
+        "body": "Les participants verront ces informations sur vos pages d’événement et vos billets."
+      },
+      "password": {
+        "change": {
+          "title": "Changer votre mot de passe ?",
+          "body": "Vos autres appareils seront déconnectés. Cet appareil reste connecté."
+        },
+        "set": {
+          "title": "Définir ce mot de passe ?",
+          "body": "Vous pourrez vous connecter avec votre e-mail et ce mot de passe, en plus de Google."
+        }
+      },
+      "device": {
+        "title": "Déconnecter cet appareil ?",
+        "body": "{device} devra se reconnecter."
+      },
+      "devices": {
+        "title": "Déconnecter tous les autres appareils ?",
+        "body": "Tous les appareils, sauf celui-ci, devront se reconnecter."
+      },
+      "notif": {
+        "onTitle": "Activer « {label} » ?",
+        "offTitle": "Désactiver « {label} » ?",
+        "on": "Activer",
+        "off": "Désactiver"
+      }
+    },
+    "join": {
+      "body": "Vous rejoindrez l’équipe en tant que {role}.",
+      "switchTitle": "Se déconnecter pour utiliser un autre compte ?",
+      "switchBody": "Vous serez déconnecté de {email} sur cet appareil."
+    }
+  }
+}

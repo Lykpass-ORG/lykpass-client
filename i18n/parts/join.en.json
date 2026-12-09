@@ -1,0 +1,22 @@
+{
+  "join": {
+    "head": "Team invitation",
+    "loading": "Checking your invitation…",
+    "title": "Join {organizer}",
+    "sub": "{inviter} invited you to the team as {role}.",
+    "subPlain": "You’ve been invited to the team as {role}.",
+    "forEmail": "This invitation is for {email}. Use that email address to accept it.",
+    "expires": "Valid until {date}",
+    "signIn": "Sign in to accept",
+    "create": "Create an account",
+    "accept": "Join the team",
+    "signedInAs": "Signed in as {email}",
+    "switch": "Use a different account",
+    "invalid": {
+      "title": "This invitation can’t be used",
+      "missing": "This link is incomplete. Open the link in your invitation email again.",
+      "network": "We couldn’t check this invitation. Check your connection and try again.",
+      "home": "Go to Lykpass"
+    }
+  }
+}

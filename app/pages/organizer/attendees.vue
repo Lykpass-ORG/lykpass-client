@@ -98,7 +98,7 @@ const removeGuest = (code: string) => {
   delete org.value.checkins[code]
   toast.push(t('org.attendees.removed', { name: g.name }), { action: { label: t('org.toast.undo'), run: () => { if (!org.value.guests.some((x) => x.code === g.code)) org.value.guests.push(g) } } })
 }
-const role = computed(() => org.value.role)
+const { role } = useOrgRole()
 const canManage = computed(() => role.value !== 'door')
 
 /* Check-in: type or scan a code. Every way a scan can go wrong has its own answer. */

@@ -14,9 +14,8 @@ onMounted(() => {
   document.addEventListener('keydown', k)
   onBeforeUnmount(() => document.removeEventListener('keydown', k))
 })
-const org = useOrganizer()
 const toast = useToast()
-const role = computed(() => org.value.role)
+const { role, own } = useOrgRole()
 const title = computed(() => orgTitleFor(route.path))
 // Roles are enforced on the way in: a door-staff member who opens a manager page lands back at check-in, with a reason.
 watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(route.path, role.value)) { toast.push(t('org.layout.roleBlocked', { role: roleLabel(role.value) }), { tone: 'warn' }); navigateTo(localePath(homeFor(role.value))) } }, { immediate: true })
@@ -43,7 +42,7 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
           <ThemeToggle class="!h-9 !w-9" />
           <OrgNotificationsPopover />
           <span class="mx-1.5 h-5 w-px bg-sep" aria-hidden="true" />
-          <OrgAccountMenu roles />
+          <OrgAccountMenu :roles="own" />
         </div>
       </header>
       <main id="main" class="mx-auto max-w-[78rem] p-4 pb-28 sm:p-6 lg:p-8"><slot /></main>
@@ -51,6 +50,7 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
     <OrgCommandPalette v-model="palette" :role="role" />
     <OrgBorisSheet />
     <OrgToaster />
+    <UiConfirmHost />
     <OrgStepUpDialog />
     <OrgIdleDialog />
   </div>
