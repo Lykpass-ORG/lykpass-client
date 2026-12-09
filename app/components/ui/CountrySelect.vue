@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, ChevronsUpDown, Search } from 'lucide-vue-next'
+import { Check, ChevronsUpDown, Globe, Search } from 'lucide-vue-next'
 /** A searchable country picker (same popover/bottom-sheet behaviour as AppSelect). The value is the ISO code. */
 const model = defineModel<string>({ required: true })
 const props = defineProps<{ label: string; error?: string; placeholder?: string }>()
@@ -38,7 +38,10 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
     <button :id="`${uid}-b`" ref="trigger" type="button" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :aria-invalid="props.error ? 'true' : undefined" :aria-describedby="props.error ? `${uid}-e` : undefined"
       class="group mt-1.5 flex w-full items-center justify-between gap-3 rounded-ctl border bg-surface px-3.5 py-3 text-left field-draw focus-visible:outline-none"
       :class="open ? 'is-drawn bg-tint' : props.error ? 'border-bad' : 'border-line hover:border-mute/40'" @click="toggle" @keydown="openKey">
-      <span class="truncate" :class="current ? '' : 'text-mute/70'">{{ current?.name ?? placeholder ?? t('ui.select.placeholder') }}</span>
+      <span class="flex min-w-0 items-center gap-3">
+        <UiFlag v-if="current" :country="current.code" class="!h-[18px] !w-6" /><Globe v-else class="h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden />
+        <span class="truncate" :class="current ? '' : 'text-mute/70'">{{ current?.name ?? placeholder ?? t('ui.select.placeholder') }}</span>
+      </span>
       <ChevronsUpDown class="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" aria-hidden />
     </button>
     <p v-if="props.error" :id="`${uid}-e`" class="mt-1.5 text-sm text-bad" role="alert">{{ props.error }}</p>
@@ -51,12 +54,12 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
             <div class="relative shrink-0 border-b border-line p-1.5">
               <Search class="pointer-events-none absolute left-4.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />
               <input ref="search" v-model="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" :aria-controls="`${uid}-list`" :aria-activedescendant="list[active] ? `${uid}-${list[active]!.code}` : undefined" :aria-label="t('auth.country.search')" :placeholder="t('auth.country.search')"
-                autocomplete="off" :spellcheck="false" class="field-bare w-full rounded-card bg-transparent py-2.5 pl-10 pr-3 text-[0.95rem] placeholder:text-mute/70" @keydown="onKey">
+                autocomplete="off" :spellcheck="false" class="field-bare w-full rounded-ctl bg-transparent py-2.5 pl-10 pr-3 text-[0.95rem] placeholder:text-mute/70" @keydown="onKey">
             </div>
             <ul :id="`${uid}-list`" role="listbox" :aria-labelledby="`${uid}-l`" class="min-h-0 flex-1 overflow-y-auto p-1.5">
               <li v-for="(c, i) in list" :id="`${uid}-${c.code}`" :key="c.code" role="option" :aria-selected="c.code === model" :data-active="i === active"
-                class="flex cursor-pointer items-center justify-between gap-3 rounded-card px-3 py-2.5 text-[0.95rem]" :class="[i === active ? 'bg-tint' : '', c.code === model ? 'font-semibold' : '']" @mouseenter="active = i" @click="choose(c.code)">
-                <span class="truncate">{{ c.name }}</span><Check v-if="c.code === model" class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />
+                class="flex min-h-11 cursor-pointer items-center gap-3 rounded-ctl px-3 py-2 text-[0.95rem]" :class="[i === active ? 'bg-tint' : '', c.code === model ? 'font-medium' : '']" @mouseenter="active = i" @click="choose(c.code)">
+                <UiFlag :country="c.code" /><span class="min-w-0 flex-1 truncate">{{ c.name }}</span><Check v-if="c.code === model" class="h-4 w-4 shrink-0 text-brand-ink" :stroke-width="1.5" aria-hidden />
               </li>
               <li v-if="!list.length" class="px-3 py-6 text-center text-sm text-mute" role="presentation">{{ t('auth.country.none') }}</li>
             </ul>

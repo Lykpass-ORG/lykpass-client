@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheck, Building2, Save, UserRound } from 'lucide-vue-next'
+import { BadgeCheck, BriefcaseBusiness, Save, UserRound } from 'lucide-vue-next'
 import type { OrganizerAccountType } from '~/utils/api'
 // The organizer's real account: who signs in, and the profile attendees see. Both save to the API.
 const { t } = useI18n()
@@ -37,7 +37,7 @@ const busy = ref(false)
 const corporate = computed(() => f.value.type === 'CORPORATE')
 const types = computed(() => [
   { id: 'INDIVIDUAL' as const, icon: UserRound, title: t('auth.onboarding.type.individual.title') },
-  { id: 'CORPORATE' as const, icon: Building2, title: t('auth.onboarding.type.corporate.title') },
+  { id: 'CORPORATE' as const, icon: BriefcaseBusiness, title: t('auth.onboarding.type.corporate.title') },
 ])
 /** Going back to Individual drops the registered-business details on save, so say so before it happens. */
 const losesBusiness = computed(() => !corporate.value && profile.value?.account_type === 'CORPORATE')

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, ArrowRight, Building2, ChevronDown, UserRound } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, ChevronDown, UserRound } from 'lucide-vue-next'
 import type { OrganizerAccountType } from '~/utils/api'
 // Two short steps, then straight to the dashboard: who you are, and the name people will see.
 // Bank and identity details are asked for at the first payout, never here.
@@ -21,7 +21,7 @@ onMounted(() => { f.country = guessCountry() })
 
 const types = computed(() => [
   { id: 'INDIVIDUAL' as const, icon: UserRound, title: t('auth.onboarding.type.individual.title'), body: t('auth.onboarding.type.individual.body') },
-  { id: 'CORPORATE' as const, icon: Building2, title: t('auth.onboarding.type.corporate.title'), body: t('auth.onboarding.type.corporate.body') },
+  { id: 'CORPORATE' as const, icon: BriefcaseBusiness, title: t('auth.onboarding.type.corporate.title'), body: t('auth.onboarding.type.corporate.body') },
 ])
 const corporate = computed(() => f.type === 'CORPORATE')
 const pick = (type: OrganizerAccountType) => {

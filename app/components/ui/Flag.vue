@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // A language's flag, from flagcdn.com. The country comes from the locale's tag (en-GB -> gb), so a
-// new language needs nothing here. Always decorative: the language's name or code sits beside it.
-const props = defineProps<{ language?: string; plain?: boolean }>()
-const country = computed(() => props.language?.split('-')[1]?.toLowerCase())
+// new language needs nothing here. Pass `country` (an ISO code such as NG) to show a country's flag instead.
+// Always decorative: the language's or country's name sits beside it.
+const props = defineProps<{ language?: string; country?: string; plain?: boolean }>()
+const country = computed(() => (props.country || props.language?.split('-')[1])?.toLowerCase())
 </script>
 
 <template>
