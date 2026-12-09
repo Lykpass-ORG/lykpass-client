@@ -1,0 +1,29 @@
+{
+  "org": {
+    "workspace": {
+      "switch": "Switch organizer",
+      "menu": "{org}: account and organizers",
+      "yours": "Your account · Owner",
+      "current": "Open now",
+      "switched": "You’re now working in {org} as {role}."
+    },
+    "team": {
+      "leave": "Leave team"
+    }
+  },
+  "settings": {
+    "teams": {
+      "title": "Teams you’re on",
+      "sub": "Organizers that invited you to work with them.",
+      "open": "Open"
+    }
+  },
+  "confirm": {
+    "team": {
+      "leave": {
+        "title": "Leave {org}?",
+        "body": "You lose access to this organizer straight away. To come back, an owner has to invite you again."
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import type { ApiMembership, ApiSession, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
+import type { ApiMembership, ApiSession, ApiWorkspace, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
 import { ApiError, NETWORK_ERROR } from '~/utils/api'
 
 const STORE = 'lyk-auth'
@@ -9,15 +9,15 @@ interface AuthState {
   user: ApiUser | null
   /** undefined = not loaded yet, null = onboarding not done. */
   organizer: OrganizerProfile | null | undefined
-  /** Other organizers' teams this person has joined. */
-  memberships: ApiMembership[]
+  /** Every organizer this person can work in: their own account first, then teams they joined. */
+  workspaces: ApiWorkspace[]
   /** True once the stored session has been read (client only). */
   ready: boolean
 }
 /** An email waiting for its 6-digit code. Kept out of the URL; survives a reload of the code screen. */
 export interface PendingVerification { email: string; resendAt: number; kind: SignupKind }
 
-interface Stored { tokens: TokenPair; user: ApiUser; organizer: OrganizerProfile | null; memberships?: ApiMembership[] }
+interface Stored { tokens: TokenPair; user: ApiUser; organizer: OrganizerProfile | null; workspaces?: ApiWorkspace[]; workspaceId?: string | null }
 const read = <T>(store: Storage, key: string): T | null => { try { const v = store.getItem(key); return v ? (JSON.parse(v) as T) : null } catch { return null } }
 const write = (store: Storage, key: string, v: unknown) => { try { if (v === null) store.removeItem(key); else store.setItem(key, JSON.stringify(v)) } catch { /* private mode */ } }
 
@@ -25,7 +25,7 @@ let restoring: Promise<void> | null = null
 let wired = false
 
 export function useAuth() {
-  const state = useState<AuthState>('auth', () => ({ user: null, organizer: undefined, memberships: [], ready: false }))
+  const state = useState<AuthState>('auth', () => ({ user: null, organizer: undefined, workspaces: [], ready: false }))
   const pending = useState<PendingVerification | null>('auth-pending', () => null)
   const session = useSessionState()
   const api = useApi()
@@ -35,10 +35,17 @@ export function useAuth() {
   const isOrganizer = computed(() => !!state.value.user?.roles.includes('ORGANIZER'))
   const onboarded = computed(() => !!state.value.organizer)
   /** Has somewhere to work: their own organizer profile, or a team they were invited to. */
-  const hasWorkspace = computed(() => onboarded.value || state.value.memberships.length > 0)
+  const hasWorkspace = computed(() => onboarded.value || state.value.workspaces.length > 0)
+  /** The organizer being worked in: the one picked in the switcher, else their own account, else the first team. */
+  const activeWorkspace = computed<ApiWorkspace | null>(() => {
+    const all = state.value.workspaces
+    return all.find((w) => w.organizer_id === session.value.organizerId) ?? all.find((w) => w.is_account_owner) ?? all[0] ?? null
+  })
+  /** Signing out on purpose: the dashboard must not bounce to the sign-in screen on the way out. */
+  const leaving = useState('auth-leaving', () => false)
 
-  const save = () => write(localStorage, STORE, session.value.tokens ? { tokens: session.value.tokens, user: state.value.user, organizer: state.value.organizer ?? null, memberships: state.value.memberships } : null)
-  const clear = () => { session.value.tokens = null; state.value.user = null; state.value.organizer = undefined; state.value.memberships = []; if (import.meta.client) write(localStorage, STORE, null) }
+  const save = () => write(localStorage, STORE, session.value.tokens ? { tokens: session.value.tokens, user: state.value.user, organizer: state.value.organizer ?? null, workspaces: state.value.workspaces, workspaceId: session.value.organizerId } : null)
+  const clear = () => { session.value.tokens = null; session.value.organizerId = null; state.value.user = null; state.value.organizer = undefined; state.value.workspaces = []; if (import.meta.client) write(localStorage, STORE, null) }
   const setPending = (p: PendingVerification | null) => { pending.value = p; if (import.meta.client) write(sessionStorage, PENDING, p) }
 
   if (import.meta.client && !wired) {
@@ -52,7 +59,8 @@ export function useAuth() {
       session.value.tokens = s?.tokens ?? null
       state.value.user = s?.user ?? null
       state.value.organizer = s ? s.organizer : undefined
-      state.value.memberships = s?.memberships ?? []
+      state.value.workspaces = s?.workspaces ?? []
+      session.value.organizerId = s?.workspaceId ?? null
     })
   }
 
@@ -61,10 +69,28 @@ export function useAuth() {
     save()
     return state.value.organizer
   }
-  /** Never fatal: someone with no team (or an API that can't answer) simply has no memberships. */
-  const loadMemberships = async () => {
-    try { state.value.memberships = (await api.get<ApiMembership[]>('/organizers/memberships', true)).data ?? []; save() } catch { /* keep what we had */ }
-    return state.value.memberships
+  // Only a team is named to the API; the person's own account is what it assumes without a name.
+  const pick = (id: string | null) => {
+    const w = state.value.workspaces.find((x) => x.organizer_id === id)
+    session.value.organizerId = w && !w.is_account_owner ? w.organizer_id : null
+  }
+  /** Never fatal: when the API can't answer we keep the list we had. */
+  const loadWorkspaces = async () => {
+    try {
+      state.value.workspaces = (await api.get<ApiWorkspace[]>('/organizers/workspaces', true)).data ?? []
+      pick(session.value.organizerId) // a team they were removed from is no longer a place to work
+      save()
+    } catch { /* keep what we had */ }
+    return state.value.workspaces
+  }
+  /** Work in another organizer. Every team request after this carries its id. */
+  const switchWorkspace = (id: string) => { pick(id); save() }
+  const leaveWorkspace = async (id: string) => {
+    const res = await api.del<ApiMembership>(`/organizers/memberships/${id}`)
+    state.value.workspaces = state.value.workspaces.filter((w) => w.organizer_id !== id)
+    pick(session.value.organizerId)
+    save()
+    return res
   }
   const refreshUser = async () => {
     state.value.user = (await api.get<ApiUser>('/users/me', true)).data
@@ -84,8 +110,9 @@ export function useAuth() {
         session.value.tokens = s.tokens
         state.value.user = s.user
         state.value.organizer = s.organizer ?? undefined
-        state.value.memberships = s.memberships ?? []
-        const recheck = Promise.all([refreshUser(), loadOrganizer(), loadMemberships()]).catch(() => { /* offline: keep the stored copy; a dead session is cleared by onSessionLost */ })
+        state.value.workspaces = s.workspaces ?? []
+        session.value.organizerId = s.workspaceId ?? null
+        const recheck = Promise.all([refreshUser(), loadOrganizer(), loadWorkspaces()]).catch(() => { /* offline: keep the stored copy; a dead session is cleared by onSessionLost */ })
         // Without a stored profile we can't tell dashboard from onboarding, so wait for the answer.
         if (!s.organizer) await recheck
       }
@@ -99,11 +126,13 @@ export function useAuth() {
     session.value.tokens = result.tokens
     state.value.user = result.user
     state.value.organizer = undefined
-    state.value.memberships = []
+    state.value.workspaces = []
+    session.value.organizerId = null
+    leaving.value = false
     state.value.ready = true
     setPending(null)
     save()
-    try { await Promise.all([loadOrganizer(), loadMemberships()]) } catch (e) { if (!(e instanceof ApiError) || e.code !== NETWORK_ERROR) state.value.organizer = null }
+    try { await Promise.all([loadOrganizer(), loadWorkspaces()]) } catch (e) { if (!(e instanceof ApiError) || e.code !== NETWORK_ERROR) state.value.organizer = null }
     return result
   }
   const awaitCode = (p: VerificationPending, kind: SignupKind) => setPending({ email: p.email, resendAt: Date.now() + p.resend_available_in * 1000, kind })
@@ -136,13 +165,14 @@ export function useAuth() {
   const saveOrganizer = async (input: OrganizerProfileInput) => {
     const res = await api.put<OrganizerProfile>('/organizers/me', input)
     state.value.organizer = res.data
+    void loadWorkspaces() // a first profile is a new place to work; a rename shows in the switcher
     if (state.value.user && !state.value.user.roles.includes('ORGANIZER')) state.value.user = { ...state.value.user, roles: [...state.value.user.roles, 'ORGANIZER'] }
     save()
     return res
   }
 
   /* ---- account settings ---- */
-  const updateUser = async (patch: { full_name?: string; locale?: string }) => {
+  const updateUser = async (patch: { full_name?: string; locale?: string; avatar?: string }) => {
     const res = await api.patch<ApiUser>('/users/me', patch)
     state.value.user = res.data
     save()
@@ -175,12 +205,14 @@ export function useAuth() {
 
   const logout = async () => {
     // Tell the API, but never keep someone signed in on this device because the call failed.
+    leaving.value = true
     try { if (session.value.tokens) await api.post('/auth/logout', undefined, true) } catch { /* signed out locally regardless */ }
     clear()
+    setTimeout(() => { leaving.value = false }, 2000)
   }
 
   return {
-    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, loadMemberships,
+    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, leaveWorkspace,
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
     updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,

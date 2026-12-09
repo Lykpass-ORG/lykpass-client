@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "avatar": {
+      "title": "Votre avatar",
+      "sub": "Nous en avons choisi un pour vous. Changez-le quand vous voulez.",
+      "change": "Changer d’avatar",
+      "pickTitle": "Choisissez votre avatar",
+      "pickSub": "Touchez-en un pour l’essayer.",
+      "women": "Femmes",
+      "men": "Hommes",
+      "characters": "Personnages",
+      "option": "{group}, avatar {n}",
+      "shuffle": "Surprenez-moi",
+      "use": "Utiliser cet avatar",
+      "saved": "Votre avatar a été mis à jour."
+    }
+  }
+}

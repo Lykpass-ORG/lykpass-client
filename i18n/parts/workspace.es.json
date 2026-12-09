@@ -1,0 +1,29 @@
+{
+  "org": {
+    "workspace": {
+      "switch": "Cambiar de organizador",
+      "menu": "{org}: cuenta y organizadores",
+      "yours": "Tu cuenta · Propietario",
+      "current": "Abierto",
+      "switched": "Ahora trabajas en {org} como {role}."
+    },
+    "team": {
+      "leave": "Salir del equipo"
+    }
+  },
+  "settings": {
+    "teams": {
+      "title": "Tus equipos",
+      "sub": "Organizadores que te han invitado a trabajar con ellos.",
+      "open": "Abrir"
+    }
+  },
+  "confirm": {
+    "team": {
+      "leave": {
+        "title": "¿Salir de {org}?",
+        "body": "Pierdes el acceso a este organizador de inmediato. Para volver, un propietario tendrá que invitarte de nuevo."
+      }
+    }
+  }
+}

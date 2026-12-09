@@ -1,17 +1,20 @@
 import type { OrgRole } from '~/composables/useOrgNav'
 
 /**
- * The role this person works with in the dashboard.
- *  - On their own organizer account they are the owner, and may preview what the other roles see.
- *  - On a team they were invited to, the role is the one the organizer gave them. No previewing.
+ * The organizer this person is working in right now, and what they may do there.
+ *  - In their own organizer account they are the owner, and may preview what the other roles see.
+ *  - In a team they joined, the role is the one they were given. The API enforces it; this only
+ *    decides what to show.
  */
 export function useOrgRole() {
   const auth = useAuth()
   const org = useOrganizer()
-  const own = computed(() => !!auth.state.value.organizer)
-  const membership = computed(() => (own.value ? null : auth.state.value.memberships[0] ?? null))
-  const role = computed<OrgRole>(() => (membership.value ? (membership.value.role.toLowerCase() as OrgRole) : org.value.role))
-  /** The organizer this dashboard is for: their own brand, or the team they joined. */
-  const workspaceName = computed(() => auth.state.value.organizer?.display_name ?? membership.value?.organizer_name ?? '')
-  return { role, own, membership, workspaceName }
+  const workspace = auth.activeWorkspace
+  /** Working in the organizer account they own (also true before the list of organizers has loaded). */
+  const own = computed(() => (workspace.value ? workspace.value.is_account_owner : !!auth.state.value.organizer))
+  const role = computed<OrgRole>(() => (own.value || !workspace.value ? org.value.role : (workspace.value.role.toLowerCase() as OrgRole)))
+  const can = (permission: string) => own.value || !!workspace.value?.permissions.includes(permission)
+  const canManageTeam = computed(() => can('team.manage'))
+  const workspaceName = computed(() => workspace.value?.organizer_name ?? auth.state.value.organizer?.display_name ?? '')
+  return { role, own, workspace, workspaceName, can, canManageTeam }
 }

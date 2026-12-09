@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheck, Building2, Save, UserRound } from 'lucide-vue-next'
+import { BadgeCheck, Building2, Pencil, Save, UserRound } from 'lucide-vue-next'
 import type { OrganizerAccountType } from '~/utils/api'
 // The organizer's real account: who signs in, and the profile attendees see. Both save to the API.
 const { t } = useI18n()
@@ -22,6 +22,16 @@ const saveAccount = async () => {
   if (!(await confirm({ icon: Save, tone: 'neutral', title: t('confirm.settings.account.title'), body: t('confirm.settings.account.body', { name: acct.name.trim() }), confirmLabel: t('common.save') }))) return
   acctBusy.value = true
   try { toast.push((await auth.updateUser({ full_name: acct.name.trim() })).message) } catch (e) { acctErr.fail(e) } finally { acctBusy.value = false }
+}
+
+/* ---- avatar: everyone starts with a random one of ours and can swap it here ---- */
+const picking = ref(false)
+const avatarBusy = ref(false)
+const saveAvatar = async (key: string) => {
+  avatarBusy.value = true
+  try { await auth.updateUser({ avatar: key }); picking.value = false; toast.push(t('settings.avatar.saved')) }
+  catch (e) { toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' }) }
+  finally { avatarBusy.value = false }
 }
 
 /* ---- organizer profile ---- */
@@ -65,6 +75,18 @@ const saveOrganizer = async () => {
     <section aria-labelledby="sa-h">
       <h3 id="sa-h" class="font-display text-xl font-bold">{{ t('settings.org.account.title') }}</h3>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.account.sub') }}</p>
+      <div class="mt-4 flex items-center gap-4 rounded-[20px] bg-grp p-4">
+        <button type="button" class="group relative shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-grp" aria-haspopup="dialog" :aria-label="t('settings.avatar.change')" @click="picking = true">
+          <UiAvatar :avatar="user?.avatar" :name="user?.full_name || user?.email" class="h-16 w-16 text-2xl sm:h-[4.5rem] sm:w-[4.5rem]" />
+          <span class="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full bg-surface text-ink shadow-soft ring-1 ring-sep transition-colors group-hover:bg-brand group-hover:text-on-brand"><Pencil class="h-3.5 w-3.5" aria-hidden /></span>
+        </button>
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold">{{ t('settings.avatar.title') }}</p>
+          <p class="text-sm text-mute">{{ t('settings.avatar.sub') }}</p>
+        </div>
+        <UiAppButton variant="soft" class="max-sm:hidden" aria-haspopup="dialog" @click="picking = true">{{ t('settings.avatar.change') }}</UiAppButton>
+      </div>
+      <SettingsAvatarPicker v-model:open="picking" :current="user?.avatar" :name="user?.full_name || user?.email" :busy="avatarBusy" @save="saveAvatar" />
       <form class="mt-4 space-y-4" novalidate @submit.prevent="saveAccount">
         <p v-if="acctErr.form.value" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ acctErr.form.value }}</p>
         <div class="grid gap-4 sm:grid-cols-2">

@@ -53,8 +53,10 @@ const accept = async () => {
   try {
     const res = await api.accept(token.value)
     toast.push(res.message)
-    // Someone with their own organizer account keeps working there; a new teammate lands where their role works.
-    await navigateTo(localePath(auth.onboarded.value ? '/organizer' : homeFor(role.value)), { replace: true })
+    // Straight into the team they just joined, on the page their role works from. Their own
+    // organizer account (if they have one) stays one tap away in the switcher.
+    auth.switchWorkspace(res.data.organizer_id)
+    await navigateTo(localePath(homeFor(role.value)), { replace: true })
   } catch (e) {
     if (isApiError(e) && ['INVITATION_INVALID', 'INVITATION_EXPIRED'].includes(e.code)) { invite.value = null; problem.value = e.message }
     else error.value = isApiError(e) && e.code !== NETWORK_ERROR && e.message ? e.message : t('auth.err.network')

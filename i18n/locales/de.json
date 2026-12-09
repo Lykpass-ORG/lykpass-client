@@ -220,6 +220,228 @@
       "body": "Du musst dich erneut anmelden, um auf diesem Gerät wieder auf dein Konto zuzugreifen."
     }
   },
+  "settings": {
+    "avatar": {
+      "title": "Dein Avatar",
+      "sub": "Wir haben einen für dich ausgesucht. Du kannst ihn jederzeit wechseln.",
+      "change": "Avatar ändern",
+      "pickTitle": "Wähle deinen Avatar",
+      "pickSub": "Tippe einen an, um ihn auszuprobieren.",
+      "women": "Frauen",
+      "men": "Männer",
+      "characters": "Figuren",
+      "option": "{group}, Avatar {n}",
+      "shuffle": "Überrasch mich",
+      "use": "Diesen Avatar verwenden",
+      "saved": "Dein Avatar wurde aktualisiert."
+    },
+    "org": {
+      "account": {
+        "title": "Dein Konto",
+        "sub": "Wie du dich anmeldest und wie wir dich nennen.",
+        "verified": "Bestätigt",
+        "emailHint": "Mit dieser E-Mail meldest du dich an. Sie lässt sich hier noch nicht ändern.",
+        "save": "Konto speichern"
+      },
+      "organizer": {
+        "title": "Veranstalterprofil",
+        "sub": "Was Gäste auf deinen Eventseiten und Tickets sehen.",
+        "switchNote": "Wenn du als Privatperson speicherst, werden dein eingetragener Firmenname und deine Registernummer entfernt.",
+        "save": "Veranstalterprofil speichern",
+        "saved": "Veranstalterprofil gespeichert."
+      },
+      "password": {
+        "sub": "Wenn du es änderst, wirst du auf deinen anderen Geräten abgemeldet.",
+        "subSet": "Du meldest dich mit Google an. Lege ein Passwort fest, um dich auch mit deiner E-Mail anzumelden.",
+        "set": "Passwort festlegen",
+        "err": {
+          "current": "Gib dein aktuelles Passwort ein.",
+          "same": "Wähl ein Passwort, das du gerade nicht verwendest."
+        }
+      },
+      "sessions": {
+        "sub": "Melde jedes Gerät ab, das du nicht erkennst.",
+        "browserOn": "{browser} auf {os}",
+        "unknown": "Unbekanntes Gerät",
+        "lastActive": "Zuletzt aktiv: {date}",
+        "loadError": "Deine Geräte konnten nicht geladen werden."
+      },
+      "notif": {
+        "sub": "Wähl aus, welche E-Mails Lykpass dir schickt. Änderungen werden sofort gespeichert."
+      },
+      "retry": "Erneut versuchen"
+    },
+    "tabs": {
+      "title": "Profil und Einstellungen",
+      "yourAccount": "Dein Konto",
+      "label": "Einstellungen",
+      "profile": "Profil",
+      "security": "Sicherheit",
+      "notifications": "Benachrichtigungen"
+    },
+    "profile": {
+      "err": {
+        "name": "Gib deinen Vor- und Nachnamen ein",
+        "email": "Gib eine gültige E-Mail ein",
+        "phone": "Gib eine gültige Telefonnummer ein",
+        "dob": "Gib ein echtes Geburtsdatum ein"
+      },
+      "toast": {
+        "checkEmail": "Schau in dein Postfach unter {email}. Wir haben einen Link zur Bestätigung der neuen Adresse geschickt (simuliert). Bis dahin bleibt {current} deine Anmelde-E-Mail.",
+        "saved": "Profil gespeichert.",
+        "emailConfirmed": "E-Mail-Adresse bestätigt."
+      },
+      "yourName": "Dein Name",
+      "noEmail": "Noch keine E-Mail",
+      "fullName": "Vollständiger Name",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "optional": "(optional)",
+      "dob": "Geburtsdatum",
+      "dobHint": "Wird nur genutzt, um Altersgrenzen bei Events ab 16, 18 und 21 zu prüfen.",
+      "age": "Du bist {n}.",
+      "pending": "Wartet auf deine Bestätigung von {email}.",
+      "clickedLink": "Ich habe auf den Link geklickt (Prototyp)",
+      "save": "Profil speichern"
+    },
+    "security": {
+      "rules": {
+        "length": "Mindestens 12 Zeichen",
+        "case": "Groß- und Kleinbuchstaben",
+        "numSym": "Eine Zahl oder ein Sonderzeichen",
+        "notCommon": "Nicht dein aktuelles, kein gängiges und kein E-Mail-basiertes Passwort"
+      },
+      "strength": {
+        "tooWeak": "Zu schwach",
+        "weak": "Schwach",
+        "okay": "Okay",
+        "good": "Gut",
+        "strong": "Stark"
+      },
+      "pwErr": {
+        "current": "Gib dein aktuelles Passwort ein",
+        "rules": "Das neue Passwort erfüllt noch nicht alle Regeln",
+        "mismatch": "Die beiden neuen Passwörter stimmen nicht überein"
+      },
+      "code": {
+        "wrong": "Der Code stimmt nicht. Prüf die Uhrzeit auf deinem Handy und versuch es noch mal.",
+        "enter": "Gib die 6 Ziffern aus deiner Authenticator-App ein."
+      },
+      "toast": {
+        "pwChanged": "Passwort geändert. Du wurdest auf deinen anderen Geräten abgemeldet.",
+        "tfOn": "Zwei-Faktor ist aktiv. Bewahr deine Wiederherstellungscodes sicher auf.",
+        "regen": "Neue Wiederherstellungscodes erstellt. Die alten funktionieren nicht mehr.",
+        "tfOff": "Zwei-Faktor deaktiviert.",
+        "copied": "Wiederherstellungscodes kopiert.",
+        "copyBlocked": "Der Browser hat das Kopieren blockiert. Lade sie stattdessen herunter.",
+        "signedOutOne": "Auf diesem Gerät abgemeldet.",
+        "signedOutOthers": "Überall sonst abgemeldet."
+      },
+      "file": {
+        "title": "Lykpass-Wiederherstellungscodes",
+        "note": "Jeder Code funktioniert einmal."
+      },
+      "download": "Herunterladen",
+      "pw": {
+        "title": "Passwort",
+        "never": "hier noch nie",
+        "lastChanged": "Zuletzt geändert: {date}.",
+        "current": "Aktuelles Passwort",
+        "new": "Neues Passwort",
+        "hide": "Passwörter verbergen",
+        "show": "Passwörter anzeigen",
+        "confirm": "Neues Passwort bestätigen",
+        "change": "Passwort ändern"
+      },
+      "tf": {
+        "title": "Zwei-Faktor-Authentifizierung",
+        "app": "Authenticator-App",
+        "onSince": "Aktiv seit {date}.",
+        "off": "Aus. Nutze eine App wie Google Authenticator oder 1Password, um bei der Anmeldung und für sensible Aktionen einen Code zu bekommen.",
+        "setUp": "Einrichten",
+        "viewCodes": "Codes anzeigen",
+        "hideCodes": "Codes verbergen",
+        "newCodes": "Neue Codes",
+        "turnOff": "Deaktivieren",
+        "codesNote": "Wenn du dein Handy verlierst, funktioniert jeder Code einmal."
+      },
+      "sessions": {
+        "title": "Wo du angemeldet bist",
+        "signOutOthers": "Überall sonst abmelden",
+        "thisDevice": "Dieses Gerät",
+        "signOut": "Abmelden"
+      },
+      "setup": {
+        "step": "Schritt {n} von {total}",
+        "scanTitle": "Scanne diesen Code",
+        "scanBody": "Öffne deine Authenticator-App und scanne ihn, oder gib den Schlüssel ein.",
+        "sample": "Beispielcode in diesem Prototyp.",
+        "codeTitle": "Gib den 6-stelligen Code ein",
+        "codeBody": "Aus deiner Authenticator-App. Er ändert sich alle 30 Sekunden.",
+        "codeLabel": "6-stelliger Code",
+        "protoNote": "Prototyp: Alle 6 Ziffern funktionieren außer 000000.",
+        "saveTitle": "Speichere deine Wiederherstellungscodes",
+        "saveBody": "Wenn du dein Handy verlierst, bringt dich jeder Code einmal rein. Bewahr sie sicher auf, nicht auf deinem Handy.",
+        "saved": "Ich habe die Codes gespeichert.",
+        "turnOn": "Zwei-Faktor aktivieren"
+      },
+      "confirm": {
+        "offTitle": "Zwei-Faktor deaktivieren?",
+        "regenTitle": "Neue Wiederherstellungscodes erstellen?",
+        "offBody": "Dein Konto ist dann weniger sicher, und Admin-Aktionen werden blockiert.",
+        "regenBody": "Deine alten Codes funktionieren dann nicht mehr.",
+        "enterCode": "Gib zur Bestätigung einen Code ein.",
+        "create": "Codes erstellen"
+      }
+    },
+    "notif": {
+      "org": {
+        "sales": {
+          "label": "Neue Verkäufe",
+          "hint": "Eine Zusammenfassung, wenn Tickets verkauft werden."
+        },
+        "refunds": {
+          "label": "Erstattungsanträge",
+          "hint": "Wenn jemand eine Erstattung beantragt."
+        },
+        "lowStock": {
+          "label": "Fast ausverkauft",
+          "hint": "Wenn eine Ticketkategorie fast weg ist."
+        },
+        "stream": {
+          "label": "Stream-Probleme",
+          "hint": "Wenn Lykluk vor einem Live-Event nicht erreichbar ist."
+        },
+        "marketing": {
+          "label": "Tipps und Produkt-News",
+          "hint": "Gelegentlich. Nie Pflicht."
+        }
+      },
+      "attendee": {
+        "tickets": {
+          "label": "Tickets und Belege",
+          "hint": "Für deine Bestellungen nötig, deshalb immer an."
+        },
+        "reminders": {
+          "label": "Event-Erinnerungen",
+          "hint": "Der Zeitpunkt passt zum Event, im Rahmen deines Limits."
+        },
+        "live": {
+          "label": "„Wir sind live“-Hinweise",
+          "hint": "Für Online-Events, für die du ein Ticket hast."
+        },
+        "news": {
+          "label": "Vorschläge und News",
+          "hint": "Nur wenn du die Personalisierung aktiviert hast."
+        }
+      }
+    },
+    "teams": {
+      "title": "Deine Teams",
+      "sub": "Veranstalter, die dich zur Zusammenarbeit eingeladen haben.",
+      "open": "Öffnen"
+    }
+  },
   "builder": {
     "pageTitle": "Event erstellen · Lykpass",
     "skipToForm": "Zum Formular springen",
@@ -521,6 +743,10 @@
       "invite": {
         "title": "{name} in dein Team einladen?",
         "body": "Wir senden eine Einladung an {email}. Die Person tritt als {role} bei."
+      },
+      "leave": {
+        "title": "{org} verlassen?",
+        "body": "Du verlierst sofort den Zugriff auf diesen Veranstalter. Um zurückzukommen, muss dich ein Inhaber erneut einladen."
       }
     },
     "settings": {
@@ -1482,8 +1708,8 @@
       "retry": "Erneut versuchen",
       "full": "Dein Team ist voll ({max} Personen). Entferne jemanden, um eine weitere Person einzuladen.",
       "memberOnly": {
-        "title": "Nur der Kontoinhaber verwaltet das Team",
-        "body": "Bitte die Person, die dich zu {org} eingeladen hat, Mitglieder hinzuzufügen oder zu entfernen."
+        "title": "Inhaber verwalten das Team",
+        "body": "Bitte einen Inhaber von {org}, Personen hinzuzufügen oder zu entfernen oder deine Rolle zu ändern."
       },
       "inviteTitle": "Teammitglied einladen",
       "inviteSub": "Wir senden einen Link, der 7 Tage gültig ist. Die Person tritt bei, indem sie sich mit dieser E-Mail-Adresse anmeldet.",
@@ -1506,7 +1732,8 @@
       },
       "previewTitle": "Vorschau: Was eine Rolle sieht",
       "previewText": "Wechsle die Rolle, um das Dashboard so zu sehen wie ein Teammitglied. Nur du siehst diese Vorschau; wechsle danach zurück zu Inhaber.",
-      "previewRole": "Vorschau-Rolle"
+      "previewRole": "Vorschau-Rolle",
+      "leave": "Team verlassen"
     },
     "marketing": {
       "intro": "Boris entwirft Betreffzeilen, Texte und Zielgruppen. Du bearbeitest und gibst jeden Versand frei.",
@@ -1553,209 +1780,13 @@
         "interest": "{category}-Fans, die personalisierten Nachrichten zugestimmt haben",
         "groups": "Bisherige Käufer von Gruppentickets"
       }
-    }
-  },
-  "settings": {
-    "org": {
-      "account": {
-        "title": "Dein Konto",
-        "sub": "Wie du dich anmeldest und wie wir dich nennen.",
-        "verified": "Bestätigt",
-        "emailHint": "Mit dieser E-Mail meldest du dich an. Sie lässt sich hier noch nicht ändern.",
-        "save": "Konto speichern"
-      },
-      "organizer": {
-        "title": "Veranstalterprofil",
-        "sub": "Was Gäste auf deinen Eventseiten und Tickets sehen.",
-        "switchNote": "Wenn du als Privatperson speicherst, werden dein eingetragener Firmenname und deine Registernummer entfernt.",
-        "save": "Veranstalterprofil speichern",
-        "saved": "Veranstalterprofil gespeichert."
-      },
-      "password": {
-        "sub": "Wenn du es änderst, wirst du auf deinen anderen Geräten abgemeldet.",
-        "subSet": "Du meldest dich mit Google an. Lege ein Passwort fest, um dich auch mit deiner E-Mail anzumelden.",
-        "set": "Passwort festlegen",
-        "err": {
-          "current": "Gib dein aktuelles Passwort ein.",
-          "same": "Wähl ein Passwort, das du gerade nicht verwendest."
-        }
-      },
-      "sessions": {
-        "sub": "Melde jedes Gerät ab, das du nicht erkennst.",
-        "browserOn": "{browser} auf {os}",
-        "unknown": "Unbekanntes Gerät",
-        "lastActive": "Zuletzt aktiv: {date}",
-        "loadError": "Deine Geräte konnten nicht geladen werden."
-      },
-      "notif": {
-        "sub": "Wähl aus, welche E-Mails Lykpass dir schickt. Änderungen werden sofort gespeichert."
-      },
-      "retry": "Erneut versuchen"
     },
-    "tabs": {
-      "title": "Profil und Einstellungen",
-      "yourAccount": "Dein Konto",
-      "label": "Einstellungen",
-      "profile": "Profil",
-      "security": "Sicherheit",
-      "notifications": "Benachrichtigungen"
-    },
-    "profile": {
-      "err": {
-        "name": "Gib deinen Vor- und Nachnamen ein",
-        "email": "Gib eine gültige E-Mail ein",
-        "phone": "Gib eine gültige Telefonnummer ein",
-        "dob": "Gib ein echtes Geburtsdatum ein"
-      },
-      "toast": {
-        "checkEmail": "Schau in dein Postfach unter {email}. Wir haben einen Link zur Bestätigung der neuen Adresse geschickt (simuliert). Bis dahin bleibt {current} deine Anmelde-E-Mail.",
-        "saved": "Profil gespeichert.",
-        "emailConfirmed": "E-Mail-Adresse bestätigt."
-      },
-      "yourName": "Dein Name",
-      "noEmail": "Noch keine E-Mail",
-      "fullName": "Vollständiger Name",
-      "email": "E-Mail",
-      "phone": "Telefon",
-      "optional": "(optional)",
-      "dob": "Geburtsdatum",
-      "dobHint": "Wird nur genutzt, um Altersgrenzen bei Events ab 16, 18 und 21 zu prüfen.",
-      "age": "Du bist {n}.",
-      "pending": "Wartet auf deine Bestätigung von {email}.",
-      "clickedLink": "Ich habe auf den Link geklickt (Prototyp)",
-      "save": "Profil speichern"
-    },
-    "security": {
-      "rules": {
-        "length": "Mindestens 12 Zeichen",
-        "case": "Groß- und Kleinbuchstaben",
-        "numSym": "Eine Zahl oder ein Sonderzeichen",
-        "notCommon": "Nicht dein aktuelles, kein gängiges und kein E-Mail-basiertes Passwort"
-      },
-      "strength": {
-        "tooWeak": "Zu schwach",
-        "weak": "Schwach",
-        "okay": "Okay",
-        "good": "Gut",
-        "strong": "Stark"
-      },
-      "pwErr": {
-        "current": "Gib dein aktuelles Passwort ein",
-        "rules": "Das neue Passwort erfüllt noch nicht alle Regeln",
-        "mismatch": "Die beiden neuen Passwörter stimmen nicht überein"
-      },
-      "code": {
-        "wrong": "Der Code stimmt nicht. Prüf die Uhrzeit auf deinem Handy und versuch es noch mal.",
-        "enter": "Gib die 6 Ziffern aus deiner Authenticator-App ein."
-      },
-      "toast": {
-        "pwChanged": "Passwort geändert. Du wurdest auf deinen anderen Geräten abgemeldet.",
-        "tfOn": "Zwei-Faktor ist aktiv. Bewahr deine Wiederherstellungscodes sicher auf.",
-        "regen": "Neue Wiederherstellungscodes erstellt. Die alten funktionieren nicht mehr.",
-        "tfOff": "Zwei-Faktor deaktiviert.",
-        "copied": "Wiederherstellungscodes kopiert.",
-        "copyBlocked": "Der Browser hat das Kopieren blockiert. Lade sie stattdessen herunter.",
-        "signedOutOne": "Auf diesem Gerät abgemeldet.",
-        "signedOutOthers": "Überall sonst abgemeldet."
-      },
-      "file": {
-        "title": "Lykpass-Wiederherstellungscodes",
-        "note": "Jeder Code funktioniert einmal."
-      },
-      "download": "Herunterladen",
-      "pw": {
-        "title": "Passwort",
-        "never": "hier noch nie",
-        "lastChanged": "Zuletzt geändert: {date}.",
-        "current": "Aktuelles Passwort",
-        "new": "Neues Passwort",
-        "hide": "Passwörter verbergen",
-        "show": "Passwörter anzeigen",
-        "confirm": "Neues Passwort bestätigen",
-        "change": "Passwort ändern"
-      },
-      "tf": {
-        "title": "Zwei-Faktor-Authentifizierung",
-        "app": "Authenticator-App",
-        "onSince": "Aktiv seit {date}.",
-        "off": "Aus. Nutze eine App wie Google Authenticator oder 1Password, um bei der Anmeldung und für sensible Aktionen einen Code zu bekommen.",
-        "setUp": "Einrichten",
-        "viewCodes": "Codes anzeigen",
-        "hideCodes": "Codes verbergen",
-        "newCodes": "Neue Codes",
-        "turnOff": "Deaktivieren",
-        "codesNote": "Wenn du dein Handy verlierst, funktioniert jeder Code einmal."
-      },
-      "sessions": {
-        "title": "Wo du angemeldet bist",
-        "signOutOthers": "Überall sonst abmelden",
-        "thisDevice": "Dieses Gerät",
-        "signOut": "Abmelden"
-      },
-      "setup": {
-        "step": "Schritt {n} von {total}",
-        "scanTitle": "Scanne diesen Code",
-        "scanBody": "Öffne deine Authenticator-App und scanne ihn, oder gib den Schlüssel ein.",
-        "sample": "Beispielcode in diesem Prototyp.",
-        "codeTitle": "Gib den 6-stelligen Code ein",
-        "codeBody": "Aus deiner Authenticator-App. Er ändert sich alle 30 Sekunden.",
-        "codeLabel": "6-stelliger Code",
-        "protoNote": "Prototyp: Alle 6 Ziffern funktionieren außer 000000.",
-        "saveTitle": "Speichere deine Wiederherstellungscodes",
-        "saveBody": "Wenn du dein Handy verlierst, bringt dich jeder Code einmal rein. Bewahr sie sicher auf, nicht auf deinem Handy.",
-        "saved": "Ich habe die Codes gespeichert.",
-        "turnOn": "Zwei-Faktor aktivieren"
-      },
-      "confirm": {
-        "offTitle": "Zwei-Faktor deaktivieren?",
-        "regenTitle": "Neue Wiederherstellungscodes erstellen?",
-        "offBody": "Dein Konto ist dann weniger sicher, und Admin-Aktionen werden blockiert.",
-        "regenBody": "Deine alten Codes funktionieren dann nicht mehr.",
-        "enterCode": "Gib zur Bestätigung einen Code ein.",
-        "create": "Codes erstellen"
-      }
-    },
-    "notif": {
-      "org": {
-        "sales": {
-          "label": "Neue Verkäufe",
-          "hint": "Eine Zusammenfassung, wenn Tickets verkauft werden."
-        },
-        "refunds": {
-          "label": "Erstattungsanträge",
-          "hint": "Wenn jemand eine Erstattung beantragt."
-        },
-        "lowStock": {
-          "label": "Fast ausverkauft",
-          "hint": "Wenn eine Ticketkategorie fast weg ist."
-        },
-        "stream": {
-          "label": "Stream-Probleme",
-          "hint": "Wenn Lykluk vor einem Live-Event nicht erreichbar ist."
-        },
-        "marketing": {
-          "label": "Tipps und Produkt-News",
-          "hint": "Gelegentlich. Nie Pflicht."
-        }
-      },
-      "attendee": {
-        "tickets": {
-          "label": "Tickets und Belege",
-          "hint": "Für deine Bestellungen nötig, deshalb immer an."
-        },
-        "reminders": {
-          "label": "Event-Erinnerungen",
-          "hint": "Der Zeitpunkt passt zum Event, im Rahmen deines Limits."
-        },
-        "live": {
-          "label": "„Wir sind live“-Hinweise",
-          "hint": "Für Online-Events, für die du ein Ticket hast."
-        },
-        "news": {
-          "label": "Vorschläge und News",
-          "hint": "Nur wenn du die Personalisierung aktiviert hast."
-        }
-      }
+    "workspace": {
+      "switch": "Veranstalter wechseln",
+      "menu": "{org}: Konto und Veranstalter",
+      "yours": "Dein Konto · Inhaber",
+      "current": "Geöffnet",
+      "switched": "Du arbeitest jetzt in {org} als {role}."
     }
   },
   "privacy": {

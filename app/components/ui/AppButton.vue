@@ -3,10 +3,12 @@ import type { RouteLocationRaw } from 'vue-router'
 const props = withDefaults(defineProps<{ to?: RouteLocationRaw; variant?: 'brand' | 'night' | 'soft' | 'ghost' | 'outline'; size?: 'md' | 'lg'; block?: boolean; type?: 'button' | 'submit'; disabled?: boolean }>(), {
   variant: 'brand', size: 'md', type: 'button',
 })
+// A button never grows past its parent. A full-width one wraps a long label onto a second line
+// (German and French labels are often half as long again as the English); an inline one stays on one line.
 const cls = computed(() => [
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-colors duration-300 disabled:pointer-events-none disabled:opacity-45',
-  props.size === 'lg' ? 'px-7 py-4 text-base' : 'px-5 py-3 text-[0.95rem]',
-  props.block ? 'w-full' : '',
+  'inline-flex min-w-0 max-w-full items-center justify-center gap-2 rounded-full text-center font-semibold leading-tight transition-colors duration-300 disabled:pointer-events-none disabled:opacity-45',
+  props.size === 'lg' ? 'min-h-[3.25rem] px-6 py-3.5 text-base' : 'min-h-[2.875rem] px-5 py-2.5 text-[0.95rem]',
+  props.block ? 'w-full text-balance [overflow-wrap:anywhere]' : 'whitespace-nowrap',
   {
     brand: 'bg-brand text-on-brand hover:bg-brand-deep',
     night: 'bg-night text-white hover:bg-night-2',

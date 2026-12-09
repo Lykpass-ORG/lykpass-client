@@ -592,8 +592,8 @@
       "retry": "Try again",
       "full": "Your team is full ({max} people). Remove someone to invite another.",
       "memberOnly": {
-        "title": "Only the account owner manages the team",
-        "body": "Ask the person who invited you to {org} to add or remove people."
+        "title": "Owners manage the team",
+        "body": "Ask an owner at {org} to add or remove people, or to change your role."
       },
       "inviteTitle": "Invite a teammate",
       "inviteSub": "We’ll email them a link that works for 7 days. They join by signing in with this email address.",

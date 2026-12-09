@@ -22,10 +22,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
     <Transition name="confirm">
       <div v-if="open" class="fixed inset-0 z-[140] grid place-items-end p-3 sm:place-items-center sm:p-6" role="alertdialog" aria-modal="true" :aria-labelledby="`${id}-t`" :aria-describedby="body ? `${id}-b` : undefined">
         <div class="absolute inset-0 bg-night/55 backdrop-blur-sm" aria-hidden="true" @click="close" />
-        <div ref="panel" tabindex="-1" class="confirm-panel relative w-full rounded-[28px] bg-surface p-6 text-center text-ink shadow-lift sm:max-w-sm">
+        <div ref="panel" tabindex="-1" class="confirm-panel relative max-h-full w-full min-w-0 overflow-y-auto rounded-[28px] bg-surface p-5 text-center text-ink shadow-lift sm:max-w-sm sm:p-6">
           <span v-if="icon" class="mx-auto grid h-12 w-12 place-items-center rounded-full" :class="tone === 'bad' ? 'bg-bad-tint text-bad' : 'bg-tint-2 text-brand-ink'"><component :is="icon" class="h-[1.35rem] w-[1.35rem]" aria-hidden /></span>
-          <h2 :id="`${id}-t`" class="font-display text-2xl font-bold [overflow-wrap:anywhere]" :class="icon ? 'mt-4' : ''">{{ title }}</h2>
-          <p v-if="body" :id="`${id}-b`" class="mt-2 text-sm text-mute">{{ body }}</p>
+          <h2 :id="`${id}-t`" class="text-balance font-display text-[1.375rem] font-bold leading-tight [overflow-wrap:anywhere] sm:text-2xl" :class="icon ? 'mt-4' : ''">{{ title }}</h2>
+          <p v-if="body" :id="`${id}-b`" class="mt-2 text-pretty text-sm text-mute [overflow-wrap:anywhere]">{{ body }}</p>
           <div class="mt-6 flex flex-col-reverse gap-2.5">
             <UiAppButton variant="soft" size="lg" block :disabled="busy" data-autofocus @click="close">{{ cancelLabel ?? t('common.cancel') }}</UiAppButton>
             <UiAppButton :variant="tone === 'bad' ? 'night' : 'brand'" size="lg" block :disabled="busy" @click="emit('confirm')">{{ busy ? t('auth.working') : confirmLabel }}</UiAppButton>

@@ -36,7 +36,7 @@ const onKey = (e: KeyboardEvent) => {
     <div ref="list" role="tablist" :aria-label="t('settings.tabs.label')" class="mb-6 inline-flex max-w-full overflow-x-auto rounded-full bg-grp p-1" @keydown="onKey"><button v-for="[k, l] in tabs" :id="`tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="settings-panel" :tabindex="tab === k ? 0 : -1" class="shrink-0 whitespace-nowrap rounded-full px-3 py-2 sm:px-4 text-sm font-semibold transition-all" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ l }}</button></div>
     <div id="settings-panel" role="tabpanel" :aria-labelledby="`tab-${tab}`">
       <template v-if="scope === 'org'">
-        <SettingsOrgProfile v-if="tab === 'profile'" />
+        <template v-if="tab === 'profile'"><SettingsOrgProfile /><SettingsOrgTeams /></template>
         <SettingsOrgSecurity v-else-if="tab === 'security'" />
         <SettingsOrgNotifications v-else />
       </template>

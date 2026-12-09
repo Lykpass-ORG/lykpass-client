@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Plus, RefreshCw, Send, ShieldCheck, Trash2, UserRoundCog, UserRoundPlus, UserRoundX, UsersRound, X } from 'lucide-vue-next'
+import { Check, LogOut, Plus, RefreshCw, Send, ShieldCheck, Trash2, UserRoundCog, UserRoundPlus, UserRoundX, UsersRound, X } from 'lucide-vue-next'
 import { orgRoles, roleBlurb, roleLabel, type OrgRole } from '~/composables/useOrgNav'
 import type { ApiTeamMember, TeamRole } from '~/utils/api'
 
@@ -11,7 +11,8 @@ const api = useTeam()
 const toast = useToast()
 const { confirm, open: asking } = useConfirm()
 const org = useOrganizer()
-const { own, workspaceName } = useOrgRole()
+const { own, workspace, workspaceName, canManageTeam } = useOrgRole()
+const leaveTeam = useLeaveTeam()
 
 const lower = (r: TeamRole) => r.toLowerCase() as OrgRole
 const apiRoles: TeamRole[] = ['OWNER', 'MANAGER', 'DOOR']
@@ -27,7 +28,9 @@ const load = async () => {
   loadFailed.value = false
   try { const team = await api.list(); members.value = team.members; max.value = team.max_members } catch { loadFailed.value = true }
 }
-onMounted(() => { if (own.value) void load() })
+// Loads for whoever may manage this team, and again when they switch to another organizer.
+watch([() => workspace.value?.organizer_id, canManageTeam], () => { members.value = null; if (canManageTeam.value) void load() }, { immediate: true })
+const leave = () => { if (workspace.value && !working.value) void leaveTeam(workspace.value) }
 const full = computed(() => (members.value?.length ?? 0) >= max.value)
 const replace = (m: ApiTeamMember) => { members.value = (members.value ?? []).map((x) => (x.id === m.id ? m : x)) }
 const meta = (m: ApiTeamMember) => {
@@ -114,11 +117,11 @@ const send = async () => {
         <h2 class="font-display text-3xl font-bold tracking-tight">{{ t('org.nav.team') }}</h2>
         <p class="mt-1 text-mute">{{ t('org.team.intro') }}</p>
       </div>
-      <UiAppButton v-if="own" :disabled="!members || full" @click="openInvite"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.team.invite') }}</UiAppButton>
+      <UiAppButton v-if="canManageTeam" :disabled="!members || full" @click="openInvite"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.team.invite') }}</UiAppButton>
     </header>
 
-    <!-- Invited to someone else's team: the account owner manages who is on it. -->
-    <section v-if="!own" class="rounded-[20px] bg-grp p-6 text-center">
+    <!-- A manager or door-staff member: owners manage who is on the team. -->
+    <section v-if="!canManageTeam" class="rounded-[20px] bg-grp p-6 text-center">
       <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-surface text-mute ring-1 ring-sep"><UsersRound class="h-5 w-5" aria-hidden /></span>
       <h3 class="mt-3 font-display text-lg font-bold">{{ t('org.team.memberOnly.title') }}</h3>
       <p class="mx-auto mt-1 max-w-md text-sm text-mute">{{ t('org.team.memberOnly.body', { org: workspaceName }) }}</p>
@@ -142,8 +145,8 @@ const send = async () => {
             <div class="min-w-0 flex-1 basis-48">
               <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
                 <span class="min-w-0 truncate">{{ m.name }}</span>
-                <span v-if="m.is_account_owner" class="rounded-full bg-ok-tint px-2 py-0.5 text-[0.7rem] font-semibold text-ok">{{ t('org.team.you') }}</span>
-                <span v-else-if="m.status === 'INVITED'" class="rounded-full bg-warn-tint px-2 py-0.5 text-[0.7rem] font-semibold text-warn">{{ t('org.team.invited') }}</span>
+                <span v-if="m.is_you" class="rounded-full bg-ok-tint px-2 py-0.5 text-[0.7rem] font-semibold text-ok">{{ t('org.team.you') }}</span>
+                <span v-if="m.status === 'INVITED'" class="rounded-full bg-warn-tint px-2 py-0.5 text-[0.7rem] font-semibold text-warn">{{ t('org.team.invited') }}</span>
                 <span v-else-if="m.status === 'EXPIRED'" class="rounded-full bg-bad-tint px-2 py-0.5 text-[0.7rem] font-semibold text-bad">{{ t('org.team.expired') }}</span>
               </p>
               <p class="truncate text-sm text-mute" :title="m.email">{{ m.email }}</p>
@@ -151,6 +154,11 @@ const send = async () => {
             </div>
             <!-- The account owner is fixed: it can't be demoted or removed, so a team never locks itself out. -->
             <div v-if="m.is_account_owner" class="w-full pl-[3.25rem] sm:w-auto sm:pl-0"><p class="inline-block rounded-full bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep">{{ roleLabel('owner') }}</p></div>
+            <!-- Yourself: nobody changes their own role by accident. Leaving is its own, deliberate step. -->
+            <div v-else-if="m.is_you" class="flex w-full items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
+              <p class="inline-block rounded-full bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep">{{ roleLabel(lower(m.role)) }}</p>
+              <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-bad hover:bg-bad-tint" aria-haspopup="dialog" @click="leave"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.team.leave') }}</button>
+            </div>
             <div v-else class="flex w-full items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
               <div class="min-w-0 flex-1 sm:w-40 sm:flex-none" :class="working === m.id ? 'pointer-events-none opacity-60' : ''">
                 <UiAppSelect :model-value="m.role" :options="roleOpts" :label="t('org.team.roleFor', { name: m.name })" size="sm" @update:model-value="(v: TeamRole) => setRole(m, v)" />
@@ -172,7 +180,7 @@ const send = async () => {
         <p v-if="members && full" class="mt-3 rounded-2xl bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('org.team.full', { max }) }}</p>
       </section>
 
-      <section class="rounded-[20px] bg-grp p-5" aria-labelledby="pv-h">
+      <section v-if="own" class="rounded-[20px] bg-grp p-5" aria-labelledby="pv-h">
         <h3 id="pv-h" class="flex items-center gap-2 font-display text-lg font-bold"><ShieldCheck class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden /> {{ t('org.team.previewTitle') }}</h3>
         <p class="mt-1 text-sm text-mute">{{ t('org.team.previewText') }}</p>
         <div class="mt-3 inline-flex max-w-full flex-wrap rounded-[22px] bg-surface p-1 ring-1 ring-sep" role="radiogroup" :aria-label="t('org.team.previewRole')">

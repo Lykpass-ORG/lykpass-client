@@ -592,8 +592,8 @@
       "retry": "Erneut versuchen",
       "full": "Dein Team ist voll ({max} Personen). Entferne jemanden, um eine weitere Person einzuladen.",
       "memberOnly": {
-        "title": "Nur der Kontoinhaber verwaltet das Team",
-        "body": "Bitte die Person, die dich zu {org} eingeladen hat, Mitglieder hinzuzufügen oder zu entfernen."
+        "title": "Inhaber verwalten das Team",
+        "body": "Bitte einen Inhaber von {org}, Personen hinzuzufügen oder zu entfernen oder deine Rolle zu ändern."
       },
       "inviteTitle": "Teammitglied einladen",
       "inviteSub": "Wir senden einen Link, der 7 Tage gültig ist. Die Person tritt bei, indem sie sich mit dieser E-Mail-Adresse anmeldet.",

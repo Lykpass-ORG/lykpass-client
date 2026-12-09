@@ -220,6 +220,228 @@
       "body": "You’ll need to sign in again to get back to your account on this device."
     }
   },
+  "settings": {
+    "avatar": {
+      "title": "Your avatar",
+      "sub": "We picked one for you. Swap it whenever you like.",
+      "change": "Change avatar",
+      "pickTitle": "Choose your avatar",
+      "pickSub": "Tap one to try it on.",
+      "women": "Women",
+      "men": "Men",
+      "characters": "Characters",
+      "option": "{group}, avatar {n}",
+      "shuffle": "Surprise me",
+      "use": "Use this avatar",
+      "saved": "Your avatar has been updated."
+    },
+    "org": {
+      "account": {
+        "title": "Your account",
+        "sub": "How you sign in and what we call you.",
+        "verified": "Verified",
+        "emailHint": "You sign in with this email. It can’t be changed here yet.",
+        "save": "Save account"
+      },
+      "organizer": {
+        "title": "Organizer profile",
+        "sub": "What attendees see on your event pages and tickets.",
+        "switchNote": "Saving as Individual removes your registered business name and registration number.",
+        "save": "Save organizer profile",
+        "saved": "Organizer profile saved."
+      },
+      "password": {
+        "sub": "Changing it signs you out of your other devices.",
+        "subSet": "You sign in with Google. Add a password to sign in with your email as well.",
+        "set": "Set password",
+        "err": {
+          "current": "Enter your current password.",
+          "same": "Choose a password you aren’t using now."
+        }
+      },
+      "sessions": {
+        "sub": "Sign out any device you don’t recognise.",
+        "browserOn": "{browser} on {os}",
+        "unknown": "Unknown device",
+        "lastActive": "Last active {date}",
+        "loadError": "We couldn’t load your devices."
+      },
+      "notif": {
+        "sub": "Choose which emails Lykpass sends you. Changes save straight away."
+      },
+      "retry": "Try again"
+    },
+    "tabs": {
+      "title": "Profile and settings",
+      "yourAccount": "Your account",
+      "label": "Settings",
+      "profile": "Profile",
+      "security": "Security",
+      "notifications": "Notifications"
+    },
+    "profile": {
+      "err": {
+        "name": "Enter your first and last name",
+        "email": "Enter a valid email",
+        "phone": "Enter a valid phone number",
+        "dob": "Enter a real date of birth"
+      },
+      "toast": {
+        "checkEmail": "Check {email}. We sent a link to confirm the new address (simulated). Your sign-in email stays {current} until then.",
+        "saved": "Profile saved.",
+        "emailConfirmed": "Email address confirmed."
+      },
+      "yourName": "Your name",
+      "noEmail": "No email yet",
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "optional": "(optional)",
+      "dob": "Date of birth",
+      "dobHint": "Used only to check age rules on 16+, 18+ and 21+ events.",
+      "age": "You're {n}.",
+      "pending": "Waiting for you to confirm {email}.",
+      "clickedLink": "I clicked the link (prototype)",
+      "save": "Save profile"
+    },
+    "security": {
+      "rules": {
+        "length": "At least 12 characters",
+        "case": "Upper and lower case letters",
+        "numSym": "A number or a symbol",
+        "notCommon": "Not your current, a common, or an email-based password"
+      },
+      "strength": {
+        "tooWeak": "Too weak",
+        "weak": "Weak",
+        "okay": "Okay",
+        "good": "Good",
+        "strong": "Strong"
+      },
+      "pwErr": {
+        "current": "Enter your current password",
+        "rules": "The new password doesn't meet every rule yet",
+        "mismatch": "The two new passwords don't match"
+      },
+      "code": {
+        "wrong": "That code isn't right. Check the clock on your phone and try again.",
+        "enter": "Enter the 6 digits from your authenticator app."
+      },
+      "toast": {
+        "pwChanged": "Password changed. You were signed out of your other devices.",
+        "tfOn": "Two-factor is on. Keep your recovery codes somewhere safe.",
+        "regen": "New recovery codes created. The old ones no longer work.",
+        "tfOff": "Two-factor turned off.",
+        "copied": "Recovery codes copied.",
+        "copyBlocked": "Copy blocked by the browser. Download them instead.",
+        "signedOutOne": "Signed out of that device.",
+        "signedOutOthers": "Signed out everywhere else."
+      },
+      "file": {
+        "title": "Lykpass recovery codes",
+        "note": "Each works once."
+      },
+      "download": "Download",
+      "pw": {
+        "title": "Password",
+        "never": "never changed here",
+        "lastChanged": "Last changed: {date}.",
+        "current": "Current password",
+        "new": "New password",
+        "hide": "Hide passwords",
+        "show": "Show passwords",
+        "confirm": "Confirm new password",
+        "change": "Change password"
+      },
+      "tf": {
+        "title": "Two-factor authentication",
+        "app": "Authenticator app",
+        "onSince": "On since {date}.",
+        "off": "Off. Use an app like Google Authenticator or 1Password for a code at sign-in and for sensitive actions.",
+        "setUp": "Set up",
+        "viewCodes": "View recovery codes",
+        "hideCodes": "Hide recovery codes",
+        "newCodes": "Create new codes",
+        "turnOff": "Turn off",
+        "codesNote": "Each code works once if you lose your phone."
+      },
+      "sessions": {
+        "title": "Where you're signed in",
+        "signOutOthers": "Sign out everywhere else",
+        "thisDevice": "This device",
+        "signOut": "Sign out"
+      },
+      "setup": {
+        "step": "Step {n} of {total}",
+        "scanTitle": "Scan this code",
+        "scanBody": "Open your authenticator app and scan it, or type the key.",
+        "sample": "Sample code in this prototype.",
+        "codeTitle": "Enter the 6-digit code",
+        "codeBody": "From your authenticator app. It changes every 30 seconds.",
+        "codeLabel": "6-digit code",
+        "protoNote": "Prototype: any 6 digits work except 000000.",
+        "saveTitle": "Save your recovery codes",
+        "saveBody": "If you lose your phone, each code lets you in once. Store them somewhere safe, away from your phone.",
+        "saved": "I've saved these codes.",
+        "turnOn": "Turn on two-factor"
+      },
+      "confirm": {
+        "offTitle": "Turn off two-factor?",
+        "regenTitle": "Create new recovery codes?",
+        "offBody": "Your account will be less safe, and admin actions will be blocked.",
+        "regenBody": "Your old codes stop working.",
+        "enterCode": "Enter a code to confirm.",
+        "create": "Create codes"
+      }
+    },
+    "notif": {
+      "org": {
+        "sales": {
+          "label": "New sales",
+          "hint": "A summary when tickets sell."
+        },
+        "refunds": {
+          "label": "Refund requests",
+          "hint": "When a buyer asks for a refund."
+        },
+        "lowStock": {
+          "label": "Nearly sold out",
+          "hint": "When a tier is almost gone."
+        },
+        "stream": {
+          "label": "Stream problems",
+          "hint": "If Lykluk is unavailable before a live event."
+        },
+        "marketing": {
+          "label": "Tips and product news",
+          "hint": "Occasional. Never required."
+        }
+      },
+      "attendee": {
+        "tickets": {
+          "label": "Tickets and receipts",
+          "hint": "Required for your orders, so it stays on."
+        },
+        "reminders": {
+          "label": "Event reminders",
+          "hint": "Timing is chosen for the event, within your frequency cap."
+        },
+        "live": {
+          "label": "“We're live” alerts",
+          "hint": "For online events you have a ticket to."
+        },
+        "news": {
+          "label": "Picks and news",
+          "hint": "Only if you turned on personalization."
+        }
+      }
+    },
+    "teams": {
+      "title": "Teams you’re on",
+      "sub": "Organizers that invited you to work with them.",
+      "open": "Open"
+    }
+  },
   "builder": {
     "pageTitle": "Create event · Lykpass",
     "skipToForm": "Skip to the form",
@@ -521,6 +743,10 @@
       "invite": {
         "title": "Invite {name} to your team?",
         "body": "We’ll email an invitation to {email}. They join as {role}."
+      },
+      "leave": {
+        "title": "Leave {org}?",
+        "body": "You lose access to this organizer straight away. To come back, an owner has to invite you again."
       }
     },
     "settings": {
@@ -1482,8 +1708,8 @@
       "retry": "Try again",
       "full": "Your team is full ({max} people). Remove someone to invite another.",
       "memberOnly": {
-        "title": "Only the account owner manages the team",
-        "body": "Ask the person who invited you to {org} to add or remove people."
+        "title": "Owners manage the team",
+        "body": "Ask an owner at {org} to add or remove people, or to change your role."
       },
       "inviteTitle": "Invite a teammate",
       "inviteSub": "We’ll email them a link that works for 7 days. They join by signing in with this email address.",
@@ -1506,7 +1732,8 @@
       },
       "previewTitle": "Preview what a role sees",
       "previewText": "Switch role to see the dashboard the way a teammate does. Only you see this preview; switch back to Owner when you’re done.",
-      "previewRole": "Preview role"
+      "previewRole": "Preview role",
+      "leave": "Leave team"
     },
     "marketing": {
       "intro": "Boris drafts subject lines, copy and audiences. You edit and approve every send.",
@@ -1553,209 +1780,13 @@
         "interest": "Fans of {categoryLc} who opted in to personalized messages",
         "groups": "Past group-ticket buyers"
       }
-    }
-  },
-  "settings": {
-    "org": {
-      "account": {
-        "title": "Your account",
-        "sub": "How you sign in and what we call you.",
-        "verified": "Verified",
-        "emailHint": "You sign in with this email. It can’t be changed here yet.",
-        "save": "Save account"
-      },
-      "organizer": {
-        "title": "Organizer profile",
-        "sub": "What attendees see on your event pages and tickets.",
-        "switchNote": "Saving as Individual removes your registered business name and registration number.",
-        "save": "Save organizer profile",
-        "saved": "Organizer profile saved."
-      },
-      "password": {
-        "sub": "Changing it signs you out of your other devices.",
-        "subSet": "You sign in with Google. Add a password to sign in with your email as well.",
-        "set": "Set password",
-        "err": {
-          "current": "Enter your current password.",
-          "same": "Choose a password you aren’t using now."
-        }
-      },
-      "sessions": {
-        "sub": "Sign out any device you don’t recognise.",
-        "browserOn": "{browser} on {os}",
-        "unknown": "Unknown device",
-        "lastActive": "Last active {date}",
-        "loadError": "We couldn’t load your devices."
-      },
-      "notif": {
-        "sub": "Choose which emails Lykpass sends you. Changes save straight away."
-      },
-      "retry": "Try again"
     },
-    "tabs": {
-      "title": "Profile and settings",
-      "yourAccount": "Your account",
-      "label": "Settings",
-      "profile": "Profile",
-      "security": "Security",
-      "notifications": "Notifications"
-    },
-    "profile": {
-      "err": {
-        "name": "Enter your first and last name",
-        "email": "Enter a valid email",
-        "phone": "Enter a valid phone number",
-        "dob": "Enter a real date of birth"
-      },
-      "toast": {
-        "checkEmail": "Check {email}. We sent a link to confirm the new address (simulated). Your sign-in email stays {current} until then.",
-        "saved": "Profile saved.",
-        "emailConfirmed": "Email address confirmed."
-      },
-      "yourName": "Your name",
-      "noEmail": "No email yet",
-      "fullName": "Full name",
-      "email": "Email",
-      "phone": "Phone",
-      "optional": "(optional)",
-      "dob": "Date of birth",
-      "dobHint": "Used only to check age rules on 16+, 18+ and 21+ events.",
-      "age": "You're {n}.",
-      "pending": "Waiting for you to confirm {email}.",
-      "clickedLink": "I clicked the link (prototype)",
-      "save": "Save profile"
-    },
-    "security": {
-      "rules": {
-        "length": "At least 12 characters",
-        "case": "Upper and lower case letters",
-        "numSym": "A number or a symbol",
-        "notCommon": "Not your current, a common, or an email-based password"
-      },
-      "strength": {
-        "tooWeak": "Too weak",
-        "weak": "Weak",
-        "okay": "Okay",
-        "good": "Good",
-        "strong": "Strong"
-      },
-      "pwErr": {
-        "current": "Enter your current password",
-        "rules": "The new password doesn't meet every rule yet",
-        "mismatch": "The two new passwords don't match"
-      },
-      "code": {
-        "wrong": "That code isn't right. Check the clock on your phone and try again.",
-        "enter": "Enter the 6 digits from your authenticator app."
-      },
-      "toast": {
-        "pwChanged": "Password changed. You were signed out of your other devices.",
-        "tfOn": "Two-factor is on. Keep your recovery codes somewhere safe.",
-        "regen": "New recovery codes created. The old ones no longer work.",
-        "tfOff": "Two-factor turned off.",
-        "copied": "Recovery codes copied.",
-        "copyBlocked": "Copy blocked by the browser. Download them instead.",
-        "signedOutOne": "Signed out of that device.",
-        "signedOutOthers": "Signed out everywhere else."
-      },
-      "file": {
-        "title": "Lykpass recovery codes",
-        "note": "Each works once."
-      },
-      "download": "Download",
-      "pw": {
-        "title": "Password",
-        "never": "never changed here",
-        "lastChanged": "Last changed: {date}.",
-        "current": "Current password",
-        "new": "New password",
-        "hide": "Hide passwords",
-        "show": "Show passwords",
-        "confirm": "Confirm new password",
-        "change": "Change password"
-      },
-      "tf": {
-        "title": "Two-factor authentication",
-        "app": "Authenticator app",
-        "onSince": "On since {date}.",
-        "off": "Off. Use an app like Google Authenticator or 1Password for a code at sign-in and for sensitive actions.",
-        "setUp": "Set up",
-        "viewCodes": "View recovery codes",
-        "hideCodes": "Hide recovery codes",
-        "newCodes": "Create new codes",
-        "turnOff": "Turn off",
-        "codesNote": "Each code works once if you lose your phone."
-      },
-      "sessions": {
-        "title": "Where you're signed in",
-        "signOutOthers": "Sign out everywhere else",
-        "thisDevice": "This device",
-        "signOut": "Sign out"
-      },
-      "setup": {
-        "step": "Step {n} of {total}",
-        "scanTitle": "Scan this code",
-        "scanBody": "Open your authenticator app and scan it, or type the key.",
-        "sample": "Sample code in this prototype.",
-        "codeTitle": "Enter the 6-digit code",
-        "codeBody": "From your authenticator app. It changes every 30 seconds.",
-        "codeLabel": "6-digit code",
-        "protoNote": "Prototype: any 6 digits work except 000000.",
-        "saveTitle": "Save your recovery codes",
-        "saveBody": "If you lose your phone, each code lets you in once. Store them somewhere safe, away from your phone.",
-        "saved": "I've saved these codes.",
-        "turnOn": "Turn on two-factor"
-      },
-      "confirm": {
-        "offTitle": "Turn off two-factor?",
-        "regenTitle": "Create new recovery codes?",
-        "offBody": "Your account will be less safe, and admin actions will be blocked.",
-        "regenBody": "Your old codes stop working.",
-        "enterCode": "Enter a code to confirm.",
-        "create": "Create codes"
-      }
-    },
-    "notif": {
-      "org": {
-        "sales": {
-          "label": "New sales",
-          "hint": "A summary when tickets sell."
-        },
-        "refunds": {
-          "label": "Refund requests",
-          "hint": "When a buyer asks for a refund."
-        },
-        "lowStock": {
-          "label": "Nearly sold out",
-          "hint": "When a tier is almost gone."
-        },
-        "stream": {
-          "label": "Stream problems",
-          "hint": "If Lykluk is unavailable before a live event."
-        },
-        "marketing": {
-          "label": "Tips and product news",
-          "hint": "Occasional. Never required."
-        }
-      },
-      "attendee": {
-        "tickets": {
-          "label": "Tickets and receipts",
-          "hint": "Required for your orders, so it stays on."
-        },
-        "reminders": {
-          "label": "Event reminders",
-          "hint": "Timing is chosen for the event, within your frequency cap."
-        },
-        "live": {
-          "label": "“We're live” alerts",
-          "hint": "For online events you have a ticket to."
-        },
-        "news": {
-          "label": "Picks and news",
-          "hint": "Only if you turned on personalization."
-        }
-      }
+    "workspace": {
+      "switch": "Switch organizer",
+      "menu": "{org}: account and organizers",
+      "yours": "Your account · Owner",
+      "current": "Open now",
+      "switched": "You’re now working in {org} as {role}."
     }
   },
   "privacy": {

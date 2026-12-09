@@ -1,0 +1,29 @@
+{
+  "org": {
+    "workspace": {
+      "switch": "Veranstalter wechseln",
+      "menu": "{org}: Konto und Veranstalter",
+      "yours": "Dein Konto · Inhaber",
+      "current": "Geöffnet",
+      "switched": "Du arbeitest jetzt in {org} als {role}."
+    },
+    "team": {
+      "leave": "Team verlassen"
+    }
+  },
+  "settings": {
+    "teams": {
+      "title": "Deine Teams",
+      "sub": "Veranstalter, die dich zur Zusammenarbeit eingeladen haben.",
+      "open": "Öffnen"
+    }
+  },
+  "confirm": {
+    "team": {
+      "leave": {
+        "title": "{org} verlassen?",
+        "body": "Du verlierst sofort den Zugriff auf diesen Veranstalter. Um zurückzukommen, muss dich ein Inhaber erneut einladen."
+      }
+    }
+  }
+}

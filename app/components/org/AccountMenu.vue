@@ -1,17 +1,33 @@
 <script setup lang="ts">
-import { ExternalLink, LifeBuoy, LogOut, Settings } from 'lucide-vue-next'
-const props = withDefaults(defineProps<{ name?: string; sub?: string; initial?: string; roles?: boolean }>(), { name: undefined, sub: undefined, initial: undefined })
+import { Check, ChevronsUpDown, ExternalLink, LifeBuoy, LogOut, Settings } from 'lucide-vue-next'
+import { homeFor, roleLabel, type OrgRole } from '~/composables/useOrgNav'
+import type { ApiWorkspace } from '~/utils/api'
+const props = withDefaults(defineProps<{ name?: string; sub?: string; initial?: string; roles?: boolean; switcher?: boolean }>(), { name: undefined, sub: undefined, initial: undefined })
 const { t } = useI18n()
 const localePath = useLocalePath()
 const org = useOrganizer()
 const roleList = ['owner', 'manager', 'door'] as const
-const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ minWidth: 260, estHeight: 260 })
+const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ minWidth: 280, estHeight: 420 })
 const go = (to: string) => { close(); navigateTo(localePath(to)) }
 // The signed-in organizer: brand name first, the person's own name as a fallback.
 const auth = useAuth()
-const { workspaceName } = useOrgRole()
+const { workspaceName, workspace } = useOrgRole()
+// Switching organizers: shown as soon as there is more than one to choose from.
+const toast = useToast()
+const spaces = computed(() => (props.switcher && auth.state.value.workspaces.length > 1 ? auth.state.value.workspaces : []))
+const lower = (w: ApiWorkspace) => w.role.toLowerCase() as OrgRole
+const isActive = (w: ApiWorkspace) => workspace.value?.organizer_id === w.organizer_id
+const switchTo = (w: ApiWorkspace) => {
+  close()
+  if (isActive(w)) return
+  auth.switchWorkspace(w.organizer_id)
+  toast.push(t('org.workspace.switched', { org: w.organizer_name, role: roleLabel(lower(w)) }))
+  void navigateTo(localePath(homeFor(lower(w))))
+}
 const name = computed(() => props.name ?? (workspaceName.value || null) ?? auth.state.value.user?.full_name ?? auth.state.value.user?.email ?? '')
 const sub = computed(() => props.sub ?? auth.state.value.user?.email ?? t('org.account.sample'))
+// The person's own avatar; sample accounts (name passed in) keep their initial.
+const avatar = computed(() => (props.name === undefined ? auth.state.value.user?.avatar : null))
 const initial = computed(() => props.initial ?? (name.value.trim().charAt(0).toUpperCase() || 'L'))
 // Signing out is confirmed first: one stray tap in this menu shouldn't end the session.
 const confirming = ref(false)
@@ -21,13 +37,24 @@ const signedOut = () => navigateTo(localePath('/'))
 
 <template>
   <div>
-    <button ref="trigger" type="button" class="grid h-9 w-9 place-items-center rounded-full bg-brand font-display text-sm font-extrabold text-on-brand ring-2 ring-transparent transition-shadow hover:ring-brand/30" :aria-label="t('org.account.menu')" aria-haspopup="menu" :aria-expanded="open" @click="toggle">{{ initial }}</button>
+    <button ref="trigger" type="button" class="flex h-9 max-w-[13rem] items-center gap-2 rounded-full ring-2 ring-transparent transition-shadow hover:ring-brand/30" :class="spaces.length ? 'sm:bg-grp sm:pr-2.5' : ''" :aria-label="spaces.length ? t('org.workspace.menu', { org: name }) : t('org.account.menu')" aria-haspopup="menu" :aria-expanded="open" @click="toggle">
+      <UiAvatar :avatar="avatar" :name="initial" class="h-9 w-9 text-sm" />
+      <template v-if="spaces.length"><span class="hidden min-w-0 truncate text-sm font-semibold sm:block">{{ name }}</span><ChevronsUpDown class="hidden h-3.5 w-3.5 shrink-0 text-mute sm:block" aria-hidden /></template>
+    </button>
     <Teleport to="body">
       <Transition name="pop">
         <div v-if="open" class="fixed inset-0 z-[90] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
           <div ref="panel" role="menu" :aria-label="t('org.account.label')" class="pop-panel pointer-events-auto border border-sep bg-surface/95 p-1.5 shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 rounded-t-[28px] pb-6' : 'rounded-[18px]'" :style="sheet ? undefined : style">
-            <div class="flex items-center gap-3 px-3 pb-3 pt-2.5"><span class="grid h-10 w-10 place-items-center rounded-full bg-brand font-display font-extrabold text-on-brand">{{ initial }}</span><span class="min-w-0"><span class="block truncate text-sm font-semibold">{{ name }}</span><span class="block truncate text-xs text-mute">{{ sub }}</span></span></div>
+            <div class="flex items-center gap-3 px-3 pb-3 pt-2.5"><UiAvatar :avatar="avatar" :name="initial" class="h-10 w-10" /><span class="min-w-0"><span class="block truncate text-sm font-semibold">{{ name }}</span><span class="block truncate text-xs text-mute">{{ sub }}</span></span></div>
+            <div v-if="spaces.length" class="border-t border-sep py-1.5" role="group" :aria-label="t('org.workspace.switch')">
+              <p class="px-3 pb-1 pt-1 text-xs font-semibold text-mute">{{ t('org.workspace.switch') }}</p>
+              <button v-for="w in spaces" :key="w.organizer_id" type="button" role="menuitemradio" :aria-checked="isActive(w)" class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-tint" @click="switchTo(w)">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold" :class="isActive(w) ? 'bg-brand text-on-brand' : 'bg-tint-2 text-brand-ink'" aria-hidden="true">{{ w.organizer_name.slice(0, 1).toUpperCase() }}</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold">{{ w.organizer_name }}</span><span class="block truncate text-xs text-mute">{{ w.is_account_owner ? t('org.workspace.yours') : roleLabel(lower(w)) }}</span></span>
+                <Check v-if="isActive(w)" class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />
+              </button>
+            </div>
             <div v-if="roles" class="border-t border-sep px-3 py-2.5"><p class="text-xs font-semibold text-mute">{{ t('org.account.previewAs') }}</p><div class="mt-1.5 flex rounded-full bg-tint p-0.5" role="radiogroup" :aria-label="t('org.team.previewRole')"><button v-for="r in roleList" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="flex-1 rounded-full px-2 py-1.5 text-xs font-semibold capitalize transition-all" :class="org.role === r ? 'bg-night text-white' : 'text-mute hover:text-ink'" @click="org.role = r">{{ t(`org.account.role.${r}`) }}</button></div></div>
             <div class="border-t border-sep pt-1.5">
               <button type="button" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-tint" @click="go('/organizer/settings')"><Settings class="h-4 w-4 text-mute" aria-hidden /> {{ t('org.nav.settings') }}</button>

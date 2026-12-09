@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, ExternalLink, PanelLeft, X } from 'lucide-vue-next'
+import { ChevronDown, ExternalLink, PanelLeftClose, PanelLeftOpen, X } from 'lucide-vue-next'
 const props = withDefaults(defineProps<{ sections?: NavSection[]; help?: OrgLink; chip?: string; role?: string }>(), { chip: '' })
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -34,12 +34,13 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
     <div class="fixed inset-0 z-30 bg-night/35 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden" :class="drawer ? 'opacity-100' : 'pointer-events-none opacity-0'" aria-hidden="true" @click="drawer = false" />
     <aside class="fixed inset-y-0 left-0 z-40 flex h-dvh w-[264px] shrink-0 flex-col border-r border-sep bg-sidebar transition-[transform,width,box-shadow] duration-300 ease-expo lg:static lg:translate-x-0 lg:shadow-none"
       :class="[drawer ? 'translate-x-0 shadow-lift' : '-translate-x-full', minimized ? 'lg:w-[72px]' : '']" :aria-label="t('org.sidebar.label')" :data-minimized="minimized || undefined">
-      <div class="flex h-14 shrink-0 items-center justify-between px-3.5">
+      <!-- Collapsed, the logo and the toggle stack inside the rail, so the toggle is never cut off by its edge. -->
+      <div class="flex h-14 shrink-0 items-center justify-between px-3.5" :class="minimized ? 'lg:h-auto lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:pb-2 lg:pt-3.5' : ''">
         <NuxtLink :to="localePath('/')" class="flex min-w-0 items-center overflow-hidden rounded-lg" :aria-label="t('org.sidebar.siteHome')">
           <span v-if="minimized" class="hidden lg:block"><img src="/icon.svg" alt="" class="h-7 w-7 rounded-md"></span>
           <span class="flex items-center gap-2" :class="minimized ? 'lg:hidden' : ''"><BrandLogo /><span v-if="chip" class="rounded-full bg-night px-2 py-0.5 text-[0.65rem] font-semibold text-white">{{ chip }}</span></span>
         </NuxtLink>
-        <button type="button" class="hidden h-8 w-8 shrink-0 place-items-center rounded-lg text-mute transition-colors hover:bg-tint hover:text-ink lg:grid" :class="minimized ? 'lg:absolute lg:right-[-14px] lg:top-4 lg:z-10 lg:h-7 lg:w-7 lg:rounded-full lg:bg-surface lg:shadow-soft lg:ring-1 lg:ring-sep' : ''" :aria-label="minimized ? t('org.sidebar.expand') : t('org.sidebar.collapse')" :aria-expanded="!minimized" @click="toggleMin"><PanelLeft class="h-[1.05rem] w-[1.05rem]" aria-hidden /></button>
+        <button type="button" class="hidden h-8 w-8 shrink-0 place-items-center rounded-lg text-mute transition-colors hover:bg-tint hover:text-ink lg:grid" :class="minimized ? 'lg:h-10 lg:w-10' : ''" :aria-label="minimized ? t('org.sidebar.expand') : t('org.sidebar.collapse')" :aria-expanded="!minimized" @mouseenter="showTip($event, t('org.sidebar.expand'))" @mouseleave="tip = null" @focus="showTip($event, t('org.sidebar.expand'))" @blur="tip = null" @click="toggleMin"><component :is="minimized ? PanelLeftOpen : PanelLeftClose" class="h-[1.15rem] w-[1.15rem]" aria-hidden /></button>
         <button type="button" class="grid h-8 w-8 place-items-center rounded-lg text-mute hover:bg-tint lg:hidden" :aria-label="t('org.sidebar.closeMenu')" @click="drawer = false"><X class="h-5 w-5" aria-hidden /></button>
       </div>
 

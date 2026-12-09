@@ -5,8 +5,12 @@ import { ApiError, NETWORK_ERROR } from '~/utils/api'
  * The signed-in session. Kept in useState so every component sees the same values, and mirrored to
  * localStorage by useAuth so a reload (or a new tab) stays signed in.
  */
-export interface SessionState { tokens: TokenPair | null }
-export const useSessionState = () => useState<SessionState>('api-session', () => ({ tokens: null }))
+export interface SessionState {
+  tokens: TokenPair | null
+  /** The team being worked in, when it isn't the person's own organizer account. Sent as X-Organizer-Id. */
+  organizerId: string | null
+}
+export const useSessionState = () => useState<SessionState>('api-session', () => ({ tokens: null, organizerId: null }))
 
 // One refresh at a time: refresh tokens are single-use, so parallel 401s must share the same call.
 let refreshing: Promise<TokenPair | null> | null = null
@@ -35,6 +39,7 @@ export function useApi() {
           'Accept-Language': lang(),
           ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...(token && session.value.organizerId ? { 'X-Organizer-Id': session.value.organizerId } : {}),
         },
         body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
       })

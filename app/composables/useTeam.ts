@@ -1,6 +1,8 @@
+import { LogOut } from 'lucide-vue-next'
+import { homeFor, type OrgRole } from '~/composables/useOrgNav'
 import type { ApiMembership, ApiTeam, ApiTeamMember, InvitationPreview, TeamInviteInput, TeamRole } from '~/utils/api'
 
-/** The organizer's team, straight from the API. Messages come back already translated. */
+/** The team of the organizer being worked in, straight from the API. Messages come back already translated. */
 export function useTeam() {
   const api = useApi()
   const auth = useAuth()
@@ -14,8 +16,27 @@ export function useTeam() {
     preview: async (token: string) => (await api.get<InvitationPreview>(`/organizers/invitations/${encodeURIComponent(token)}`)).data,
     accept: async (token: string) => {
       const res = await api.post<ApiMembership>('/organizers/invitations/accept', { token }, true)
-      await auth.loadMemberships()
+      await auth.loadWorkspaces()
       return res
     },
+  }
+}
+
+/** Leave a team you joined: asks first, then takes you somewhere you can still work. */
+export function useLeaveTeam() {
+  const auth = useAuth()
+  const toast = useToast()
+  const { confirm } = useConfirm()
+  const { t } = useI18n()
+  const localePath = useLocalePath()
+  return async (team: { organizer_id: string; organizer_name: string }) => {
+    if (!(await confirm({ icon: LogOut, title: t('confirm.team.leave.title', { org: team.organizer_name }), body: t('confirm.team.leave.body'), confirmLabel: t('org.team.leave') }))) return false
+    const wasActive = auth.activeWorkspace.value?.organizer_id === team.organizer_id
+    try { toast.push((await auth.leaveWorkspace(team.organizer_id)).message) }
+    catch (e) { toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' }); return false }
+    const next = auth.activeWorkspace.value
+    if (!next) await navigateTo(localePath('/'), { replace: true })
+    else if (wasActive) await navigateTo(localePath(homeFor(next.is_account_owner ? 'owner' : (next.role.toLowerCase() as OrgRole))), { replace: true })
+    return true
   }
 }

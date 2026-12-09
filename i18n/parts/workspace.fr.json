@@ -1,0 +1,29 @@
+{
+  "org": {
+    "workspace": {
+      "switch": "Changer d’organisateur",
+      "menu": "{org} : compte et organisateurs",
+      "yours": "Votre compte · Propriétaire",
+      "current": "Ouvert",
+      "switched": "Vous travaillez maintenant dans {org} en tant que {role}."
+    },
+    "team": {
+      "leave": "Quitter l’équipe"
+    }
+  },
+  "settings": {
+    "teams": {
+      "title": "Vos équipes",
+      "sub": "Les organisateurs qui vous ont invité à travailler avec eux.",
+      "open": "Ouvrir"
+    }
+  },
+  "confirm": {
+    "team": {
+      "leave": {
+        "title": "Quitter {org} ?",
+        "body": "Vous perdez immédiatement l’accès à cet organisateur. Pour revenir, un propriétaire devra vous réinviter."
+      }
+    }
+  }
+}

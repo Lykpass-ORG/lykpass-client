@@ -592,8 +592,8 @@
       "retry": "Reintentar",
       "full": "Tu equipo está completo ({max} personas). Quita a alguien para invitar a otra.",
       "memberOnly": {
-        "title": "Solo el titular de la cuenta gestiona el equipo",
-        "body": "Pide a quien te invitó a {org} que añada o quite personas."
+        "title": "Los propietarios gestionan el equipo",
+        "body": "Pide a un propietario de {org} que añada o quite personas, o que cambie tu rol."
       },
       "inviteTitle": "Invitar a alguien del equipo",
       "inviteSub": "Le enviaremos un enlace válido durante 7 días. Se unirá al iniciar sesión con este correo.",

@@ -592,8 +592,8 @@
       "retry": "Réessayer",
       "full": "Votre équipe est complète ({max} personnes). Retirez quelqu’un pour inviter une autre personne.",
       "memberOnly": {
-        "title": "Seul le titulaire du compte gère l’équipe",
-        "body": "Demandez à la personne qui vous a invité chez {org} d’ajouter ou de retirer des membres."
+        "title": "Les propriétaires gèrent l’équipe",
+        "body": "Demandez à un propriétaire de {org} d’ajouter ou de retirer des personnes, ou de modifier votre rôle."
       },
       "inviteTitle": "Inviter un membre",
       "inviteSub": "Nous lui envoyons un lien valable 7 jours. La personne rejoint l’équipe en se connectant avec cette adresse e-mail.",

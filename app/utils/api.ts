@@ -13,7 +13,7 @@ export interface ApiEnvelope<T> {
 
 export type UserRole = 'CUSTOMER' | 'ORGANIZER' | 'ADMIN'
 export interface ApiUser {
-  id: string; email: string; full_name: string | null; avatar_url: string | null
+  id: string; email: string; full_name: string | null; avatar_url: string | null; /** Key of one of our own avatars, e.g. "f3". */ avatar: string | null
   locale: string; roles: UserRole[]; email_verified: boolean; has_password: boolean; created_at: string
 }
 export interface TokenPair { access_token: string; access_token_expires_at: string; refresh_token: string; refresh_token_expires_at: string }
@@ -35,12 +35,16 @@ export interface ApiTeamMember {
   id: string; name: string; email: string; role: TeamRole; status: TeamMemberStatus
   /** The account behind the organizer profile: always an owner, can't be changed or removed. */
   is_account_owner: boolean
+  /** This row is the signed-in person: they leave the team instead of being changed or removed. */
+  is_you: boolean
   invited_at: string | null; invite_expires_at: string | null; joined_at: string | null
 }
 export interface ApiTeam { members: ApiTeamMember[]; max_members: number }
 export interface TeamInviteInput { email: string; name: string; role: TeamRole }
 /** A team the signed-in person joined by accepting an invitation. */
 export interface ApiMembership { organizer_id: string; organizer_name: string; role: TeamRole; joined_at: string | null }
+/** An organizer the signed-in person can work in: their own account, or a team they joined. */
+export interface ApiWorkspace { organizer_id: string; organizer_name: string; role: TeamRole; is_account_owner: boolean; permissions: string[]; joined_at: string | null }
 export interface InvitationPreview { organizer_name: string; role: TeamRole; invited_by: string | null; email_hint: string; expires_at: string }
 /** A device signed in to the account. */
 export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean }

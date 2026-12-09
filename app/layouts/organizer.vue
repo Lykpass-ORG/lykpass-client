@@ -16,6 +16,15 @@ onMounted(() => {
 })
 const toast = useToast()
 const { role, own } = useOrgRole()
+const auth = useAuth()
+// The dashboard is for signed-in people only. If the session ends while it is open (signed out in
+// another tab, expired, revoked from another device), leave at once and come back here after signing in.
+watch(() => auth.signedIn.value, (ok) => {
+  if (ok || auth.leaving.value || !import.meta.client) return
+  void navigateTo({ path: localePath('/auth/login'), query: { as: 'organizer', next: route.fullPath } }, { replace: true })
+})
+// Removed from the last team while working: there is nothing left here to open.
+watch(() => auth.hasWorkspace.value, (has) => { if (!has && auth.signedIn.value && import.meta.client) void navigateTo(localePath('/'), { replace: true }) })
 const title = computed(() => orgTitleFor(route.path))
 // Roles are enforced on the way in: a door-staff member who opens a manager page lands back at check-in, with a reason.
 watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(route.path, role.value)) { toast.push(t('org.layout.roleBlocked', { role: roleLabel(role.value) }), { tone: 'warn' }); navigateTo(localePath(homeFor(role.value))) } }, { immediate: true })
@@ -42,7 +51,7 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
           <ThemeToggle class="!h-9 !w-9" />
           <OrgNotificationsPopover />
           <span class="mx-1.5 h-5 w-px bg-sep" aria-hidden="true" />
-          <OrgAccountMenu :roles="own" />
+          <OrgAccountMenu :roles="own" switcher />
         </div>
       </header>
       <main id="main" class="mx-auto max-w-[78rem] p-4 pb-28 sm:p-6 lg:p-8"><slot /></main>
