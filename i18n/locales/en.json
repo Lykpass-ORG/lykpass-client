@@ -904,6 +904,10 @@
     }
   },
   "event": {
+    "bar": {
+      "get": "Get tickets",
+      "onSale": "On sale"
+    },
     "closed": {
       "stamp": {
         "ended": "Ended",

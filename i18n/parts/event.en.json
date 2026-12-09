@@ -1,5 +1,6 @@
 {
   "event": {
+    "bar": { "get": "Get tickets", "onSale": "On sale" },
     "closed": {
       "stamp": { "ended": "Ended", "cancelled": "Cancelled", "paused": "Sales paused", "unavailable": "Not on sale" },
       "endedOn": "It finished on {date}.",

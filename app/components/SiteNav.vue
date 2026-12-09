@@ -20,7 +20,7 @@ const account = computed(() => (me.value
   ? { id: 'account', to: localePath(auth.isOrganizer.value ? '/organizer' : '/account'), label: auth.isOrganizer.value ? t('auth.nav.dashboard') : t('auth.nav.account') }
   : { id: 'signin', to: localePath('/auth/login'), label: t('auth.nav.signIn') }))
 // The phone menu is a ticket: places to go on the body; the account and languages on the stub.
-const menuTop = links
+const menuTop = computed(() => links.value.filter((l) => l.id !== 'saved' && l.id !== 'help'))
 // The desktop bar names only the two ways to browse; tickets has its own button there, and Saved and Help are in the footer.
 const barLinks = computed(() => links.value.filter((l) => l.id === 'discover' || l.id === 'online'))
 watch(() => route.fullPath, () => (open.value = false))

@@ -83,6 +83,25 @@ const isSaved = computed(() => !!event.value && savedList.value.includes(event.v
 const block = computed(() => (event.value ? bookingBlock(event.value) : null))
 const bookable = computed(() => !block.value)
 const blockKind = computed(() => (event.value ? bookingBlockKind(event.value) : null))
+// What a visitor needs before anything else: can I still go, and from how much. Shown on the photo and, on phones, in a bar
+// that stays at the bottom until the ticket panel itself (or the footer) is on screen.
+const from = computed(() => (event.value ? priceFrom(event.value.tiers) : null))
+const shownStatus = computed(() => (blockKind.value === 'ended' && event.value!.status === 'scheduled' ? 'ended' : event.value!.status))
+const panel = ref<HTMLElement | null>(null)
+const barOff = ref(true)
+onMounted(() => {
+  const seen = new Set<Element>()
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)
+    barOff.value = seen.size > 0
+  }, { rootMargin: '-64px 0px 0px 0px' })
+  watch(panel, (el, _old, stop) => { if (el) io.observe(el); stop(() => { if (el) io.unobserve(el); seen.clear() }) }, { immediate: true })
+  const foot = document.querySelector('footer')
+  if (foot) io.observe(foot)
+  barOff.value = false
+  onBeforeUnmount(() => io.disconnect())
+})
+const toPanel = () => panel.value?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
 const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== event.value!.id && (e.category === event.value!.category || e.city === event.value!.city)).slice(0, 3))
 </script>
 
@@ -92,7 +111,13 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
     <NuxtLink :to="localePath('/events')" class="inline-flex items-center gap-2 text-sm text-mute transition-colors duration-150 hover:text-ink"><ArrowLeft class="h-4 w-4" :stroke-width="1.5" aria-hidden /> {{ t('event.allEvents') }}</NuxtLink>
     <!-- The picture stands on its own; the title sits under it beside the date stub, like the face of a ticket. -->
     <div class="relative mt-4 overflow-hidden rounded-card bg-tint">
-      <img :src="event.image" :alt="event.title" class="aspect-[4/3] max-h-[24rem] w-full object-cover sm:aspect-[21/8]" />
+      <img :src="event.image" :alt="event.title" class="aspect-[4/3] max-h-[24rem] w-full object-cover sm:aspect-[21/8]" :class="blockKind === 'ended' || blockKind === 'cancelled' ? 'grayscale' : ''" />
+      <!-- The answer to "can I still go?" is printed on the picture, so nobody has to scroll for it. -->
+      <p v-if="blockKind" class="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] -rotate-3 rounded-tag border-2 border-current bg-paper px-3 py-1.5 font-display text-3xl font-semibold leading-none shadow-[0_0_0_2px_var(--paper),0_0_0_3px_currentColor] [overflow-wrap:anywhere] sm:text-4xl" :class="blockKind === 'cancelled' ? 'text-bad' : 'text-ink'">{{ t(`event.closed.stamp.${blockKind}`) }}</p>
+      <p v-else class="absolute bottom-4 left-4 rounded-tag bg-paper px-3 py-2 text-ink">
+        <span class="meta block">{{ from === null ? t('event.tickets.title') : t('event.bar.onSale') }}</span>
+        <span class="tabular block font-display text-2xl font-semibold leading-none">{{ from === null ? t('site.card.soldOut') : from === 0 ? t('common.free') : `${t('site.card.from')} ${naira(from)}` }}</span>
+      </p>
       <button v-if="event" type="button" class="absolute right-4 top-4 inline-flex min-h-11 items-center gap-2 rounded-ctl bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-transform duration-150 ease-expo active:scale-[0.98]" :aria-pressed="isSaved" @click="toggleSaved(event.slug)"><Heart class="h-[1.125rem] w-[1.125rem]" :stroke-width="1.5" :class="isSaved ? 'fill-brand text-brand' : ''" aria-hidden /> {{ isSaved ? t('event.saved') : t('common.save') }}</button>
     </div>
     <header class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
@@ -103,7 +128,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
       </p>
       <div class="min-w-0">
         <div class="mb-3 flex flex-wrap gap-2">
-          <UiStatusBadge :status="event.status" />
+          <UiStatusBadge :status="shownStatus" />
           <span class="rounded-tag bg-tint px-2 py-1 text-xs font-medium text-ink-2">{{ categoryLabel(event.category) }}</span>
           <span v-if="event.format !== 'in-person'" class="inline-flex items-center gap-1 rounded-tag bg-night px-2 py-1 text-xs font-medium text-white"><Radio class="h-3 w-3" :stroke-width="1.5" aria-hidden /> {{ formatLabel(event.format) }}</span>
         </div>
@@ -148,7 +173,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
         </section>
       </div>
 
-      <aside class="lg:sticky lg:top-24 lg:self-start" aria-labelledby="tix-h">
+      <aside ref="panel" class="scroll-mt-24 lg:sticky lg:top-24 lg:self-start" aria-labelledby="tix-h">
         <!-- Not bookable: the panel is a spent ticket. A rubber stamp says why, the prices stay as a record, and the stub says where to go next. -->
         <div v-if="!bookable && blockKind" class="relative rounded-card bg-tint ring-1 ring-line">
           <div class="px-5 pb-6 pt-5">
@@ -216,5 +241,21 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
       <h2 id="sim-h" class="font-display text-4xl font-semibold sm:text-5xl">{{ t('event.similar') }}</h2>
       <div class="mt-6 grid gap-6 md:grid-cols-3"><EventCard v-for="e in similar" :key="e.id" :event="e" /></div>
     </section>
+    <!-- Phones: the ticket's stub rides along at the bottom of the screen. -->
+    <div class="fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-dashed border-line bg-paper/95 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 ease-expo motion-reduce:transition-none lg:hidden"
+      :class="barOff ? 'translate-y-full' : ''" :inert="barOff" :aria-label="t('event.tickets.title')" role="region">
+      <div v-if="blockKind" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <p class="shrink-0"><span class="block font-display text-2xl font-semibold leading-none" :class="blockKind === 'cancelled' ? 'text-bad' : 'text-ink'">{{ t(`event.closed.stamp.${blockKind}`) }}</span><span v-if="blockKind === 'ended'" class="meta mt-1 block truncate">{{ fmtDate(event.endsAt, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) }}</span></p>
+        <UiAppButton variant="outline" class="grow sm:grow-0" :to="localePath('/events')">{{ t('event.closed.next') }}</UiAppButton>
+      </div>
+      <div v-else class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <p class="shrink-0">
+          <span class="meta block">{{ count ? t('event.tickets.count', count) : from === null ? t('event.tickets.title') : t('event.bar.onSale') }}</span>
+          <span class="tabular block font-display text-2xl font-semibold leading-none">{{ count ? naira(total) : from === null ? t('site.card.soldOut') : from === 0 ? t('common.free') : `${t('site.card.from')} ${naira(from)}` }}</span>
+        </p>
+        <UiAppButton v-if="count" class="grow sm:grow-0" @click="checkout">{{ t('event.tickets.checkout') }}</UiAppButton>
+        <UiAppButton v-else-if="from !== null" class="grow sm:grow-0" @click="toPanel">{{ t('event.bar.get') }}</UiAppButton>
+      </div>
+    </div>
   </div>
 </template>

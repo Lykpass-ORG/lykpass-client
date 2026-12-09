@@ -1,5 +1,6 @@
 {
   "event": {
+    "bar": { "get": "Elegir entradas", "onSale": "A la venta" },
     "closed": {
       "stamp": { "ended": "Finalizado", "cancelled": "Cancelado", "paused": "Venta pausada", "unavailable": "Aún no a la venta" },
       "endedOn": "Terminó el {date}.",

@@ -904,6 +904,10 @@
     }
   },
   "event": {
+    "bar": {
+      "get": "Choisir mes billets",
+      "onSale": "En vente"
+    },
     "closed": {
       "stamp": {
         "ended": "Terminé",
