@@ -90,62 +90,62 @@ const duplicate = () => {
   try { localStorage.setItem('org:draft', JSON.stringify(snap)) } catch { /* private mode */ }
   navigateTo(localePath('/organizer/new'))
 }
-const inputCls = 'mt-1.5 w-full rounded-[14px] border border-line bg-paper px-4 py-3 focus:border-brand focus:outline-none'
+const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 focus:border-ink focus:outline-none'
 const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputElement).value) || 0))
 </script>
 
 <template>
-  <div v-if="!ev" class="mx-auto mt-16 max-w-md rounded-[28px] bg-grp p-10 text-center"><BrandBoris :size="72" class="mx-auto" /><h2 class="mt-4 font-display text-2xl font-bold">{{ t('org.event.notFound') }}</h2><p class="mt-1 text-mute">{{ t('org.event.notFoundText') }}</p><UiAppButton :to="localePath('/organizer')" class="mt-6">{{ t('org.event.backToDashboard') }}</UiAppButton></div>
+  <div v-if="!ev" class="mx-auto mt-16 max-w-md py-6 text-center"><BrandBoris :size="72" class="mx-auto" /><h2 class="mt-4 font-display text-2xl font-semibold">{{ t('org.event.notFound') }}</h2><p class="mt-1 text-mute">{{ t('org.event.notFoundText') }}</p><UiAppButton :to="localePath('/organizer')" class="mt-6">{{ t('org.event.backToDashboard') }}</UiAppButton></div>
 
   <div v-else class="max-w-4xl space-y-8">
     <div>
       <NuxtLink :to="localePath('/organizer')" class="inline-flex items-center gap-1 text-sm font-medium text-brand-ink hover:opacity-70"><ChevronLeft class="h-4 w-4" aria-hidden /> {{ t('org.nav.dashboard') }}</NuxtLink>
       <div class="mt-3 flex flex-wrap items-start justify-between gap-4">
-        <div class="min-w-0"><h2 class="font-display text-3xl font-bold tracking-tight">{{ ev.title }}</h2><p class="mt-1 text-mute">{{ fmtDate(ev.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }) }} · {{ t('org.event.soldOf', { sold: fmtNumber(sold), total: fmtNumber(capacityOf(ev)) }) }}</p></div>
-        <div class="flex flex-wrap items-center gap-2"><UiStatusBadge :status="ev.status" /><span v-if="ev.salesPaused" class="rounded-full bg-warn-tint px-2.5 py-1 text-xs font-semibold text-warn">{{ t('org.event.salesPaused') }}</span><UiAppButton v-if="!ev.moderation || ev.moderation.state === 'clear'" :to="localePath(`/events/${ev.slug}`)" variant="outline">{{ t('org.event.viewPublic') }}</UiAppButton></div>
+        <div class="min-w-0"><h2 class="font-display text-3xl font-semibold">{{ ev.title }}</h2><p class="mt-1 text-mute">{{ fmtDate(ev.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }) }} · {{ t('org.event.soldOf', { sold: fmtNumber(sold), total: fmtNumber(capacityOf(ev)) }) }}</p></div>
+        <div class="flex flex-wrap items-center gap-2"><UiStatusBadge :status="ev.status" /><span v-if="ev.salesPaused" class="rounded-tag bg-warn-tint px-2.5 py-1 text-xs font-semibold text-warn">{{ t('org.event.salesPaused') }}</span><UiAppButton v-if="!ev.moderation || ev.moderation.state === 'clear'" :to="localePath(`/events/${ev.slug}`)" variant="outline">{{ t('org.event.viewPublic') }}</UiAppButton></div>
       </div>
     </div>
 
-    <div v-if="ev.moderation && ev.moderation.state !== 'clear'" class="flex items-start gap-3 rounded-[20px] p-4" :class="ev.moderation.state === 'in-review' ? 'bg-warn-tint text-warn' : 'bg-bad-tint text-bad'" role="status">
+    <div v-if="ev.moderation && ev.moderation.state !== 'clear'" class="flex items-start gap-3 rounded-panel p-4" :class="ev.moderation.state === 'in-review' ? 'bg-warn-tint text-warn' : 'bg-bad-tint text-bad'" role="status">
       <ShieldAlert class="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
       <div class="text-sm"><p class="font-semibold">{{ ev.moderation.state === 'in-review' ? t('org.event.inReview') : t('org.event.rejected') }}</p><ul class="mt-1 list-disc pl-5"><li v-for="r in ev.moderation.reasons" :key="r">{{ moderationText(r) }}</li></ul><p v-if="ev.moderation.note" class="mt-1">{{ t('org.event.reviewerNote', { note: moderationText(ev.moderation.note) }) }}</p><p class="mt-1">{{ t('org.event.fixAndSave') }}</p></div>
     </div>
-    <p v-if="over" class="flex items-start gap-2 rounded-[20px] bg-grp p-4 text-sm"><TriangleAlert class="mt-0.5 h-4 w-4 shrink-0 text-mute" aria-hidden /> {{ ev.status === 'cancelled' ? t('org.event.closedCancelled') : t('org.event.closedEnded') }}</p>
+    <p v-if="over" class="flex items-start gap-2 rounded-card bg-surface ring-1 ring-sep p-4 text-sm"><TriangleAlert class="mt-0.5 h-4 w-4 shrink-0 text-mute" aria-hidden /> {{ ev.status === 'cancelled' ? t('org.event.closedCancelled') : t('org.event.closedEnded') }}</p>
 
-    <section class="rounded-[20px] bg-grp p-5 sm:p-6" aria-labelledby="det-h">
-      <h3 id="det-h" class="font-display text-xl font-bold">{{ t('org.event.details') }}</h3>
+    <section class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6" aria-labelledby="det-h">
+      <h3 id="det-h" class="font-display text-xl font-semibold">{{ t('org.event.details') }}</h3>
       <fieldset :disabled="over" class="mt-4 space-y-4 disabled:opacity-60">
-        <div><label for="m-t" class="text-sm font-semibold">{{ t('org.event.f.title') }}</label><input id="m-t" v-model="f.title" :class="inputCls" /></div>
-        <div><label for="m-s" class="text-sm font-semibold">{{ t('org.event.f.summary') }}</label><input id="m-s" v-model="f.summary" :class="inputCls" /></div>
-        <div><label for="m-d" class="text-sm font-semibold">{{ t('org.event.f.description') }}</label><textarea id="m-d" v-model="f.description" rows="5" :class="inputCls" /></div>
-        <div class="grid gap-4 sm:grid-cols-2"><div><label class="text-sm font-semibold">{{ t('org.event.f.category') }}</label><UiAppSelect v-model="f.category" :options="catOpts" :label="t('org.event.f.category')" class="mt-1.5" /></div><div><label for="m-a" class="text-sm font-semibold">{{ t('org.event.f.age') }}</label><input id="m-a" v-model="f.ageGuidance" :class="inputCls" /></div></div>
-        <div v-if="ev.format !== 'online'" class="grid gap-4 sm:grid-cols-2"><div><label for="m-v" class="text-sm font-semibold">{{ t('org.event.f.venue') }}</label><input id="m-v" v-model="f.venue" :class="inputCls" /></div><div><label for="m-c" class="text-sm font-semibold">{{ t('org.event.f.city') }}</label><input id="m-c" v-model="f.city" :class="inputCls" /></div><div class="sm:col-span-2"><label for="m-ad" class="text-sm font-semibold">{{ t('org.event.f.address') }}</label><input id="m-ad" v-model="f.address" :class="inputCls" /></div></div>
-        <div class="grid gap-4 sm:grid-cols-3"><div><label class="text-sm font-semibold">{{ t('org.event.f.date') }}</label><UiAppDatePicker v-model="f.date" :min="todayIso" :label="t('org.event.f.eventDate')" class="mt-1.5" /></div><div><label class="text-sm font-semibold">{{ t('org.event.f.starts') }}</label><UiAppTimePicker v-model="f.start" :label="t('org.event.f.startTime')" class="mt-1.5" /></div><div><label class="text-sm font-semibold">{{ t('org.event.f.ends') }}</label><UiAppTimePicker v-model="f.end" :label="t('org.event.f.endTime')" class="mt-1.5" /></div></div>
-        <div><label for="m-r" class="text-sm font-semibold">{{ t('org.event.f.refund') }}</label><input id="m-r" v-model="f.refundPolicy" :class="inputCls" /><p v-if="sold > 0" class="mt-1 text-xs text-mute">{{ t('org.event.refundNote') }}</p></div>
-        <label v-if="rescheduled && sold > 0" class="flex items-start gap-3 rounded-2xl bg-warn-tint p-3.5 text-sm text-warn"><input v-model="ack" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> {{ t('org.event.rescheduleAck', { n: fmtNumber(sold) }, sold) }}</label>
-        <ul v-if="touched && errs.length" class="rounded-2xl bg-bad-tint p-4 text-sm text-bad" role="alert"><li v-for="e in errs" :key="e">{{ e }}</li></ul>
+        <div><label for="m-t" class="text-sm font-medium">{{ t('org.event.f.title') }}</label><input id="m-t" v-model="f.title" :class="inputCls" /></div>
+        <div><label for="m-s" class="text-sm font-medium">{{ t('org.event.f.summary') }}</label><input id="m-s" v-model="f.summary" :class="inputCls" /></div>
+        <div><label for="m-d" class="text-sm font-medium">{{ t('org.event.f.description') }}</label><textarea id="m-d" v-model="f.description" rows="5" :class="inputCls" /></div>
+        <div class="grid gap-4 sm:grid-cols-2"><div><label class="text-sm font-medium">{{ t('org.event.f.category') }}</label><UiAppSelect v-model="f.category" :options="catOpts" :label="t('org.event.f.category')" class="mt-1.5" /></div><div><label for="m-a" class="text-sm font-medium">{{ t('org.event.f.age') }}</label><input id="m-a" v-model="f.ageGuidance" :class="inputCls" /></div></div>
+        <div v-if="ev.format !== 'online'" class="grid gap-4 sm:grid-cols-2"><div><label for="m-v" class="text-sm font-medium">{{ t('org.event.f.venue') }}</label><input id="m-v" v-model="f.venue" :class="inputCls" /></div><div><label for="m-c" class="text-sm font-medium">{{ t('org.event.f.city') }}</label><input id="m-c" v-model="f.city" :class="inputCls" /></div><div class="sm:col-span-2"><label for="m-ad" class="text-sm font-medium">{{ t('org.event.f.address') }}</label><input id="m-ad" v-model="f.address" :class="inputCls" /></div></div>
+        <div class="grid gap-4 sm:grid-cols-3"><div><label class="text-sm font-medium">{{ t('org.event.f.date') }}</label><UiAppDatePicker v-model="f.date" :min="todayIso" :label="t('org.event.f.eventDate')" class="mt-1.5" /></div><div><label class="text-sm font-medium">{{ t('org.event.f.starts') }}</label><UiAppTimePicker v-model="f.start" :label="t('org.event.f.startTime')" class="mt-1.5" /></div><div><label class="text-sm font-medium">{{ t('org.event.f.ends') }}</label><UiAppTimePicker v-model="f.end" :label="t('org.event.f.endTime')" class="mt-1.5" /></div></div>
+        <div><label for="m-r" class="text-sm font-medium">{{ t('org.event.f.refund') }}</label><input id="m-r" v-model="f.refundPolicy" :class="inputCls" /><p v-if="sold > 0" class="mt-1 text-xs text-mute">{{ t('org.event.refundNote') }}</p></div>
+        <label v-if="rescheduled && sold > 0" class="flex items-start gap-3 rounded-card bg-warn-tint p-3.5 text-sm text-warn"><input v-model="ack" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> {{ t('org.event.rescheduleAck', { n: fmtNumber(sold) }, sold) }}</label>
+        <ul v-if="touched && errs.length" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><li v-for="e in errs" :key="e">{{ e }}</li></ul>
         <UiAppButton size="lg" @click="save">{{ t('org.event.saveChanges') }}</UiAppButton>
       </fieldset>
     </section>
 
-    <section class="rounded-[20px] bg-grp p-5 sm:p-6" aria-labelledby="tiers-h">
-      <h3 id="tiers-h" class="font-display text-xl font-bold">{{ t('org.event.tickets') }}</h3>
+    <section class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6" aria-labelledby="tiers-h">
+      <h3 id="tiers-h" class="font-display text-xl font-semibold">{{ t('org.event.tickets') }}</h3>
       <p class="mt-1 text-sm text-mute">{{ t('org.event.ticketsIntro') }}</p>
       <ul class="mt-4 space-y-3">
-        <li v-for="x in ev.tiers" :key="x.id" class="rounded-2xl bg-surface p-4">
+        <li v-for="x in ev.tiers" :key="x.id" class="rounded-card bg-surface p-4">
           <div class="flex flex-wrap items-center justify-between gap-2"><p class="font-semibold">{{ x.name }}<span v-if="x.groupSize > 1" class="font-normal text-mute"> · {{ t('org.event.admits', { n: x.groupSize }) }}</span></p><p class="tabular text-sm text-mute">{{ t('org.event.tierSold', { sold: fmtNumber(x.capacity - x.remaining), total: fmtNumber(x.capacity) }) }}</p></div>
           <p v-if="x.capacity - x.remaining > 0" class="mt-1 flex items-center gap-1.5 text-xs text-mute"><Lock class="h-3 w-3" aria-hidden /> {{ t('org.event.locked') }}</p>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            <div><label :for="`p-${x.id}`" class="text-xs font-semibold text-mute">{{ t('org.event.price') }}</label><input :id="`p-${x.id}`" type="number" min="0" step="500" :value="edits[x.id]?.price" :class="inputCls" :disabled="over" @input="edits[x.id]!.price = num($event)" /></div>
-            <div><label :for="`a-${x.id}`" class="text-xs font-semibold text-mute">{{ t('org.event.addCapacity') }}</label><input :id="`a-${x.id}`" type="number" min="0" :value="edits[x.id]?.add" :class="inputCls" :disabled="over" @input="edits[x.id]!.add = num($event)" /></div>
+            <div><label :for="`p-${x.id}`" class="text-xs font-medium text-mute">{{ t('org.event.price') }}</label><input :id="`p-${x.id}`" type="number" min="0" step="500" :value="edits[x.id]?.price" :class="inputCls" :disabled="over" @input="edits[x.id]!.price = num($event)" /></div>
+            <div><label :for="`a-${x.id}`" class="text-xs font-medium text-mute">{{ t('org.event.addCapacity') }}</label><input :id="`a-${x.id}`" type="number" min="0" :value="edits[x.id]?.add" :class="inputCls" :disabled="over" @input="edits[x.id]!.add = num($event)" /></div>
           </div>
         </li>
       </ul>
       <UiAppButton class="mt-4" :disabled="!tierDirty || over" @click="saveTiers">{{ t('org.event.saveTickets') }}</UiAppButton>
     </section>
 
-    <section class="rounded-[20px] bg-grp p-5 sm:p-6" aria-labelledby="act-h">
-      <h3 id="act-h" class="font-display text-xl font-bold">{{ t('org.event.actions') }}</h3>
+    <section class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6" aria-labelledby="act-h">
+      <h3 id="act-h" class="font-display text-xl font-semibold">{{ t('org.event.actions') }}</h3>
       <div class="mt-4 divide-y divide-sep">
         <div class="flex flex-wrap items-center justify-between gap-3 py-3"><div class="max-w-md"><p class="font-semibold">{{ t('org.event.dup.title') }}</p><p class="text-sm text-mute">{{ t('org.event.dup.text') }}</p></div><UiAppButton variant="outline" @click="duplicate"><Copy class="h-4 w-4" aria-hidden /> {{ t('org.event.dup.button') }}</UiAppButton></div>
         <div class="flex flex-wrap items-center justify-between gap-3 py-3"><div class="max-w-md"><p class="font-semibold">{{ ev.salesPaused ? t('org.event.pause.resumeTitle') : t('org.event.pause.pauseTitle') }}</p><p class="text-sm text-mute">{{ ev.salesPaused ? t('org.event.pause.resumeText') : t('org.event.pause.pauseText') }}</p></div><UiAppButton variant="outline" :disabled="over" @click="dlg = 'pause'"><component :is="ev.salesPaused ? PlayCircle : PauseCircle" class="h-4 w-4" aria-hidden /> {{ ev.salesPaused ? t('org.event.pause.resume') : t('org.event.pause.pause') }}</UiAppButton></div>
@@ -155,12 +155,12 @@ const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputEl
 
     <Teleport to="body">
       <div v-if="dlg" class="fixed inset-0 z-[85] grid place-items-end bg-night/50 backdrop-blur-sm sm:place-items-center sm:p-6" role="alertdialog" aria-modal="true" aria-labelledby="dg-h" @click.self="dlg = null">
-        <div class="w-full max-w-md rounded-t-[28px] bg-surface p-6 shadow-lift sm:rounded-[28px]">
-          <template v-if="dlg === 'pause'"><h2 id="dg-h" class="font-display text-2xl font-bold">{{ ev.salesPaused ? t('org.event.pause.resumeQ') : t('org.event.pause.pauseQ') }}</h2><p class="mt-2 text-sm text-mute">{{ ev.salesPaused ? t('org.event.pause.resumeDlg') : t('org.event.pause.pauseDlg') }}</p><div class="mt-6 flex gap-3"><UiAppButton variant="soft" block @click="dlg = null">{{ t('org.event.pause.notNow') }}</UiAppButton><UiAppButton block @click="togglePause">{{ ev.salesPaused ? t('org.event.pause.resume') : t('org.event.pause.pauseSales') }}</UiAppButton></div></template>
+        <div class="w-full max-w-md rounded-t-panel bg-surface p-6 shadow-lift sm:rounded-panel">
+          <template v-if="dlg === 'pause'"><h2 id="dg-h" class="font-display text-2xl font-semibold">{{ ev.salesPaused ? t('org.event.pause.resumeQ') : t('org.event.pause.pauseQ') }}</h2><p class="mt-2 text-sm text-mute">{{ ev.salesPaused ? t('org.event.pause.resumeDlg') : t('org.event.pause.pauseDlg') }}</p><div class="mt-6 flex gap-3"><UiAppButton variant="soft" block @click="dlg = null">{{ t('org.event.pause.notNow') }}</UiAppButton><UiAppButton block @click="togglePause">{{ ev.salesPaused ? t('org.event.pause.resume') : t('org.event.pause.pauseSales') }}</UiAppButton></div></template>
           <template v-else>
-            <h2 id="dg-h" class="font-display text-2xl font-bold text-bad">{{ t('org.event.cancel.q', { title: ev.title }) }}</h2>
+            <h2 id="dg-h" class="font-display text-2xl font-semibold text-bad">{{ t('org.event.cancel.q', { title: ev.title }) }}</h2>
             <p class="mt-2 text-sm text-mute">{{ t('org.event.cancel.dlg', { n: paid }, paid) }}</p>
-            <label for="cx" class="mt-4 block text-sm font-semibold">{{ t('org.event.cancel.type', { word: t('org.event.cancel.confirmWord') }) }}</label><input id="cx" v-model="typed" data-autofocus autocomplete="off" :class="inputCls" />
+            <label for="cx" class="mt-4 block text-sm font-medium">{{ t('org.event.cancel.type', { word: t('org.event.cancel.confirmWord') }) }}</label><input id="cx" v-model="typed" data-autofocus autocomplete="off" :class="inputCls" />
             <div class="mt-6 flex gap-3"><UiAppButton variant="soft" block @click="dlg = null; typed = ''">{{ t('org.event.cancel.keep') }}</UiAppButton><UiAppButton block :disabled="typed.trim().toLocaleUpperCase() !== t('org.event.cancel.confirmWord')" class="!bg-bad !text-white" @click="doCancel">{{ t('org.event.cancel.button') }}</UiAppButton></div>
           </template>
         </div>

@@ -26,7 +26,7 @@ onBeforeUnmount(() => clearTimeout(t))
 <template>
   <div ref="el" class="hide-scrollbar wheel-mask relative h-[200px] flex-1 snap-y snap-mandatory overflow-y-auto overscroll-contain text-center focus-visible:outline-none" role="listbox" :aria-label="label" tabindex="0" :aria-activedescendant="`${uid}-${idx}`" @scroll.passive="onScroll" @keydown="onKey">
     <div :style="{ height: `${ROW * 2}px` }" aria-hidden="true" />
-    <div v-for="(it, i) in items" :id="`${uid}-${i}`" :key="it" role="option" :aria-selected="i === idx" class="grid cursor-pointer snap-center place-items-center font-display text-xl tabular transition-[color,opacity] duration-150" :class="i === idx ? 'font-bold text-ink' : 'text-mute/70'" :style="{ height: `${ROW}px` }" @click="idx = i">{{ it }}</div>
+    <div v-for="(it, i) in items" :id="`${uid}-${i}`" :key="it" role="option" :aria-selected="i === idx" class="grid cursor-pointer snap-center place-items-center font-display text-xl tabular transition-[color,opacity] duration-150" :class="i === idx ? 'font-semibold text-ink' : 'text-mute/70'" :style="{ height: `${ROW}px` }" @click="idx = i">{{ it }}</div>
     <div :style="{ height: `${ROW * 2}px` }" aria-hidden="true" />
   </div>
 </template>

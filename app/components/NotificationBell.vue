@@ -64,20 +64,20 @@ const readAll = () => { void markAllRead(); emit('readAll') }
   <div>
     <button ref="trigger" type="button" class="relative grid shrink-0 place-items-center rounded-full text-ink/75 transition-colors hover:bg-tint hover:text-ink" :class="buttonClass" :aria-label="unread ? t('notifications.unread', { n: badge }) : t('notifications.title')" aria-haspopup="dialog" :aria-expanded="open" @click="toggle">
       <Bell class="h-[1.15rem] w-[1.15rem]" aria-hidden />
-      <span v-if="unread" class="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-bad px-1 text-[0.62rem] font-bold leading-none text-white">{{ badge }}</span>
+      <span v-if="unread" class="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-tag bg-bad px-1 text-[0.62rem] font-semibold leading-none text-white">{{ badge }}</span>
     </button>
     <Teleport to="body">
       <Transition name="pop">
         <div v-if="open" class="fixed inset-0 z-[90] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
-          <div ref="panel" role="dialog" :aria-label="t('notifications.title')" class="pop-panel pointer-events-auto flex flex-col overflow-hidden border border-sep bg-surface/95 text-ink shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 max-h-[75vh] rounded-t-[28px]' : 'rounded-[20px]'" :style="sheet ? undefined : style">
+          <div ref="panel" role="dialog" :aria-label="t('notifications.title')" class="pop-panel pointer-events-auto flex flex-col overflow-hidden border border-sep bg-surface/95 text-ink shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 max-h-[75vh] rounded-t-panel' : 'rounded-panel'" :style="sheet ? undefined : style">
             <div class="flex shrink-0 flex-wrap items-center justify-between gap-x-2 px-4 pb-2 pt-3.5">
-              <h2 class="font-display text-lg font-bold">{{ t('notifications.title') }}</h2>
-              <button type="button" class="-ml-2.5 inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold text-brand-ink hover:bg-tint disabled:opacity-40" :disabled="!unread" @click="readAll"><CheckCheck class="h-4 w-4" aria-hidden /> {{ t('notifications.markAll') }}</button>
+              <h2 class="font-display text-lg font-semibold">{{ t('notifications.title') }}</h2>
+              <button type="button" class="-ml-2.5 inline-flex shrink-0 items-center gap-1.5 rounded-tag px-2.5 py-1 text-sm font-semibold text-brand-ink hover:bg-tint disabled:opacity-40" :disabled="!unread" @click="readAll"><CheckCheck class="h-4 w-4" aria-hidden /> {{ t('notifications.markAll') }}</button>
             </div>
             <ul v-if="any" class="min-h-0 flex-1 divide-y divide-sep overflow-y-auto" aria-live="polite">
               <li v-for="n in state.items" :key="n.id"><button type="button" class="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-tint/60" @click="openItem(n)">
-                <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[10px]" :class="lookOf(n).tone"><component :is="lookOf(n).icon" class="h-4 w-4" aria-hidden /></span>
+                <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-ctl" :class="lookOf(n).tone"><component :is="lookOf(n).icon" class="h-4 w-4" aria-hidden /></span>
                 <span class="min-w-0 flex-1">
                   <span class="flex items-start gap-2 text-sm font-semibold"><span class="min-w-0 break-words">{{ n.title }}</span><i v-if="!n.is_read" class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" role="img" :aria-label="t('notifications.unreadDot')" /></span>
                   <span class="block break-words text-sm text-mute">{{ n.body }}</span>
@@ -86,7 +86,7 @@ const readAll = () => { void markAllRead(); emit('readAll') }
               </button></li>
               <li v-if="state.cursor"><button type="button" class="w-full px-4 py-3 text-center text-sm font-semibold text-brand-ink hover:bg-tint/60 disabled:opacity-50" :disabled="state.loadingMore" @click="loadMore().catch(() => {})">{{ t('notifications.more') }}</button></li>
               <li v-for="x in extras" :key="x.id"><button type="button" class="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-tint/60" @click="close(); x.open()">
-                <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[10px]" :class="x.tone"><component :is="x.icon" class="h-4 w-4" aria-hidden /></span>
+                <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-ctl" :class="x.tone"><component :is="x.icon" class="h-4 w-4" aria-hidden /></span>
                 <span class="min-w-0 flex-1"><span class="flex items-start gap-2 text-sm font-semibold"><span class="min-w-0 break-words">{{ x.title }}</span><i v-if="!x.read" class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" role="img" :aria-label="t('notifications.unreadDot')" /></span><span class="block break-words text-sm text-mute">{{ x.text }}</span></span>
               </button></li>
             </ul>

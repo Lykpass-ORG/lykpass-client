@@ -91,11 +91,11 @@ const refineOptions = computed(() => [
   { id: 'plan', label: t('discover.events.refine.plan') },
 ])
 const applyRefine = (id: string) => { if (id === 'online') format.value = 'online'; else if (id === 'plan') plan.value = true; else addFollow(id === 'cheaper' ? 'cheaper' : 'somewhere with parking') }
-const sigClass = 'inline-flex items-center rounded-full bg-tint px-3 py-1.5 text-sm font-medium text-ink-2'
+const sigClass = 'inline-flex items-center rounded-tag bg-tint px-3 py-1.5 text-sm font-medium text-ink-2'
 </script>
 
 <template>
-  <div class="mx-auto max-w-[78rem] px-5 pb-8 pt-10 sm:px-8">
+  <div class="mx-auto max-w-[78rem] px-5 pb-8 pt-8 sm:px-8">
     <div class="mx-auto max-w-3xl">
       <AskBar v-model="q" size="md" @submit="submit" />
       <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
@@ -106,47 +106,47 @@ const sigClass = 'inline-flex items-center rounded-full bg-tint px-3 py-1.5 text
         </template>
       </div>
       <UiCollapse v-if="aiOn && q" id="refine-suggestions" :title="t('discover.events.refine.title')" class="mt-4" ai>
-        <div class="flex flex-wrap gap-2"><button v-for="f in refineOptions" :key="f.id" type="button" class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium hover:bg-tint" @click="applyRefine(f.id)">{{ f.label }}</button></div>
+        <div class="flex flex-wrap gap-2"><button v-for="f in refineOptions" :key="f.id" type="button" class="rounded-tag border border-line bg-surface px-3.5 py-1.5 text-sm font-medium hover:bg-tint" @click="applyRefine(f.id)">{{ f.label }}</button></div>
       </UiCollapse>
     </div>
 
-    <div v-if="!aiOn" class="mx-auto mt-6 flex max-w-3xl items-start gap-3 rounded-2xl bg-warn-tint p-4 text-sm text-warn" role="status">
+    <div v-if="!aiOn" class="mx-auto mt-6 flex max-w-3xl items-start gap-3 rounded-card bg-warn-tint p-4 text-sm text-warn" role="status">
       <WifiOff class="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
       <p>{{ flags.search ? t('discover.events.aiUnavailable') : t('discover.events.aiOff') }} {{ t('discover.events.bookingNormal') }}</p>
     </div>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-[17rem_1fr]">
       <aside>
-        <button type="button" class="flex w-full items-center justify-between rounded-full bg-tint px-5 py-3 font-semibold lg:hidden" :aria-expanded="filtersOpen" @click="filtersOpen = !filtersOpen">
+        <button type="button" class="flex w-full items-center justify-between rounded-ctl bg-tint px-5 py-3 font-semibold lg:hidden" :aria-expanded="filtersOpen" @click="filtersOpen = !filtersOpen">
           <span class="inline-flex items-center gap-2"><SlidersHorizontal class="h-4 w-4" aria-hidden /> {{ t('discover.events.filters.title') }}</span>
           <X v-if="filtersOpen" class="h-4 w-4" aria-hidden />
         </button>
-        <div class="mt-4 space-y-6 lg:mt-0 lg:block lg:sticky lg:top-28" :class="filtersOpen ? 'block' : 'hidden'">
+        <div class="mt-4 space-y-6 lg:mt-0 lg:block lg:sticky lg:top-24" :class="filtersOpen ? 'block' : 'hidden'">
           <fieldset>
-            <legend class="mb-2 text-sm font-semibold">{{ t('discover.events.filters.category') }}</legend>
+            <legend class="mb-2 text-sm font-medium">{{ t('discover.events.filters.category') }}</legend>
             <div class="flex flex-wrap gap-2">
-              <button v-for="c in categories" :key="c" type="button" :aria-pressed="category === c" class="rounded-full px-3.5 py-2 text-sm font-medium transition-colors"
-                :class="category === c ? 'bg-brand text-on-brand' : 'bg-tint text-ink hover:bg-tint-2'" @click="category = category === c ? '' : c">{{ categoryLabel(c) }}</button>
+              <button v-for="c in categories" :key="c" type="button" :aria-pressed="category === c" class="rounded-ctl px-3 py-1.5 text-sm transition-colors duration-150"
+                :class="category === c ? 'bg-pick text-on-pick' : 'bg-tint text-ink hover:bg-tint-2'" @click="category = category === c ? '' : c">{{ categoryLabel(c) }}</button>
             </div>
           </fieldset>
           <fieldset>
-            <legend class="mb-2 text-sm font-semibold">{{ t('discover.events.filters.city') }}</legend>
+            <legend class="mb-2 text-sm font-medium">{{ t('discover.events.filters.city') }}</legend>
             <UiAppSelect v-model="city" :options="cityOptions" :label="t('discover.events.filters.city')" size="sm" />
           </fieldset>
           <fieldset>
-            <legend class="mb-2 text-sm font-semibold">{{ t('discover.events.filters.format') }}</legend>
+            <legend class="mb-2 text-sm font-medium">{{ t('discover.events.filters.format') }}</legend>
             <div class="flex gap-2">
-              <button v-for="[v, l] in formatOptions" :key="v" type="button" :aria-pressed="format === v" class="rounded-full px-3.5 py-2 text-sm font-medium"
-                :class="format === v ? 'bg-brand text-on-brand' : 'bg-tint hover:bg-tint-2'" @click="format = v as EventFormat | ''">{{ l }}</button>
+              <button v-for="[v, l] in formatOptions" :key="v" type="button" :aria-pressed="format === v" class="rounded-ctl px-3 py-1.5 text-sm transition-colors duration-150"
+                :class="format === v ? 'bg-pick text-on-pick' : 'bg-tint hover:bg-tint-2'" @click="format = v as EventFormat | ''">{{ l }}</button>
             </div>
           </fieldset>
           <fieldset>
-            <legend class="mb-2 flex justify-between text-sm font-semibold"><span>{{ t('discover.events.filters.maxPrice') }}</span><span class="tabular text-brand-ink">{{ (maxPrice ?? effective.maxPrice) === undefined ? t('discover.events.filters.any') : naira(maxPrice ?? effective.maxPrice!) }}</span></legend>
+            <legend class="mb-2 flex w-full justify-between gap-2 text-sm font-semibold"><span>{{ t('discover.events.filters.maxPrice') }}</span><span class="tabular text-brand-ink">{{ (maxPrice ?? effective.maxPrice) === undefined ? t('discover.events.filters.any') : naira(maxPrice ?? effective.maxPrice!) }}</span></legend>
             <input type="range" min="0" max="150000" step="1000" :value="maxPrice ?? effective.maxPrice ?? 150000" class="w-full accent-[var(--brand)]" :aria-label="t('discover.events.filters.maxPriceLabel')" @input="maxPrice = Number(($event.target as HTMLInputElement).value)" />
           </fieldset>
           <label class="flex items-center gap-3 text-sm font-medium"><input v-model="parking" type="checkbox" class="h-5 w-5 accent-[var(--brand)]" /> {{ t('discover.events.filters.parking') }}</label>
-          <button v-if="hasManual" type="button" class="text-sm font-semibold text-brand-ink hover:underline" @click="clearAll">{{ t('discover.events.filters.clear') }}</button>
-          <label class="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-line p-3 text-xs text-mute">
+          <button v-if="hasManual" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="clearAll">{{ t('discover.events.filters.clear') }}</button>
+          <label class="flex items-center justify-between gap-3 rounded-card border border-dashed border-line p-3 text-xs text-mute">
             <span>{{ t('discover.events.filters.simulateOutage') }}</span>
             <input type="checkbox" :checked="outage" class="h-4 w-4 accent-[var(--brand)]" @change="outage = ($event.target as HTMLInputElement).checked" />
           </label>
@@ -154,22 +154,22 @@ const sigClass = 'inline-flex items-center rounded-full bg-tint px-3 py-1.5 text
       </aside>
 
       <section aria-live="polite" aria-labelledby="results-h">
-        <div class="flex items-baseline justify-between">
-          <h1 id="results-h" class="font-display text-2xl font-extrabold sm:text-3xl">{{ q ? t('discover.events.results') : t('discover.events.allUpcoming') }}</h1>
-          <p class="tabular text-sm text-mute">{{ t('discover.events.count', hits.length) }}</p>
+        <div class="flex items-baseline justify-between gap-4 border-b-2 border-ink pb-3">
+          <h1 id="results-h" class="font-display text-4xl font-semibold sm:text-5xl">{{ q ? t('discover.events.results') : t('discover.events.allUpcoming') }}</h1>
+          <p class="meta shrink-0">{{ t('discover.events.count', hits.length) }}</p>
         </div>
         <p v-if="aiOn && q" class="mt-1 text-xs text-mute">{{ t('discover.events.rankedNote') }}</p>
-        <section v-if="itinerary.length" class="mt-6 rounded-[var(--radius-panel)] bg-tint p-5 sm:p-6" aria-labelledby="plan-h">
-          <div class="flex flex-wrap items-center justify-between gap-2"><h2 id="plan-h" class="font-display text-xl font-bold">{{ t('discover.events.plan.title') }}</h2><div class="flex items-center gap-3"><UiAiLabel /><button v-if="plan" type="button" class="text-sm font-semibold text-brand-ink hover:underline" @click="plan = false">{{ t('discover.events.plan.hide') }}</button></div></div>
+        <section v-if="itinerary.length" class="mt-6 rounded-panel bg-tint p-5 sm:p-6" aria-labelledby="plan-h">
+          <div class="flex flex-wrap items-center justify-between gap-2"><h2 id="plan-h" class="font-display text-xl font-semibold">{{ t('discover.events.plan.title') }}</h2><div class="flex items-center gap-3"><UiAiLabel /><button v-if="plan" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="plan = false">{{ t('discover.events.plan.hide') }}</button></div></div>
           <p class="mt-1 text-sm text-mute">{{ t('discover.events.plan.intro') }}</p>
-          <ol class="mt-4 space-y-2"><template v-for="(e, i) in itinerary" :key="e.id"><li v-if="i" class="pl-4 text-xs text-mute">{{ gap(itinerary[i - 1]!, e) }}</li><li><NuxtLink :to="localePath(`/events/${e.slug}`)" class="flex items-center gap-4 rounded-2xl bg-surface p-3.5 ring-1 ring-line transition-shadow hover:shadow-soft"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand font-display font-bold text-on-brand">{{ i + 1 }}</span><span class="min-w-0 flex-1"><span class="block truncate font-semibold">{{ e.title }}</span><span class="block text-sm text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'short' }) }}, {{ t('discover.events.plan.timeRange', { start: fmtTime(e.startsAt), end: fmtTime(e.endsAt) }) }} · {{ e.venue }}</span></span><span class="tabular text-sm font-semibold">{{ priceFrom(e.tiers) === null ? t('site.card.soldOut') : naira(priceFrom(e.tiers)!) }}</span></NuxtLink></li></template></ol>
+          <ol class="mt-4 space-y-2"><template v-for="(e, i) in itinerary" :key="e.id"><li v-if="i" class="pl-4 text-xs text-mute">{{ gap(itinerary[i - 1]!, e) }}</li><li><NuxtLink :to="localePath(`/events/${e.slug}`)" class="flex items-center gap-4 rounded-card bg-surface p-3.5 ring-1 ring-line transition-shadow hover:shadow-soft"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand font-display font-semibold text-on-brand">{{ i + 1 }}</span><span class="min-w-0 flex-1"><span class="block truncate font-semibold">{{ e.title }}</span><span class="block text-sm text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'short' }) }}, {{ t('discover.events.plan.timeRange', { start: fmtTime(e.startsAt), end: fmtTime(e.endsAt) }) }} · {{ e.venue }}</span></span><span class="tabular text-sm font-semibold">{{ priceFrom(e.tiers) === null ? t('site.card.soldOut') : naira(priceFrom(e.tiers)!) }}</span></NuxtLink></li></template></ol>
         </section>
         <div v-if="hits.length" class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           <EventCard v-for="h in hits" :key="h.event.id" :event="h.event" :reasons="h.reasons" />
         </div>
-        <div v-else class="mt-8 rounded-[var(--radius-panel)] bg-tint p-10 text-center">
+        <div v-else class="mt-8 rounded-panel bg-tint p-10 text-center">
           <BrandBoris :size="72" class="mx-auto" />
-          <h2 class="mt-4 font-display text-2xl font-bold">{{ t('discover.events.empty.title') }}</h2>
+          <h2 class="mt-4 font-display text-2xl font-semibold">{{ t('discover.events.empty.title') }}</h2>
           <p class="mx-auto mt-2 max-w-md text-mute">{{ t('discover.events.empty.body') }}</p>
           <UiAppButton variant="night" class="mt-6" @click="clearAll">{{ t('discover.events.filters.clear') }}</UiAppButton>
         </div>

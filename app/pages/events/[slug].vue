@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Heart, BadgeCheck, Calendar, Car, Clock, MapPin, Minus, Plus, Radio, RotateCcw, ShieldAlert, Users } from 'lucide-vue-next'
+import { Heart, BadgeCheck, Calendar, Car, Clock, MapPin, Minus, Plus, Radio, RotateCcw, ShieldAlert, Users, ArrowLeft } from 'lucide-vue-next'
 import { events, getEvent } from '~/data/events'
 import { admitsLabel } from '~/data/tierPresets'
 import { bookingBlock, isPublic } from '~/composables/useEventOps'
@@ -86,102 +86,112 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
 </script>
 
 <template>
-  <div v-if="!event || !isPublic(event)" class="mx-auto max-w-md px-5 pt-20 text-center"><BrandBoris :size="72" class="mx-auto" /><h1 class="mt-4 font-display text-3xl font-extrabold">{{ t('event.notFound.title') }}</h1><p class="mt-2 text-mute">{{ t('event.notFound.body') }}</p><UiAppButton :to="localePath('/events')" class="mt-6">{{ t('event.notFound.cta') }}</UiAppButton></div>
+  <div v-if="!event || !isPublic(event)" class="mx-auto max-w-md px-5 pt-20 text-center"><BrandBoris :size="72" class="mx-auto" /><h1 class="mt-4 font-display text-3xl font-semibold">{{ t('event.notFound.title') }}</h1><p class="mt-2 text-mute">{{ t('event.notFound.body') }}</p><UiAppButton :to="localePath('/events')" class="mt-6">{{ t('event.notFound.cta') }}</UiAppButton></div>
   <div v-else class="mx-auto max-w-[78rem] px-5 pt-8 sm:px-8">
-    <NuxtLink :to="localePath('/events')" class="text-sm font-medium text-mute hover:text-brand-ink">← {{ t('event.allEvents') }}</NuxtLink>
-    <div class="relative mt-4 overflow-hidden rounded-[2rem] bg-night">
-      <img :src="event.image" :alt="event.title" class="aspect-[4/5] w-full object-cover opacity-90 sm:aspect-[21/8]" />
-      <div class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/20 to-transparent" />
-      <button v-if="event" type="button" class="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-2.5 text-sm font-semibold text-ink shadow-soft backdrop-blur hover:bg-surface" :aria-pressed="isSaved" @click="toggleSaved(event.slug)"><Heart class="h-4 w-4" :class="isSaved ? 'fill-brand text-brand' : ''" aria-hidden /> {{ isSaved ? t('event.saved') : t('common.save') }}</button>
-      <div class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-10">
+    <NuxtLink :to="localePath('/events')" class="inline-flex items-center gap-2 text-sm text-mute transition-colors duration-150 hover:text-ink"><ArrowLeft class="h-4 w-4" :stroke-width="1.5" aria-hidden /> {{ t('event.allEvents') }}</NuxtLink>
+    <!-- The picture stands on its own; the title sits under it beside the date stub, like the face of a ticket. -->
+    <div class="relative mt-4 overflow-hidden rounded-card bg-tint">
+      <img :src="event.image" :alt="event.title" class="aspect-[4/3] max-h-[24rem] w-full object-cover sm:aspect-[21/8]" />
+      <button v-if="event" type="button" class="absolute right-4 top-4 inline-flex min-h-11 items-center gap-2 rounded-ctl bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-transform duration-150 ease-expo active:scale-[0.98]" :aria-pressed="isSaved" @click="toggleSaved(event.slug)"><Heart class="h-[1.125rem] w-[1.125rem]" :stroke-width="1.5" :class="isSaved ? 'fill-brand text-brand' : ''" aria-hidden /> {{ isSaved ? t('event.saved') : t('common.save') }}</button>
+    </div>
+    <header class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
+      <p class="flex items-baseline gap-3 sm:flex-col sm:items-center sm:gap-0 sm:border-r sm:border-dashed sm:border-line sm:pr-8 sm:text-center">
+        <span class="meta sm:order-1">{{ fmtDate(event.startsAt, { weekday: 'short' }) }}</span>
+        <span class="stub-day text-6xl text-ink sm:order-2 sm:mt-1 sm:text-[5.5rem]">{{ fmtDate(event.startsAt, { day: '2-digit' }) }}</span>
+        <span class="text-lg font-medium text-brand-ink sm:order-3 sm:mt-1">{{ fmtDate(event.startsAt, { month: 'short' }) }}</span>
+      </p>
+      <div class="min-w-0">
         <div class="mb-3 flex flex-wrap gap-2">
           <UiStatusBadge :status="event.status" />
-          <span class="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold backdrop-blur">{{ categoryLabel(event.category) }}</span>
-          <span v-if="event.format !== 'in-person'" class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold backdrop-blur"><Radio class="h-3 w-3" aria-hidden /> {{ formatLabel(event.format) }}</span>
+          <span class="rounded-tag bg-tint px-2 py-1 text-xs font-medium text-ink-2">{{ categoryLabel(event.category) }}</span>
+          <span v-if="event.format !== 'in-person'" class="inline-flex items-center gap-1 rounded-tag bg-night px-2 py-1 text-xs font-medium text-white"><Radio class="h-3 w-3" :stroke-width="1.5" aria-hidden /> {{ formatLabel(event.format) }}</span>
         </div>
-        <h1 class="font-display text-4xl font-extrabold leading-[1.02] sm:text-6xl">{{ event.title }}</h1>
-        <p class="mt-2 max-w-2xl text-white/80 sm:text-lg">{{ event.summary }}</p>
+        <h1 class="font-display text-5xl font-semibold leading-[0.95] sm:text-7xl">{{ event.title }}</h1>
+        <p class="mt-3 max-w-2xl text-lg text-mute">{{ event.summary }}</p>
       </div>
-    </div>
+    </header>
 
     <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_24rem]">
       <div class="space-y-10">
-        <ul class="grid gap-4 sm:grid-cols-2" :aria-label="t('event.details.label')">
-          <li class="flex gap-3 rounded-3xl bg-tint p-4"><Calendar class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" aria-hidden /><div><p class="font-semibold">{{ fmtDate(event.startsAt, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }}</p><p class="text-sm text-mute">{{ t('event.details.time', { start: fmtTime(event.startsAt), end: fmtTime(event.endsAt) }) }}</p></div></li>
-          <li class="flex gap-3 rounded-3xl bg-tint p-4"><MapPin class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" aria-hidden /><div><p class="font-semibold">{{ event.venue }}</p><p class="text-sm text-mute">{{ [event.address, event.city].filter(Boolean).join(', ') }}</p></div></li>
-          <li class="flex gap-3 rounded-3xl bg-tint p-4"><Users class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" aria-hidden /><div><p class="font-semibold">{{ t('event.details.age') }}</p><p class="text-sm text-mute">{{ event.ageGuidance }}</p></div></li>
-          <li class="flex gap-3 rounded-3xl bg-tint p-4"><Car class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" aria-hidden /><div><p class="font-semibold">{{ event.parking ? t('event.details.parking') : t('event.details.noParking') }}</p><p class="text-sm text-mute">{{ t('event.details.byOrganizer') }}</p></div></li>
+        <ul class="grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-8" :aria-label="t('event.details.label')">
+          <li class="flex gap-3 border-b border-line py-4"><Calendar class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ fmtDate(event.startsAt, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }}</p><p class="text-sm text-mute">{{ t('event.details.time', { start: fmtTime(event.startsAt), end: fmtTime(event.endsAt) }) }}</p></div></li>
+          <li class="flex gap-3 border-b border-line py-4"><MapPin class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ event.venue }}</p><p class="text-sm text-mute">{{ [event.address, event.city].filter(Boolean).join(', ') }}</p></div></li>
+          <li class="flex gap-3 border-b border-line py-4"><Users class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ t('event.details.age') }}</p><p class="text-sm text-mute">{{ event.ageGuidance }}</p></div></li>
+          <li class="flex gap-3 border-b border-line py-4"><Car class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><div><p class="font-medium">{{ event.parking ? t('event.details.parking') : t('event.details.noParking') }}</p><p class="text-sm text-mute">{{ t('event.details.byOrganizer') }}</p></div></li>
         </ul>
 
         <section aria-labelledby="about-h">
-          <h2 id="about-h" class="font-display text-2xl font-bold">{{ t('event.about') }}</h2>
+          <h2 id="about-h" class="font-display text-3xl font-semibold">{{ t('event.about') }}</h2>
           <p class="mt-3 max-w-prose leading-relaxed text-ink-2">{{ event.description }}</p>
-          <ul class="mt-4 flex flex-wrap gap-2"><li v-for="t in event.tags" :key="t" class="rounded-full border border-line px-3 py-1 text-sm text-mute">#{{ t }}</li></ul>
+          <ul class="mt-4 flex flex-wrap gap-2"><li v-for="t in event.tags" :key="t" class="rounded-tag bg-tint px-2 py-1 text-sm text-ink-2">{{ t }}</li></ul>
         </section>
 
-        <section v-if="event.stream" aria-labelledby="live-h" class="rounded-[var(--radius-panel)] bg-night p-6 text-white">
-          <h2 id="live-h" class="flex items-center gap-2 font-display text-xl font-bold"><Radio class="h-5 w-5 text-brand" aria-hidden /> {{ t('event.live.title') }}</h2>
+        <section v-if="event.stream" aria-labelledby="live-h" class="on-ink rounded-card bg-night p-6 text-white">
+          <h2 id="live-h" class="flex items-center gap-2 font-display text-2xl font-semibold"><Radio class="h-5 w-5 text-brand" :stroke-width="1.5" aria-hidden /> {{ t('event.live.title') }}</h2>
           <p class="mt-2 text-mute-on-ink">{{ t('event.live.body', event.stream.joinOpensMinutesBefore) }}<template v-if="event.stream.replayDays"> {{ t('event.live.replay', event.stream.replayDays) }}</template></p>
         </section>
 
         <section aria-labelledby="policy-h">
-          <h2 id="policy-h" class="font-display text-2xl font-bold">{{ t('event.refundPolicy') }}</h2>
-          <p class="mt-3 flex max-w-prose gap-3 text-ink-2"><RotateCcw class="mt-1 h-4 w-4 shrink-0 text-brand-ink" aria-hidden /> {{ event.refundPolicy }}</p>
+          <h2 id="policy-h" class="font-display text-3xl font-semibold">{{ t('event.refundPolicy') }}</h2>
+          <p class="mt-3 flex max-w-prose gap-3 text-ink-2"><RotateCcw class="mt-1 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /> {{ event.refundPolicy }}</p>
         </section>
 
         <EventQa :event="event" />
 
-        <section class="flex items-center gap-4 rounded-3xl ring-1 ring-line p-5" :aria-label="t('event.organizer.label')">
-          <div class="grid h-14 w-14 place-items-center rounded-full bg-brand font-display text-xl font-extrabold text-on-brand">{{ event.organizer.name[0] }}</div>
+        <section class="flex items-center gap-4 border-t border-line pt-6" :aria-label="t('event.organizer.label')">
+          <div class="grid h-12 w-12 place-items-center rounded-full bg-night font-display text-2xl font-semibold text-white">{{ event.organizer.name[0] }}</div>
           <div>
-            <p class="flex items-center gap-1.5 font-semibold">{{ event.organizer.name }} <BadgeCheck v-if="event.organizer.verified" class="h-4 w-4 text-ok" :aria-label="t('event.organizer.verified')" /></p>
+            <p class="flex items-center gap-1.5 font-medium">{{ event.organizer.name }} <BadgeCheck v-if="event.organizer.verified" class="h-4 w-4 text-ok" :aria-label="t('event.organizer.verified')" /></p>
             <p class="text-sm text-mute">{{ t('event.organizer.events', event.organizer.events) }}</p>
           </div>
         </section>
       </div>
 
-      <aside class="lg:sticky lg:top-28 lg:self-start" aria-labelledby="tix-h">
-        <div class="rounded-[var(--radius-panel)] bg-surface p-5 shadow-soft ring-1 ring-line sm:p-6">
-          <h2 id="tix-h" class="font-display text-2xl font-bold">{{ t('event.tickets.title') }}</h2>
-          <div v-if="!bookable" class="mt-4 flex gap-3 rounded-2xl bg-bad-tint p-4 text-sm text-bad"><ShieldAlert class="h-4 w-4 shrink-0" aria-hidden /> {{ block }}</div>
-          <ul v-else class="mt-4 space-y-3">
-            <li v-for="t in event.tiers" :key="t.id" class="rounded-3xl border p-4 transition-colors" :class="(qty[t.id] ?? 0) > 0 ? 'border-brand bg-tint' : 'border-line'">
+      <aside class="lg:sticky lg:top-24 lg:self-start" aria-labelledby="tix-h">
+        <div class="relative rounded-card bg-surface shadow-soft ring-1 ring-line">
+          <h2 id="tix-h" class="px-5 pt-5 font-display text-3xl font-semibold">{{ t('event.tickets.title') }}</h2>
+          <div v-if="!bookable" class="m-5 flex gap-3 rounded-ctl bg-bad-tint p-4 text-sm text-bad"><ShieldAlert class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden /> {{ block }}</div>
+          <ul v-else class="mt-3">
+            <li v-for="t in event.tiers" :key="t.id" class="border-t border-line px-5 py-4 transition-[background-color,box-shadow] duration-150" :class="(qty[t.id] ?? 0) > 0 ? 'bg-tint shadow-[inset_3px_0_0_var(--brand)]' : ''">
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                  <p class="flex flex-wrap items-center gap-2 font-semibold">{{ t.name }}
-                    <span v-if="t.groupSize > 1" class="inline-flex items-center gap-1 rounded-full bg-night px-2 py-0.5 text-xs font-semibold text-white"><Users class="h-3 w-3" aria-hidden /> {{ admitsLabel(t.groupSize) }}</span>
+                  <p class="flex flex-wrap items-center gap-2 font-medium">{{ t.name }}
+                    <span v-if="t.groupSize > 1" class="inline-flex items-center gap-1 rounded-tag bg-night px-2 py-0.5 text-xs font-medium text-white"><Users class="h-3 w-3" :stroke-width="1.5" aria-hidden /> {{ admitsLabel(t.groupSize) }}</span>
                   </p>
                   <p class="text-sm text-mute">{{ t.description }}</p>
-                  <p v-if="t.remaining > 0 && t.remaining <= 20" class="mt-1 text-xs font-semibold text-warn">{{ $t('event.tickets.onlyLeft', t.remaining) }}</p>
+                  <p v-if="t.remaining > 0 && t.remaining <= 20" class="mt-1 text-xs font-medium text-warn">{{ $t('event.tickets.onlyLeft', t.remaining) }}</p>
                 </div>
                 <div class="shrink-0 text-right">
-                  <p class="tabular font-display text-lg font-bold">{{ naira(t.price) }}</p>
-                  <p v-if="t.groupSize > 1 && t.price > 0" class="tabular text-xs text-mute">{{ $t('event.tickets.each', { price: naira(Math.round(t.price / t.groupSize)) }) }}</p>
+                  <p class="tabular font-display text-2xl font-semibold leading-none">{{ naira(t.price) }}</p>
+                  <p v-if="t.groupSize > 1 && t.price > 0" class="tabular mt-1 text-xs text-mute">{{ $t('event.tickets.each', { price: naira(Math.round(t.price / t.groupSize)) }) }}</p>
                 </div>
               </div>
-              <div class="mt-3 flex items-center justify-between gap-3">
-                <ul class="flex flex-wrap gap-1.5"><li v-for="p in t.perks" :key="p" class="rounded-full bg-surface px-2 py-0.5 text-xs text-mute ring-1 ring-line">{{ p }}</li></ul>
-                <p v-if="t.remaining === 0" class="shrink-0 text-sm font-semibold text-bad">{{ $t('site.card.soldOut') }}</p>
-                <div v-else class="flex shrink-0 items-center gap-2">
-                  <button type="button" class="grid h-9 w-9 place-items-center rounded-full bg-tint hover:bg-tint-2 disabled:opacity-40" :disabled="!((qty[t.id] ?? 0) > 0)" :aria-label="$t('event.tickets.removeOne', { name: t.name })" @click="step(t.id, -1, t.maxPerOrder, t.remaining)"><Minus class="h-4 w-4" aria-hidden /></button>
-                  <span class="tabular w-5 text-center font-semibold" aria-live="polite">{{ qty[t.id] ?? 0 }}</span>
-                  <button type="button" class="grid h-9 w-9 place-items-center rounded-full bg-brand text-on-brand hover:bg-brand-deep disabled:opacity-40" :disabled="(qty[t.id] ?? 0) >= Math.min(t.maxPerOrder, t.remaining)" :aria-label="$t('event.tickets.addOne', { name: t.name })" @click="step(t.id, 1, t.maxPerOrder, t.remaining)"><Plus class="h-4 w-4" aria-hidden /></button>
+              <div class="mt-3 flex items-end justify-between gap-3">
+                <ul class="flex flex-wrap gap-x-3 gap-y-1"><li v-for="p in t.perks" :key="p" class="text-xs text-mute">{{ p }}</li></ul>
+                <p v-if="t.remaining === 0" class="shrink-0 text-sm font-medium text-bad">{{ $t('site.card.soldOut') }}</p>
+                <div v-else class="flex shrink-0 items-center gap-1 rounded-ctl ring-1 ring-line">
+                  <button type="button" class="grid h-9 w-9 place-items-center rounded-ctl text-ink transition-colors duration-150 hover:bg-tint-2 disabled:opacity-35" :disabled="!((qty[t.id] ?? 0) > 0)" :aria-label="$t('event.tickets.removeOne', { name: t.name })" @click="step(t.id, -1, t.maxPerOrder, t.remaining)"><Minus class="h-4 w-4" :stroke-width="1.5" aria-hidden /></button>
+                  <span class="tabular w-5 text-center font-medium" aria-live="polite">{{ qty[t.id] ?? 0 }}</span>
+                  <button type="button" class="grid h-9 w-9 place-items-center rounded-ctl text-ink transition-colors duration-150 hover:bg-tint-2 disabled:opacity-35" :disabled="(qty[t.id] ?? 0) >= Math.min(t.maxPerOrder, t.remaining)" :aria-label="$t('event.tickets.addOne', { name: t.name })" @click="step(t.id, 1, t.maxPerOrder, t.remaining)"><Plus class="h-4 w-4" :stroke-width="1.5" aria-hidden /></button>
                 </div>
               </div>
             </li>
           </ul>
-          <div v-if="bookable" class="mt-5 border-t border-line pt-5">
-            <div class="flex items-baseline justify-between"><span class="text-mute">{{ t('event.tickets.count', count) }} · {{ t('event.tickets.people', people) }}</span><span class="tabular font-display text-2xl font-extrabold">{{ count ? naira(total) : fmtNaira(0) }}</span></div>
-            <p v-if="people > 1" class="mt-2 flex items-start gap-2 rounded-2xl bg-tint p-3 text-xs text-mute"><Users class="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {{ t('event.tickets.groupNote') }}</p>
-            <UiAppButton size="lg" block class="mt-4" :disabled="count === 0" @click="checkout">{{ count ? t('event.tickets.checkout') : t('event.tickets.select') }}</UiAppButton>
-            <p class="mt-3 flex items-center justify-center gap-1.5 text-xs text-mute"><Clock class="h-3.5 w-3.5" aria-hidden /> {{ t('event.tickets.confirmed') }}</p>
-          </div>
+          <template v-if="bookable">
+            <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
+            <div class="p-5">
+              <div class="flex items-baseline justify-between gap-3"><span class="text-sm text-mute">{{ t('event.tickets.count', count) }}, {{ t('event.tickets.people', people) }}</span><span class="tabular font-display text-4xl font-semibold leading-none">{{ count ? naira(total) : fmtNaira(0) }}</span></div>
+              <p v-if="people > 1" class="mt-3 flex items-start gap-2 text-xs text-mute"><Users class="mt-0.5 h-3.5 w-3.5 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('event.tickets.groupNote') }}</p>
+              <UiAppButton size="lg" block class="mt-4" :disabled="count === 0" @click="checkout">{{ count ? t('event.tickets.checkout') : t('event.tickets.select') }}</UiAppButton>
+              <p class="mt-3 flex items-center justify-center gap-1.5 text-xs text-mute"><Clock class="h-3.5 w-3.5" :stroke-width="1.5" aria-hidden /> {{ t('event.tickets.confirmed') }}</p>
+            </div>
+          </template>
         </div>
       </aside>
     </div>
 
-    <section v-if="similar.length" class="mt-20" aria-labelledby="sim-h">
-      <h2 id="sim-h" class="font-display text-3xl font-extrabold">{{ t('event.similar') }}</h2>
+    <section v-if="similar.length" class="mt-24 border-t-2 border-ink pt-4" aria-labelledby="sim-h">
+      <h2 id="sim-h" class="font-display text-4xl font-semibold sm:text-5xl">{{ t('event.similar') }}</h2>
       <div class="mt-6 grid gap-6 md:grid-cols-3"><EventCard v-for="e in similar" :key="e.id" :event="e" /></div>
     </section>
   </div>

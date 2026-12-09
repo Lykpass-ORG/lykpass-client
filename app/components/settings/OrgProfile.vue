@@ -63,16 +63,16 @@ const saveOrganizer = async () => {
 <template>
   <div class="space-y-10">
     <section aria-labelledby="sa-h">
-      <h3 id="sa-h" class="font-display text-xl font-bold">{{ t('settings.org.account.title') }}</h3>
+      <h3 id="sa-h" class="font-display text-xl font-semibold">{{ t('settings.org.account.title') }}</h3>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.account.sub') }}</p>
       <SettingsAvatarCard class="mt-4" />
       <form class="mt-4 space-y-4" novalidate @submit.prevent="saveAccount">
-        <p v-if="acctErr.form.value" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ acctErr.form.value }}</p>
+        <p v-if="acctErr.form.value" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ acctErr.form.value }}</p>
         <div class="grid gap-4 sm:grid-cols-2">
           <UiAppField v-model="acct.name" :label="t('settings.profile.fullName')" autocomplete="name" :maxlength="120" :error="acctErr.fields.value.full_name" />
           <div>
             <p class="text-sm font-semibold">{{ t('settings.profile.email') }}</p>
-            <p class="mt-1.5 flex min-h-[3.125rem] items-center gap-2 rounded-[14px] border border-line bg-grp px-4 py-3"><span class="min-w-0 flex-1 truncate">{{ user?.email }}</span><span v-if="user?.email_verified" class="inline-flex shrink-0 items-center gap-1 rounded-full bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok"><BadgeCheck class="h-3.5 w-3.5" aria-hidden /> {{ t('settings.org.account.verified') }}</span></p>
+            <p class="mt-1.5 flex min-h-[3.125rem] items-center gap-2 rounded-card border border-line bg-grp px-4 py-3"><span class="min-w-0 flex-1 truncate">{{ user?.email }}</span><span v-if="user?.email_verified" class="inline-flex shrink-0 items-center gap-1 rounded-tag bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok"><BadgeCheck class="h-3.5 w-3.5" aria-hidden /> {{ t('settings.org.account.verified') }}</span></p>
             <p class="mt-1.5 text-[0.82rem] text-mute">{{ t('settings.org.account.emailHint') }}</p>
           </div>
         </div>
@@ -82,16 +82,16 @@ const saveOrganizer = async () => {
 
     <!-- Only for people with an organizer account of their own; a teammate of someone else's has no profile to edit. -->
     <section v-if="profile" aria-labelledby="so-h">
-      <h3 id="so-h" class="font-display text-xl font-bold">{{ t('settings.org.organizer.title') }}</h3>
+      <h3 id="so-h" class="font-display text-xl font-semibold">{{ t('settings.org.organizer.title') }}</h3>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.organizer.sub') }}</p>
       <form class="mt-4 space-y-4" novalidate @submit.prevent="saveOrganizer">
-        <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
+        <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
         <div>
           <p id="so-type" class="text-sm font-semibold">{{ t('auth.onboarding.type.label') }}</p>
-          <div class="mt-1.5 inline-flex max-w-full rounded-full bg-grp p-1" role="radiogroup" aria-labelledby="so-type">
-            <button v-for="o in types" :key="o.id" type="button" role="radio" :aria-checked="f.type === o.id" class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all" :class="f.type === o.id ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="f.type = o.id"><component :is="o.icon" class="h-4 w-4" aria-hidden /> {{ o.title }}</button>
+          <div class="mt-1.5 inline-flex max-w-full rounded-card bg-grp p-1" role="radiogroup" aria-labelledby="so-type">
+            <button v-for="o in types" :key="o.id" type="button" role="radio" :aria-checked="f.type === o.id" class="inline-flex items-center gap-2 rounded-ctl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="f.type === o.id ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="f.type = o.id"><component :is="o.icon" class="h-4 w-4" aria-hidden /> {{ o.title }}</button>
           </div>
-          <p v-if="losesBusiness" class="mt-2 rounded-2xl bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('settings.org.organizer.switchNote') }}</p>
+          <p v-if="losesBusiness" class="mt-2 rounded-card bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('settings.org.organizer.switchNote') }}</p>
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
           <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('auth.onboarding.details.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" />

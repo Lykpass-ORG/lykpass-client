@@ -78,8 +78,8 @@ const switchAccount = async () => {
     </div>
 
     <div v-else-if="!invite" class="text-center">
-      <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-bad-tint text-bad"><MailCheck class="h-[1.35rem] w-[1.35rem]" aria-hidden /></span>
-      <h1 class="mt-5 font-display auth-title font-extrabold">{{ t('join.invalid.title') }}</h1>
+      <MailCheck class="mx-auto h-7 w-7 text-bad" :stroke-width="1.5" aria-hidden />
+      <h1 class="mt-5 font-display auth-title font-semibold">{{ t('join.invalid.title') }}</h1>
       <p class="mt-2 text-mute" role="alert">{{ problem }}</p>
       <div class="mt-7 flex flex-col gap-2.5">
         <UiAppButton v-if="token" size="lg" block variant="soft" @click="check">{{ t('org.team.retry') }}</UiAppButton>
@@ -88,22 +88,22 @@ const switchAccount = async () => {
     </div>
 
     <div v-else>
-      <span class="grid h-12 w-12 place-items-center rounded-full bg-tint-2 text-brand-ink"><UsersRound class="h-[1.35rem] w-[1.35rem]" aria-hidden /></span>
-      <h1 class="mt-5 font-display auth-title font-extrabold [overflow-wrap:anywhere]">{{ t('join.title', { organizer: invite.organizer_name }) }}</h1>
+      <UsersRound class="h-7 w-7 text-mute" :stroke-width="1.5" aria-hidden />
+      <h1 class="mt-5 font-display auth-title font-semibold [overflow-wrap:anywhere]">{{ t('join.title', { organizer: invite.organizer_name }) }}</h1>
       <p class="mt-2 text-mute">{{ invite.invited_by ? t('join.sub', { inviter: invite.invited_by, role: roleLabel(role) }) : t('join.subPlain', { role: roleLabel(role) }) }}</p>
 
-      <dl class="mt-6 divide-y divide-sep rounded-[20px] bg-grp">
-        <div class="px-4 py-3.5"><dt class="font-semibold">{{ roleLabel(role) }}</dt><dd class="text-sm text-mute">{{ roleBlurb(role) }}</dd></div>
-        <div class="flex items-center gap-2.5 px-4 py-3 text-sm text-mute"><CalendarClock class="h-4 w-4 shrink-0" aria-hidden /><dt class="sr-only">{{ t('join.head') }}</dt><dd>{{ t('join.expires', { date: fmtDate(invite.expires_at, { day: 'numeric', month: 'long' }) }) }}</dd></div>
+      <dl class="mt-6 divide-y divide-line border-y border-line">
+        <div class="py-3.5"><dt class="font-medium">{{ roleLabel(role) }}</dt><dd class="text-sm text-mute">{{ roleBlurb(role) }}</dd></div>
+        <div class="flex items-center gap-2.5 py-3 text-sm text-mute"><CalendarClock class="h-4 w-4 shrink-0" aria-hidden /><dt class="sr-only">{{ t('join.head') }}</dt><dd>{{ t('join.expires', { date: fmtDate(invite.expires_at, { day: 'numeric', month: 'long' }) }) }}</dd></div>
       </dl>
 
-      <p v-if="error" class="mt-4 rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ error }}</p>
+      <p v-if="error" class="mt-4 rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ error }}</p>
 
       <div v-if="user" class="mt-6 space-y-3">
-        <p v-if="wrongAccount" class="rounded-2xl bg-warn-tint p-3.5 text-sm text-warn" role="status">{{ t('join.forEmail', { email: invite.email_hint }) }}</p>
+        <p v-if="wrongAccount" class="rounded-card bg-warn-tint p-3.5 text-sm text-warn" role="status">{{ t('join.forEmail', { email: invite.email_hint }) }}</p>
         <UiAppButton v-if="!wrongAccount" size="lg" block :disabled="busy" @click="accept">{{ busy ? t('auth.working') : t('join.accept') }}</UiAppButton>
         <UiAppButton v-else size="lg" block :disabled="busy" @click="switchAccount">{{ t('join.switch') }}</UiAppButton>
-        <p class="text-center text-sm text-mute"><UiAvatar :avatar="user.avatar" :name="user.full_name || user.email" class="mr-1.5 inline-grid h-6 w-6 align-middle text-[0.65rem]" /><span class="[overflow-wrap:anywhere]">{{ t('join.signedInAs', { email: user.email }) }}</span><template v-if="!wrongAccount"> · <button type="button" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-ink disabled:opacity-50" :disabled="busy" @click="switchAccount">{{ t('join.switch') }}</button></template></p>
+        <p class="text-center text-sm text-mute"><UiAvatar :avatar="user.avatar" :name="user.full_name || user.email" class="mr-1.5 inline-grid h-6 w-6 align-middle text-[0.65rem]" /><span class="[overflow-wrap:anywhere]">{{ t('join.signedInAs', { email: user.email }) }}</span><template v-if="!wrongAccount"> · <button type="button" class="font-medium text-ink underline underline-offset-4 hover:text-brand-ink disabled:opacity-50" :disabled="busy" @click="switchAccount">{{ t('join.switch') }}</button></template></p>
       </div>
       <div v-else class="mt-6 space-y-2.5">
         <p class="text-sm text-mute">{{ t('join.forEmail', { email: invite.email_hint }) }}</p>

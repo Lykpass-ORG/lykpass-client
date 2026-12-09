@@ -38,24 +38,24 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
       <div class="flex h-14 shrink-0 items-center justify-between px-3.5" :class="minimized ? 'lg:h-auto lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:pb-2 lg:pt-3.5' : ''">
         <NuxtLink :to="localePath('/')" class="flex min-w-0 items-center overflow-hidden rounded-lg" :aria-label="t('org.sidebar.siteHome')">
           <span v-if="minimized" class="hidden lg:block"><img src="/icon.svg" alt="" class="h-7 w-7 rounded-md"></span>
-          <span class="flex items-center gap-2" :class="minimized ? 'lg:hidden' : ''"><BrandLogo /><span v-if="chip" class="rounded-full bg-night px-2 py-0.5 text-[0.65rem] font-semibold text-white">{{ chip }}</span></span>
+          <span class="flex items-center gap-2" :class="minimized ? 'lg:hidden' : ''"><BrandLogo /><span v-if="chip" class="rounded-tag bg-tint px-1.5 py-0.5 text-[0.7rem] font-medium text-ink-2">{{ chip }}</span></span>
         </NuxtLink>
         <button type="button" class="hidden h-8 w-8 shrink-0 place-items-center rounded-lg text-mute transition-colors hover:bg-tint hover:text-ink lg:grid" :class="minimized ? 'lg:h-10 lg:w-10' : ''" :aria-label="minimized ? t('org.sidebar.expand') : t('org.sidebar.collapse')" :aria-expanded="!minimized" @mouseenter="showTip($event, t('org.sidebar.expand'))" @mouseleave="tip = null" @focus="showTip($event, t('org.sidebar.expand'))" @blur="tip = null" @click="toggleMin"><component :is="minimized ? PanelLeftOpen : PanelLeftClose" class="h-[1.15rem] w-[1.15rem]" aria-hidden /></button>
         <button type="button" class="grid h-8 w-8 place-items-center rounded-lg text-mute hover:bg-tint lg:hidden" :aria-label="t('org.sidebar.closeMenu')" @click="drawer = false"><X class="h-5 w-5" aria-hidden /></button>
       </div>
 
       <nav class="min-h-0 flex-1 overflow-y-auto px-2.5 pb-3 pt-1" :aria-label="t('org.sidebar.sections')">
-        <section v-for="(s, i) in secs" :key="s.title" :class="i ? (minimized ? 'mt-2 border-t border-sep pt-2' : 'mt-3.5') : ''">
-          <button type="button" class="group flex h-[26px] w-full items-center justify-between rounded-md pl-3.5 pr-2 text-xs font-semibold text-mute transition-all" :class="minimized ? 'lg:pointer-events-none lg:h-0 lg:overflow-hidden lg:opacity-0' : ''" :aria-expanded="!collapsed.includes(s.title)" @click="toggleSection(s.title)">
+        <section v-for="(s, i) in secs" :key="s.title" :class="i ? (minimized ? 'mt-2 border-t border-sep pt-2' : 'mt-6') : ''">
+          <button type="button" class="group mb-1 flex h-6 w-full items-center justify-between rounded-md pl-3.5 pr-2 text-xs font-medium text-mute transition-[color,background-color,border-color,opacity,transform]" :class="minimized ? 'lg:pointer-events-none lg:h-0 lg:overflow-hidden lg:opacity-0' : ''" :aria-expanded="!collapsed.includes(s.title)" @click="toggleSection(s.title)">
             {{ t(s.title) }}<ChevronDown class="h-3.5 w-3.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:opacity-100 group-focus-visible:opacity-100" :class="collapsed.includes(s.title) ? '-rotate-90 opacity-100' : ''" aria-hidden />
           </button>
           <div class="grid transition-[grid-template-rows,opacity] duration-300 ease-expo" :class="collapsed.includes(s.title) && !minimized ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr]'">
             <ul class="min-h-0 overflow-hidden">
               <li v-for="l in s.links" :key="l.href">
-                <NuxtLink :to="localePath(l.href)" class="relative mb-px flex h-[34px] items-center gap-[11px] whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-[0.9rem] tracking-tight transition-[background-color,transform] duration-150 active:scale-[0.98]"
-                  :class="orgLinkActive(l, route.path) ? 'bg-brand font-medium text-on-brand' : 'hover:bg-tint'" :aria-current="orgLinkActive(l, route.path) ? 'page' : undefined" :aria-label="minimized ? t(l.name) : undefined"
+                <NuxtLink :to="localePath(l.href)" class="relative mb-0.5 flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-[0.9rem] transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                  :class="orgLinkActive(l, route.path) ? 'bg-tint font-medium text-ink shadow-[inset_2px_0_0_var(--brand)]' : 'text-ink-2 hover:bg-tint'" :aria-current="orgLinkActive(l, route.path) ? 'page' : undefined" :aria-label="minimized ? t(l.name) : undefined"
                   @mouseenter="showTip($event, t(l.name))" @mouseleave="tip = null" @focus="showTip($event, t(l.name))" @blur="tip = null">
-                  <component :is="l.icon" class="h-[1.15rem] w-[1.15rem] shrink-0" :class="orgLinkActive(l, route.path) ? '' : 'text-brand-ink'" :stroke-width="1.8" aria-hidden />
+                  <component :is="l.icon" class="h-[1.15rem] w-[1.15rem] shrink-0" :class="orgLinkActive(l, route.path) ? 'text-ink' : 'text-mute'" :stroke-width="1.5" aria-hidden />
                   <span class="overflow-hidden text-ellipsis transition-opacity duration-200" :class="minimized ? 'lg:opacity-0' : ''">{{ t(l.name) }}</span>
                 </NuxtLink>
               </li>
@@ -65,8 +65,8 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
       </nav>
 
       <div class="shrink-0 space-y-px border-t border-sep p-2.5 text-[0.9rem]">
-        <NuxtLink :to="localePath(helpLink.href)" class="flex h-[34px] items-center gap-[11px] whitespace-nowrap rounded-lg pl-3.5 pr-2.5 hover:bg-tint" :aria-label="minimized ? t(helpLink.name) : undefined" @mouseenter="showTip($event, t(helpLink.name))" @mouseleave="tip = null"><component :is="helpLink.icon" class="h-[1.15rem] w-[1.15rem] shrink-0 text-brand-ink" :stroke-width="1.8" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t(helpLink.name) }}</span></NuxtLink>
-        <NuxtLink :to="localePath('/')" class="flex h-[34px] items-center gap-[11px] whitespace-nowrap rounded-lg pl-3.5 pr-2.5 hover:bg-tint" :aria-label="minimized ? t('org.nav.viewSite') : undefined" @mouseenter="showTip($event, t('org.nav.viewSite'))" @mouseleave="tip = null"><ExternalLink class="h-[1.15rem] w-[1.15rem] shrink-0 text-brand-ink" :stroke-width="1.8" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t('org.nav.viewSite') }}</span></NuxtLink>
+        <NuxtLink :to="localePath(helpLink.href)" class="flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t(helpLink.name) : undefined" @mouseenter="showTip($event, t(helpLink.name))" @mouseleave="tip = null"><component :is="helpLink.icon" class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t(helpLink.name) }}</span></NuxtLink>
+        <NuxtLink :to="localePath('/')" class="flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t('org.nav.viewSite') : undefined" @mouseenter="showTip($event, t('org.nav.viewSite'))" @mouseleave="tip = null"><ExternalLink class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t('org.nav.viewSite') }}</span></NuxtLink>
       </div>
     </aside>
     <Teleport to="body"><Transition name="tip"><span v-if="tip" class="pointer-events-none fixed z-[95] -translate-y-1/2 rounded-lg bg-night px-2.5 py-1.5 text-xs font-medium text-white shadow-lift" :style="{ left: '80px', top: tip.y + 'px' }" role="tooltip">{{ tip.text }}</span></Transition></Teleport>

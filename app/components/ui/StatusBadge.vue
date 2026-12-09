@@ -2,7 +2,7 @@
 import type { EventStatus } from '~/types'
 const props = defineProps<{ status: EventStatus }>()
 const cls: Record<EventStatus, string> = {
-  scheduled: 'bg-tint text-brand-ink',
+  scheduled: 'bg-tint text-ink-2',
   'starting-soon': 'bg-warn-tint text-warn',
   live: 'bg-brand text-on-brand',
   ended: 'bg-line text-mute',
@@ -13,7 +13,7 @@ const s = computed(() => ({ label: statusLabel(props.status), cls: cls[props.sta
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold" :class="s.cls">
+  <span class="inline-flex items-center gap-1.5 rounded-tag px-2 py-1 text-xs font-medium" :class="s.cls">
     <span v-if="status === 'live'" class="live-dot h-1.5 w-1.5 rounded-full bg-on-brand" />
     {{ s.label }}
   </span>

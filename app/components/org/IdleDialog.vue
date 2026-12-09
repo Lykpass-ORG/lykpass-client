@@ -27,7 +27,7 @@ onBeforeUnmount(() => { clearInterval(timer); for (const e of ['mousemove', 'key
   <Teleport to="body">
     <div v-if="warn" class="fixed inset-0 z-[130] grid place-items-center p-6" role="alertdialog" aria-modal="true" aria-labelledby="id-h">
       <div class="absolute inset-0 bg-night/55 backdrop-blur-sm" aria-hidden="true" />
-      <div class="relative w-full max-w-sm rounded-[28px] bg-surface p-6 text-center shadow-lift"><h2 id="id-h" class="font-display text-2xl font-bold">{{ t('org.idle.title') }}</h2><i18n-t keypath="org.idle.text" tag="p" scope="global" :plural="left" class="mt-2 text-sm text-mute"><template #n><strong class="tabular">{{ left }}</strong></template></i18n-t><UiAppButton size="lg" block class="mt-5" data-autofocus @click="stay">{{ t('org.idle.stay') }}</UiAppButton></div>
+      <div class="relative w-full max-w-sm rounded-panel bg-surface p-6 text-center shadow-lift"><h2 id="id-h" class="font-display text-2xl font-semibold">{{ t('org.idle.title') }}</h2><i18n-t keypath="org.idle.text" tag="p" scope="global" :plural="left" class="mt-2 text-sm text-mute"><template #n><strong class="tabular">{{ left }}</strong></template></i18n-t><UiAppButton size="lg" block class="mt-5" data-autofocus @click="stay">{{ t('org.idle.stay') }}</UiAppButton></div>
     </div>
   </Teleport>
 </template>

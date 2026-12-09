@@ -45,17 +45,17 @@ const restart = async () => { auth.setPending(null); await navigateTo({ path: lo
 
 <template>
   <div v-if="email">
-    <span class="grid h-12 w-12 place-items-center rounded-full bg-tint text-brand-ink"><MailCheck class="h-6 w-6" aria-hidden /></span>
-    <h1 class="mt-5 font-display auth-title font-extrabold">{{ t('auth.verify.title') }}</h1>
+    <MailCheck class="h-7 w-7 text-mute" :stroke-width="1.5" aria-hidden />
+    <h1 class="mt-5 font-display auth-title font-semibold">{{ t('auth.verify.title') }}</h1>
     <p class="mt-2 text-mute"><i18n-t keypath="auth.verify.sub" scope="global"><template #email><strong class="[overflow-wrap:anywhere] font-semibold text-ink">{{ email }}</strong></template></i18n-t></p>
     <form class="mt-7 space-y-5" novalidate @submit.prevent="submit()">
-      <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
+      <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
       <AuthCodeInput v-model="code" :label="t('auth.verify.code')" :error="fields.code" :disabled="busy" @complete="submit" />
       <UiAppButton type="submit" size="lg" block :disabled="busy || code.length !== 6">{{ busy ? t('auth.working') : t('auth.verify.submit') }}</UiAppButton>
     </form>
     <p class="mt-6 text-center text-[0.95rem] text-mute" aria-live="polite">
       <template v-if="wait">{{ t('auth.verify.resendIn', { n: wait }) }}</template>
-      <template v-else>{{ t('auth.verify.noCode') }} <button type="button" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-ink" @click="resend">{{ t('auth.verify.resend') }}</button></template>
+      <template v-else>{{ t('auth.verify.noCode') }} <button type="button" class="font-medium text-ink underline underline-offset-4 hover:text-brand-ink" @click="resend">{{ t('auth.verify.resend') }}</button></template>
     </p>
     <p class="mt-2 text-center text-[0.95rem] text-mute"><button type="button" class="hover:text-ink hover:underline" @click="restart">{{ t('auth.verify.wrongEmail') }}</button></p>
   </div>

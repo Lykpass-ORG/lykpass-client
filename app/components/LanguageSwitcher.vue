@@ -18,13 +18,13 @@ const move = (e: KeyboardEvent) => {
 <template>
   <div class="relative">
     <button ref="trigger" type="button" :aria-label="`${t('lang.switchTo')} (${current?.name})`" aria-haspopup="true" :aria-expanded="open"
-      class="flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-[0.85rem] font-semibold uppercase transition-colors duration-300"
+      class="flex h-11 shrink-0 items-center gap-1.5 rounded-ctl px-3 text-[0.85rem] font-semibold uppercase transition-colors duration-300"
       :class="[props.onInk ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-tint text-ink hover:bg-tint-2', props.compact ? '!h-9 px-2.5' : '']" @click="toggle">
       <Languages class="h-4 w-4" aria-hidden />{{ locale }}
     </button>
     <Teleport to="body">
       <div v-if="open && sheet" class="fixed inset-0 z-[130] bg-night/40" @click="close()" />
-      <div v-if="open" ref="panel" :style="style" class="z-[140] overflow-auto rounded-2xl bg-surface p-1.5 text-ink shadow-lift ring-1 ring-sep"
+      <div v-if="open" ref="panel" :style="style" class="z-[140] overflow-auto rounded-card bg-surface p-1.5 text-ink shadow-lift ring-1 ring-sep"
         :class="sheet ? 'fixed inset-x-3 bottom-3' : ''" @keydown="move">
         <p class="px-3 pb-1 pt-2 text-xs font-semibold text-mute">{{ t('lang.label') }}</p>
         <ul ref="list">

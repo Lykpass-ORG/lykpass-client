@@ -117,79 +117,79 @@ const send = async () => {
   <div class="mx-auto max-w-3xl space-y-8">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div class="min-w-0">
-        <h2 class="font-display text-3xl font-bold tracking-tight">{{ t('org.nav.team') }}</h2>
+        <h2 class="font-display text-3xl font-semibold">{{ t('org.nav.team') }}</h2>
         <p class="mt-1 text-mute">{{ t('org.team.intro') }}</p>
       </div>
       <UiAppButton v-if="canManageTeam" :disabled="!members || full" @click="openInvite"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.team.invite') }}</UiAppButton>
     </header>
 
     <!-- A manager or door-staff member: owners manage who is on the team. -->
-    <section v-if="!canManageTeam" class="rounded-[20px] bg-grp p-6 text-center">
+    <section v-if="!canManageTeam" class="rounded-card bg-surface ring-1 ring-sep p-6 text-center">
       <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-surface text-mute ring-1 ring-sep"><UsersRound class="h-5 w-5" aria-hidden /></span>
-      <h3 class="mt-3 font-display text-lg font-bold">{{ t('org.team.memberOnly.title') }}</h3>
+      <h3 class="mt-3 font-display text-lg font-semibold">{{ t('org.team.memberOnly.title') }}</h3>
       <p class="mx-auto mt-1 max-w-md text-sm text-mute">{{ t('org.team.memberOnly.body', { org: workspaceName }) }}</p>
     </section>
 
     <template v-else>
       <section aria-labelledby="mem-h">
         <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2 px-0.5">
-          <h3 id="mem-h" class="font-display text-xl font-bold">{{ t('org.team.members') }}</h3>
+          <h3 id="mem-h" class="font-display text-xl font-semibold">{{ t('org.team.members') }}</h3>
           <p v-if="members" class="tabular text-sm text-mute">{{ t('org.team.seats', { n: members.length, max }) }}</p>
         </div>
 
-        <div v-if="loadFailed" class="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-grp p-4 text-sm" role="alert">
+        <div v-if="loadFailed" class="flex flex-wrap items-center justify-between gap-3 rounded-card bg-surface ring-1 ring-sep p-4 text-sm" role="alert">
           <span>{{ t('org.team.loadError') }}</span>
           <UiAppButton variant="soft" @click="load"><RefreshCw class="h-4 w-4" aria-hidden /> {{ t('org.team.retry') }}</UiAppButton>
         </div>
 
-        <ul v-else-if="members" class="overflow-hidden rounded-[20px] bg-grp">
+        <ul v-else-if="members" class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
           <li v-for="(m, i) in members" :key="m.id" class="flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3.5" :class="i ? 'border-t border-sep' : ''">
             <!-- A joined member shows their avatar; an invitation is only an address, so it keeps a dashed initial. -->
             <UiAvatar v-if="avatarOf(m)" :avatar="avatarOf(m)" :name="m.name || m.email" class="h-10 w-10 text-sm" />
-            <span v-else class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" :class="m.status === 'ACTIVE' ? 'bg-tint-2 text-brand-ink' : 'bg-surface text-mute ring-1 ring-dashed ring-line'" aria-hidden="true">{{ (m.name || m.email).slice(0, 1).toUpperCase() }}</span>
+            <span v-else class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" :class="m.status === 'ACTIVE' ? 'bg-tint-2 text-ink' : 'bg-surface text-mute ring-1 ring-dashed ring-line'" aria-hidden="true">{{ (m.name || m.email).slice(0, 1).toUpperCase() }}</span>
             <div class="min-w-0 flex-1 basis-48">
               <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
                 <span class="min-w-0 truncate">{{ m.name }}</span>
-                <span v-if="m.is_you" class="rounded-full bg-ok-tint px-2 py-0.5 text-[0.7rem] font-semibold text-ok">{{ t('org.team.you') }}</span>
-                <span v-if="m.status === 'INVITED'" class="rounded-full bg-warn-tint px-2 py-0.5 text-[0.7rem] font-semibold text-warn">{{ t('org.team.invited') }}</span>
-                <span v-else-if="m.status === 'EXPIRED'" class="rounded-full bg-bad-tint px-2 py-0.5 text-[0.7rem] font-semibold text-bad">{{ t('org.team.expired') }}</span>
+                <span v-if="m.is_you" class="rounded-tag bg-ok-tint px-2 py-0.5 text-[0.7rem] font-semibold text-ok">{{ t('org.team.you') }}</span>
+                <span v-if="m.status === 'INVITED'" class="rounded-tag bg-warn-tint px-2 py-0.5 text-[0.7rem] font-semibold text-warn">{{ t('org.team.invited') }}</span>
+                <span v-else-if="m.status === 'EXPIRED'" class="rounded-tag bg-bad-tint px-2 py-0.5 text-[0.7rem] font-semibold text-bad">{{ t('org.team.expired') }}</span>
               </p>
               <p class="truncate text-sm text-mute" :title="m.email">{{ m.email }}</p>
               <p class="text-[0.8rem] text-mute">{{ meta(m) }}</p>
             </div>
             <!-- The account owner is fixed: it can't be demoted or removed, so a team never locks itself out. -->
-            <div v-if="m.is_account_owner" class="w-full pl-[3.25rem] sm:w-auto sm:pl-0"><p class="inline-block rounded-full bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep">{{ roleLabel('owner') }}</p></div>
+            <div v-if="m.is_account_owner" class="w-full pl-[3.25rem] sm:w-auto sm:pl-0"><p class="inline-block rounded-ctl bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep">{{ roleLabel('owner') }}</p></div>
             <!-- Yourself: nobody changes their own role by accident. Leaving is its own, deliberate step. -->
             <div v-else-if="m.is_you" class="flex w-full items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
-              <p class="inline-block rounded-full bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep">{{ roleLabel(lower(m.role)) }}</p>
-              <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-bad hover:bg-bad-tint" aria-haspopup="dialog" @click="leave"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.team.leave') }}</button>
+              <p class="inline-block rounded-ctl bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep">{{ roleLabel(lower(m.role)) }}</p>
+              <button type="button" class="inline-flex items-center gap-1.5 rounded-ctl px-3 py-2 text-sm font-semibold text-bad hover:bg-bad-tint" aria-haspopup="dialog" @click="leave"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.team.leave') }}</button>
             </div>
             <div v-else class="flex w-full items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
               <div class="min-w-0 flex-1 sm:w-40 sm:flex-none" :class="working === m.id ? 'pointer-events-none opacity-60' : ''">
                 <UiAppSelect :model-value="m.role" :options="roleOpts" :label="t('org.team.roleFor', { name: m.name })" size="sm" @update:model-value="(v: TeamRole) => setRole(m, v)" />
               </div>
-              <button v-if="m.status !== 'ACTIVE'" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface px-3 py-2 text-sm font-semibold ring-1 ring-sep hover:bg-tint disabled:opacity-50" :disabled="!!working" :aria-label="t('org.team.resendFor', { name: m.name })" @click="resend(m)"><Send class="h-4 w-4" aria-hidden /> <span class="max-[380px]:sr-only">{{ t('org.team.resend') }}</span></button>
+              <button v-if="m.status !== 'ACTIVE'" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-ctl bg-surface px-3 py-2 text-sm font-semibold ring-1 ring-sep hover:bg-tint disabled:opacity-50" :disabled="!!working" :aria-label="t('org.team.resendFor', { name: m.name })" @click="resend(m)"><Send class="h-4 w-4" aria-hidden /> <span class="max-[380px]:sr-only">{{ t('org.team.resend') }}</span></button>
               <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-bad-tint hover:text-bad disabled:opacity-50" :disabled="!!working" aria-haspopup="dialog" :aria-label="m.status === 'ACTIVE' ? t('org.team.removeMember', { name: m.name }) : t('org.team.cancelInviteFor', { name: m.name })" @click="askRemove(m)"><Trash2 class="h-4 w-4" aria-hidden /></button>
             </div>
           </li>
           <li v-if="members.length === 1" class="border-t border-sep px-4 py-8 text-center">
-            <p class="font-display text-lg font-bold">{{ t('org.team.empty.title') }}</p>
+            <p class="font-display text-lg font-semibold">{{ t('org.team.empty.title') }}</p>
             <p class="mx-auto mt-1 max-w-sm text-sm text-mute">{{ t('org.team.empty.body') }}</p>
             <UiAppButton class="mt-4" variant="soft" @click="openInvite"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.team.inviteTitle') }}</UiAppButton>
           </li>
         </ul>
 
-        <ul v-else class="overflow-hidden rounded-[20px] bg-grp" aria-busy="true" :aria-label="t('common.loading')">
+        <ul v-else class="overflow-hidden rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')">
           <li v-for="i in 3" :key="i" class="flex items-center gap-3 px-4 py-3.5" :class="i > 1 ? 'border-t border-sep' : ''"><span class="h-10 w-10 shrink-0 animate-pulse rounded-full bg-line" /><span class="flex-1 space-y-2"><span class="block h-4 w-36 animate-pulse rounded bg-line" /><span class="block h-3 w-52 max-w-full animate-pulse rounded bg-line" /></span></li>
         </ul>
-        <p v-if="members && full" class="mt-3 rounded-2xl bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('org.team.full', { max }) }}</p>
+        <p v-if="members && full" class="mt-3 rounded-card bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('org.team.full', { max }) }}</p>
       </section>
 
-      <section v-if="own" class="rounded-[20px] bg-grp p-5" aria-labelledby="pv-h">
-        <h3 id="pv-h" class="flex items-center gap-2 font-display text-lg font-bold"><ShieldCheck class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden /> {{ t('org.team.previewTitle') }}</h3>
+      <section v-if="own" class="rounded-card bg-surface ring-1 ring-sep p-5" aria-labelledby="pv-h">
+        <h3 id="pv-h" class="flex items-center gap-2 font-display text-lg font-semibold"><ShieldCheck class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden /> {{ t('org.team.previewTitle') }}</h3>
         <p class="mt-1 text-sm text-mute">{{ t('org.team.previewText') }}</p>
-        <div class="mt-3 inline-flex max-w-full flex-wrap rounded-[22px] bg-surface p-1 ring-1 ring-sep" role="radiogroup" :aria-label="t('org.team.previewRole')">
-          <button v-for="r in orgRoles" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="rounded-full px-4 py-2 text-sm font-semibold transition-all" :class="org.role === r ? 'bg-night text-white' : 'text-mute hover:text-ink'" @click="org.role = r">{{ roleLabel(r) }}</button>
+        <div class="mt-3 inline-flex max-w-full flex-wrap rounded-panel bg-surface p-1 ring-1 ring-sep" role="radiogroup" :aria-label="t('org.team.previewRole')">
+          <button v-for="r in orgRoles" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="rounded-ctl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="org.role === r ? 'bg-pick text-on-pick' : 'text-mute hover:text-ink'" @click="org.role = r">{{ roleLabel(r) }}</button>
         </div>
         <p class="mt-2 text-sm">{{ roleBlurb(org.role) }}</p>
       </section>
@@ -199,21 +199,21 @@ const send = async () => {
       <Transition name="sheet">
         <div v-if="dlg" class="fixed inset-0 z-[85]" role="dialog" aria-modal="true" aria-labelledby="iv-h" aria-describedby="iv-s">
           <div class="absolute inset-0 bg-night/45" aria-hidden="true" @click="closeInvite" />
-          <div ref="sheet" tabindex="-1" class="sheet-panel absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-[28px] bg-surface shadow-lift sm:inset-y-3 sm:left-auto sm:right-3 sm:max-h-none sm:w-[28rem] sm:rounded-[28px]">
+          <div ref="sheet" tabindex="-1" class="sheet-panel absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-panel bg-surface shadow-lift sm:inset-y-3 sm:left-auto sm:right-3 sm:max-h-none sm:w-[28rem] sm:rounded-panel">
             <div class="flex items-start justify-between gap-3 p-5 pb-0 sm:p-6 sm:pb-0">
-              <div class="min-w-0"><h2 id="iv-h" class="font-display text-2xl font-bold">{{ t('org.team.inviteTitle') }}</h2><p id="iv-s" class="mt-1 text-sm text-mute">{{ t('org.team.inviteSub') }}</p></div>
+              <div class="min-w-0"><h2 id="iv-h" class="font-display text-2xl font-semibold">{{ t('org.team.inviteTitle') }}</h2><p id="iv-s" class="mt-1 text-sm text-mute">{{ t('org.team.inviteSub') }}</p></div>
               <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('common.close')" @click="closeInvite"><X class="h-4 w-4" aria-hidden /></button>
             </div>
             <form class="flex min-h-0 flex-1 flex-col" novalidate @submit.prevent="send">
               <div class="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
-                <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
+                <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
                 <UiAppField v-model="inv.name" :label="t('org.team.name')" autocomplete="off" :maxlength="120" :error="fields.name" data-autofocus />
                 <UiAppField v-model="inv.email" :label="t('org.team.email')" type="email" inputmode="email" autocomplete="off" :maxlength="320" :error="fields.email" />
                 <div>
                   <p id="iv-r" class="text-sm font-semibold">{{ t('org.team.role') }}</p>
                   <div class="mt-1.5 space-y-2" role="radiogroup" aria-labelledby="iv-r">
-                    <button v-for="o in roleOpts" :key="o.value" type="button" role="radio" :aria-checked="inv.role === o.value" class="flex w-full items-start gap-3 rounded-[14px] border bg-paper px-4 py-3 text-left transition-[border-color,box-shadow]" :class="inv.role === o.value ? 'border-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)]' : 'border-line hover:border-mute/40'" @click="inv.role = o.value">
-                      <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border" :class="inv.role === o.value ? 'border-brand bg-brand text-on-brand' : 'border-line'"><Check v-if="inv.role === o.value" class="h-3.5 w-3.5" aria-hidden /></span>
+                    <button v-for="o in roleOpts" :key="o.value" type="button" role="radio" :aria-checked="inv.role === o.value" class="flex w-full items-start gap-3 rounded-card border bg-paper px-4 py-3 text-left transition-[border-color,box-shadow]" :class="inv.role === o.value ? 'border-ink bg-tint' : 'border-line hover:border-mute/40'" @click="inv.role = o.value">
+                      <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border" :class="inv.role === o.value ? 'border-pick bg-pick text-on-pick' : 'border-line'"><Check v-if="inv.role === o.value" class="h-3.5 w-3.5" aria-hidden /></span>
                       <span class="min-w-0"><span class="block font-semibold">{{ o.label }}</span><span class="block text-sm text-mute">{{ o.hint }}</span></span>
                     </button>
                   </div>

@@ -75,7 +75,8 @@ export default defineNuxtConfig({
   colorMode: { preference: 'system', fallback: 'light', dataValue: 'theme', classSuffix: '', storageKey: 'theme' },
   fonts: {
     families: [
-      { name: 'Bricolage Grotesque', provider: 'google', weights: [500, 700, 800] },
+      { name: 'Barlow Condensed', provider: 'google', weights: [500, 600] },
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
       { name: 'Geist', provider: 'google', weights: [400, 500, 600] },
     ],
   },

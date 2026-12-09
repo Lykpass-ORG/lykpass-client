@@ -51,14 +51,14 @@ const groups = computed(() => { const m = new Map<string, { item: Item; i: numbe
     <Transition name="pop">
       <div v-if="open" class="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" :aria-label="t('org.palette.label')">
         <div class="absolute inset-0 bg-night/40 backdrop-blur-[2px]" aria-hidden="true" @click="open = false" />
-        <div ref="panel" class="pop-panel relative w-full max-w-xl overflow-hidden rounded-[22px] border border-sep bg-surface/95 shadow-lift backdrop-blur-2xl" @keydown="onKey">
+        <div ref="panel" class="pop-panel relative w-full max-w-xl overflow-hidden rounded-panel border border-sep bg-surface/95 shadow-lift backdrop-blur-2xl" @keydown="onKey">
           <div class="flex items-center gap-3 border-b border-sep px-4"><Search class="h-5 w-5 shrink-0 text-mute" aria-hidden /><label for="cp-in" class="sr-only">{{ t('org.palette.inputLabel') }}</label><input id="cp-in" ref="input" v-model="q" data-autofocus type="text" autocomplete="off" :placeholder="t('org.palette.placeholder')" class="field-bare w-full bg-transparent py-4 text-base" /><kbd class="shrink-0 rounded-md bg-tint px-1.5 py-0.5 text-[0.7rem] font-semibold text-mute">{{ t('org.palette.esc') }}</kbd></div>
           <div class="max-h-[50vh] overflow-y-auto p-2" role="listbox">
             <p v-if="!items.length" class="px-3 py-8 text-center text-sm text-mute">{{ t('org.palette.empty') }}</p>
             <div v-for="[g, list] in groups" :key="g" class="pb-1">
               <p class="px-3 pb-1 pt-2 text-xs font-semibold text-mute">{{ g }}</p>
-              <button v-for="{ item, i } in list" :key="item.id" type="button" role="option" :aria-selected="i === active" :data-on="i === active" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors" :class="i === active ? 'bg-brand text-on-brand' : 'hover:bg-tint'" @mouseenter="active = i" @click="choose(item)">
-                <component :is="item.icon" class="h-[1.1rem] w-[1.1rem] shrink-0" :class="i === active ? '' : 'text-brand-ink'" aria-hidden /><span class="min-w-0 flex-1"><span class="block truncate text-[0.95rem] font-medium">{{ item.label }}</span><span v-if="item.hint" class="block truncate text-xs" :class="i === active ? 'text-on-brand/70' : 'text-mute'">{{ item.hint }}</span></span><CornerDownLeft v-if="i === active" class="h-4 w-4 shrink-0 opacity-70" aria-hidden />
+              <button v-for="{ item, i } in list" :key="item.id" type="button" role="option" :aria-selected="i === active" :data-on="i === active" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors" :class="i === active ? 'bg-pick text-on-pick' : 'hover:bg-tint'" @mouseenter="active = i" @click="choose(item)">
+                <component :is="item.icon" class="h-[1.1rem] w-[1.1rem] shrink-0" :class="i === active ? '' : 'text-mute'" aria-hidden /><span class="min-w-0 flex-1"><span class="block truncate text-[0.95rem] font-medium">{{ item.label }}</span><span v-if="item.hint" class="block truncate text-xs" :class="i === active ? 'text-on-brand/70' : 'text-mute'">{{ item.hint }}</span></span><CornerDownLeft v-if="i === active" class="h-4 w-4 shrink-0 opacity-70" aria-hidden />
               </button>
             </div>
           </div>

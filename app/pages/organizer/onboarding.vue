@@ -58,30 +58,30 @@ const signedOut = () => navigateTo(localePath('/auth/login'), { replace: true })
 
 <template>
   <div>
-    <p class="flex items-center gap-2 text-sm font-semibold text-mute" aria-live="polite">
-      <span class="flex gap-1.5" aria-hidden="true"><span v-for="i in 2" :key="i" class="h-1.5 rounded-full transition-[width,background-color] duration-500 ease-expo" :class="i - 1 <= step ? 'w-7 bg-brand' : 'w-3 bg-line'" /></span>
+    <p class="meta flex items-center gap-2" aria-live="polite">
+      <span class="flex gap-1.5" aria-hidden="true"><span v-for="i in 2" :key="i" class="h-0.5 w-6 transition-colors duration-300" :class="i - 1 <= step ? 'bg-ink' : 'bg-line'" /></span>
       {{ t('auth.onboarding.progress', { n: step + 1, total: 2 }) }}
     </p>
     <Transition :name="dir" mode="out-in">
       <section v-if="step === 0" key="type" class="mt-5">
-        <h1 class="font-display auth-title font-extrabold">{{ t('auth.onboarding.type.title') }}</h1>
+        <h1 class="font-display auth-title font-semibold">{{ t('auth.onboarding.type.title') }}</h1>
         <p class="mt-2 text-mute">{{ t('auth.onboarding.type.sub') }}</p>
         <div class="mt-7 space-y-3" role="group" :aria-label="t('auth.onboarding.type.label')">
-          <button v-for="o in types" :key="o.id" type="button" :aria-pressed="f.type === o.id" class="group flex w-full items-center gap-4 rounded-[20px] border bg-surface p-4 text-left transition-[border-color,box-shadow,transform] duration-300 ease-expo hover:border-brand hover:shadow-soft active:scale-[0.99] sm:p-5"
-            :class="f.type === o.id ? 'border-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)]' : 'border-line'" @click="pick(o.id)">
-            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-tint text-brand-ink transition-colors duration-300 group-hover:bg-brand group-hover:text-on-brand"><component :is="o.icon" class="h-[1.35rem] w-[1.35rem]" aria-hidden /></span>
-            <span class="min-w-0 flex-1"><span class="block font-display text-lg font-bold tracking-[-0.02em]">{{ o.title }}</span><span class="mt-0.5 block text-[0.92rem] leading-snug text-mute">{{ o.body }}</span></span>
-            <ArrowRight class="h-5 w-5 shrink-0 text-mute transition-[transform,color] duration-300 ease-expo group-hover:translate-x-1 group-hover:text-brand-ink" aria-hidden />
+          <button v-for="o in types" :key="o.id" type="button" :aria-pressed="f.type === o.id" class="group flex w-full items-center gap-4 rounded-card border bg-surface p-4 text-left transition-[border-color,background-color] duration-150 hover:border-ink sm:p-5"
+            :class="f.type === o.id ? 'border-ink bg-tint' : 'border-line'" @click="pick(o.id)">
+            <component :is="o.icon" class="h-6 w-6 shrink-0 text-mute" :stroke-width="1.5" aria-hidden />
+            <span class="min-w-0 flex-1"><span class="block font-display text-2xl font-semibold leading-tight">{{ o.title }}</span><span class="mt-0.5 block text-[0.92rem] leading-snug text-mute">{{ o.body }}</span></span>
+            <ArrowRight class="h-5 w-5 shrink-0 text-mute transition-colors group-hover:text-ink" :stroke-width="1.5" aria-hidden />
           </button>
         </div>
         <p class="mt-6 text-[0.85rem] text-mute">{{ t('auth.onboarding.type.note') }}</p>
       </section>
 
       <section v-else key="details" class="mt-5">
-        <h1 class="font-display auth-title font-extrabold">{{ corporate ? t('auth.onboarding.details.titleCorporate') : t('auth.onboarding.details.titleIndividual') }}</h1>
+        <h1 class="font-display auth-title font-semibold">{{ corporate ? t('auth.onboarding.details.titleCorporate') : t('auth.onboarding.details.titleIndividual') }}</h1>
         <p class="mt-2 text-mute">{{ t('auth.onboarding.details.sub') }}</p>
         <form class="mt-7 space-y-4" novalidate @submit.prevent="submit">
-          <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
+          <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
           <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('auth.onboarding.details.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" autofocus />
           <UiAppField v-if="corporate" v-model="f.legal" :label="t('auth.onboarding.details.legal')" :hint="t('auth.onboarding.details.legalHint')" :maxlength="160" :error="fields.legal_name" />
           <UiCountrySelect v-model="f.country" :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />

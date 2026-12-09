@@ -26,7 +26,7 @@ const useSuggestion = (tier: DraftTier) => { const s = sugg.value[tier.uid]; if 
 
 const nameErr = (tier: DraftTier) => (!tier.name.trim() ? t('builder.tiers.nameRequired') : tiers.value.filter((x) => x.name.trim().toLowerCase() === tier.name.trim().toLowerCase()).length > 1 ? t('builder.errors.tierNamesUnique') : '')
 const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputElement).value) || 0))
-const inputCls = 'mt-1 w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-sm focus:border-brand focus:outline-none'
+const inputCls = 'mt-1 w-full rounded-card border border-line bg-paper px-3 py-2.5 text-sm focus:border-ink focus:outline-none'
 const presetNames = computed(() => tierPresets.map((p) => p.name).join(', '))
 const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.capacity, 0), people: tiers.value.reduce((s, t) => s + t.capacity * t.groupSize, 0), max: tiers.value.reduce((s, t) => s + t.capacity * t.price, 0) }))
 </script>
@@ -36,11 +36,11 @@ const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.cap
     <fieldset>
       <legend class="text-sm font-semibold">{{ t('builder.tiers.setup') }}</legend>
       <div class="mt-2 grid gap-3 sm:grid-cols-2">
-        <label class="flex cursor-pointer gap-3 rounded-2xl border p-4 has-[:checked]:border-brand has-[:checked]:bg-tint" :class="mode === 'standard' ? '' : 'border-line'">
+        <label class="flex cursor-pointer gap-3 rounded-card border p-4 has-[:checked]:border-ink has-[:checked]:bg-tint" :class="mode === 'standard' ? '' : 'border-line'">
           <input v-model="mode" type="radio" value="standard" class="mt-1 h-5 w-5 accent-[var(--brand)]" />
           <span><span class="block font-semibold">{{ t('builder.tiers.general') }}</span><span class="block text-sm text-mute">{{ t('builder.tiers.generalBody', { names: presetNames }) }}</span></span>
         </label>
-        <label class="flex cursor-pointer gap-3 rounded-2xl border p-4 has-[:checked]:border-brand has-[:checked]:bg-tint" :class="mode === 'custom' ? '' : 'border-line'">
+        <label class="flex cursor-pointer gap-3 rounded-card border p-4 has-[:checked]:border-ink has-[:checked]:bg-tint" :class="mode === 'custom' ? '' : 'border-line'">
           <input v-model="mode" type="radio" value="custom" class="mt-1 h-5 w-5 accent-[var(--brand)]" />
           <span><span class="block font-semibold">{{ t('builder.tiers.custom') }}</span><span class="block text-sm text-mute">{{ t('builder.tiers.customBody') }}</span></span>
         </label>
@@ -51,39 +51,39 @@ const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.cap
       <template v-if="mode === 'standard'">
         <p class="text-sm font-semibold">{{ t('builder.tiers.add') }}</p>
         <ul class="mt-2 flex flex-wrap gap-2">
-          <li v-for="p in tierPresets" :key="p.key"><button type="button" class="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-semibold hover:bg-tint disabled:opacity-40" :disabled="used.has(p.key)" :title="p.hint" @click="addPreset(p.key)"><Plus class="h-3.5 w-3.5" aria-hidden /> {{ p.name }}<span v-if="p.groupSize > 1 && !p.sizeEditable" class="text-xs text-mute">({{ p.groupSize }})</span></button></li>
+          <li v-for="p in tierPresets" :key="p.key"><button type="button" class="inline-flex items-center gap-1.5 rounded-ctl border border-line px-4 py-2 text-sm font-semibold hover:bg-tint disabled:opacity-40" :disabled="used.has(p.key)" :title="p.hint" @click="addPreset(p.key)"><Plus class="h-3.5 w-3.5" aria-hidden /> {{ p.name }}<span v-if="p.groupSize > 1 && !p.sizeEditable" class="text-xs text-mute">({{ p.groupSize }})</span></button></li>
         </ul>
       </template>
       <UiAppButton v-else variant="soft" @click="addCustom"><Plus class="h-4 w-4" aria-hidden /> {{ t('builder.tiers.addCustom') }}</UiAppButton>
     </div>
 
-    <p v-if="!tiers.length" class="mt-5 rounded-2xl bg-tint p-4 text-sm text-mute">{{ t('builder.tiers.empty') }}</p>
+    <p v-if="!tiers.length" class="mt-5 rounded-card bg-tint p-4 text-sm text-mute">{{ t('builder.tiers.empty') }}</p>
     <ul class="mt-5 space-y-4">
-      <li v-for="t in tiers" :key="t.uid" class="rounded-3xl bg-grp p-4 sm:p-5">
+      <li v-for="t in tiers" :key="t.uid" class="rounded-card bg-surface ring-1 ring-sep p-4 sm:p-5">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
             <template v-if="t.preset === 'custom'">
-              <label :for="`n-${t.uid}`" class="text-xs font-semibold text-mute">{{ $t('builder.tiers.name') }}</label>
+              <label :for="`n-${t.uid}`" class="text-xs font-medium text-mute">{{ $t('builder.tiers.name') }}</label>
               <input :id="`n-${t.uid}`" v-model="t.name" :class="[inputCls, touched && nameErr(t) ? 'border-bad' : '']" :placeholder="$t('builder.tiers.namePlaceholder')" />
               <p v-if="touched && nameErr(t)" class="mt-1 text-xs text-bad">{{ nameErr(t) }}</p>
             </template>
-            <p v-else class="flex items-center gap-2 font-display text-lg font-bold">{{ t.name }} <span class="inline-flex items-center gap-1 rounded-full bg-tint px-2 py-0.5 font-sans text-xs font-medium text-mute"><Lock class="h-3 w-3" aria-hidden /> {{ $t('builder.tiers.generalBadge') }}</span></p>
+            <p v-else class="flex items-center gap-2 font-display text-lg font-semibold">{{ t.name }} <span class="inline-flex items-center gap-1 rounded-tag bg-tint px-2 py-0.5 font-sans text-xs font-medium text-mute"><Lock class="h-3 w-3" aria-hidden /> {{ $t('builder.tiers.generalBadge') }}</span></p>
           </div>
           <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-bad-tint hover:text-bad" :aria-label="$t('builder.tiers.remove', { name: t.name || $t('builder.tiers.fallback') })" @click="remove(t.uid)"><Trash2 class="h-4 w-4" aria-hidden /></button>
         </div>
         <div class="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div><label :for="`g-${t.uid}`" class="flex items-center gap-1 text-xs font-semibold text-mute"><Users class="h-3 w-3" aria-hidden /> {{ $t('builder.tiers.peoplePerTicket') }}</label>
+          <div><label :for="`g-${t.uid}`" class="flex items-center gap-1 text-xs font-medium text-mute"><Users class="h-3 w-3" aria-hidden /> {{ $t('builder.tiers.peoplePerTicket') }}</label>
             <input :id="`g-${t.uid}`" type="number" min="1" max="50" :value="t.groupSize" :disabled="t.preset !== 'custom' && t.preset !== 'table'" :class="[inputCls, 'disabled:bg-tint disabled:text-mute']" @input="t.groupSize = Math.max(1, Math.min(50, num($event)))" /></div>
-          <div><label :for="`p-${t.uid}`" class="text-xs font-semibold text-mute">{{ $t('builder.tiers.price') }}</label>
+          <div><label :for="`p-${t.uid}`" class="text-xs font-medium text-mute">{{ $t('builder.tiers.price') }}</label>
             <input :id="`p-${t.uid}`" type="number" min="0" step="500" :value="t.price" :class="inputCls" @input="t.price = num($event)" /></div>
-          <div><label :for="`c-${t.uid}`" class="text-xs font-semibold text-mute">{{ $t('builder.tiers.toSell') }}</label>
+          <div><label :for="`c-${t.uid}`" class="text-xs font-medium text-mute">{{ $t('builder.tiers.toSell') }}</label>
             <input :id="`c-${t.uid}`" type="number" min="1" :value="t.capacity" :class="inputCls" @input="t.capacity = Math.max(1, num($event))" /></div>
-          <div><label :for="`m-${t.uid}`" class="text-xs font-semibold text-mute">{{ $t('builder.tiers.maxPerOrder') }}</label>
+          <div><label :for="`m-${t.uid}`" class="text-xs font-medium text-mute">{{ $t('builder.tiers.maxPerOrder') }}</label>
             <input :id="`m-${t.uid}`" type="number" min="1" max="20" :value="t.maxPerOrder" :class="inputCls" @input="t.maxPerOrder = Math.max(1, Math.min(20, num($event)))" /></div>
         </div>
         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
           <p class="text-mute"><template v-if="t.price === 0"><span class="font-semibold text-ok">{{ $t('builder.tiers.free') }}</span> {{ $t('builder.tiers.freeNote') }} </template><template v-if="t.groupSize > 1 && t.price > 0">{{ $t('builder.tiers.perPerson', { price: naira(Math.round(t.price / t.groupSize)) }) }} </template>{{ $t('builder.tiers.admitsTotal', t.capacity * t.groupSize) }} <template v-if="t.groupSize > 1">{{ $t('builder.tiers.groupNote') }}</template></p>
-          <button type="button" class="inline-flex items-center gap-1.5 font-semibold text-brand-ink hover:underline" @click="suggest(t)"><Lightbulb class="h-4 w-4" aria-hidden /> {{ $t('builder.tiers.suggest') }}</button>
+          <button type="button" class="inline-flex items-center gap-1.5 font-medium text-brand-ink underline-offset-4 hover:underline" @click="suggest(t)"><Lightbulb class="h-4 w-4" aria-hidden /> {{ $t('builder.tiers.suggest') }}</button>
         </div>
         <UiCollapse v-if="sugg[t.uid]" id="price-suggestion" class="mt-3" :title="$t('builder.tiers.suggestion')" ai :hint="sugg[t.uid]!.price ? naira(sugg[t.uid]!.price!) : $t('builder.tiers.noSuggestion')">
           <div class="flex flex-wrap items-center justify-between gap-2 text-sm"><p class="flex items-center gap-2 font-semibold"><UiAiLabel /> {{ sugg[t.uid]!.price ? naira(sugg[t.uid]!.price!) : $t('builder.tiers.noSuggestion') }}</p><UiAppButton v-if="sugg[t.uid]!.price" variant="night" @click="useSuggestion(t)">{{ $t('builder.tiers.useSuggestion') }}</UiAppButton></div>
@@ -95,10 +95,10 @@ const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.cap
       </li>
     </ul>
 
-    <dl v-if="tiers.length" class="mt-5 grid grid-cols-3 gap-3 rounded-3xl p-4 text-center" :class="limit && totals.people > limit ? 'bg-bad-tint' : 'bg-grp'">
-      <div><dt class="text-xs text-mute">{{ $t('builder.tiers.totalTickets') }}</dt><dd class="tabular font-display text-xl font-bold">{{ totals.tickets }}</dd></div>
-      <div><dt class="text-xs text-mute">{{ limit ? $t('builder.tiers.totalPeopleRoom', { n: limit }) : $t('builder.tiers.totalPeople') }}</dt><dd class="tabular font-display text-xl font-bold" :class="limit && totals.people > limit ? 'text-bad' : ''">{{ totals.people }}</dd></div>
-      <div><dt class="text-xs text-mute">{{ $t('builder.tiers.ifAllSold') }}</dt><dd class="tabular font-display text-xl font-bold">{{ naira(totals.max) }}</dd></div>
+    <dl v-if="tiers.length" class="mt-5 grid grid-cols-3 gap-3 rounded-panel p-4 text-center" :class="limit && totals.people > limit ? 'bg-bad-tint' : 'bg-grp'">
+      <div><dt class="text-xs text-mute">{{ $t('builder.tiers.totalTickets') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ totals.tickets }}</dd></div>
+      <div><dt class="text-xs text-mute">{{ limit ? $t('builder.tiers.totalPeopleRoom', { n: limit }) : $t('builder.tiers.totalPeople') }}</dt><dd class="tabular font-display text-xl font-semibold" :class="limit && totals.people > limit ? 'text-bad' : ''">{{ totals.people }}</dd></div>
+      <div><dt class="text-xs text-mute">{{ $t('builder.tiers.ifAllSold') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ naira(totals.max) }}</dd></div>
     </dl>
   </div>
 </template>

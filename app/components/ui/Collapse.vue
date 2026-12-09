@@ -10,8 +10,8 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section class="rounded-[18px] bg-tint/70 ring-1 ring-line">
-    <button type="button" class="flex w-full items-center justify-between gap-3 rounded-[18px] px-4 py-3 text-left" :aria-expanded="open" :aria-controls="bodyId" @click="open = !open">
+  <section class="rounded-card bg-tint/70 ring-1 ring-line">
+    <button type="button" class="flex w-full items-center justify-between gap-3 rounded-card px-4 py-3 text-left" :aria-expanded="open" :aria-controls="bodyId" @click="open = !open">
       <span class="flex min-w-0 items-center gap-2 text-sm font-semibold"><Sparkles v-if="ai" class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />{{ title }}<span v-if="hint && !open" class="truncate font-normal text-mute">· {{ hint }}</span></span>
       <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-mute">{{ open ? t('ui.collapse.hide') : t('ui.collapse.show') }}<ChevronDown class="h-4 w-4 transition-transform duration-300" :class="open ? 'rotate-180' : ''" aria-hidden /></span>
     </button>

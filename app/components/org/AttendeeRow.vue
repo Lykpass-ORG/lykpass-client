@@ -9,12 +9,12 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
 
 <template>
   <div class="flex items-center gap-3.5 px-4 py-3 sm:px-5">
-    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" :class="r.source === 'guestlist' ? 'bg-ok-tint text-ok' : 'bg-tint text-brand-ink'" aria-hidden="true">{{ initials(r.name) }}</span>
+    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" :class="r.source === 'guestlist' ? 'bg-ok-tint text-ok' : 'bg-tint text-brand-ink'" aria-hidden="true">{{ initials(r.name) }}</span>
     <div class="min-w-0 flex-1">
       <p class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold"><span class="truncate">{{ r.name }}</span>
-        <span class="rounded-full bg-tint px-2 py-0.5 text-[0.7rem] font-semibold text-ink-2">{{ r.tierName }}</span>
-        <span v-if="r.source === 'sample'" class="rounded-full px-2 py-0.5 text-[0.7rem] text-mute ring-1 ring-line">{{ t('org.attendees.sample') }}</span>
-        <span v-if="r.status !== 'valid'" class="rounded-full bg-warn-tint px-2 py-0.5 text-[0.7rem] font-semibold text-warn">{{ r.status === 'refunded' ? t('org.attendees.refunded') : t('org.attendees.refundRequested') }}</span></p>
+        <span class="rounded-tag bg-tint px-2 py-0.5 text-[0.7rem] font-semibold text-ink-2">{{ r.tierName }}</span>
+        <span v-if="r.source === 'sample'" class="rounded-tag px-2 py-0.5 text-[0.7rem] text-mute ring-1 ring-line">{{ t('org.attendees.sample') }}</span>
+        <span v-if="r.status !== 'valid'" class="rounded-tag bg-warn-tint px-2 py-0.5 text-[0.7rem] font-semibold text-warn">{{ r.status === 'refunded' ? t('org.attendees.refunded') : t('org.attendees.refundRequested') }}</span></p>
       <p class="truncate text-sm text-mute">{{ r.email }} · {{ r.code }}<template v-if="r.note"> · {{ r.note }}</template></p>
     </div>
     <button v-if="r.source === 'guestlist' && !locked" type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-bad-tint hover:text-bad" :aria-label="t('org.attendees.removeGuest', { name: r.name })" @click="$emit('remove')"><Trash2 class="h-4 w-4" aria-hidden /></button>

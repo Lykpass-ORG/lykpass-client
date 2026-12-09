@@ -38,30 +38,30 @@ const lineText = (l: Line) => {
 }
 const send = () => { const v = text.value.trim(); if (!v) return; st.value.lines.push({ id: ++n, role: 'you', text: v }); text.value = '' }
 const reset = () => { st.value = { started: false, ref: '', topic: 'tickets', orderId: 'none', note: '', lines: [] }; message.value = ''; touched.value = false }
-const inputCls = 'w-full rounded-[14px] border border-line bg-paper px-4 py-3 focus:border-brand focus:outline-none'
+const inputCls = 'w-full rounded-card border border-line bg-paper px-4 py-3 focus:border-ink focus:outline-none'
 </script>
 
 <template>
   <div>
     <div v-if="!st.started" class="space-y-4">
-      <div class="flex items-start gap-3 rounded-2xl bg-tint p-4 text-sm"><Headset class="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" aria-hidden /><p class="text-mute">{{ t('support.agent.intro') }}</p></div>
+      <div class="flex items-start gap-3 rounded-card bg-tint p-4 text-sm"><Headset class="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" aria-hidden /><p class="text-mute">{{ t('support.agent.intro') }}</p></div>
       <div class="grid gap-4 sm:grid-cols-2">
-        <div><label class="mb-1.5 block text-sm font-semibold">{{ t('support.agent.about') }}</label><UiAppSelect v-model="st.topic" :options="topics" :label="t('support.agent.topicLabel')" /></div>
-        <div><label class="mb-1.5 block text-sm font-semibold">{{ t('support.agent.which') }}</label><UiAppSelect v-model="st.orderId" :options="orderOptions" :label="t('support.agent.orderLabel')" /></div>
+        <div><label class="mb-1.5 block text-sm font-medium">{{ t('support.agent.about') }}</label><UiAppSelect v-model="st.topic" :options="topics" :label="t('support.agent.topicLabel')" /></div>
+        <div><label class="mb-1.5 block text-sm font-medium">{{ t('support.agent.which') }}</label><UiAppSelect v-model="st.orderId" :options="orderOptions" :label="t('support.agent.orderLabel')" /></div>
       </div>
-      <div><label for="am" class="mb-1.5 block text-sm font-semibold">{{ t('support.agent.tell') }}</label><textarea id="am" v-model="message" rows="4" :class="inputCls" :placeholder="t('support.agent.placeholder')" /><p v-if="touched && message.trim().length < 10" class="mt-1 text-sm text-bad">{{ t('support.agent.moreDetail') }}</p></div>
+      <div><label for="am" class="mb-1.5 block text-sm font-medium">{{ t('support.agent.tell') }}</label><textarea id="am" v-model="message" rows="4" :class="inputCls" :placeholder="t('support.agent.placeholder')" /><p v-if="touched && message.trim().length < 10" class="mt-1 text-sm text-bad">{{ t('support.agent.moreDetail') }}</p></div>
       <label v-if="hasBoris" class="flex items-start gap-3 text-sm"><input v-model="shareBoris" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> {{ t('support.agent.attach') }}</label>
       <UiAppButton size="lg" @click="start"><Headset class="h-4 w-4" aria-hidden /> {{ t('support.agent.start') }}</UiAppButton>
     </div>
     <div v-else>
-      <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-warn-tint px-4 py-2.5 text-sm text-warn"><span class="inline-flex items-center gap-2 font-semibold"><span class="live-dot h-2 w-2 rounded-full bg-warn" /> {{ t('support.agent.queue', { ref: st.ref }) }}</span><button type="button" class="font-semibold underline" @click="reset">{{ t('support.agent.newRequest') }}</button></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-card bg-warn-tint px-4 py-2.5 text-sm text-warn"><span class="inline-flex items-center gap-2 font-semibold"><span class="live-dot h-2 w-2 rounded-full bg-warn" /> {{ t('support.agent.queue', { ref: st.ref }) }}</span><button type="button" class="font-semibold underline" @click="reset">{{ t('support.agent.newRequest') }}</button></div>
       <div class="mt-4 max-h-[26rem] min-h-[12rem] space-y-3 overflow-y-auto pr-1" aria-live="polite">
         <div v-for="l in st.lines" :key="l.id" class="flex" :class="l.role === 'you' ? 'justify-end' : ''">
-          <p v-if="l.role === 'system'" class="flex w-full items-start gap-2 rounded-2xl bg-ok-tint p-3 text-sm text-ok"><Check class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ lineText(l) }}</p>
-          <p v-else class="max-w-[88%] rounded-[20px] rounded-br-md bg-night px-4 py-3 text-[0.95rem] text-white">{{ l.text }}</p>
+          <p v-if="l.role === 'system'" class="flex w-full items-start gap-2 rounded-card bg-ok-tint p-3 text-sm text-ok"><Check class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ lineText(l) }}</p>
+          <p v-else class="max-w-[88%] rounded-panel rounded-br-md bg-night px-4 py-3 text-[0.95rem] text-white">{{ l.text }}</p>
         </div>
       </div>
-      <form class="mt-3 flex items-center gap-2 rounded-full bg-surface p-1.5 pl-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-brand" @submit.prevent="send">
+      <form class="mt-3 flex items-center gap-2 rounded-ctl bg-surface p-1.5 pl-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-brand" @submit.prevent="send">
         <label for="as" class="sr-only">{{ t('support.agent.messageLabel') }}</label>
         <input id="as" v-model="text" class="field-bare min-w-0 flex-1 bg-transparent py-2 text-[0.95rem]" :placeholder="t('support.agent.messagePlaceholder')" autocomplete="off" />
         <button type="submit" class="grid h-10 w-10 place-items-center rounded-full bg-brand text-on-brand hover:bg-brand-deep" :aria-label="t('support.send')"><ArrowUp class="h-4 w-4" aria-hidden /></button>

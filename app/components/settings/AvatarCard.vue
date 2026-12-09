@@ -16,10 +16,10 @@ const save = async (key: string) => {
 </script>
 
 <template>
-  <div class="flex items-center gap-4 rounded-[20px] bg-grp p-4">
+  <div class="flex items-center gap-4 rounded-card bg-surface ring-1 ring-sep p-4">
     <button type="button" class="group relative shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-grp" aria-haspopup="dialog" :aria-label="t('settings.avatar.change')" @click="picking = true">
       <UiAvatar :avatar="user?.avatar" :name="user?.full_name || user?.email" class="h-16 w-16 text-2xl sm:h-[4.5rem] sm:w-[4.5rem]" />
-      <span class="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full bg-surface text-ink shadow-soft ring-1 ring-sep transition-colors group-hover:bg-brand group-hover:text-on-brand"><Pencil class="h-3.5 w-3.5" aria-hidden /></span>
+      <span class="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full bg-surface text-ink shadow-soft ring-1 ring-sep transition-colors group-hover:bg-night group-hover:text-white"><Pencil class="h-3.5 w-3.5" aria-hidden /></span>
     </button>
     <div class="min-w-0 flex-1">
       <p class="font-semibold">{{ t('settings.avatar.title') }}</p>

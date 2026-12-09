@@ -28,27 +28,27 @@ const link = () => { org.value.payoutAccount = 'verified'; dlg.value = false; to
 
 <template>
   <div class="max-w-4xl space-y-8">
-    <header><h2 class="font-display text-3xl font-bold tracking-tight">{{ t('org.nav.payouts') }}</h2><p class="mt-1 text-mute">{{ t('org.payouts.intro') }}</p></header>
+    <header><h2 class="font-display text-3xl font-semibold">{{ t('org.nav.payouts') }}</h2><p class="mt-1 text-mute">{{ t('org.payouts.intro') }}</p></header>
 
-    <section class="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-grp p-5" aria-labelledby="acc-h">
-      <div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-[11px]" :class="org.payoutAccount === 'verified' ? 'bg-ok-tint text-ok' : 'bg-warn-tint text-warn'"><Banknote class="h-5 w-5" aria-hidden /></span><div><h3 id="acc-h" class="font-semibold">{{ t('org.payouts.account') }}</h3><p class="text-sm text-mute">{{ org.payoutAccount === 'verified' ? t('org.payouts.accountVerified') : t('org.payouts.accountMissing') }}</p></div></div>
+    <section class="flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface ring-1 ring-sep p-5" aria-labelledby="acc-h">
+      <div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl" :class="org.payoutAccount === 'verified' ? 'bg-ok-tint text-ok' : 'bg-warn-tint text-warn'"><Banknote class="h-5 w-5" aria-hidden /></span><div><h3 id="acc-h" class="font-semibold">{{ t('org.payouts.account') }}</h3><p class="text-sm text-mute">{{ org.payoutAccount === 'verified' ? t('org.payouts.accountVerified') : t('org.payouts.accountMissing') }}</p></div></div>
       <UiAppButton v-if="org.payoutAccount !== 'verified'" @click="dlg = true">{{ t('org.payouts.addAccount') }}</UiAppButton>
-      <span v-else class="rounded-full bg-ok-tint px-3 py-1.5 text-sm font-semibold text-ok">{{ t('org.payouts.verified') }}</span>
+      <span v-else class="rounded-tag bg-ok-tint px-3 py-1.5 text-sm font-semibold text-ok">{{ t('org.payouts.verified') }}</span>
     </section>
 
-    <section aria-labelledby="ev-h"><h3 id="ev-h" class="mb-3 px-0.5 font-display text-xl font-bold">{{ t('org.payouts.byEvent') }}</h3>
-      <ul class="overflow-hidden rounded-[20px] bg-grp">
+    <section aria-labelledby="ev-h"><h3 id="ev-h" class="mb-3 px-0.5 font-display text-xl font-semibold">{{ t('org.payouts.byEvent') }}</h3>
+      <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
         <li v-for="(r, i) in rows" :key="r.e.id" class="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-4" :class="i ? 'border-t border-sep' : ''">
           <div class="min-w-0 flex-1"><p class="truncate font-semibold">{{ r.e.title }}</p><p class="text-sm text-mute">{{ fmtDate(r.e.startsAt) }} · {{ t('org.payouts.gross', { amount: naira(r.gross) }) }}</p><p v-if="r.status.why" class="mt-0.5 text-sm text-mute">{{ r.status.why }}</p></div>
-          <span class="rounded-full px-2.5 py-1 text-xs font-semibold" :class="tones[r.status.tone]">{{ r.status.label }}</span>
+          <span class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="tones[r.status.tone]">{{ r.status.label }}</span>
           <UiAppButton variant="outline" :disabled="!r.status.can" @click="request(r.e.slug)">{{ t('org.payouts.request') }}</UiAppButton>
         </li>
       </ul>
     </section>
-    <div class="flex items-start gap-3 rounded-[20px] bg-grp p-4 text-sm text-mute"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><p>{{ t('org.payouts.note') }}</p></div>
+    <div class="flex items-start gap-3 rounded-card bg-surface ring-1 ring-sep p-4 text-sm text-mute"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><p>{{ t('org.payouts.note') }}</p></div>
 
     <Teleport to="body"><div v-if="dlg" class="fixed inset-0 z-[85] grid place-items-end bg-night/50 backdrop-blur-sm sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pa-h" @click.self="dlg = false">
-      <div class="w-full max-w-md rounded-t-[28px] bg-surface p-6 shadow-lift sm:rounded-[28px]"><h2 id="pa-h" class="font-display text-2xl font-bold">{{ t('org.payouts.dlgTitle') }}</h2>
+      <div class="w-full max-w-md rounded-t-panel bg-surface p-6 shadow-lift sm:rounded-panel"><h2 id="pa-h" class="font-display text-2xl font-semibold">{{ t('org.payouts.dlgTitle') }}</h2>
         <p class="mt-2 flex items-start gap-2 text-sm text-mute"><Lock class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.payouts.dlgText') }}</p>
         <div class="mt-6 flex gap-3"><UiAppButton variant="soft" block @click="dlg = false">{{ t('common.cancel') }}</UiAppButton><UiAppButton block @click="link">{{ t('org.payouts.continue') }}</UiAppButton></div></div></div></Teleport>
   </div>

@@ -66,10 +66,10 @@ const signOutOthers = async () => {
 <template>
   <div class="space-y-10">
     <section aria-labelledby="pw-h">
-      <h3 id="pw-h" class="font-display text-xl font-bold">{{ t('settings.security.pw.title') }}</h3>
+      <h3 id="pw-h" class="font-display text-xl font-semibold">{{ t('settings.security.pw.title') }}</h3>
       <p class="mt-0.5 text-sm text-mute">{{ hasPassword ? t('settings.org.password.sub') : t('settings.org.password.subSet') }}</p>
       <form class="mt-4 max-w-md space-y-4" novalidate @submit.prevent="changePassword">
-        <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
+        <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
         <!-- Lets password managers pair the new password with the right account. -->
         <input type="email" :value="user?.email" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true" readonly>
         <UiAppField v-if="hasPassword" v-model="pw.cur" :label="t('settings.security.pw.current')" type="password" autocomplete="current-password" :error="fields.current_password" />
@@ -80,22 +80,22 @@ const signOutOthers = async () => {
 
     <section aria-labelledby="se-h">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="se-h" class="font-display text-xl font-bold">{{ t('settings.security.sessions.title') }}</h3>
-        <button v-if="others.length" type="button" class="text-sm font-semibold text-brand-ink hover:underline disabled:opacity-50" :disabled="!!working" @click="signOutOthers">{{ t('settings.security.sessions.signOutOthers') }}</button>
+        <h3 id="se-h" class="font-display text-xl font-semibold">{{ t('settings.security.sessions.title') }}</h3>
+        <button v-if="others.length" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline disabled:opacity-50" :disabled="!!working" @click="signOutOthers">{{ t('settings.security.sessions.signOutOthers') }}</button>
       </div>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.sessions.sub') }}</p>
-      <div v-if="loadFailed" class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-grp p-4 text-sm" role="alert"><span>{{ t('settings.org.sessions.loadError') }}</span><UiAppButton variant="soft" @click="load"><RefreshCw class="h-4 w-4" aria-hidden /> {{ t('settings.org.retry') }}</UiAppButton></div>
-      <ul v-else-if="sessions" class="mt-3 overflow-hidden rounded-[20px] bg-grp">
+      <div v-if="loadFailed" class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-card bg-surface ring-1 ring-sep p-4 text-sm" role="alert"><span>{{ t('settings.org.sessions.loadError') }}</span><UiAppButton variant="soft" @click="load"><RefreshCw class="h-4 w-4" aria-hidden /> {{ t('settings.org.retry') }}</UiAppButton></div>
+      <ul v-else-if="sessions" class="mt-3 overflow-hidden rounded-card bg-surface ring-1 ring-sep">
         <li v-for="(s, i) in sessions" :key="s.id" class="flex items-center gap-3 px-4 py-3.5" :class="i ? 'border-t border-sep' : ''">
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[11px] bg-surface text-mute ring-1 ring-sep"><component :is="describeDevice(s.user_agent).mobile ? Smartphone : Laptop" class="h-5 w-5" aria-hidden /></span>
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl bg-surface text-mute ring-1 ring-sep"><component :is="describeDevice(s.user_agent).mobile ? Smartphone : Laptop" class="h-5 w-5" aria-hidden /></span>
           <div class="min-w-0 flex-1">
-            <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold"><span>{{ name(s) }}</span><span v-if="s.is_current" class="rounded-full bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok">{{ t('settings.security.sessions.thisDevice') }}</span></p>
+            <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold"><span>{{ name(s) }}</span><span v-if="s.is_current" class="rounded-tag bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok">{{ t('settings.security.sessions.thisDevice') }}</span></p>
             <p class="flex flex-wrap gap-x-1.5 text-sm text-mute"><span>{{ t('settings.org.sessions.lastActive', { date: when(s) }) }}</span><span v-if="s.ip_address" class="tabular">· {{ s.ip_address }}</span></p>
           </div>
-          <button v-if="!s.is_current" type="button" class="-mr-1.5 shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold text-bad hover:bg-bad-tint disabled:opacity-50" :disabled="!!working" @click="signOut(s)">{{ t('settings.security.sessions.signOut') }}</button>
+          <button v-if="!s.is_current" type="button" class="-mr-1.5 shrink-0 rounded-tag px-3 py-1.5 text-sm font-semibold text-bad hover:bg-bad-tint disabled:opacity-50" :disabled="!!working" @click="signOut(s)">{{ t('settings.security.sessions.signOut') }}</button>
         </li>
       </ul>
-      <ul v-else class="mt-3 overflow-hidden rounded-[20px] bg-grp" aria-busy="true" :aria-label="t('common.loading')"><li v-for="i in 2" :key="i" class="flex items-center gap-3 px-4 py-3.5" :class="i > 1 ? 'border-t border-sep' : ''"><span class="h-10 w-10 shrink-0 animate-pulse rounded-[11px] bg-line" /><span class="h-4 w-40 animate-pulse rounded bg-line" /></li></ul>
+      <ul v-else class="mt-3 overflow-hidden rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')"><li v-for="i in 2" :key="i" class="flex items-center gap-3 px-4 py-3.5" :class="i > 1 ? 'border-t border-sep' : ''"><span class="h-10 w-10 shrink-0 animate-pulse rounded-ctl bg-line" /><span class="h-4 w-40 animate-pulse rounded bg-line" /></li></ul>
     </section>
   </div>
 </template>

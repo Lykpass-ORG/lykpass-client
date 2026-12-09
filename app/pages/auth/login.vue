@@ -30,20 +30,20 @@ const google = async (idToken: string) => {
 
 <template>
   <div>
-    <h1 class="font-display auth-title font-extrabold">{{ t('auth.login.title') }}</h1>
+    <h1 class="font-display auth-title font-semibold">{{ t('auth.login.title') }}</h1>
     <p class="mt-2 text-mute">{{ kind === 'organizer' ? t('auth.login.subOrganizer') : t('auth.login.sub') }}</p>
     <div class="mt-7">
       <AuthGoogleButton :divider="t('auth.orEmail')" @credential="google" />
       <form class="space-y-4" novalidate @submit.prevent="submit">
-        <p v-if="form" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
+        <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
         <UiAppField v-model="f.email" :label="t('auth.email')" type="email" inputmode="email" autocomplete="email" :error="fields.email" autofocus />
         <div>
           <UiAppField v-model="f.password" :label="t('auth.password')" type="password" autocomplete="current-password" :error="fields.password" />
-          <p class="mt-2 text-right text-sm"><NuxtLink :to="{ path: localePath('/auth/forgot'), query }" class="font-semibold text-brand-ink hover:underline">{{ t('auth.login.forgot') }}</NuxtLink></p>
+          <p class="mt-2 text-right text-sm"><NuxtLink :to="{ path: localePath('/auth/forgot'), query }" class="font-medium text-brand-ink underline-offset-4 hover:underline">{{ t('auth.login.forgot') }}</NuxtLink></p>
         </div>
         <UiAppButton type="submit" size="lg" block :disabled="busy">{{ busy ? t('auth.working') : t('auth.login.submit') }}</UiAppButton>
       </form>
-      <p class="mt-6 text-center text-[0.95rem] text-mute">{{ t('auth.login.noAccount') }} <NuxtLink :to="{ path: localePath('/auth/signup'), query }" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-ink">{{ t('auth.login.toSignup') }}</NuxtLink></p>
+      <p class="mt-6 text-center text-[0.95rem] text-mute">{{ t('auth.login.noAccount') }} <NuxtLink :to="{ path: localePath('/auth/signup'), query }" class="font-medium text-ink underline underline-offset-4 hover:text-brand-ink">{{ t('auth.login.toSignup') }}</NuxtLink></p>
     </div>
   </div>
 </template>

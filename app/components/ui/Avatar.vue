@@ -6,7 +6,7 @@ const initial = computed(() => (props.name ?? '').trim().charAt(0).toUpperCase()
 </script>
 
 <template>
-  <span class="grid shrink-0 place-items-center overflow-hidden rounded-full bg-brand ring-1 ring-line font-display font-extrabold text-on-brand" aria-hidden="true">
+  <span class="grid shrink-0 place-items-center overflow-hidden rounded-full bg-brand ring-1 ring-line font-display font-semibold text-on-brand" aria-hidden="true">
     <img v-if="src" :src="src" alt="" class="h-full w-full object-cover" draggable="false">
     <template v-else>{{ initial }}</template>
   </span>

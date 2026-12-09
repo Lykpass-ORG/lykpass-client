@@ -92,44 +92,44 @@ const pay = async () => {
   await navigateTo(localePath({ path: '/tickets', query: { new: id } }))
 }
 const methods = computed(() => (['card', 'transfer', 'ussd'] as const).map((v) => [v, t(`checkout.methods.${v}.label`), t(`checkout.methods.${v}.hint`)] as const))
-const inputCls = 'mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3.5 focus:border-brand focus:outline-none'
+const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 focus:border-ink focus:outline-none'
 </script>
 
 <template>
   <div class="mx-auto max-w-[70rem] px-5 pt-10 sm:px-8">
-    <div v-if="!event || !lines.length" class="mx-auto max-w-md rounded-[var(--radius-panel)] bg-tint p-10 text-center">
+    <div v-if="!event || !lines.length" class="mx-auto mt-6 max-w-md text-center">
       <BrandBoris :size="72" class="mx-auto" />
-      <h1 class="mt-4 font-display text-2xl font-bold">{{ t('checkout.empty.title') }}</h1>
+      <h1 class="mt-4 font-display text-2xl font-semibold">{{ t('checkout.empty.title') }}</h1>
       <p class="mt-2 text-mute">{{ t('checkout.empty.body') }}</p>
       <UiAppButton :to="localePath('/events')" class="mt-6">{{ t('checkout.empty.cta') }}</UiAppButton>
     </div>
     <div v-else>
-      <h1 class="font-display text-4xl font-extrabold">{{ t('checkout.title') }}</h1>
-      <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_24rem]">
+      <h1 class="border-b-2 border-ink pb-4 font-display text-5xl font-semibold sm:text-6xl">{{ t('checkout.title') }}</h1>
+      <div class="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <form class="space-y-8" novalidate @submit.prevent="pay">
-          <section aria-labelledby="who-h" class="rounded-[var(--radius-panel)] bg-surface p-6 ring-1 ring-line">
-            <h2 id="who-h" class="font-display text-xl font-bold">{{ t('checkout.buyer.title') }}</h2>
+          <section aria-labelledby="who-h">
+            <h2 id="who-h" class="font-display text-3xl font-semibold">{{ t('checkout.buyer.title') }}</h2>
             <p class="mt-1 text-sm text-mute">{{ t('checkout.buyer.body') }}</p>
             <div class="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
-                <label for="name" class="text-sm font-semibold">{{ t('checkout.fullName') }}</label>
+                <label for="name" class="text-sm font-medium">{{ t('checkout.fullName') }}</label>
                 <input id="name" v-model="form.name" autocomplete="name" :class="[inputCls, touched && nameErr(form.name) ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!nameErr(form.name)" aria-describedby="name-e" />
                 <p v-if="touched && nameErr(form.name)" id="name-e" class="mt-1 text-sm text-bad">{{ nameErr(form.name) }}</p>
               </div>
               <div>
-                <label for="email" class="text-sm font-semibold">{{ t('checkout.email') }}</label>
+                <label for="email" class="text-sm font-medium">{{ t('checkout.email') }}</label>
                 <input id="email" v-model="form.email" type="email" autocomplete="email" :class="[inputCls, touched && emailErr(form.email) ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!emailErr(form.email)" aria-describedby="email-e" />
                 <p v-if="touched && emailErr(form.email)" id="email-e" class="mt-1 text-sm text-bad">{{ emailErr(form.email) }}</p>
               </div>
             </div>
           </section>
 
-          <section v-if="guests.length" aria-labelledby="guests-h" class="rounded-[var(--radius-panel)] bg-surface p-6 ring-1 ring-line">
-            <h2 id="guests-h" class="flex items-center gap-2 font-display text-xl font-bold"><Users class="h-5 w-5 text-brand-ink" aria-hidden /> {{ t('checkout.guests.title') }}</h2>
+          <section v-if="guests.length" aria-labelledby="guests-h" class="border-t border-line pt-8">
+            <h2 id="guests-h" class="font-display text-3xl font-semibold">{{ t('checkout.guests.title') }}</h2>
             <p class="mt-1 text-sm text-mute">{{ t('checkout.guests.body') }}</p>
             <div class="mt-5 space-y-5">
               <div v-for="(g, i) in guests" :key="i">
-                <p v-if="i === 0 || slots[i + 1]!.group !== slots[i]!.group || slots[i + 1]!.lineIdx !== slots[i]!.lineIdx" class="mb-2 text-sm font-semibold text-brand-ink">{{ slots[i + 1]!.group }}</p>
+                <p v-if="i === 0 || slots[i + 1]!.group !== slots[i]!.group || slots[i + 1]!.lineIdx !== slots[i]!.lineIdx" class="mb-2 text-sm font-medium text-ink">{{ slots[i + 1]!.group }}</p>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label :for="`gn-${i}`" class="text-sm font-medium text-mute">{{ t('checkout.guests.nameLabel', { label: slots[i + 1]!.label }) }}</label>
@@ -146,12 +146,12 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3.5 focus:bo
             </div>
           </section>
 
-          <fieldset class="rounded-[var(--radius-panel)] bg-surface p-6 ring-1 ring-line">
-            <legend class="px-1 font-display text-xl font-bold">{{ t('checkout.payment.title') }}</legend>
-            <div class="mt-4 space-y-3">
-              <label v-for="[v, l, d] in methods" :key="v" class="flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition-colors has-[:checked]:border-brand has-[:checked]:bg-tint" :class="form.method === v ? '' : 'border-line'">
+          <fieldset class="border-t border-line pt-8">
+            <legend class="float-left w-full font-display text-3xl font-semibold leading-none">{{ t('checkout.payment.title') }}</legend>
+            <div class="clear-both overflow-hidden rounded-card pt-5 [&>label+label]:border-t-0">
+              <label v-for="[v, l, d] in methods" :key="v" class="flex cursor-pointer items-center gap-4 border border-line bg-surface p-4 transition-[background-color,box-shadow] duration-150 first:rounded-t-card last:rounded-b-card has-[:checked]:bg-tint has-[:checked]:shadow-[inset_3px_0_0_var(--brand)]">
                 <input v-model="form.method" type="radio" name="method" :value="v" class="h-5 w-5 accent-[var(--brand)]" />
-                <span><span class="block font-semibold">{{ l }}</span><span class="block text-sm text-mute">{{ d }}</span></span>
+                <span><span class="block font-medium">{{ l }}</span><span class="block text-sm text-mute">{{ d }}</span></span>
               </label>
             </div>
             <p class="mt-4 flex items-start gap-2 text-sm text-mute"><Lock class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('checkout.payment.note') }}</p>
@@ -162,25 +162,29 @@ const inputCls = 'mt-1.5 w-full rounded-2xl border bg-paper px-4 py-3.5 focus:bo
             <p v-if="touched && errors.agree" class="mt-1 text-sm text-bad">{{ errors.agree }}</p>
           </div>
           <div v-if="minAge"><label class="flex items-start gap-3 text-sm"><input v-model="form.age" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> <span>{{ t('checkout.ageConfirm', { age: minAge }) }}</span></label><p v-if="touched && errors.age" class="mt-1 text-sm text-bad">{{ errors.age }}</p></div>
-          <p v-if="tooYoung" class="rounded-2xl bg-bad-tint p-3.5 text-sm text-bad" role="alert"><i18n-t keypath="checkout.tooYoung" scope="global"><template #age>{{ myAge }}</template><template #min>{{ minAge }}</template><template #link><NuxtLink :to="localePath('/account')" class="font-semibold underline">{{ t('checkout.yourAccount') }}</NuxtLink></template></i18n-t></p>
-          <p v-if="touched && errors.any" class="rounded-2xl bg-bad-tint p-3 text-sm text-bad" role="alert">{{ t('checkout.fixErrors') }}</p>
-          <div v-if="stockError" class="rounded-2xl bg-bad-tint p-4 text-sm text-bad" role="alert"><p class="font-semibold">{{ t('checkout.stock.title') }}</p><p class="mt-0.5">{{ stockError }}</p><NuxtLink :to="localePath(`/events/${event.slug}`)" class="mt-2 inline-block font-semibold underline">{{ t('checkout.stock.back') }}</NuxtLink></div>
+          <p v-if="tooYoung" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert"><i18n-t keypath="checkout.tooYoung" scope="global"><template #age>{{ myAge }}</template><template #min>{{ minAge }}</template><template #link><NuxtLink :to="localePath('/account')" class="font-semibold underline">{{ t('checkout.yourAccount') }}</NuxtLink></template></i18n-t></p>
+          <p v-if="touched && errors.any" class="rounded-card bg-bad-tint p-3 text-sm text-bad" role="alert">{{ t('checkout.fixErrors') }}</p>
+          <div v-if="stockError" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><p class="font-semibold">{{ t('checkout.stock.title') }}</p><p class="mt-0.5">{{ stockError }}</p><NuxtLink :to="localePath(`/events/${event.slug}`)" class="mt-2 inline-block font-semibold underline">{{ t('checkout.stock.back') }}</NuxtLink></div>
           <UiAppButton type="submit" size="lg" block :disabled="paying">{{ paying ? t('checkout.paying') : t('checkout.pay', { amount: naira(total) }) }}</UiAppButton>
         </form>
 
-        <aside class="lg:sticky lg:top-28 lg:self-start" aria-labelledby="sum-h">
-          <div class="rounded-[var(--radius-panel)] bg-tint p-6">
-            <h2 id="sum-h" class="font-display text-xl font-bold">{{ t('checkout.summary.title') }}</h2>
-            <div class="mt-4 flex gap-3">
-              <img :src="event.image" alt="" class="h-16 w-16 rounded-2xl object-cover" />
-              <div><p class="font-semibold leading-tight">{{ event.title }}</p><p class="mt-1 text-sm text-mute">{{ fmtDate(event.startsAt) }} · {{ fmtTime(event.startsAt) }}</p></div>
-            </div>
-            <ul class="mt-5 space-y-2 border-t border-line pt-5 text-sm">
+        <aside class="lg:sticky lg:top-24 lg:self-start" aria-labelledby="sum-h">
+          <div class="relative rounded-card bg-surface shadow-soft ring-1 ring-line">
+            <img :src="event.image" alt="" class="aspect-[16/7] w-full rounded-t-card object-cover" />
+            <div class="p-5">
+            <h2 id="sum-h" class="sr-only">{{ t('checkout.summary.title') }}</h2>
+            <p class="font-display text-3xl font-semibold leading-none">{{ event.title }}</p>
+            <p class="meta mt-2">{{ fmtDate(event.startsAt) }} {{ fmtTime(event.startsAt) }}</p>
+            <ul class="mt-5 space-y-2 border-t border-line pt-4 text-sm">
               <li v-for="l in lines" :key="l.tier.id" class="flex justify-between gap-3"><span>{{ l.qty }} × {{ l.tier.name }}<span v-if="l.tier.groupSize > 1" class="text-mute"> {{ t('checkout.summary.admits', l.tier.groupSize) }}</span></span><span class="tabular">{{ naira(l.tier.price * l.qty) }}</span></li>
             </ul>
             <p class="mt-3 text-sm text-mute">{{ t('checkout.summary.people', slots.length) }}</p>
-            <div class="mt-5 flex items-baseline justify-between border-t border-line pt-5"><span class="font-semibold">{{ t('checkout.summary.total', { n: count }) }}</span><span class="tabular font-display text-2xl font-extrabold">{{ naira(total) }}</span></div>
-            <p class="mt-4 flex items-start gap-2 text-xs text-mute"><ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-ok" aria-hidden /> {{ t('checkout.summary.recheck') }}</p>
+            </div>
+            <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
+            <div class="p-5">
+            <div class="flex items-baseline justify-between gap-3"><span class="text-sm font-medium">{{ t('checkout.summary.total', { n: count }) }}</span><span class="tabular font-display text-4xl font-semibold leading-none">{{ naira(total) }}</span></div>
+            <p class="mt-4 flex items-start gap-2 text-xs text-mute"><ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-ok" :stroke-width="1.5" aria-hidden /> {{ t('checkout.summary.recheck') }}</p>
+            </div>
           </div>
         </aside>
       </div>

@@ -8,7 +8,7 @@ const { t } = useI18n()
   <ol class="flex items-start" :aria-label="t('builder.stepper.progress')">
     <li v-for="(s, i) in steps" :key="s" class="flex min-w-0 items-start" :class="i < steps.length - 1 ? 'flex-1' : 'flex-none'" :aria-current="i === current ? 'step' : undefined">
       <div class="flex flex-col items-center gap-2">
-        <span class="relative grid h-9 w-9 place-items-center rounded-full text-sm font-bold transition-[background-color,color,transform,box-shadow] duration-500 ease-expo"
+        <span class="relative grid h-9 w-9 place-items-center rounded-full text-sm font-semibold transition-[background-color,color,transform,box-shadow] duration-500 ease-expo"
           :class="i < current ? 'bg-ok text-white' : i === current ? 'scale-110 bg-brand text-on-brand shadow-[0_0_0_6px_color-mix(in_srgb,var(--brand)_20%,transparent)]' : 'bg-surface text-mute ring-1 ring-line'">
           <Check class="absolute h-4 w-4 transition-[opacity,transform] duration-500 ease-expo" :class="i < current ? 'scale-100 opacity-100' : 'scale-50 opacity-0'" aria-hidden />
           <span class="transition-opacity duration-300" :class="i < current ? 'opacity-0' : 'opacity-100'">{{ i + 1 }}</span>

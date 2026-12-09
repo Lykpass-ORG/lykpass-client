@@ -8,22 +8,22 @@ const cols = computed(() => [
 </script>
 
 <template>
-  <footer class="mt-24 bg-paper">
-    <div class="mx-auto grid max-w-[78rem] grid-cols-2 gap-10 px-5 py-14 sm:px-8 sm:py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+  <footer class="mt-24 border-t-2 border-ink bg-paper">
+    <div class="mx-auto grid max-w-[78rem] grid-cols-2 gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
       <div class="col-span-2 md:col-span-1">
         <BrandLogo />
-        <p class="mt-4 max-w-[22rem] text-[0.95rem] leading-relaxed text-mute">{{ t('site.footer.tagline') }}</p>
+        <p class="mt-4 max-w-[24rem] text-[0.95rem] leading-relaxed text-mute">{{ t('site.footer.tagline') }}</p>
       </div>
       <nav v-for="c in cols" :key="c.id" :aria-label="c.title">
-        <h2 class="font-sans text-[0.85rem] font-semibold tracking-normal text-ink">{{ c.title }}</h2>
-        <ul class="mt-4 space-y-2.5">
-          <li v-for="l in c.links" :key="l.id"><NuxtLink :to="l.to" class="text-[0.95rem] text-mute transition-colors hover:text-brand-ink">{{ l.label }}</NuxtLink></li>
+        <h2 class="font-sans text-sm font-medium text-ink">{{ c.title }}</h2>
+        <ul class="mt-3 space-y-2">
+          <li v-for="l in c.links" :key="l.id"><NuxtLink :to="l.to" class="text-[0.95rem] text-mute transition-colors duration-150 hover:text-ink">{{ l.label }}</NuxtLink></li>
         </ul>
       </nav>
     </div>
-    <div class="mx-auto flex max-w-[78rem] flex-col gap-2 border-t border-line px-5 py-6 text-[0.82rem] text-mute sm:flex-row sm:justify-between sm:px-8">
-      <p>© 2026 Lykpass.</p>
-      <p>{{ t('site.footer.prototype') }}</p>
+    <div class="mx-auto flex max-w-[78rem] flex-col gap-2 border-t border-line px-5 py-5 sm:flex-row sm:justify-between sm:px-8">
+      <p class="meta">© 2026 Lykpass</p>
+      <p class="text-[0.82rem] text-mute">{{ t('site.footer.prototype') }}</p>
     </div>
   </footer>
 </template>

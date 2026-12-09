@@ -34,10 +34,10 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
 
 <template>
   <div>
-    <label :id="`${uid}-l`" :for="`${uid}-b`" class="text-sm font-semibold">{{ label }}</label>
+    <label :id="`${uid}-l`" :for="`${uid}-b`" class="text-sm font-medium">{{ label }}</label>
     <button :id="`${uid}-b`" ref="trigger" type="button" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :aria-invalid="props.error ? 'true' : undefined" :aria-describedby="props.error ? `${uid}-e` : undefined"
-      class="group mt-1.5 flex w-full items-center justify-between gap-3 rounded-[14px] border bg-surface px-4 py-3 text-left transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)] focus-visible:outline-none"
-      :class="open ? 'border-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)]' : props.error ? 'border-bad' : 'border-line hover:border-mute/40'" @click="toggle" @keydown="openKey">
+      class="group mt-1.5 flex w-full items-center justify-between gap-3 rounded-ctl border bg-surface px-3.5 py-3 text-left transition-[border-color,box-shadow] focus-visible:border-ink focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--ink)_12%,transparent)] focus-visible:outline-none"
+      :class="open ? 'border-ink bg-tint' : props.error ? 'border-bad' : 'border-line hover:border-mute/40'" @click="toggle" @keydown="openKey">
       <span class="truncate" :class="current ? '' : 'text-mute/70'">{{ current?.name ?? placeholder ?? t('ui.select.placeholder') }}</span>
       <ChevronsUpDown class="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" aria-hidden />
     </button>
@@ -46,16 +46,16 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
       <Transition name="pop">
         <div v-if="open" class="fixed inset-0 z-[90] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
-          <div ref="panel" class="pop-panel pointer-events-auto flex flex-col overflow-hidden border border-line bg-surface/95 shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 h-[70vh] rounded-t-[28px]' : 'rounded-[18px]'" :style="sheet ? undefined : style">
+          <div ref="panel" class="pop-panel pointer-events-auto flex flex-col overflow-hidden border border-line bg-surface/95 shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 h-[70vh] rounded-t-panel' : 'rounded-card'" :style="sheet ? undefined : style">
             <div v-if="sheet" class="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line" aria-hidden="true" />
             <div class="relative shrink-0 border-b border-line p-1.5">
               <Search class="pointer-events-none absolute left-4.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />
               <input ref="search" v-model="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" :aria-controls="`${uid}-list`" :aria-activedescendant="list[active] ? `${uid}-${list[active]!.code}` : undefined" :aria-label="t('auth.country.search')" :placeholder="t('auth.country.search')"
-                autocomplete="off" :spellcheck="false" class="field-bare w-full rounded-[12px] bg-transparent py-2.5 pl-10 pr-3 text-[0.95rem] placeholder:text-mute/70" @keydown="onKey">
+                autocomplete="off" :spellcheck="false" class="field-bare w-full rounded-card bg-transparent py-2.5 pl-10 pr-3 text-[0.95rem] placeholder:text-mute/70" @keydown="onKey">
             </div>
             <ul :id="`${uid}-list`" role="listbox" :aria-labelledby="`${uid}-l`" class="min-h-0 flex-1 overflow-y-auto p-1.5">
               <li v-for="(c, i) in list" :id="`${uid}-${c.code}`" :key="c.code" role="option" :aria-selected="c.code === model" :data-active="i === active"
-                class="flex cursor-pointer items-center justify-between gap-3 rounded-[12px] px-3 py-2.5 text-[0.95rem]" :class="[i === active ? 'bg-tint' : '', c.code === model ? 'font-semibold' : '']" @mouseenter="active = i" @click="choose(c.code)">
+                class="flex cursor-pointer items-center justify-between gap-3 rounded-card px-3 py-2.5 text-[0.95rem]" :class="[i === active ? 'bg-tint' : '', c.code === model ? 'font-semibold' : '']" @mouseenter="active = i" @click="choose(c.code)">
                 <span class="truncate">{{ c.name }}</span><Check v-if="c.code === model" class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />
               </li>
               <li v-if="!list.length" class="px-3 py-6 text-center text-sm text-mute" role="presentation">{{ t('auth.country.none') }}</li>

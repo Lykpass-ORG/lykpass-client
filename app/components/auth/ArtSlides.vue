@@ -40,10 +40,8 @@ onBeforeUnmount(() => { stop(); document.removeEventListener('visibilitychange',
   will-change: opacity, transform;
 }
 .art-slides img.on { opacity: 1; }
-.art-slides img.drift {
-  transform: scale(1.08);
-  transition: opacity 1.6s ease-in-out, transform 9s linear;
-}
+/* The photograph holds still; only the cross-fade moves. */
+.art-slides img.drift { transition: opacity 1.6s ease-in-out; }
 @media (prefers-reduced-motion: reduce) {
   .art-slides img, .art-slides img.drift { transform: none; transition: opacity 0.4s linear; }
 }

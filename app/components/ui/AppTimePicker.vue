@@ -30,8 +30,8 @@ const display = computed(() => {
 <template>
   <div>
     <button :id="id" ref="trigger" type="button" aria-haspopup="dialog" :aria-expanded="open" :aria-label="label"
-      class="group flex w-full items-center justify-between gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 text-left transition-[border-color,box-shadow] hover:border-mute/40 focus-visible:outline-none"
-      :class="open ? 'border-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)]' : ''" @click="toggle">
+      class="group flex w-full items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3 text-left transition-[border-color,box-shadow] hover:border-mute/40 focus-visible:outline-none"
+      :class="open ? 'border-ink bg-tint' : ''" @click="toggle">
       <span class="tabular">{{ display }}</span><Clock class="h-4 w-4 shrink-0 text-mute group-hover:text-ink" aria-hidden />
     </button>
     <Teleport to="body">
@@ -39,16 +39,16 @@ const display = computed(() => {
         <div v-if="open" class="fixed inset-0 z-[90] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
           <div ref="panel" role="dialog" :aria-label="t('ui.timePicker.choose')" class="pop-panel pointer-events-auto border border-line bg-surface/95 p-4 shadow-lift backdrop-blur-2xl"
-            :class="sheet ? 'absolute inset-x-0 bottom-0 rounded-t-[28px] pb-8' : 'rounded-[22px]'" :style="sheet ? undefined : style">
+            :class="sheet ? 'absolute inset-x-0 bottom-0 rounded-t-panel pb-8' : 'rounded-panel'" :style="sheet ? undefined : style">
             <div v-if="sheet" class="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line" aria-hidden="true" />
             <div class="relative">
-              <div class="pointer-events-none absolute inset-x-0 top-1/2 h-10 -translate-y-1/2 rounded-[12px] bg-tint" aria-hidden="true" />
+              <div class="pointer-events-none absolute inset-x-0 top-1/2 h-10 -translate-y-1/2 rounded-card bg-tint" aria-hidden="true" />
               <div class="relative flex gap-1 px-2">
                 <template v-if="h24"><UiTimeWheel v-model="h" :items="hours24" :label="t('ui.timePicker.hour')" /><UiTimeWheel v-model="mi" :items="minutes" :label="t('ui.timePicker.minute')" /></template>
                 <template v-else><UiTimeWheel v-model="hi" :items="hours" :label="t('ui.timePicker.hour')" /><UiTimeWheel v-model="mi" :items="minutes" :label="t('ui.timePicker.minute')" /><UiTimeWheel v-model="pi" :items="periods" :label="t('ui.timePicker.period')" /></template>
               </div>
             </div>
-            <div class="mt-3 flex justify-end border-t border-line pt-3"><button type="button" class="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-on-brand hover:bg-brand-deep" @click="close(true)">{{ t('common.done') }}</button></div>
+            <div class="mt-3 flex justify-end border-t border-line pt-3"><button type="button" class="rounded-ctl bg-brand px-5 py-2 text-sm font-semibold text-on-brand hover:bg-brand-deep" @click="close(true)">{{ t('common.done') }}</button></div>
           </div>
         </div>
       </Transition>

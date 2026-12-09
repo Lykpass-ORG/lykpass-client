@@ -30,7 +30,7 @@ const point = computed(() => slide.value % points.value.length)
 
 <template>
   <div class="grid min-h-dvh bg-paper text-ink lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)]">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">{{ t('common.skipToContent') }}</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-ctl focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">{{ t('common.skipToContent') }}</a>
     <div class="flex min-h-dvh min-w-0 flex-col px-5 sm:px-8">
       <header class="flex h-16 shrink-0 items-center justify-between gap-3">
         <NuxtLink :to="localePath('/')" :aria-label="t('common.home')" class="rounded-full"><BrandLogo /></NuxtLink>
@@ -42,23 +42,23 @@ const point = computed(() => slide.value % points.value.length)
         <NuxtLink :to="localePath('/privacy')" class="hover:text-ink">{{ t('auth.footer.privacy') }}</NuxtLink>
       </footer>
     </div>
-    <aside class="on-ink isolate m-3 hidden overflow-hidden rounded-[var(--radius-panel)] bg-night text-white lg:sticky lg:top-3 lg:order-first lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col lg:justify-between lg:self-start lg:p-10 xl:p-12" :aria-label="t('auth.aside.label')">
+    <aside class="on-ink relative isolate hidden overflow-hidden bg-night text-white lg:sticky lg:top-0 lg:order-first lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:self-start lg:p-10 xl:p-12" :aria-label="t('auth.aside.label')">
       <Transition name="art-swap">
         <AuthArtSlides :key="artKey" v-model:index="slide" :slides="slides" :interval="INTERVAL" class="-z-20" />
       </Transition>
       <span class="art-scrim pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-      <p class="flex items-center gap-2.5 text-sm font-semibold text-white/85"><BrandBoris :size="28" :delay="0.4" /> {{ t('auth.aside.eyebrow') }}</p>
+      <p class="flex items-center gap-2.5 text-sm font-medium text-white/85"><BrandBoris :size="28" :delay="0.4" /> {{ t('auth.aside.eyebrow') }}</p>
       <div>
-        <h2 class="max-w-[14ch] text-balance font-display text-[clamp(2rem,min(3.6vw,6.4vh),3.6rem)] font-extrabold leading-[1.02]">{{ t('auth.aside.title') }}</h2>
+        <h2 class="max-w-[13ch] text-balance font-display text-[clamp(2.75rem,min(5vw,8.5vh),5rem)] font-semibold leading-[0.95]">{{ t('auth.aside.title') }}</h2>
         <ul class="mt-6 grid xl:mt-8">
           <li v-for="(p, i) in points" :key="p.title" class="art-point col-start-1 row-start-1 flex gap-4" :class="{ on: i === point }" :aria-hidden="i !== point">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15 text-brand-soft backdrop-blur-sm"><component :is="p.icon" class="h-5 w-5" aria-hidden /></span>
-            <span><span class="block font-semibold">{{ p.title }}</span><span class="mt-0.5 block max-w-[34ch] text-[0.95rem] leading-relaxed text-white/80">{{ p.body }}</span></span>
+            <component :is="p.icon" class="mt-0.5 h-5 w-5 shrink-0 text-brand-soft" :stroke-width="1.5" aria-hidden />
+            <span><span class="block font-medium">{{ p.title }}</span><span class="mt-0.5 block max-w-[34ch] text-[0.95rem] leading-relaxed text-white/80">{{ p.body }}</span></span>
           </li>
         </ul>
         <div v-if="slides.length > 1" class="mt-8 flex gap-1.5" aria-hidden="true">
-          <span v-for="(s, i) in slides" :key="artKey + s.src" class="h-[3px] w-9 overflow-hidden rounded-full bg-white/25">
-            <span v-if="i === slide" class="art-progress block h-full rounded-full bg-white" :style="{ animationDuration: `${INTERVAL}ms` }" />
+          <span v-for="(s, i) in slides" :key="artKey + s.src" class="h-0.5 w-8 overflow-hidden bg-white/25">
+            <span v-if="i === slide" class="art-progress block h-full bg-white" :style="{ animationDuration: `${INTERVAL}ms` }" />
           </span>
         </div>
       </div>
