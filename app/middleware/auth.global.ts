@@ -46,12 +46,14 @@ export default defineNuxtRouteMiddleware(async (to) => {
     if (!auth.state.value.workspaces.length) await auth.loadWorkspaces() // a session stored before the list existed
     return auth.activeWorkspace.value?.organizer_id ?? auth.state.value.organizer?.id ?? null
   }
+  // No `replace` here: the redirect then takes the place of the address asked for (a click pushes, a
+  // reload replaces), so Back still returns to the page the person came from.
   const into = (id: string, page: string, keep = true) =>
-    navigateTo({ path: localePath(withOrg(page, id)), query: keep ? to.query : undefined, hash: keep ? to.hash : undefined }, { replace: true })
+    navigateTo({ path: localePath(withOrg(page, id)), query: keep ? to.query : undefined, hash: keep ? to.hash : undefined })
 
   if (!org) {
     const id = await fallback()
-    return id ? into(id, rel) : navigateTo(onboarding, { replace: true })
+    return id ? into(id, rel) : navigateTo(onboarding)
   }
   // One spelling per organizer, so the address can be compared, shared and bookmarked.
   const named = /^\/organizer\/([^/?#]+)/.exec(path)?.[1]
@@ -61,7 +63,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     if (!belongs(org)) {
       useToast().push(t('org.workspace.noAccess'), { tone: 'warn' })
       const id = await fallback()
-      return id && id !== org ? into(id, '/organizer', false) : navigateTo(localePath('/'), { replace: true })
+      return id && id !== org ? into(id, '/organizer', false) : navigateTo(localePath('/'))
     }
   }
   auth.enterWorkspace(org)
