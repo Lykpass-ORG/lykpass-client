@@ -263,7 +263,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                     <span class="shrink-0 text-xs tabular-nums text-mute">{{ query ? results.length : spaces.length }}</span>
                   </label>
                 </div>
-                <div ref="list" :class="many ? 'acct-fade h-[min(20rem,42dvh)] shrink-0 overflow-y-auto overscroll-contain pb-5' : ''">
+                <div ref="list" :class="many ? 'acct-fade h-[min(17rem,34dvh)] shrink-0 overflow-y-auto overscroll-contain pb-5' : ''">
                   <div v-for="g in groups" :key="g.id" role="group" :aria-label="g.label">
                     <p class="px-3 pb-1 pt-1.5 text-xs font-semibold text-mute" :class="many ? 'sticky top-0 z-[1] bg-surface' : ''">{{ g.label }}<span v-if="many" class="font-normal"> · {{ g.items.length }}</span></p>
                     <button v-for="w in g.items" :key="w.organizer_id" type="button" role="menuitemradio" :aria-checked="isActive(w)" :class="[item, isActive(w) ? 'bg-tint/60' : '']" @click="switchTo(w)">
