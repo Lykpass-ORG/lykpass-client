@@ -55,7 +55,8 @@ const goToday = () => { view.value = new Date(); focusDate.value = today; nextTi
     </button>
     <Teleport to="body">
       <Transition name="pop">
-        <div v-if="open" class="fixed inset-0 z-[90] sm:pointer-events-none">
+        <!-- z-[125]: above any dialog it sits in (dialogs are z-[120]), below confirm/idle prompts. -->
+        <div v-if="open" class="fixed inset-0 z-[125] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
           <div ref="panel" role="dialog" :aria-label="t('ui.datePicker.choose')" class="pop-panel pointer-events-auto border border-line bg-surface/95 p-4 shadow-lift backdrop-blur-2xl"
             :class="sheet ? 'absolute inset-x-0 bottom-0 rounded-t-panel pb-8' : 'rounded-panel'" :style="sheet ? undefined : style">

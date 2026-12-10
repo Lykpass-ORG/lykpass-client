@@ -31,7 +31,8 @@ const onKey = (e: KeyboardEvent) => {
     </button>
     <Teleport to="body">
       <Transition name="pop">
-        <div v-if="open" class="fixed inset-0 z-[90] sm:pointer-events-none">
+        <!-- z-[125]: above any dialog it sits in (dialogs are z-[120]), below confirm/idle prompts. -->
+        <div v-if="open" class="fixed inset-0 z-[125] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
           <div :id="`${uid}-list`" ref="panel" role="listbox" :aria-label="label" tabindex="-1"
             class="pop-panel pointer-events-auto overflow-y-auto border border-line bg-surface/95 p-1.5 shadow-lift backdrop-blur-2xl"
