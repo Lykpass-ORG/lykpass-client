@@ -1952,7 +1952,15 @@
       "find": "Veranstalter finden",
       "noMatch": "Kein Veranstalter passt dazu.",
       "noAccess": "Diesen Veranstalter kannst du nicht öffnen, hier ist einer von deinen.",
-      "unread": "{n} ungelesen"
+      "unread": "{n} ungelesen",
+      "switchTitle": "Veranstalter wechseln",
+      "workingIn": "Du arbeitest in",
+      "switch": "Wechseln",
+      "count": "{n} Veranstalter | {n} Veranstalter",
+      "elsewhere": "{n} ungelesene in einem anderen Veranstalter | {n} ungelesene in deinen anderen Veranstaltern",
+      "clear": "Suche löschen",
+      "display": "Sprache und Design",
+      "keysHint": "Tippen zum Suchen · ↑ ↓ zum Wechseln · Enter zum Öffnen"
     }
   },
   "privacy": {

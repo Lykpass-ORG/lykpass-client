@@ -1952,7 +1952,15 @@
       "find": "Trouver un organisateur",
       "noMatch": "Aucun organisateur ne correspond.",
       "noAccess": "Vous ne pouvez pas ouvrir cet organisateur ; voici l’un des vôtres.",
-      "unread": "{n} non lues"
+      "unread": "{n} non lues",
+      "switchTitle": "Changer d’organisateur",
+      "workingIn": "Vous travaillez dans",
+      "switch": "Changer",
+      "count": "{n} organisateur | {n} organisateurs",
+      "elsewhere": "{n} non lue dans un autre organisateur | {n} non lues dans vos autres organisateurs",
+      "clear": "Effacer la recherche",
+      "display": "Langue et thème",
+      "keysHint": "Tapez pour chercher · ↑ ↓ pour naviguer · Entrée pour ouvrir"
     }
   },
   "privacy": {

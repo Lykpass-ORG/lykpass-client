@@ -22,7 +22,15 @@
       "find": "Find an organizer",
       "noMatch": "No organizer matches that.",
       "noAccess": "You can’t open that organizer, so here is one you can.",
-      "unread": "{n} unread"
+      "unread": "{n} unread",
+      "switchTitle": "Switch organizer",
+      "workingIn": "Working in",
+      "switch": "Switch",
+      "count": "{n} organizer | {n} organizers",
+      "elsewhere": "{n} unread in another organizer | {n} unread in your other organizers",
+      "clear": "Clear search",
+      "display": "Language and theme",
+      "keysHint": "Type to find · ↑ ↓ to move · Enter to open"
     },
     "team": {
       "leave": "Leave team",

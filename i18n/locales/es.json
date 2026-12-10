@@ -1952,7 +1952,15 @@
       "find": "Buscar un organizador",
       "noMatch": "Ningún organizador coincide.",
       "noAccess": "No puedes abrir ese organizador, así que aquí tienes uno de los tuyos.",
-      "unread": "{n} sin leer"
+      "unread": "{n} sin leer",
+      "switchTitle": "Cambiar de organizador",
+      "workingIn": "Trabajas en",
+      "switch": "Cambiar",
+      "count": "{n} organizador | {n} organizadores",
+      "elsewhere": "{n} sin leer en otro organizador | {n} sin leer en tus otros organizadores",
+      "clear": "Borrar búsqueda",
+      "display": "Idioma y tema",
+      "keysHint": "Escribe para buscar · ↑ ↓ para moverte · Intro para abrir"
     }
   },
   "privacy": {
