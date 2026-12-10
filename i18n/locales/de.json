@@ -1842,7 +1842,8 @@
       "previewTitle": "Vorschau: Was eine Rolle sieht",
       "previewText": "Wechsle die Rolle, um das Dashboard so zu sehen wie ein Teammitglied. Nur du siehst diese Vorschau; wechsle danach zurück zu Inhaber.",
       "previewRole": "Vorschau-Rolle",
-      "leave": "Team verlassen"
+      "leave": "Team verlassen",
+      "leadLimit": "Eine Person kann bis zu {max} Veranstalter besitzen oder verwalten. Einlasspersonal kann beliebig vielen beitreten."
     },
     "marketing": {
       "intro": "Boris entwirft Betreffzeilen, Texte und Zielgruppen. Du bearbeitest und gibst jeden Versand frei.",

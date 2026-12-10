@@ -1842,7 +1842,8 @@
       "previewTitle": "Vista previa de lo que ve cada rol",
       "previewText": "Cambia de rol para ver el panel como lo ve alguien del equipo. Solo tú ves esta vista previa; vuelve a Propietario cuando termines.",
       "previewRole": "Rol en vista previa",
-      "leave": "Salir del equipo"
+      "leave": "Salir del equipo",
+      "leadLimit": "Una persona puede ser propietaria o gestora de hasta {max} organizadores. El personal de acceso puede unirse a todos los que quiera."
     },
     "marketing": {
       "intro": "Boris redacta asuntos, textos y públicos. Tú editas y apruebas cada envío.",

@@ -19,7 +19,8 @@
       }
     },
     "team": {
-      "leave": "Team verlassen"
+      "leave": "Team verlassen",
+      "leadLimit": "Eine Person kann bis zu {max} Veranstalter besitzen oder verwalten. Einlasspersonal kann beliebig vielen beitreten."
     }
   },
   "settings": {

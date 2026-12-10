@@ -217,6 +217,8 @@ const send = async () => {
                       <span class="min-w-0"><span class="block font-semibold">{{ o.label }}</span><span class="block text-sm text-mute">{{ o.hint }}</span></span>
                     </button>
                   </div>
+                  <!-- Mirrors MAX_LEAD_ORGANIZERS in the API, which enforces it. -->
+                  <p class="mt-2 text-[0.85rem] text-mute">{{ t('org.team.leadLimit', { max: 10 }) }}</p>
                 </div>
               </div>
               <div class="flex gap-3 border-t border-sep p-5 sm:p-6">

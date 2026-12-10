@@ -1842,7 +1842,8 @@
       "previewTitle": "Preview what a role sees",
       "previewText": "Switch role to see the dashboard the way a teammate does. Only you see this preview; switch back to Owner when you’re done.",
       "previewRole": "Preview role",
-      "leave": "Leave team"
+      "leave": "Leave team",
+      "leadLimit": "One person can own or manage up to {max} organizers. Door staff can join as many as they like."
     },
     "marketing": {
       "intro": "Boris drafts subject lines, copy and audiences. You edit and approve every send.",

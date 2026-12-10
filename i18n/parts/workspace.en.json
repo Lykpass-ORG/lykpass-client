@@ -19,7 +19,8 @@
       }
     },
     "team": {
-      "leave": "Leave team"
+      "leave": "Leave team",
+      "leadLimit": "One person can own or manage up to {max} organizers. Door staff can join as many as they like."
     }
   },
   "settings": {

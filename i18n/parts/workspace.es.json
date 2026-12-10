@@ -19,7 +19,8 @@
       }
     },
     "team": {
-      "leave": "Salir del equipo"
+      "leave": "Salir del equipo",
+      "leadLimit": "Una persona puede ser propietaria o gestora de hasta {max} organizadores. El personal de acceso puede unirse a todos los que quiera."
     }
   },
   "settings": {

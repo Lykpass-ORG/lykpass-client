@@ -1842,7 +1842,8 @@
       "previewTitle": "Aperçu de ce que voit un rôle",
       "previewText": "Changez de rôle pour voir le tableau de bord comme un membre de l’équipe. Vous seul voyez cet aperçu ; revenez à Propriétaire une fois terminé.",
       "previewRole": "Rôle en aperçu",
-      "leave": "Quitter l’équipe"
+      "leave": "Quitter l’équipe",
+      "leadLimit": "Une même personne peut posséder ou gérer jusqu’à {max} organisateurs. Le personnel d’accueil peut en rejoindre autant qu’il le souhaite."
     },
     "marketing": {
       "intro": "Boris rédige objets, textes et audiences. Vous modifiez et validez chaque envoi.",

@@ -19,7 +19,8 @@
       }
     },
     "team": {
-      "leave": "Quitter l’équipe"
+      "leave": "Quitter l’équipe",
+      "leadLimit": "Une même personne peut posséder ou gérer jusqu’à {max} organisateurs. Le personnel d’accueil peut en rejoindre autant qu’il le souhaite."
     }
   },
   "settings": {
