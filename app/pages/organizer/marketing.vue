@@ -52,7 +52,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
     <p class="mt-1 text-mute">{{ t('org.marketing.intro') }}</p>
 
     <div class="mt-8 flex flex-wrap items-end gap-3">
-      <div class="min-w-0 flex-1"><label for="evs" class="text-sm font-medium">{{ t('org.attendees.event') }}</label><UiAppSelect id="evs" v-model="slug" :options="eventOptions" :label="t('org.attendees.event')" /></div>
+      <div class="min-w-0 flex-1 basis-56"><label for="evs" class="text-sm font-medium">{{ t('org.attendees.event') }}</label><UiAppSelect id="evs" v-model="slug" :options="eventOptions" :label="t('org.attendees.event')" /></div>
       <UiAppButton size="lg" :disabled="thinking || !ev || over" @click="gen"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('org.marketing.drafting') : t('org.marketing.draft') }}</UiAppButton>
     </div>
 

@@ -56,6 +56,10 @@ const signedOut = () => navigateTo(localePath('/'))
               </button>
             </div>
             <div v-if="roles" class="border-t border-sep px-3 py-2.5"><p class="text-xs font-semibold text-mute">{{ t('org.account.previewAs') }}</p><div class="mt-1.5 flex rounded-card bg-tint p-0.5" role="radiogroup" :aria-label="t('org.team.previewRole')"><button v-for="r in roleList" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="flex-1 rounded-tag px-2 py-1.5 text-xs font-semibold capitalize transition-[color,background-color,border-color,opacity,transform]" :class="org.role === r ? 'bg-pick text-on-pick' : 'text-mute hover:text-ink'" @click="org.role = r">{{ t(`org.account.role.${r}`) }}</button></div></div>
+            <div class="border-t border-sep px-3 py-2.5 sm:hidden" role="group" :aria-label="t('lang.label')">
+              <p class="text-xs font-semibold text-mute">{{ t('lang.label') }}</p>
+              <div class="mt-1.5 flex items-center gap-2"><LanguageSwitcher inline class="min-w-0 flex-1" /><ThemeToggle /></div>
+            </div>
             <div class="border-t border-sep pt-1.5">
               <button type="button" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-tint" @click="go('/organizer/settings')"><Settings class="h-4 w-4 text-mute" aria-hidden /> {{ t('org.nav.settings') }}</button>
               <button type="button" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-tint" @click="go('/')"><ExternalLink class="h-4 w-4 text-mute" aria-hidden /> {{ t('org.nav.viewSite') }}</button>

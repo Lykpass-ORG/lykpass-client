@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// `lift` raises the floating button above a page's own bottom bar (the event wizard), so it never covers that bar's buttons.
+defineProps<{ lift?: boolean }>()
 const { t } = useI18n()
 const open = useBorisOpen()
 const drawer = useState('org-drawer', () => false)
@@ -10,7 +12,7 @@ onMounted(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && op
 
 <template>
   <div>
-    <button v-if="!open && !drawer" type="button" class="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2.5 rounded-ctl bg-surface py-2 pl-2 pr-5 text-[0.95rem] font-semibold shadow-lift ring-1 ring-sep transition-transform active:scale-95 sm:right-6" aria-haspopup="dialog" @click="open = true">
+    <button v-if="!open && !drawer" type="button" :class="lift ? 'bottom-[5.5rem]' : 'bottom-5'" class="fixed right-4 z-40 inline-flex items-center gap-2.5 rounded-ctl bg-surface py-2 pl-2 pr-5 text-[0.95rem] font-semibold shadow-lift ring-1 ring-sep transition-transform active:scale-95 sm:right-6" aria-haspopup="dialog" @click="open = true">
       <span class="grid h-10 w-10 place-items-center rounded-full bg-tint"><BrandBoris :size="30" /></span> {{ t('org.boris.ask') }}
     </button>
     <Teleport to="body">

@@ -47,10 +47,11 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
         <div class="flex shrink-0 items-center justify-end gap-1 sm:flex-1">
           <button type="button" class="grid h-9 w-9 place-items-center rounded-full text-ink/75 hover:bg-tint md:hidden" :aria-label="t('org.layout.search')" aria-haspopup="dialog" @click="palette = true"><Search class="h-[1.15rem] w-[1.15rem]" aria-hidden /></button>
           <button type="button" class="grid h-9 w-9 place-items-center rounded-full hover:bg-tint" :aria-label="t('org.boris.ask')" aria-haspopup="dialog" :title="t('org.boris.ask')" @click="boris = true"><BrandBoris :size="24" /></button>
-          <LanguageSwitcher compact />
-          <ThemeToggle class="!h-9 !w-9" />
+          <!-- On phones, language and theme live in the account menu so the bar fits a 320px screen. -->
+          <LanguageSwitcher compact class="max-sm:hidden" />
+          <ThemeToggle class="!h-9 !w-9 max-sm:hidden" />
           <OrgNotificationsPopover />
-          <span class="mx-1.5 h-5 w-px bg-sep" aria-hidden="true" />
+          <span class="mx-1.5 h-5 w-px bg-sep max-sm:hidden" aria-hidden="true" />
           <OrgAccountMenu :roles="own" switcher />
         </div>
       </header>

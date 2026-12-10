@@ -296,7 +296,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
         <UiAppButton v-else size="lg" :disabled="!canPublish || publishing" @click="publish">{{ publishing ? t('builder.footer.publishing') : t('builder.footer.publish') }}</UiAppButton>
       </div>
     </footer>
-    <OrgBorisSheet />
+    <OrgBorisSheet :lift="step > 0" />
     <OrgToaster />
   </div>
 </template>

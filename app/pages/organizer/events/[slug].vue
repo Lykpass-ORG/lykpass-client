@@ -112,7 +112,7 @@ const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputEl
     </div>
     <p v-if="over" class="flex items-start gap-2 rounded-card bg-surface ring-1 ring-sep p-4 text-sm"><TriangleAlert class="mt-0.5 h-4 w-4 shrink-0 text-mute" aria-hidden /> {{ ev.status === 'cancelled' ? t('org.event.closedCancelled') : t('org.event.closedEnded') }}</p>
 
-    <section class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6" aria-labelledby="det-h">
+    <section class="rounded-card bg-surface ring-1 ring-sep p-4 sm:p-6" aria-labelledby="det-h">
       <h3 id="det-h" class="font-display text-xl font-semibold">{{ t('org.event.details') }}</h3>
       <fieldset :disabled="over" class="mt-4 space-y-4 disabled:opacity-60">
         <div><label for="m-t" class="text-sm font-medium">{{ t('org.event.f.title') }}</label><input id="m-t" v-model="f.title" :class="inputCls" /></div>
@@ -128,13 +128,13 @@ const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputEl
       </fieldset>
     </section>
 
-    <section class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6" aria-labelledby="tiers-h">
+    <section class="rounded-card bg-surface ring-1 ring-sep p-4 sm:p-6" aria-labelledby="tiers-h">
       <h3 id="tiers-h" class="font-display text-xl font-semibold">{{ t('org.event.tickets') }}</h3>
       <p class="mt-1 text-sm text-mute">{{ t('org.event.ticketsIntro') }}</p>
       <ul class="mt-4 space-y-3">
-        <li v-for="x in ev.tiers" :key="x.id" class="rounded-card bg-surface p-4">
+        <li v-for="x in ev.tiers" :key="x.id" class="rounded-card bg-surface py-4 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2"><p class="font-semibold">{{ x.name }}<span v-if="x.groupSize > 1" class="font-normal text-mute"> · {{ t('org.event.admits', { n: x.groupSize }) }}</span></p><p class="tabular text-sm text-mute">{{ t('org.event.tierSold', { sold: fmtNumber(x.capacity - x.remaining), total: fmtNumber(x.capacity) }) }}</p></div>
-          <p v-if="x.capacity - x.remaining > 0" class="mt-1 flex items-center gap-1.5 text-xs text-mute"><Lock class="h-3 w-3" aria-hidden /> {{ t('org.event.locked') }}</p>
+          <p v-if="x.capacity - x.remaining > 0" class="mt-1 flex items-center gap-1.5 text-xs text-mute"><Lock class="h-3 w-3 shrink-0" aria-hidden /> {{ t('org.event.locked') }}</p>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
             <div><label :for="`p-${x.id}`" class="text-xs font-medium text-mute">{{ t('org.event.price') }}</label><input :id="`p-${x.id}`" type="number" min="0" step="500" :value="edits[x.id]?.price" :class="inputCls" :disabled="over" @input="edits[x.id]!.price = num($event)" /></div>
             <div><label :for="`a-${x.id}`" class="text-xs font-medium text-mute">{{ t('org.event.addCapacity') }}</label><input :id="`a-${x.id}`" type="number" min="0" :value="edits[x.id]?.add" :class="inputCls" :disabled="over" @input="edits[x.id]!.add = num($event)" /></div>
@@ -144,7 +144,7 @@ const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputEl
       <UiAppButton class="mt-4" :disabled="!tierDirty || over" @click="saveTiers">{{ t('org.event.saveTickets') }}</UiAppButton>
     </section>
 
-    <section class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6" aria-labelledby="act-h">
+    <section class="rounded-card bg-surface ring-1 ring-sep p-4 sm:p-6" aria-labelledby="act-h">
       <h3 id="act-h" class="font-display text-xl font-semibold">{{ t('org.event.actions') }}</h3>
       <div class="mt-4 divide-y divide-sep">
         <div class="flex flex-wrap items-center justify-between gap-3 py-3"><div class="max-w-md"><p class="font-semibold">{{ t('org.event.dup.title') }}</p><p class="text-sm text-mute">{{ t('org.event.dup.text') }}</p></div><UiAppButton variant="outline" @click="duplicate"><Copy class="h-4 w-4" aria-hidden /> {{ t('org.event.dup.button') }}</UiAppButton></div>

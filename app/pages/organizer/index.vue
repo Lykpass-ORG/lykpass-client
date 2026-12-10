@@ -126,9 +126,12 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
           <li v-for="(e, i) in list" :key="e.id" :class="i ? 'border-t border-sep' : ''">
             <button type="button" class="flex w-full items-center gap-4 px-4 py-3 text-left transition-colors" :class="sel?.id === e.id ? 'bg-tint-2/60' : 'hover:bg-tint/70'" :aria-pressed="sel?.id === e.id" @click="selectedSlug = e.slug">
               <img :src="e.image" alt="" class="h-12 w-12 shrink-0 rounded-tag object-cover" />
-              <span class="min-w-0 flex-1"><span class="block truncate font-medium">{{ e.title }}</span><span class="block truncate text-sm text-mute">{{ fmtDate(e.startsAt) }} · {{ e.city }} · {{ t('org.dashboard.soldOf', { sold: fmtNumber(soldOf(e)), total: fmtNumber(capacityOf(e)) }) }}</span></span>
-              <span v-if="e.moderation && e.moderation.state !== 'clear'" class="hidden rounded-tag px-2.5 py-1 text-xs font-semibold sm:inline-flex" :class="e.moderation.state === 'in-review' ? 'bg-warn-tint text-warn' : 'bg-bad-tint text-bad'">{{ e.moderation.state === 'in-review' ? t('org.dashboard.underReview') : t('org.dashboard.rejected') }}</span>
-              <UiStatusBadge v-else class="hidden sm:inline-flex" :status="isOver(e) && e.status === 'scheduled' ? 'ended' : e.status" />
+              <!-- On phones the status sits under the event's details, so the title keeps the row's width. -->
+              <span class="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-4">
+                <span class="w-full min-w-0 sm:flex-1"><span class="block truncate font-medium">{{ e.title }}</span><span class="block truncate text-sm text-mute">{{ fmtDate(e.startsAt) }} · {{ e.city }} · {{ t('org.dashboard.soldOf', { sold: fmtNumber(soldOf(e)), total: fmtNumber(capacityOf(e)) }) }}</span></span>
+                <span v-if="e.moderation && e.moderation.state !== 'clear'" class="inline-flex shrink-0 rounded-tag px-2.5 py-1 text-xs font-semibold" :class="e.moderation.state === 'in-review' ? 'bg-warn-tint text-warn' : 'bg-bad-tint text-bad'">{{ e.moderation.state === 'in-review' ? t('org.dashboard.underReview') : t('org.dashboard.rejected') }}</span>
+                <UiStatusBadge v-else class="shrink-0" :status="isOver(e) && e.status === 'scheduled' ? 'ended' : e.status" />
+              </span>
               <span class="relative grid shrink-0 place-items-center"><OrgRing :pct="pctOf(e)" :size="42" :stroke="4.5" /><span class="tabular absolute text-[0.68rem] font-semibold">{{ pctOf(e) }}%</span></span>
             </button>
           </li>

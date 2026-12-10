@@ -188,8 +188,8 @@ const send = async () => {
       <section v-if="own" class="rounded-card bg-surface ring-1 ring-sep p-5" aria-labelledby="pv-h">
         <h3 id="pv-h" class="flex items-center gap-2 font-display text-lg font-semibold"><ShieldCheck class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden /> {{ t('org.team.previewTitle') }}</h3>
         <p class="mt-1 text-sm text-mute">{{ t('org.team.previewText') }}</p>
-        <div class="mt-3 inline-flex max-w-full flex-wrap rounded-panel bg-surface p-1 ring-1 ring-sep" role="radiogroup" :aria-label="t('org.team.previewRole')">
-          <button v-for="r in orgRoles" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="rounded-ctl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="org.role === r ? 'bg-pick text-on-pick' : 'text-mute hover:text-ink'" @click="org.role = r">{{ roleLabel(r) }}</button>
+        <div class="mt-3 flex max-w-full rounded-panel bg-surface p-1 ring-1 ring-sep sm:inline-flex" role="radiogroup" :aria-label="t('org.team.previewRole')">
+          <button v-for="r in orgRoles" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="min-w-0 flex-1 rounded-ctl px-2 py-2 text-sm sm:flex-none sm:px-4 font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="org.role === r ? 'bg-pick text-on-pick' : 'text-mute hover:text-ink'" @click="org.role = r">{{ roleLabel(r) }}</button>
         </div>
         <p class="mt-2 text-sm">{{ roleBlurb(org.role) }}</p>
       </section>

@@ -34,10 +34,12 @@ const tones = { ok: 'bg-ok-tint text-ok', warn: 'bg-warn-tint text-warn', mute: 
 
     <section aria-labelledby="ev-h"><h3 id="ev-h" class="mb-3 px-0.5 font-display text-xl font-semibold">{{ t('org.payouts.byEvent') }}</h3>
       <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
-        <li v-for="(r, i) in rows" :key="r.e.id" class="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-4" :class="i ? 'border-t border-sep' : ''">
+        <li v-for="(r, i) in rows" :key="r.e.id" class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-5" :class="i ? 'border-t border-sep' : ''">
           <div class="min-w-0 flex-1"><p class="truncate font-semibold">{{ r.e.title }}</p><p class="text-sm text-mute">{{ fmtDate(r.e.startsAt) }} · {{ t('org.payouts.gross', { amount: naira(r.gross) }) }}</p><p v-if="r.status.why" class="mt-0.5 text-sm text-mute">{{ r.status.why }}</p></div>
-          <span class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="tones[r.status.tone]">{{ r.status.label }}</span>
-          <UiAppButton variant="outline" :disabled="!r.status.can" @click="request(r.e.slug)">{{ t('org.payouts.request') }}</UiAppButton>
+          <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 sm:justify-end">
+            <span class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="tones[r.status.tone]">{{ r.status.label }}</span>
+            <UiAppButton variant="outline" :disabled="!r.status.can" @click="request(r.e.slug)">{{ t('org.payouts.request') }}</UiAppButton>
+          </div>
         </li>
       </ul>
     </section>

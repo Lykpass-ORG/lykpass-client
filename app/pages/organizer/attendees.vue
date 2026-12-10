@@ -152,8 +152,8 @@ const tabs = computed(() => [['all', t('org.attendees.tabs.all')], ['ticket', t(
 
     <div class="rounded-card bg-surface ring-1 ring-sep p-3 sm:p-4">
       <div class="flex flex-col gap-3 2xl:flex-row 2xl:items-center">
-        <div role="tablist" :aria-label="t('org.attendees.show')" class="inline-flex shrink-0 rounded-card bg-tint p-1">
-          <button v-for="[k, l] in tabs" :id="`tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" class="rounded-ctl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ l }}</button>
+        <div role="tablist" :aria-label="t('org.attendees.show')" class="flex shrink-0 rounded-card bg-tint p-1 sm:inline-flex sm:self-start 2xl:self-auto">
+          <button v-for="[k, l] in tabs" :id="`tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" class="min-w-0 flex-1 rounded-ctl px-2 py-2 text-[0.8rem] font-semibold leading-tight sm:flex-none sm:px-4 sm:text-sm transition-[color,background-color,border-color,opacity,transform]" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ l }}</button>
         </div>
         <div class="relative min-w-0 flex-1">
           <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />
@@ -161,7 +161,7 @@ const tabs = computed(() => [['all', t('org.attendees.tabs.all')], ['ticket', t(
           <input id="att-q" v-model="q" type="search" autocomplete="off" :placeholder="t('org.attendees.searchPlaceholder')" class="field-bare w-full rounded-card bg-tint py-3 pl-10 pr-10 text-sm" />
           <button v-if="q" type="button" class="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full hover:bg-tint-2" :aria-label="t('org.attendees.clearSearch')" @click="q = ''"><X class="h-4 w-4" aria-hidden /></button>
         </div>
-        <div class="grid grid-cols-2 gap-2 2xl:w-[22rem]"><UiAppSelect v-model="tier" :options="tierOptions" :label="t('org.attendees.tier')" size="sm" /><UiAppSelect v-model="status" :options="statusOptions" :label="t('org.attendees.status')" size="sm" /></div>
+        <div class="grid gap-2 min-[380px]:grid-cols-2 2xl:w-[22rem]"><UiAppSelect v-model="tier" :options="tierOptions" :label="t('org.attendees.tier')" size="sm" /><UiAppSelect v-model="status" :options="statusOptions" :label="t('org.attendees.status')" size="sm" /></div>
       </div>
       <p class="mt-3 flex items-start gap-2 px-1 text-xs text-mute"><Info class="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {{ t('org.attendees.sampleNote') }}</p>
     </div>

@@ -71,7 +71,7 @@ const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.cap
           </div>
           <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-bad-tint hover:text-bad" :aria-label="$t('builder.tiers.remove', { name: t.name || $t('builder.tiers.fallback') })" @click="remove(t.uid)"><Trash2 class="h-4 w-4" aria-hidden /></button>
         </div>
-        <div class="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="mt-3 grid grid-cols-2 items-end gap-3 lg:grid-cols-4">
           <div><label :for="`g-${t.uid}`" class="flex items-center gap-1 text-xs font-medium text-mute"><Users class="h-3 w-3" aria-hidden /> {{ $t('builder.tiers.peoplePerTicket') }}</label>
             <input :id="`g-${t.uid}`" type="number" min="1" max="50" :value="t.groupSize" :disabled="t.preset !== 'custom' && t.preset !== 'table'" :class="[inputCls, 'disabled:bg-tint disabled:text-mute']" @input="t.groupSize = Math.max(1, Math.min(50, num($event)))" /></div>
           <div><label :for="`p-${t.uid}`" class="text-xs font-medium text-mute">{{ $t('builder.tiers.price') }}</label>
@@ -82,7 +82,7 @@ const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.cap
             <input :id="`m-${t.uid}`" type="number" min="1" max="20" :value="t.maxPerOrder" :class="inputCls" @input="t.maxPerOrder = Math.max(1, Math.min(20, num($event)))" /></div>
         </div>
         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <p class="text-mute"><template v-if="t.price === 0"><span class="font-semibold text-ok">{{ $t('builder.tiers.free') }}</span> {{ $t('builder.tiers.freeNote') }} </template><template v-if="t.groupSize > 1 && t.price > 0">{{ $t('builder.tiers.perPerson', { price: naira(Math.round(t.price / t.groupSize)) }) }} </template>{{ $t('builder.tiers.admitsTotal', t.capacity * t.groupSize) }} <template v-if="t.groupSize > 1">{{ $t('builder.tiers.groupNote') }}</template></p>
+          <p class="text-mute"><template v-if="t.price === 0"><span class="font-semibold text-ok">{{ $t('builder.tiers.free') }}</span> {{ $t('builder.tiers.freeNote') }}{{ ' ' }}</template><template v-if="t.groupSize > 1 && t.price > 0">{{ $t('builder.tiers.perPerson', { price: naira(Math.round(t.price / t.groupSize)) }) }}{{ ' ' }}</template>{{ $t('builder.tiers.admitsTotal', t.capacity * t.groupSize) }} <template v-if="t.groupSize > 1">{{ $t('builder.tiers.groupNote') }}</template></p>
           <button type="button" class="inline-flex items-center gap-1.5 font-medium text-brand-ink underline-offset-4 hover:underline" @click="suggest(t)"><Lightbulb class="h-4 w-4" aria-hidden /> {{ $t('builder.tiers.suggest') }}</button>
         </div>
         <UiCollapse v-if="sugg[t.uid]" id="price-suggestion" class="mt-3" :title="$t('builder.tiers.suggestion')" ai :hint="sugg[t.uid]!.price ? naira(sugg[t.uid]!.price!) : $t('builder.tiers.noSuggestion')">

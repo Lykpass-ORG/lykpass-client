@@ -84,7 +84,7 @@ const actionLabel = (a: string) => (a === 'addAccount' ? t('org.payouts.addAccou
 
 <template>
   <section class="flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-5 ring-1 ring-sep" aria-labelledby="acc-h" :aria-busy="allowed && !view && !loadFailed">
-    <div class="flex min-w-0 flex-1 items-start gap-3">
+    <div class="flex min-w-0 flex-1 basis-64 items-start gap-3">
       <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl" :class="tones[view?.tone ?? 'mute']"><Banknote class="h-5 w-5" aria-hidden /></span>
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1"><h3 id="acc-h" class="font-semibold">{{ t('org.payouts.account') }}</h3><OrgProviderBadge v-if="allowed && setup?.provider" :provider="setup.provider" /></div>
