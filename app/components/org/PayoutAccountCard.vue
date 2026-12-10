@@ -94,7 +94,7 @@ const canAdd = computed(() => allowed.value && !!setups.value && !adding.value)
       <div class="flex min-w-0 flex-1 items-start gap-3">
         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl bg-tint text-ink-2"><Banknote class="h-5 w-5" aria-hidden /></span>
         <div class="min-w-0">
-          <h3 id="acc-h" class="font-semibold">{{ t('org.payouts.countries.title') }}</h3>
+          <h3 id="acc-h" class="font-semibold">{{ t('org.payouts.countries.listTitle') }}</h3>
           <p class="text-sm text-mute">{{ allowed ? t('org.payouts.countries.intro') : t('org.payouts.setup.ownerOnly') }}</p>
         </div>
       </div>

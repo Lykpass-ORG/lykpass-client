@@ -23,7 +23,8 @@
       "settings": "Perfil y ajustes",
       "help": "Ayuda y soporte",
       "viewSite": "Ver sitio de asistentes",
-      "manageEvent": "Gestionar evento"
+      "manageEvent": "Gestionar evento",
+      "payoutAccounts": "Cuentas de cobro"
     },
     "sidebar": {
       "label": "Navegación del organizador",
@@ -571,7 +572,8 @@
         "statement": "Confirmo que vivo en {country} o que mi empresa está registrada allí, y que la cuenta de cobro está allí a mi nombre o al de mi empresa. El proveedor de pagos lo verificará.",
         "currencyNote": "Los ingresos por entradas de {country} se pagan en esta cuenta, en la moneda local.",
         "search": "Buscar país",
-        "noMatch": "Ningún país coincide."
+        "noMatch": "Ningún país coincide.",
+        "listTitle": "Tus países"
       },
       "bank": {
         "title": "Cuenta bancaria en {country}",
@@ -618,6 +620,31 @@
         "checking": "Comprobando con tu operador…",
         "checkLater": "No pudimos confirmar el nombre ahora. Se volverá a consultar a tu operador al guardar.",
         "save": "Guardar dinero móvil"
+      },
+      "accounts": {
+        "intro": "Donde Lykpass te paga los ingresos de tus entradas. Necesitas una cuenta verificada antes de solicitar un pago.",
+        "how": {
+          "title": "Conviene saber",
+          "private": {
+            "title": "Tus datos son privados",
+            "text": "Tus datos bancarios y de identidad van directamente al proveedor de pagos. Lykpass nunca los guarda."
+          },
+          "verified": {
+            "title": "Verificada por el proveedor",
+            "text": "Confirma que la cuenta está a tu nombre o al de tu empresa antes de ingresar nada en ella."
+          },
+          "request": {
+            "title": "Después, solicita tu dinero",
+            "text": "Cuando la cuenta esté verificada, solicita los ingresos de cada evento en Pagos cuando termine."
+          }
+        }
+      },
+      "dest": {
+        "title": "Se paga en",
+        "manage": "Gestionar",
+        "setupTitle": "Configura dónde cobrar",
+        "setupText": "Añade una cuenta de cobro para poder solicitar los ingresos de tus entradas. Solo tarda unos minutos.",
+        "setup": "Configurar cuenta de cobro"
       }
     },
     "stream": {

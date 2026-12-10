@@ -5,10 +5,14 @@ definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
 useHead(() => ({ title: `${t('org.nav.payouts')} · Lykpass` }))
 const org = useOrganizer()
+const route = useRoute()
+const orgPath = useOrgPath()
+// Coming back from the payment provider to the old address: setup lives on Payout accounts now.
+if (route.query.setup) navigateTo(orgPath({ path: '/organizer/payouts/accounts', query: route.query as Record<string, string> }), { replace: true })
 const orders = useOrders()
 const list = useOrgEvents()
 const toast = useToast()
-// The real payout account, verified by the payment provider (see <OrgPayoutAccountCard>).
+// The real payout account, verified by the payment provider (set up on Payout accounts; summed up by <OrgPayoutDestinations>).
 const { ready: accountReady } = usePayouts()
 const rows = computed(() => list.value.map((e) => {
   const open = orders.value.filter((o) => o.eventSlug === e.slug && o.status === 'refund-requested').length
@@ -30,7 +34,7 @@ const tones = { ok: 'bg-ok-tint text-ok', warn: 'bg-warn-tint text-warn', mute: 
   <div class="max-w-4xl space-y-8">
     <header><h2 class="font-display text-3xl font-semibold">{{ t('org.nav.payouts') }}</h2><p class="mt-1 text-mute">{{ t('org.payouts.intro') }}</p></header>
 
-    <OrgPayoutAccountCard />
+    <OrgPayoutDestinations />
 
     <section aria-labelledby="ev-h"><h3 id="ev-h" class="mb-3 px-0.5 font-display text-xl font-semibold">{{ t('org.payouts.byEvent') }}</h3>
       <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">

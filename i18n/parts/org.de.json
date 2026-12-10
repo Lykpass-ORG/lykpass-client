@@ -23,7 +23,8 @@
       "settings": "Profil & Einstellungen",
       "help": "Hilfe & Support",
       "viewSite": "Zur Besucherseite",
-      "manageEvent": "Event verwalten"
+      "manageEvent": "Event verwalten",
+      "payoutAccounts": "Auszahlungskonten"
     },
     "sidebar": {
       "label": "Veranstalter-Navigation",
@@ -571,7 +572,8 @@
         "statement": "Ich bestätige, dass ich in diesem Land ({country}) wohne oder mein Unternehmen dort eingetragen ist und dass das Auszahlungskonto dort auf meinen Namen oder den meines Unternehmens läuft. Der Zahlungsanbieter prüft das.",
         "currencyNote": "Ticketeinnahmen aus diesem Land ({country}) werden auf dieses Konto ausgezahlt, in der Landeswährung.",
         "search": "Land suchen",
-        "noMatch": "Kein Land gefunden."
+        "noMatch": "Kein Land gefunden.",
+        "listTitle": "Deine Länder"
       },
       "bank": {
         "title": "Bankkonto: {country}",
@@ -618,6 +620,31 @@
         "checking": "Wird bei deinem Netz geprüft…",
         "checkLater": "Der Name ließ sich gerade nicht bestätigen. Dein Netz wird beim Speichern erneut gefragt.",
         "save": "Mobile Money speichern"
+      },
+      "accounts": {
+        "intro": "Hierhin zahlt Lykpass deine Ticketeinnahmen aus. Du brauchst ein verifiziertes Konto, bevor du eine Auszahlung anfordern kannst.",
+        "how": {
+          "title": "Gut zu wissen",
+          "private": {
+            "title": "Deine Daten bleiben privat",
+            "text": "Bank- und Identitätsdaten gehen direkt an den Zahlungsanbieter. Lykpass speichert sie nie."
+          },
+          "verified": {
+            "title": "Vom Anbieter geprüft",
+            "text": "Er bestätigt, dass das Konto auf deinen Namen oder den deines Unternehmens läuft, bevor etwas eingezahlt wird."
+          },
+          "request": {
+            "title": "Dann dein Geld anfordern",
+            "text": "Sobald ein Konto verifiziert ist, forderst du die Einnahmen jedes Events nach dessen Ende unter Auszahlungen an."
+          }
+        }
+      },
+      "dest": {
+        "title": "Ausgezahlt auf",
+        "manage": "Verwalten",
+        "setupTitle": "Leg fest, wohin du ausgezahlt wirst",
+        "setupText": "Füg ein Auszahlungskonto hinzu, damit du deine Ticketeinnahmen anfordern kannst. Das dauert nur ein paar Minuten.",
+        "setup": "Auszahlungskonto einrichten"
       }
     },
     "stream": {

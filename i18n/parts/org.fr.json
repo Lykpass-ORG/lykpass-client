@@ -23,7 +23,8 @@
       "settings": "Profil et paramètres",
       "help": "Aide et assistance",
       "viewSite": "Voir le site participants",
-      "manageEvent": "Gérer l’événement"
+      "manageEvent": "Gérer l’événement",
+      "payoutAccounts": "Comptes de versement"
     },
     "sidebar": {
       "label": "Navigation organisateur",
@@ -571,7 +572,8 @@
         "statement": "Je confirme résider dans ce pays ({country}) ou que mon entreprise y est immatriculée, et que le compte de versement s'y trouve à mon nom ou à celui de mon entreprise. Le prestataire de paiement le vérifiera.",
         "currencyNote": "Les recettes de billetterie réalisées dans ce pays ({country}) sont versées sur ce compte, dans la devise locale.",
         "search": "Rechercher un pays",
-        "noMatch": "Aucun pays ne correspond."
+        "noMatch": "Aucun pays ne correspond.",
+        "listTitle": "Vos pays"
       },
       "bank": {
         "title": "Compte bancaire : {country}",
@@ -618,6 +620,31 @@
         "checking": "Vérification auprès de votre opérateur…",
         "checkLater": "Nous n'avons pas pu confirmer le nom pour l'instant. Votre opérateur sera de nouveau interrogé à l'enregistrement.",
         "save": "Enregistrer le mobile money"
+      },
+      "accounts": {
+        "intro": "Là où Lykpass verse vos recettes de billetterie. Il vous faut un compte vérifié avant de demander un virement.",
+        "how": {
+          "title": "Bon à savoir",
+          "private": {
+            "title": "Vos données restent privées",
+            "text": "Vos coordonnées bancaires et d’identité vont directement au prestataire de paiement. Lykpass ne les conserve jamais."
+          },
+          "verified": {
+            "title": "Vérifié par le prestataire",
+            "text": "Il confirme que le compte est à votre nom ou à celui de votre entreprise avant tout versement."
+          },
+          "request": {
+            "title": "Ensuite, demandez votre argent",
+            "text": "Une fois le compte vérifié, demandez les recettes de chaque événement dans Virements, après sa fin."
+          }
+        }
+      },
+      "dest": {
+        "title": "Versé sur",
+        "manage": "Gérer",
+        "setupTitle": "Indiquez où vous serez payé",
+        "setupText": "Ajoutez un compte de versement pour pouvoir demander vos recettes de billetterie. Cela ne prend que quelques minutes.",
+        "setup": "Configurer un compte de versement"
       }
     },
     "stream": {

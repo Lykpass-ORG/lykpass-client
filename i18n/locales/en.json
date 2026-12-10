@@ -1227,7 +1227,8 @@
       "settings": "Profile and settings",
       "help": "Help and support",
       "viewSite": "View attendee site",
-      "manageEvent": "Manage event"
+      "manageEvent": "Manage event",
+      "payoutAccounts": "Payout accounts"
     },
     "sidebar": {
       "label": "Organizer navigation",
@@ -1775,7 +1776,8 @@
         "statement": "I confirm that I live in {country} or that my business is registered there, and that the payout account is there in my own or my business's name. The payment provider will verify this.",
         "currencyNote": "Ticket revenue from {country} is paid out to this account, in the local currency.",
         "search": "Search countries",
-        "noMatch": "No country matches that."
+        "noMatch": "No country matches that.",
+        "listTitle": "Your countries"
       },
       "bank": {
         "title": "Bank account in {country}",
@@ -1822,6 +1824,31 @@
         "checking": "Checking with your network…",
         "checkLater": "We couldn't confirm the name just now. Your network will be asked again when you save.",
         "save": "Save mobile money"
+      },
+      "accounts": {
+        "intro": "Where Lykpass sends your ticket revenue. You'll need a verified account before you can request a payout.",
+        "how": {
+          "title": "Good to know",
+          "private": {
+            "title": "Your details stay private",
+            "text": "Bank and identity details go straight to the payment provider. Lykpass never stores them."
+          },
+          "verified": {
+            "title": "Checked by the provider",
+            "text": "It confirms the account is in your name or your business's before anything is paid into it."
+          },
+          "request": {
+            "title": "Then request your money",
+            "text": "Once an account is verified, request each event's revenue on Payouts after it ends."
+          }
+        }
+      },
+      "dest": {
+        "title": "Paid to",
+        "manage": "Manage",
+        "setupTitle": "Set up where you get paid",
+        "setupText": "Add a payout account so you can request your ticket revenue. It only takes a few minutes.",
+        "setup": "Set up payout account"
       }
     },
     "stream": {
