@@ -56,7 +56,7 @@ const submit = async () => {
     <Transition name="pop">
       <div v-if="open" class="fixed inset-0 z-[120] grid place-items-end sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="co-h" aria-describedby="co-sub" @keydown.esc="close">
         <div class="absolute inset-0 bg-night/55 backdrop-blur-sm" aria-hidden="true" @click="close" />
-        <div ref="panel" class="pop-panel relative max-h-full w-full min-w-0 overflow-y-auto rounded-t-panel bg-surface p-5 shadow-lift sm:max-w-md sm:rounded-panel sm:p-6" tabindex="-1">
+        <div ref="panel" class="pop-panel relative max-h-[92dvh] w-full min-w-0 overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-0 shadow-lift sm:max-h-full sm:max-w-md sm:rounded-panel sm:p-6" tabindex="-1">
           <span class="grid h-11 w-11 place-items-center rounded-full bg-tint text-ink"><Building2 class="h-5 w-5" aria-hidden /></span>
           <h2 id="co-h" class="mt-3 text-balance font-display text-2xl font-semibold leading-tight">{{ t('org.workspace.create.title') }}</h2>
           <p id="co-sub" class="mt-1 text-sm text-mute">{{ t('org.workspace.create.sub') }}</p>
@@ -73,7 +73,8 @@ const submit = async () => {
             <UiAppField v-if="corporate" v-model="f.legal" :label="t('auth.onboarding.details.legal')" :hint="t('auth.onboarding.details.legalHint')" :maxlength="160" :error="fields.legal_name" />
             <UiCountrySelect v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
             <p class="text-[0.85rem] text-mute">{{ t('org.workspace.create.note') }}</p>
-            <div class="flex flex-col-reverse gap-2.5 pt-1 sm:flex-row">
+            <!-- Pinned to the bottom of the sheet on phones, so Create is never below the fold. -->
+            <div class="sticky bottom-0 -mx-5 flex gap-2.5 border-t border-sep bg-surface px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 sm:static sm:mx-0 sm:mb-0 sm:border-0 sm:p-0 sm:pt-1">
               <UiAppButton variant="soft" size="lg" block :disabled="busy" @click="close">{{ t('common.cancel') }}</UiAppButton>
               <UiAppButton type="submit" size="lg" block :disabled="busy">{{ busy ? t('auth.working') : t('org.workspace.create.submit') }}</UiAppButton>
             </div>

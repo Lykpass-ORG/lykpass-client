@@ -16,7 +16,9 @@
         "name": "Nombre del organizador",
         "note": "El teléfono, el sitio web y los datos de pago se añaden más tarde en la configuración.",
         "submit": "Crear organizador"
-      }
+      },
+      "find": "Buscar un organizador",
+      "noMatch": "Ningún organizador coincide."
     },
     "team": {
       "leave": "Salir del equipo",

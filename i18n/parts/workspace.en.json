@@ -16,7 +16,9 @@
         "name": "Organizer name",
         "note": "Phone, website and payout details can be added later in settings.",
         "submit": "Create organizer"
-      }
+      },
+      "find": "Find an organizer",
+      "noMatch": "No organizer matches that."
     },
     "team": {
       "leave": "Leave team",

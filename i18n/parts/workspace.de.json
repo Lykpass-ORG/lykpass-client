@@ -16,7 +16,9 @@
         "name": "Name des Veranstalters",
         "note": "Telefon, Website und Auszahlungsdaten kannst du später in den Einstellungen ergänzen.",
         "submit": "Veranstalter erstellen"
-      }
+      },
+      "find": "Veranstalter finden",
+      "noMatch": "Kein Veranstalter passt dazu."
     },
     "team": {
       "leave": "Team verlassen",

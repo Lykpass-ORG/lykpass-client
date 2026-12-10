@@ -16,7 +16,9 @@
         "name": "Nom de l’organisateur",
         "note": "Le téléphone, le site web et les informations de versement s’ajoutent plus tard dans les paramètres.",
         "submit": "Créer l’organisateur"
-      }
+      },
+      "find": "Trouver un organisateur",
+      "noMatch": "Aucun organisateur ne correspond."
     },
     "team": {
       "leave": "Quitter l’équipe",

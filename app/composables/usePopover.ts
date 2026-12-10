@@ -2,7 +2,7 @@
  * Shared popover behaviour for the Apple-style pickers: fixed placement under the trigger (flipping above when
  * short of room), a bottom sheet on phones, closing on outside click or Escape, and focus returning to the trigger.
  */
-export function usePopover(opts: { minWidth?: number; matchTrigger?: boolean; estHeight?: number } = {}) {
+export function usePopover(opts: { minWidth?: number; matchTrigger?: boolean; estHeight?: number; maxHeight?: number } = {}) {
   const open = ref(false)
   const trigger = ref<HTMLElement | null>(null)
   const panel = ref<HTMLElement | null>(null)
@@ -23,7 +23,7 @@ export function usePopover(opts: { minWidth?: number; matchTrigger?: boolean; es
     const above = r.top - 12
     const up = below < est && above > below
     const left = Math.min(Math.max(8, r.left), Math.max(8, vw - width - 8))
-    style.value = { position: 'fixed', left: `${left}px`, width: `${width}px`, maxHeight: `${Math.min(up ? above : below, 420)}px`, ...(up ? { bottom: `${vh - r.top + 8}px` } : { top: `${r.bottom + 8}px` }) }
+    style.value = { position: 'fixed', left: `${left}px`, width: `${width}px`, maxHeight: `${Math.min(up ? above : below, opts.maxHeight ?? 420)}px`, ...(up ? { bottom: `${vh - r.top + 8}px` } : { top: `${r.bottom + 8}px` }) }
   }
   const close = (refocus = false) => { open.value = false; if (refocus) nextTick(() => trigger.value?.focus()) }
   const toggle = () => { if (open.value) return close(); place(); open.value = true }

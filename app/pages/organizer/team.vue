@@ -218,7 +218,7 @@ const send = async () => {
                     </button>
                   </div>
                   <!-- Mirrors MAX_LEAD_ORGANIZERS in the API, which enforces it. -->
-                  <p class="mt-2 text-[0.85rem] text-mute">{{ t('org.team.leadLimit', { max: 10 }) }}</p>
+                  <p class="mt-2 text-[0.85rem] text-mute">{{ t('org.team.leadLimit', { max: 5 }) }}</p>
                 </div>
               </div>
               <div class="flex gap-3 border-t border-sep p-5 sm:p-6">
