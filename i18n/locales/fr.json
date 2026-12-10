@@ -1911,7 +1911,9 @@
         "corporate": "Entreprise",
         "name": "Nom de l’organisateur",
         "note": "Le téléphone, le site web et les informations de versement s’ajoutent plus tard dans les paramètres.",
-        "submit": "Créer l’organisateur"
+        "submit": "Créer l’organisateur",
+        "prefilled": "Repris de {name}. Modifiez ce qui diffère.",
+        "blank": "Partir de zéro"
       },
       "find": "Trouver un organisateur",
       "noMatch": "Aucun organisateur ne correspond."

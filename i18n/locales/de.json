@@ -1911,7 +1911,9 @@
         "corporate": "Unternehmen",
         "name": "Name des Veranstalters",
         "note": "Telefon, Website und Auszahlungsdaten kannst du später in den Einstellungen ergänzen.",
-        "submit": "Veranstalter erstellen"
+        "submit": "Veranstalter erstellen",
+        "prefilled": "Aus {name} übernommen. Ändere, was abweicht.",
+        "blank": "Leer beginnen"
       },
       "find": "Veranstalter finden",
       "noMatch": "Kein Veranstalter passt dazu."

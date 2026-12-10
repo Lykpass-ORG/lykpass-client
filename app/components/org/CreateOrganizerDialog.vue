@@ -21,12 +21,20 @@ const types = computed(() => [
   { id: 'INDIVIDUAL' as const, icon: UserRound, title: t('org.workspace.create.individual') },
   { id: 'CORPORATE' as const, icon: Landmark, title: t('org.workspace.create.corporate') },
 ])
-// A fresh form each time, in the country they already work in: most people stay where they are.
-watch(open, (v) => {
-  if (!v) return
+// Most people open another organizer for the same person or business, often in another country: start from
+// their own organizer (never a team they only joined), in the country they already work in. "Start blank" clears it.
+const source = computed(() => auth.state.value.organizer ?? null)
+const prefilled = ref(false)
+const fill = (from: OrganizerProfile | null) => {
   reset()
-  Object.assign(f, { type: 'INDIVIDUAL', name: '', legal: '', country: auth.activeWorkspace.value?.country ?? auth.state.value.organizer?.country ?? '' })
-})
+  prefilled.value = !!from
+  Object.assign(f, {
+    type: from?.account_type ?? 'INDIVIDUAL', name: from?.display_name ?? '', legal: from?.legal_name ?? '',
+    country: auth.activeWorkspace.value?.country ?? from?.country ?? source.value?.country ?? '',
+  })
+}
+watch(open, (v) => { if (v) fill(source.value) })
+const blank = () => { fill(null); nextTick(() => panel.value?.querySelector<HTMLInputElement>('[data-autofocus] input, input[data-autofocus]')?.focus()) }
 const close = () => { if (!busy.value) open.value = false }
 
 const submit = async () => {
@@ -69,6 +77,10 @@ const submit = async () => {
                 <component :is="o.icon" class="h-4 w-4 shrink-0" aria-hidden /><span class="truncate">{{ o.title }}</span>
               </button>
             </div>
+            <p v-if="prefilled && source" class="flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-card bg-tint px-3.5 py-2.5 text-[0.85rem] text-mute">
+              <span class="min-w-0">{{ t('org.workspace.create.prefilled', { name: source.display_name }) }}</span>
+              <button type="button" class="font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink" @click="blank">{{ t('org.workspace.create.blank') }}</button>
+            </p>
             <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('org.workspace.create.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" data-autofocus />
             <UiAppField v-if="corporate" v-model="f.legal" :label="t('auth.onboarding.details.legal')" :hint="t('auth.onboarding.details.legalHint')" :maxlength="160" :error="fields.legal_name" />
             <UiCountrySelect v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />

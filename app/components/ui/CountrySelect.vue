@@ -60,7 +60,8 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
     <p v-if="props.error" :id="`${uid}-e`" class="mt-1.5 text-sm text-bad" role="alert">{{ props.error }}</p>
     <Teleport to="body">
       <Transition name="pop">
-        <div v-if="open" class="fixed inset-0 z-[90] sm:pointer-events-none">
+        <!-- z-[125]: above the dialogs this field sits in (New organizer is z-[120]), below confirm/idle prompts. -->
+        <div v-if="open" class="fixed inset-0 z-[125] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
           <div ref="panel" class="pop-panel pointer-events-auto flex flex-col overflow-hidden border border-line bg-surface/95 shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 h-[70vh] rounded-t-panel' : 'rounded-card'" :style="sheet ? undefined : style">
             <div v-if="sheet" class="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line" aria-hidden="true" />
