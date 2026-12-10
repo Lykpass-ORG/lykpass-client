@@ -34,7 +34,8 @@ const fill = (from: OrganizerProfile | null) => {
   })
 }
 watch(open, (v) => { if (v) fill(source.value) })
-const blank = () => { fill(null); nextTick(() => panel.value?.querySelector<HTMLInputElement>('[data-autofocus] input, input[data-autofocus]')?.focus()) }
+// Clears the borrowed details only: a country they already picked stays.
+const blank = () => { const country = f.country; fill(null); f.country = country; nextTick(() => panel.value?.querySelector<HTMLInputElement>('[data-autofocus] input, input[data-autofocus]')?.focus()) }
 const close = () => { if (!busy.value) open.value = false }
 
 const submit = async () => {
