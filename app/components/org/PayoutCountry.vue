@@ -62,7 +62,7 @@ const rule = computed(() => {
 /* ---- whose account is it: asked as soon as a bank is chosen and the whole number is typed ---- */
 type Holder = { state: 'idle' | 'checking' } | { state: 'ok'; name: string } | { state: 'bad'; message: string } | { state: 'unknown' }
 const holder = ref<Holder>({ state: 'idle' })
-const BAD = ['PAYOUT_BANK_ACCOUNT_INVALID', 'PAYOUT_BANK_ACCOUNT_NAME_MISMATCH', 'PAYOUT_BANK_ACCOUNT_IN_USE', 'PAYOUT_HOLDER_NAME_REQUIRED', 'PAYOUT_METHOD_UNAVAILABLE', 'VALIDATION_ERROR']
+const BAD = ['PAYOUT_BANK_ACCOUNT_INVALID', 'PAYOUT_BANK_ACCOUNT_NAME_MISMATCH', 'PAYOUT_BANK_ACCOUNT_IN_USE', 'PAYOUT_HOLDER_NAME_REQUIRED', 'PAYOUT_METHOD_UNAVAILABLE', 'PAYOUT_PROVIDER_BUSY', 'VALIDATION_ERROR']
 let asked = 0
 let timer: ReturnType<typeof setTimeout> | undefined
 watch([bankCode, number, method], ([code, digits, m]) => {
