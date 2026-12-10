@@ -15,7 +15,9 @@
         "corporate": "Business",
         "name": "Organizer name",
         "note": "Phone, website and payout details can be added later in settings.",
-        "submit": "Create organizer"
+        "submit": "Create organizer",
+        "prefilled": "Filled in from {name}. Change anything that differs.",
+        "blank": "Start blank"
       },
       "find": "Find an organizer",
       "noMatch": "No organizer matches that."

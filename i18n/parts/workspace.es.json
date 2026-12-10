@@ -15,7 +15,9 @@
         "corporate": "Empresa",
         "name": "Nombre del organizador",
         "note": "El teléfono, el sitio web y los datos de pago se añaden más tarde en la configuración.",
-        "submit": "Crear organizador"
+        "submit": "Crear organizador",
+        "prefilled": "Copiado de {name}. Cambia lo que sea distinto.",
+        "blank": "Empezar en blanco"
       },
       "find": "Buscar un organizador",
       "noMatch": "Ningún organizador coincide."
