@@ -60,9 +60,9 @@ const rule = computed(() => {
 })
 
 /* ---- whose account is it: asked as soon as a bank is chosen and the whole number is typed ---- */
-type Holder = { state: 'idle' | 'checking' } | { state: 'ok'; name: string } | { state: 'bad'; message: string } | { state: 'unknown' }
+type Holder = { state: 'idle' | 'checking' } | { state: 'ok'; name: string } | { state: 'bad'; message: string } | { state: 'unknown'; message?: string }
 const holder = ref<Holder>({ state: 'idle' })
-const BAD = ['PAYOUT_BANK_ACCOUNT_INVALID', 'PAYOUT_BANK_ACCOUNT_NAME_MISMATCH', 'PAYOUT_BANK_ACCOUNT_IN_USE', 'PAYOUT_HOLDER_NAME_REQUIRED', 'PAYOUT_METHOD_UNAVAILABLE', 'PAYOUT_PROVIDER_BUSY', 'VALIDATION_ERROR']
+const BAD = ['PAYOUT_BANK_ACCOUNT_INVALID', 'PAYOUT_BANK_ACCOUNT_NAME_MISMATCH', 'PAYOUT_BANK_ACCOUNT_IN_USE', 'PAYOUT_HOLDER_NAME_REQUIRED', 'PAYOUT_METHOD_UNAVAILABLE', 'VALIDATION_ERROR']
 let asked = 0
 let timer: ReturnType<typeof setTimeout> | undefined
 watch([bankCode, number, method], ([code, digits, m]) => {
@@ -77,9 +77,10 @@ watch([bankCode, number, method], ([code, digits, m]) => {
       if (mine === asked) holder.value = { state: 'ok', name: account_name }
     } catch (e) {
       if (mine !== asked) return
-      // The bank's answer about this number shows by the field; an outage or a busy limit lets them save anyway
-      // (the bank is asked again then).
-      holder.value = isApiError(e) && BAD.includes(e.code) ? { state: 'bad', message: e.message } : { state: 'unknown' }
+      // The bank's answer about this number shows by the field. An outage, or Paystack's lookup limit (3 a day
+      // in test mode, said under the field), lets them save anyway: the API decides then.
+      if (isApiError(e) && BAD.includes(e.code)) holder.value = { state: 'bad', message: e.message }
+      else holder.value = { state: 'unknown', message: isApiError(e) && e.code === 'PAYOUT_PROVIDER_BUSY' ? e.message : undefined }
     }
   }, rule.value.wait)
 })
@@ -317,7 +318,7 @@ const numberId = useId()
                         <BadgeCheck class="h-6 w-6 shrink-0 text-ok" aria-hidden />
                       </div>
                       <p v-else-if="holder.state === 'bad'" key="b" class="flex items-start gap-2 text-sm text-bad" role="alert"><CircleAlert class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ holder.message }}</p>
-                      <p v-else-if="holder.state === 'unknown'" key="u" class="text-sm text-mute">{{ m('checkLater') }}</p>
+                      <p v-else-if="holder.state === 'unknown'" key="u" class="flex items-start gap-2 text-sm" :class="holder.message ? 'text-warn' : 'text-mute'"><CircleAlert v-if="holder.message" class="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{{ holder.message ?? m('checkLater') }}</p>
                       <p v-else key="i" class="text-[0.82rem] text-mute">{{ hint }}</p>
                     </Transition>
                   </div>
