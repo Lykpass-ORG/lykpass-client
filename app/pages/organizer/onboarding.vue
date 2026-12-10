@@ -106,7 +106,7 @@ const signedOut = () => navigateTo(localePath('/auth/login'), { replace: true })
           </div>
           <div class="flex gap-3 pt-2">
             <UiAppButton variant="soft" size="lg" :disabled="busy" :aria-label="t('common.back')" @click="back"><ArrowLeft class="h-5 w-5" aria-hidden /></UiAppButton>
-            <UiAppButton type="submit" size="lg" block :disabled="busy">{{ busy ? t('auth.working') : t('auth.onboarding.details.submit') }}</UiAppButton>
+            <UiAppButton type="submit" size="lg" block class="max-[380px]:px-3 max-[380px]:text-[0.95rem]" :disabled="busy">{{ busy ? t('auth.working') : t('auth.onboarding.details.submit') }}</UiAppButton>
           </div>
           <p class="text-center text-[0.85rem] text-mute">{{ t('auth.onboarding.details.payoutNote') }}</p>
         </form>
