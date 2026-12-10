@@ -9,15 +9,15 @@ const cols = computed(() => [
 
 <template>
   <footer class="mt-24 border-t-2 border-ink bg-paper">
-    <div class="mx-auto grid max-w-[78rem] grid-cols-2 gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
+    <div class="mx-auto grid max-w-[78rem] grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:gap-x-10 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
       <div class="col-span-2 md:col-span-1">
         <BrandLogo />
         <p class="mt-4 max-w-[24rem] text-[0.95rem] leading-relaxed text-mute">{{ t('site.footer.tagline') }}</p>
       </div>
-      <nav v-for="c in cols" :key="c.id" :aria-label="c.title">
+      <nav v-for="c in cols" :key="c.id" class="min-w-0" :aria-label="c.title">
         <h2 class="font-sans text-sm font-medium text-ink">{{ c.title }}</h2>
         <ul class="mt-3 space-y-2">
-          <li v-for="l in c.links" :key="l.id"><NuxtLink :to="l.to" class="text-[0.95rem] text-mute transition-colors duration-150 hover:text-ink">{{ l.label }}</NuxtLink></li>
+          <li v-for="l in c.links" :key="l.id"><NuxtLink :to="l.to" class="text-[0.95rem] text-mute [overflow-wrap:anywhere] transition-colors duration-150 hover:text-ink">{{ l.label }}</NuxtLink></li>
         </ul>
       </nav>
     </div>

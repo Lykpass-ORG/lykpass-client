@@ -12,7 +12,8 @@ const providerDocs = [
 ]
 const { t } = useI18n()
 const localePath = useLocalePath()
-usePageSeo(() => ({ title: `${t('legal.payoutTerms.title')} · Lykpass`, description: t('legal.payoutTerms.description'), type: 'article' }))
+// The German title carries a soft hyphen for the heading on phones; search results get it without.
+usePageSeo(() => ({ title: `${t('legal.payoutTerms.title').replace(/\u00ad/g, '')} · Lykpass`, description: t('legal.payoutTerms.description'), type: 'article' }))
 </script>
 
 <template>
