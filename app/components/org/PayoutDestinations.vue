@@ -19,8 +19,16 @@ watch([() => workspace.value?.organizer_id, allowed], () => { payouts.clear(); i
 
 const to = computed(() => orgPath('/organizer/payouts/accounts'))
 const names = computed(() => new Intl.DisplayNames([locale.value], { type: 'region' }))
-// Accounts that exist (a country only offered, never started, isn't one yet). Home first.
-const opened = computed(() => (setups.value ?? []).filter((s) => s.status !== 'NOT_STARTED').sort((a, b) => Number(b.home) - Number(a.home)))
+// Accounts that exist (a country only offered, never started, isn't one yet). Home first, then the
+// ones that need the organizer, so what matters is in view even when only a few rows are shown.
+const rank: Record<PayoutSetupStatus, number> = { REJECTED: 0, ACTION_REQUIRED: 1, IN_REVIEW: 2, ACTIVE: 3, NOT_STARTED: 4 }
+const opened = computed(() => (setups.value ?? []).filter((s) => s.status !== 'NOT_STARTED')
+  .sort((a, b) => Number(b.home) - Number(a.home) || rank[a.status] - rank[b.status]))
+// This page is for requesting money: past three accounts, two rows and a "+N more" line, the rest on Payout accounts.
+const MAX = 3
+const shown = computed(() => (opened.value.length > MAX ? opened.value.slice(0, MAX - 1) : opened.value))
+const rest = computed(() => opened.value.slice(shown.value.length))
+const restNeedsAction = computed(() => rest.value.filter((s) => s.status === 'ACTION_REQUIRED' || s.status === 'REJECTED').length)
 type Tone = 'ok' | 'info' | 'warn' | 'bad'
 const looks: Record<Exclude<PayoutSetupStatus, 'NOT_STARTED'>, { tone: Tone; label: string }> = {
   ACTIVE: { tone: 'ok', label: 'org.payouts.verified' },
@@ -61,7 +69,7 @@ const detail = (s: ApiPayoutSetup) => (s.bank_account ? `${s.bank_account.bank_n
         <span class="inline-flex items-center gap-0.5 text-sm font-semibold text-ink">{{ t('org.payouts.dest.manage') }} <ChevronRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden /></span>
       </div>
       <ul>
-        <li v-for="(s, i) in opened" :key="s.country" class="flex items-center gap-3 px-4 py-3 sm:px-5" :class="i ? 'border-t border-sep' : ''">
+        <li v-for="(s, i) in shown" :key="s.country" class="flex items-center gap-3 px-4 py-3 sm:px-5" :class="i ? 'border-t border-sep' : ''">
           <UiFlag :country="s.country" class="!h-6 !w-8 shrink-0 !rounded-[0.3rem]" />
           <span class="min-w-0 flex-1">
             <span class="block truncate font-medium">{{ names.of(s.country) ?? s.country }}</span>
@@ -69,6 +77,14 @@ const detail = (s: ApiPayoutSetup) => (s.bank_account ? `${s.bank_account.bank_n
             <OrgProviderBadge v-else-if="s.provider" :provider="s.provider" class="mt-0.5" />
           </span>
           <span class="inline-flex shrink-0 items-center gap-1.5 rounded-tag px-2 py-0.5 text-xs font-semibold ring-1 ring-inset" :class="tones[look(s).tone]"><span class="h-1.5 w-1.5 rounded-full" :class="dots[look(s).tone]" aria-hidden="true" />{{ t(look(s).label) }}</span>
+        </li>
+        <!-- The rest, in one line: their flags, how many, and whether any of them needs the organizer. -->
+        <li v-if="rest.length" class="flex items-center gap-3 border-t border-sep px-4 py-3 sm:px-5">
+          <span class="flex shrink-0 -space-x-2" aria-hidden="true">
+            <UiFlag v-for="(s, i) in rest.slice(0, 3)" :key="s.country" :country="s.country" class="!h-6 !w-8 !rounded-[0.3rem] ring-2 ring-surface" :class="i === 2 ? 'max-sm:!hidden' : ''" />
+          </span>
+          <span class="min-w-0 flex-1 text-sm font-medium leading-snug text-ink-2">{{ t('org.payouts.dest.more', { n: rest.length }, rest.length) }}</span>
+          <span v-if="restNeedsAction" class="inline-flex shrink-0 items-center gap-1.5 rounded-tag px-2 py-0.5 text-xs font-semibold ring-1 ring-inset" :class="tones.warn"><span class="h-1.5 w-1.5 rounded-full" :class="dots.warn" aria-hidden="true" />{{ t('org.payouts.setup.actionNeeded') }}</span>
         </li>
       </ul>
     </NuxtLink>

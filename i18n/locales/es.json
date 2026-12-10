@@ -1848,7 +1848,8 @@
         "manage": "Gestionar",
         "setupTitle": "Configura dónde cobrar",
         "setupText": "Añade una cuenta de cobro para poder solicitar los ingresos de tus entradas. Solo tarda unos minutos.",
-        "setup": "Configurar cuenta de cobro"
+        "setup": "Configurar cuenta de cobro",
+        "more": "{n} país más | {n} países más"
       }
     },
     "stream": {

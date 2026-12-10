@@ -644,7 +644,8 @@
         "manage": "Manage",
         "setupTitle": "Set up where you get paid",
         "setupText": "Add a payout account so you can request your ticket revenue. It only takes a few minutes.",
-        "setup": "Set up payout account"
+        "setup": "Set up payout account",
+        "more": "{n} more country | {n} more countries"
       }
     },
     "stream": {

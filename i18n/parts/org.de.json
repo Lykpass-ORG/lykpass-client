@@ -644,7 +644,8 @@
         "manage": "Verwalten",
         "setupTitle": "Leg fest, wohin du ausgezahlt wirst",
         "setupText": "Füg ein Auszahlungskonto hinzu, damit du deine Ticketeinnahmen anfordern kannst. Das dauert nur ein paar Minuten.",
-        "setup": "Auszahlungskonto einrichten"
+        "setup": "Auszahlungskonto einrichten",
+        "more": "{n} weiteres Land | {n} weitere Länder"
       }
     },
     "stream": {

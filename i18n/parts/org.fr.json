@@ -644,7 +644,8 @@
         "manage": "Gérer",
         "setupTitle": "Indiquez où vous serez payé",
         "setupText": "Ajoutez un compte de versement pour pouvoir demander vos recettes de billetterie. Cela ne prend que quelques minutes.",
-        "setup": "Configurer un compte de versement"
+        "setup": "Configurer un compte de versement",
+        "more": "{n} autre pays | {n} autres pays"
       }
     },
     "stream": {
