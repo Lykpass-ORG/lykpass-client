@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { BadgeCheck, Landmark, Save, UserRound } from 'lucide-vue-next'
+import { BadgeCheck, Landmark, Lock, Save, UserRound } from 'lucide-vue-next'
 import type { OrganizerAccountType } from '~/utils/api'
 // The organizer's real account: who signs in, and the profile attendees see. Both save to the API.
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const auth = useAuth()
 const toast = useToast()
 const { confirm } = useConfirm()
@@ -41,6 +41,17 @@ const types = computed(() => [
 ])
 /** Going back to Individual drops the registered-business details on save, so say so before it happens. */
 const losesBusiness = computed(() => !corporate.value && profile.value?.account_type === 'CORPORATE')
+/**
+ * The country is chosen once: it sets the currency, tax and payout provider. Only LykPass can change
+ * it, so the field is read-only and offers a ready-to-send email instead.
+ */
+const supportEmail = String(useRuntimeConfig().public.supportEmail)
+const countryName = computed(() => countryOptions(locale.value).find((c) => c.code === profile.value?.country)?.name ?? profile.value?.country ?? '')
+const countryMail = computed(() => {
+  const subject = t('settings.org.organizer.countryMailSubject', { org: profile.value?.display_name ?? '' })
+  const body = t('settings.org.organizer.countryMailBody', { org: profile.value?.display_name ?? '', id: profile.value?.id ?? '', country: countryName.value })
+  return `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+})
 const saveOrganizer = async () => {
   reset()
   if (f.value.name.trim().length < 2) fields.value.display_name = t('auth.onboarding.err.name')
@@ -96,7 +107,17 @@ const saveOrganizer = async () => {
         <div class="grid gap-4 sm:grid-cols-2">
           <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('auth.onboarding.details.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" />
           <UiAppField v-if="corporate" v-model="f.legal" :label="t('auth.onboarding.details.legal')" :hint="t('auth.onboarding.details.legalHint')" :maxlength="160" :error="fields.legal_name" />
-          <UiCountrySelect v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
+          <UiCountrySelect v-if="!profile" v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
+          <div v-else>
+            <p id="org-country-l" class="text-sm font-semibold">{{ t('auth.onboarding.details.country') }}</p>
+            <div class="mt-1.5 flex min-h-12 items-center gap-3 rounded-card border border-line bg-tint px-4 py-3 text-mute" role="textbox" aria-readonly="true" aria-labelledby="org-country-l" aria-describedby="org-country-h">
+              <UiFlag :country="profile.country" />
+              <span class="min-w-0 flex-1 truncate text-ink">{{ countryName }}</span>
+              <Lock class="h-4 w-4 shrink-0" aria-hidden />
+            </div>
+            <p id="org-country-h" class="mt-1.5 text-[0.85rem] text-mute">{{ t('settings.org.organizer.countryLocked') }} <a :href="countryMail" class="mt-0.5 block w-fit max-w-full font-semibold text-ink underline underline-offset-2 [overflow-wrap:anywhere] hover:no-underline">{{ t('settings.org.organizer.countryEmail', { email: supportEmail }) }}</a></p>
+            <p v-if="fields.country" class="mt-1.5 text-sm text-bad" role="alert">{{ fields.country }}</p>
+          </div>
           <UiAppField v-model="f.phone" :label="t('auth.onboarding.details.phone')" type="tel" inputmode="tel" autocomplete="tel" placeholder="+234 801 234 5678" optional :error="fields.phone" />
           <UiAppField v-if="corporate" v-model="f.reg" :label="t('auth.onboarding.details.reg')" :maxlength="60" optional :error="fields.registration_number" />
           <UiAppField v-model="f.site" :label="t('auth.onboarding.details.website')" type="url" inputmode="url" autocomplete="url" placeholder="https://" optional :error="fields.website" />

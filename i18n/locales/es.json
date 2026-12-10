@@ -250,7 +250,12 @@
         "sub": "Lo que ven los asistentes en las páginas de tus eventos y en las entradas.",
         "switchNote": "Al guardar como Particular se eliminan tu razón social y tu número de registro.",
         "save": "Guardar perfil de organizador",
-        "saved": "Perfil de organizador guardado."
+        "saved": "Perfil de organizador guardado.",
+        "countryLocked": "Tu país determina tu moneda, impuestos y pagos, por eso no se puede cambiar aquí.",
+        "countryEmail": "Escribe a {email} para cambiarlo",
+        "countryFinal": "Elige con cuidado: después solo el soporte de LykPass podrá cambiarlo.",
+        "countryMailSubject": "Cambiar el país de {org}",
+        "countryMailBody": "Hola, LykPass:\n\nPor favor, cambiad el país de mi organizador «{org}» (ID {id}) de {country} a: \n\nMotivo: \n\nGracias"
       },
       "password": {
         "sub": "Al cambiarla se cierra la sesión en tus otros dispositivos.",

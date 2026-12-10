@@ -92,6 +92,7 @@ const signedOut = () => navigateTo(localePath('/auth/login'), { replace: true })
           <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('auth.onboarding.details.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" autofocus />
           <UiAppField v-if="corporate" v-model="f.legal" :label="t('auth.onboarding.details.legal')" :hint="t('auth.onboarding.details.legalHint')" :maxlength="160" :error="fields.legal_name" />
           <UiCountrySelect v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
+          <p class="-mt-2 text-[0.85rem] text-mute">{{ t('settings.org.organizer.countryFinal') }}</p>
           <div>
             <button type="button" class="flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink" :aria-expanded="more" aria-controls="ob-more" @click="more = !more"><ChevronDown class="h-4 w-4 transition-transform duration-300" :class="more ? 'rotate-180' : ''" aria-hidden />{{ t('auth.onboarding.details.more') }}</button>
             <div id="ob-more" class="grid transition-[grid-template-rows] duration-300 ease-expo" :class="more ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">

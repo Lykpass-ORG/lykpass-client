@@ -38,6 +38,8 @@ export default defineNuxtConfig({
       apiBase: 'http://localhost:8000/api/v1',
       // Google sign-in: the OAuth web client ID (must also be in the API's GOOGLE_CLIENT_IDS). Empty hides the button.
       googleClientId: '',
+      // Where people write to us, e.g. to change an organizer's country (only a LykPass admin can).
+      supportEmail: 'support@lykpass.com',
     },
   },
   routeRules: Object.fromEntries(

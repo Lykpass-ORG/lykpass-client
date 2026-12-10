@@ -72,6 +72,7 @@ const submit = async () => {
             <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('org.workspace.create.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" data-autofocus />
             <UiAppField v-if="corporate" v-model="f.legal" :label="t('auth.onboarding.details.legal')" :hint="t('auth.onboarding.details.legalHint')" :maxlength="160" :error="fields.legal_name" />
             <UiCountrySelect v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
+            <p class="-mt-2 text-[0.85rem] text-mute">{{ t('settings.org.organizer.countryFinal') }}</p>
             <p class="text-[0.85rem] text-mute">{{ t('org.workspace.create.note') }}</p>
             <!-- Pinned to the bottom of the sheet on phones, so Create is never below the fold. -->
             <div class="sticky bottom-0 -mx-5 flex gap-2.5 border-t border-sep bg-surface px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 sm:static sm:mx-0 sm:mb-0 sm:border-0 sm:p-0 sm:pt-1">

@@ -250,7 +250,12 @@
         "sub": "Was Gäste auf deinen Eventseiten und Tickets sehen.",
         "switchNote": "Wenn du als Privatperson speicherst, werden dein eingetragener Firmenname und deine Registernummer entfernt.",
         "save": "Veranstalterprofil speichern",
-        "saved": "Veranstalterprofil gespeichert."
+        "saved": "Veranstalterprofil gespeichert.",
+        "countryLocked": "Dein Land bestimmt Währung, Steuern und Auszahlungen, deshalb kann es hier nicht geändert werden.",
+        "countryEmail": "Schreib an {email}, um es zu ändern",
+        "countryFinal": "Wähle sorgfältig: Später kann nur der LykPass-Support es ändern.",
+        "countryMailSubject": "Land von {org} ändern",
+        "countryMailBody": "Hallo LykPass,\n\nbitte ändert das Land meines Veranstalters „{org}“ (ID {id}) von {country} auf: \n\nGrund: \n\nDanke"
       },
       "password": {
         "sub": "Wenn du es änderst, wirst du auf deinen anderen Geräten abgemeldet.",

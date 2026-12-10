@@ -30,6 +30,15 @@
       "title": "Tus equipos",
       "sub": "Organizadores que te han invitado a trabajar con ellos.",
       "open": "Abrir"
+    },
+    "org": {
+      "organizer": {
+        "countryLocked": "Tu país determina tu moneda, impuestos y pagos, por eso no se puede cambiar aquí.",
+        "countryEmail": "Escribe a {email} para cambiarlo",
+        "countryFinal": "Elige con cuidado: después solo el soporte de LykPass podrá cambiarlo.",
+        "countryMailSubject": "Cambiar el país de {org}",
+        "countryMailBody": "Hola, LykPass:\n\nPor favor, cambiad el país de mi organizador «{org}» (ID {id}) de {country} a: \n\nMotivo: \n\nGracias"
+      }
     }
   },
   "confirm": {

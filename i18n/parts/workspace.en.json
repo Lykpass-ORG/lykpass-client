@@ -30,6 +30,15 @@
       "title": "Teams you’re on",
       "sub": "Organizers that invited you to work with them.",
       "open": "Open"
+    },
+    "org": {
+      "organizer": {
+        "countryLocked": "Your country sets your currency, tax and payouts, so it can’t be changed here.",
+        "countryEmail": "Email {email} to change it",
+        "countryFinal": "Choose carefully: only LykPass support can change it later.",
+        "countryMailSubject": "Change the country of {org}",
+        "countryMailBody": "Hello LykPass,\n\nPlease change the country of my organizer \"{org}\" (ID {id}) from {country} to: \n\nReason: \n\nThank you"
+      }
     }
   },
   "confirm": {

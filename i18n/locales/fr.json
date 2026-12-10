@@ -250,7 +250,12 @@
         "sub": "Ce que les participants voient sur vos pages d’événement et vos billets.",
         "switchNote": "Enregistrer en tant que Particulier supprime votre raison sociale et votre numéro d’immatriculation.",
         "save": "Enregistrer le profil organisateur",
-        "saved": "Profil organisateur enregistré."
+        "saved": "Profil organisateur enregistré.",
+        "countryLocked": "Votre pays détermine votre devise, vos taxes et vos versements : il ne peut donc pas être modifié ici.",
+        "countryEmail": "Écrivez à {email} pour le modifier",
+        "countryFinal": "Choisissez bien : seul le support LykPass pourra le modifier ensuite.",
+        "countryMailSubject": "Changer le pays de {org}",
+        "countryMailBody": "Bonjour LykPass,\n\nMerci de changer le pays de mon organisateur « {org} » (ID {id}) de {country} à : \n\nMotif : \n\nMerci"
       },
       "password": {
         "sub": "Le modifier vous déconnecte de vos autres appareils.",
