@@ -74,7 +74,7 @@ export default defineNuxtConfig({
     },
   },
   vite: { plugins: [tailwindcss(), cssDevSourcemapCompat()] },
-  colorMode: { preference: 'system', fallback: 'light', dataValue: 'theme', classSuffix: '', storageKey: 'theme' },
+  colorMode: { preference: 'system', fallback: 'light', dataValue: 'theme', classSuffix: '', storageKey: 'theme', disableTransition: true },
   fonts: {
     families: [
       { name: 'Barlow Condensed', provider: 'google', weights: [500, 600] },

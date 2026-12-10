@@ -127,18 +127,6 @@ html {
   overflow-x: clip;
 }
 
-/* Short cross-fade while the theme toggles; the class is added for ~500ms only. */
-html.theme-fade,
-html.theme-fade *:not(.keep-transition),
-html.theme-fade *::before,
-html.theme-fade *::after {
-  transition:
-    background-color 0.45s var(--ease-out-expo),
-    border-color 0.45s var(--ease-out-expo),
-    color 0.45s var(--ease-out-expo),
-    fill 0.45s var(--ease-out-expo) !important;
-}
-
 html.lenis,
 html.lenis body {
   height: auto;

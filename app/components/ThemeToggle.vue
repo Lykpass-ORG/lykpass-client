@@ -4,11 +4,20 @@ defineProps<{ onInk?: boolean }>()
 const { t } = useI18n()
 const mode = useColorMode()
 const dark = computed(() => mode.value === 'dark')
+// Swap the theme in one frame: every colour changes at once, with transitions off (except the icon)
+// so nothing fades on its own schedule, and the attribute is set now instead of on Vue's next tick.
 const toggle = () => {
+  const next = dark.value ? 'light' : 'dark'
   const root = document.documentElement
-  root.classList.add('theme-fade')
-  mode.preference = dark.value ? 'light' : 'dark'
-  setTimeout(() => root.classList.remove('theme-fade'), 500)
+  const freeze = document.createElement('style')
+  freeze.textContent = '*:not(.keep-transition),*::before,*::after{transition:none!important}'
+  document.head.appendChild(freeze)
+  root.classList.remove(mode.value)
+  root.classList.add(next)
+  root.setAttribute('data-theme', next)
+  mode.preference = next
+  void getComputedStyle(root).color
+  requestAnimationFrame(() => requestAnimationFrame(() => freeze.remove()))
 }
 </script>
 
