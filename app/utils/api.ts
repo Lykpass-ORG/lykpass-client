@@ -46,13 +46,17 @@ export interface ApiPayoutSetup {
   available: boolean; provider: PayoutProvider | null; status: PayoutSetupStatus; can_receive_payouts: boolean
   /** True: no provider pages; the organizer picks a bank and types the account number here (Paystack). */
   collects_bank_details: boolean
-  /** The account being paid, masked. Only where `collects_bank_details`. */
-  bank_account: { bank_name: string; last4: string } | null
+  /** How they can be paid here, where `collects_bank_details`: a bank account, and in Ghana mobile money too. */
+  payout_methods: PayoutMethod[]
+  /** The account being paid, masked. Only where `collects_bank_details`. For mobile money, `bank_name` is the network. */
+  bank_account: { method: PayoutMethod; bank_name: string; last4: string } | null
   /** Outside the home country, before an account is opened: ask for the statement that they are established there. */
   establishment_confirmation_required: boolean
   status_reason: string | null; requirements_deadline: string | null; terms: ApiPayoutTerms; synced_at: string | null
 }
-/** A bank the organizer can be paid into. Its logo is Lykpass's own copy: `bankLogo(code, name)`. */
+/** Where a Paystack payout goes: a bank account, or a mobile money wallet (Ghana). */
+export type PayoutMethod = 'BANK' | 'MOBILE_MONEY'
+/** A bank the organizer can be paid into (or, for mobile money, a network). Its logo is Lykpass's own copy: `bankLogo(code, name)`. */
 export interface ApiBank { code: string; name: string }
 /**
  * A single-use link to the payment provider's own pages: redirect to it straight away.

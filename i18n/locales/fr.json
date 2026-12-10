@@ -1796,7 +1796,32 @@
         "none": "Aucune banque ne correspond.",
         "checking": "Vérification auprès de votre banque…",
         "accountName": "Titulaire du compte",
-        "checkLater": "Nous n'avons pas pu confirmer le nom pour l'instant. Votre banque sera de nouveau interrogée à l'enregistrement."
+        "checkLater": "Nous n'avons pas pu confirmer le nom pour l'instant. Votre banque sera de nouveau interrogée à l'enregistrement.",
+        "missingAny": "Aucun compte de versement pour l'instant. Ajoutez un compte bancaire ou un mobile money pour être payé ici.",
+        "addAny": "Ajouter un compte de versement",
+        "changeAny": "Changer de compte de versement",
+        "titleAny": "Vos versements : {country}",
+        "numberHintAny": "Tel qu'il figure sur votre relevé bancaire."
+      },
+      "momo": {
+        "how": "Où souhaitez-vous être payé ?",
+        "method": {
+          "BANK": "Compte bancaire",
+          "MOBILE_MONEY": "Mobile money"
+        },
+        "methodSub": {
+          "BANK": "Sur votre compte",
+          "MOBILE_MONEY": "Sur votre téléphone"
+        },
+        "dlgText": "Votre opérateur confirme que le portefeuille est à votre nom (au nom de votre entreprise pour une société). Lykpass transmet le numéro au prestataire de paiement et ne le conserve jamais.",
+        "bank": "Opérateur",
+        "pick": "Choisissez votre opérateur",
+        "banksError": "Nous n'avons pas pu charger les opérateurs.",
+        "number": "Numéro mobile money",
+        "numberHint": "Le numéro auquel votre portefeuille est enregistré.",
+        "checking": "Vérification auprès de votre opérateur…",
+        "checkLater": "Nous n'avons pas pu confirmer le nom pour l'instant. Votre opérateur sera de nouveau interrogé à l'enregistrement.",
+        "save": "Enregistrer le mobile money"
       }
     },
     "stream": {

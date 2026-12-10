@@ -1796,7 +1796,32 @@
         "none": "No bank matches that.",
         "checking": "Checking with your bank…",
         "accountName": "Account name",
-        "checkLater": "We couldn't confirm the name just now. Your bank will be asked again when you save."
+        "checkLater": "We couldn't confirm the name just now. Your bank will be asked again when you save.",
+        "missingAny": "No payout account yet. Add a bank account or mobile money to be paid out here.",
+        "addAny": "Add payout account",
+        "changeAny": "Change payout account",
+        "titleAny": "Get paid in {country}",
+        "numberHintAny": "As shown on your bank statement."
+      },
+      "momo": {
+        "how": "Where should we pay you?",
+        "method": {
+          "BANK": "Bank account",
+          "MOBILE_MONEY": "Mobile money"
+        },
+        "methodSub": {
+          "BANK": "To your bank",
+          "MOBILE_MONEY": "To your phone"
+        },
+        "dlgText": "Your network confirms the wallet is in your name (your business's name for a company). Lykpass passes the number to the payment provider and never stores it.",
+        "bank": "Network",
+        "pick": "Choose your network",
+        "banksError": "We couldn't load the networks.",
+        "number": "Mobile money number",
+        "numberHint": "The number your wallet is registered to.",
+        "checking": "Checking with your network…",
+        "checkLater": "We couldn't confirm the name just now. Your network will be asked again when you save.",
+        "save": "Save mobile money"
       }
     },
     "stream": {

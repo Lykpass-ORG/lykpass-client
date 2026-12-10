@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { BadgeCheck, CircleAlert, Loader2, Lock, RefreshCw, X } from 'lucide-vue-next'
-import type { ApiBank, ApiPayoutSetup, PayoutSetupStatus } from '~/utils/api'
+import { BadgeCheck, Check, CircleAlert, Landmark, Loader2, Lock, RefreshCw, Smartphone, X } from 'lucide-vue-next'
+import type { ApiBank, ApiPayoutSetup, PayoutMethod, PayoutSetupStatus } from '~/utils/api'
 
 // Payout setup in one country: where it stands at that country's payment provider, and the one next step.
 // Stripe and Xendit collect identity and bank details on their own pages; Paystack has none, so its bank
-// account is typed here. As soon as the 10 digits are in, the bank is asked whose account it is and the name
-// shows under the field (only ever the organizer's own); the number is never stored by Lykpass.
+// account (in Ghana, or a mobile money wallet) is typed here. As soon as the whole number is in, the bank is
+// asked whose account it is and the name shows under the field (only ever the organizer's own); the number
+// is never stored by Lykpass.
 // Outside the organizer's own country, nothing is opened before the owner states they are established there.
 const props = defineProps<{ setup: ApiPayoutSetup; autoStart?: boolean }>()
 const emit = defineEmits<{ opened: [country: string] }>()
@@ -27,32 +28,52 @@ const established = ref(false)
 const needsTerms = computed(() => !s.value.terms.accepted)
 const needsStatement = computed(() => s.value.establishment_confirmation_required)
 const bankForm = computed(() => s.value.collects_bank_details)
-const banks = ref<ApiBank[] | null>(null)
+// Ghana: a bank account or a mobile money wallet. Nigeria: a bank account only.
+const methods = computed<PayoutMethod[]>(() => (s.value.payout_methods?.length ? s.value.payout_methods : ['BANK']))
+const method = ref<PayoutMethod>('BANK')
+const momo = computed(() => method.value === 'MOBILE_MONEY')
+const lists = reactive<Partial<Record<PayoutMethod, ApiBank[]>>>({})
+const banks = computed(() => lists[method.value] ?? null)
 const banksFailed = ref(false)
 const bankCode = ref('')
 const number = ref('')
 const loadBanks = async () => {
-  if (banks.value) return
+  const m = method.value
+  if (lists[m]) return
   banksFailed.value = false
-  try { banks.value = await payouts.banks(s.value.country) } catch { banksFailed.value = true }
+  try { lists[m] = await payouts.banks(s.value.country, m) } catch { if (m === method.value) banksFailed.value = true }
 }
 const bank = computed(() => banks.value?.find((b) => b.code === bankCode.value))
+const pickMethod = (m: PayoutMethod) => {
+  if (m === method.value) return
+  method.value = m; bankCode.value = ''; number.value = ''
+  void loadBanks()
+}
 
-/* ---- whose account is it: asked as soon as a bank is chosen and the 10 digits are typed ---- */
+// What a whole number looks like, so the bank is only asked once it is typed in full. A Nigerian NUBAN is
+// exactly 10 digits; Ghanaian account numbers run from 9 to 16 by bank, so there we wait for a pause; a
+// Ghanaian mobile number is 10 digits written the local way (024 123 4567).
+const rule = computed(() => {
+  if (momo.value) return { max: 10, whole: /^0[25]\d{8}$/, wait: 250, placeholder: '024 123 4567', counter: false }
+  if (s.value.country === 'NG') return { max: 10, whole: /^\d{10}$/, wait: 250, placeholder: '0123456789', counter: true }
+  return { max: 16, whole: /^\d{9,16}$/, wait: 900, placeholder: '1234567890123', counter: false }
+})
+
+/* ---- whose account is it: asked as soon as a bank is chosen and the whole number is typed ---- */
 type Holder = { state: 'idle' | 'checking' } | { state: 'ok'; name: string } | { state: 'bad'; message: string } | { state: 'unknown' }
 const holder = ref<Holder>({ state: 'idle' })
-const BAD = ['PAYOUT_BANK_ACCOUNT_INVALID', 'PAYOUT_BANK_ACCOUNT_NAME_MISMATCH', 'PAYOUT_BANK_ACCOUNT_IN_USE', 'PAYOUT_HOLDER_NAME_REQUIRED', 'VALIDATION_ERROR']
+const BAD = ['PAYOUT_BANK_ACCOUNT_INVALID', 'PAYOUT_BANK_ACCOUNT_NAME_MISMATCH', 'PAYOUT_BANK_ACCOUNT_IN_USE', 'PAYOUT_HOLDER_NAME_REQUIRED', 'PAYOUT_METHOD_UNAVAILABLE', 'VALIDATION_ERROR']
 let asked = 0
 let timer: ReturnType<typeof setTimeout> | undefined
-watch([bankCode, number], ([code, digits]) => {
+watch([bankCode, number, method], ([code, digits, m]) => {
   clearTimeout(timer)
   asked++ // an answer for an earlier number is ignored
-  if (!code || !/^\d{10}$/.test(digits)) { holder.value = { state: 'idle' }; return }
+  if (!code || !rule.value.whole.test(digits)) { holder.value = { state: 'idle' }; return }
   holder.value = { state: 'checking' }
   const mine = asked
   timer = setTimeout(async () => {
     try {
-      const { account_name } = await payouts.checkBankAccount(s.value.country, { bank_code: code, account_number: digits })
+      const { account_name } = await payouts.checkBankAccount(s.value.country, { method: m, bank_code: code, account_number: digits })
       if (mine === asked) holder.value = { state: 'ok', name: account_name }
     } catch (e) {
       if (mine !== asked) return
@@ -60,7 +81,7 @@ watch([bankCode, number], ([code, digits]) => {
       // (the bank is asked again then).
       holder.value = isApiError(e) && BAD.includes(e.code) ? { state: 'bad', message: e.message } : { state: 'unknown' }
     }
-  }, 250)
+  }, rule.value.wait)
 })
 onBeforeUnmount(() => clearTimeout(timer))
 
@@ -69,7 +90,12 @@ const ready = computed(() => (!needsTerms.value || agree.value) && (!needsStatem
 
 const open = () => {
   agree.value = false; established.value = false; number.value = ''; holder.value = { state: 'idle' }
-  if (bankForm.value) { bankCode.value = ''; void loadBanks() }
+  if (bankForm.value) {
+    // Changing an account starts on the kind they have; a new one on a bank account.
+    const has = s.value.bank_account?.method
+    method.value = has && methods.value.includes(has) ? has : methods.value[0]!
+    bankCode.value = ''; void loadBanks()
+  }
   // Nothing left to ask: the terms were agreed to and the provider has its own pages. Go straight there.
   if (!bankForm.value && !needsTerms.value && !needsStatement.value) return void go()
   dlg.value = true
@@ -103,7 +129,7 @@ const saveBank = async () => {
   const wasNew = s.value.status === 'NOT_STARTED'
   try {
     const now = await payouts.setBankAccount(s.value.country, {
-      bank_code: bankCode.value, account_number: number.value,
+      method: method.value, bank_code: bankCode.value, account_number: number.value,
       ...(needsTerms.value ? { accepted_terms_version: s.value.terms.version } : {}),
       ...(needsStatement.value ? { confirms_establishment: true } : {}),
     })
@@ -145,7 +171,7 @@ const view = computed(() => {
     // Paystack has nothing to continue on its side: the bank account is the setup.
     if (s.value.bank_account) text = t('org.payouts.bank.paidInto', { bank: s.value.bank_account.bank_name, last4: s.value.bank_account.last4 })
     if (action === 'continue' || action === 'update') action = 'changeBank'
-    if (s.value.status === 'NOT_STARTED') text = t('org.payouts.bank.missing')
+    if (s.value.status === 'NOT_STARTED') text = t(methods.value.length > 1 ? 'org.payouts.bank.missingAny' : 'org.payouts.bank.missing')
   }
   return { ...v, text, action, badge: v.badge && t(v.badge) }
 })
@@ -156,12 +182,25 @@ const tones: Record<Tone, string> = {
   bad: 'bg-bad-tint text-bad ring-bad/25', mute: 'bg-tint text-mute ring-line',
 }
 const dots: Record<Tone, string> = { ok: 'bg-ok', info: 'bg-info', warn: 'bg-warn', bad: 'bg-bad', mute: 'bg-mute' }
-const actionLabel = (a: Action) => (a === 'addAccount' ? t(bankForm.value ? 'org.payouts.bank.add' : 'org.payouts.addAccount') : a === 'changeBank' ? t('org.payouts.bank.change') : t(`org.payouts.setup.a.${a}`))
-const title = computed(() => (bankForm.value ? t('org.payouts.bank.title', { country: countryName.value }) : needsStatement.value ? t('org.payouts.countries.dlgTitle', { country: countryName.value }) : t('org.payouts.dlgTitle')))
+const many = computed(() => methods.value.length > 1)
+const actionLabel = (a: Action) => {
+  if (a === 'addAccount') return t(!bankForm.value ? 'org.payouts.addAccount' : many.value ? 'org.payouts.bank.addAny' : 'org.payouts.bank.add')
+  if (a === 'changeBank') return t(many.value ? 'org.payouts.bank.changeAny' : 'org.payouts.bank.change')
+  return t(`org.payouts.setup.a.${a}`)
+}
+const title = computed(() => (bankForm.value ? t(many.value ? 'org.payouts.bank.titleAny' : 'org.payouts.bank.title', { country: countryName.value }) : needsStatement.value ? t('org.payouts.countries.dlgTitle', { country: countryName.value }) : t('org.payouts.dlgTitle')))
+// The words in the form follow what is being paid into: a bank account, or a mobile money wallet.
+const m = (key: string) => t(`org.payouts.${momo.value ? 'momo' : 'bank'}.${key}`)
+const hint = computed(() => (momo.value ? t('org.payouts.momo.numberHint') : s.value.country === 'NG' ? t('org.payouts.bank.numberHint') : t('org.payouts.bank.numberHintAny')))
+/** A mobile number shows the way it is said: 024 123 4567. */
+const shown = computed(() => (momo.value ? number.value.replace(/^(\d{3})(\d{0,3})(\d{0,4}).*$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' ')) : number.value))
 const onNumber = (e: Event) => {
   const el = e.target as HTMLInputElement
-  number.value = el.value.replace(/\D/g, '').slice(0, 10)
-  el.value = number.value // a pasted "0123 456 789" or letters never show
+  let digits = el.value.replace(/\D/g, '')
+  // "+233 24…" or "24…" is the same wallet as "024…".
+  if (momo.value && digits) digits = digits.startsWith('233') ? `0${digits.slice(3)}` : digits.startsWith('0') ? digits : `0${digits}`
+  number.value = digits.slice(0, rule.value.max)
+  el.value = shown.value // a pasted "0123 456 789" or letters never show
 }
 const numberId = useId()
 </script>
@@ -182,7 +221,7 @@ const numberId = useId()
         </div>
         <!-- Paystack: the bank account being paid, as a small card -->
         <div v-if="bankForm && s.bank_account" class="mt-2 flex max-w-sm items-center gap-3 rounded-ctl bg-tint px-3 py-2">
-          <OrgBankLogo :name="s.bank_account.bank_name" size="md" />
+          <OrgBankLogo :name="s.bank_account.bank_name" :country="s.country" size="md" />
           <div class="min-w-0">
             <p class="truncate text-sm font-medium">{{ s.bank_account.bank_name }}</p>
             <p class="text-xs tabular-nums tracking-wider text-mute" aria-hidden="true">•••• {{ s.bank_account.last4 }}</p>
@@ -212,24 +251,55 @@ const numberId = useId()
             </header>
 
             <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 sm:px-6">
-              <p class="flex items-start gap-2 text-sm text-mute"><Lock class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ bankForm ? t('org.payouts.bank.dlgText') : t('org.payouts.dlgText') }}</p>
+              <p class="flex items-start gap-2 text-sm text-mute"><Lock class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ bankForm ? m('dlgText') : t('org.payouts.dlgText') }}</p>
 
               <div v-if="bankForm" class="mt-5 space-y-4">
-                <OrgBankSelect v-if="banks" v-model="bankCode" :banks="banks" :label="t('org.payouts.bank.bank')" :placeholder="t('org.payouts.bank.pick')" />
+                <!-- Ghana: paid into a bank account, or to a mobile money wallet -->
+                <fieldset v-if="many">
+                  <legend class="text-sm font-medium">{{ t('org.payouts.momo.how') }}</legend>
+                  <div class="mt-1.5 grid grid-cols-2 gap-2" role="radiogroup">
+                    <button v-for="opt in methods" :key="opt" type="button" role="radio" :aria-checked="method === opt"
+                      class="flex min-h-[4.25rem] min-w-0 items-center gap-2.5 rounded-ctl border px-3 py-2.5 text-left transition-colors"
+                      :class="method === opt ? 'border-brand bg-brand/5 ring-1 ring-inset ring-brand' : 'border-line hover:border-mute/40'" @click="pickMethod(opt)">
+                      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full" :class="method === opt ? 'bg-brand text-on-brand' : 'bg-tint text-mute'">
+                        <Smartphone v-if="opt === 'MOBILE_MONEY'" class="h-[1.125rem] w-[1.125rem]" aria-hidden /><Landmark v-else class="h-[1.125rem] w-[1.125rem]" aria-hidden />
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block text-sm font-semibold leading-tight [overflow-wrap:anywhere]">{{ t(`org.payouts.momo.method.${opt}`) }}</span>
+                        <span class="mt-0.5 block text-xs leading-tight text-mute [overflow-wrap:anywhere]">{{ t(`org.payouts.momo.methodSub.${opt}`) }}</span>
+                      </span>
+                    </button>
+                  </div>
+                </fieldset>
+
+                <!-- A handful of mobile networks are tiles; banks are a searchable list -->
+                <fieldset v-if="momo && banks && banks.length <= 4">
+                  <legend class="text-sm font-medium">{{ m('bank') }}</legend>
+                  <div class="mt-1.5 grid gap-2" :class="banks.length > 2 ? 'grid-cols-3' : 'grid-cols-2'" role="radiogroup">
+                    <button v-for="b in banks" :key="b.code" type="button" role="radio" :aria-checked="bankCode === b.code"
+                      class="relative flex min-w-0 flex-col items-center gap-1.5 rounded-ctl border px-1.5 pb-2 pt-3 text-center transition-colors"
+                      :class="bankCode === b.code ? 'border-brand bg-brand/5 ring-1 ring-inset ring-brand' : 'border-line hover:border-mute/40'" @click="bankCode = b.code">
+                      <OrgBankLogo :name="b.name" :code="b.code" :country="s.country" size="lg" />
+                      <span class="w-full text-xs font-medium leading-tight [overflow-wrap:anywhere]">{{ b.name }}</span>
+                      <Check v-if="bankCode === b.code" class="absolute right-1.5 top-1.5 h-4 w-4 text-brand-ink" :stroke-width="2.5" aria-hidden />
+                    </button>
+                  </div>
+                </fieldset>
+                <OrgBankSelect v-else-if="banks" :key="method" v-model="bankCode" :banks="banks" :country="s.country" :label="m('bank')" :placeholder="m('pick')" />
                 <div v-else>
-                  <p class="text-sm font-medium">{{ t('org.payouts.bank.bank') }}</p>
+                  <p class="text-sm font-medium">{{ m('bank') }}</p>
                   <div class="mt-1.5">
-                    <p v-if="banksFailed" class="flex flex-wrap items-center gap-2 text-sm text-bad" role="alert">{{ t('org.payouts.bank.banksError') }} <button type="button" class="font-medium underline underline-offset-2" @click="loadBanks">{{ t('org.payouts.setup.retry') }}</button></p>
+                    <p v-if="banksFailed" class="flex flex-wrap items-center gap-2 text-sm text-bad" role="alert">{{ m('banksError') }} <button type="button" class="font-medium underline underline-offset-2" @click="loadBanks">{{ t('org.payouts.setup.retry') }}</button></p>
                     <span v-else class="block h-[3.25rem] w-full animate-pulse rounded-ctl bg-line" />
                   </div>
                 </div>
 
                 <div>
                   <div class="flex items-baseline justify-between gap-3">
-                    <label :for="numberId" class="text-sm font-medium">{{ t('org.payouts.bank.number') }}</label>
-                    <span class="text-xs tabular-nums text-mute" aria-hidden="true">{{ number.length }}/10</span>
+                    <label :for="numberId" class="text-sm font-medium">{{ m('number') }}</label>
+                    <span v-if="rule.counter" class="text-xs tabular-nums text-mute" aria-hidden="true">{{ number.length }}/{{ rule.max }}</span>
                   </div>
-                  <input :id="numberId" :value="number" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done" :spellcheck="false" :placeholder="'0123456789'"
+                  <input :id="numberId" :key="method" :value="shown" type="text" :inputmode="momo ? 'tel' : 'numeric'" :autocomplete="momo ? 'tel-national' : 'off'" enterkeyhint="done" :spellcheck="false" :placeholder="rule.placeholder"
                     :aria-invalid="holder.state === 'bad' ? 'true' : undefined" :aria-describedby="`${numberId}-s`"
                     class="mt-1.5 w-full rounded-ctl border bg-surface px-3.5 py-3 font-mono text-lg tabular-nums tracking-[0.18em] placeholder:tracking-[0.18em] placeholder:text-mute/40 field-draw focus:outline-none"
                     :class="holder.state === 'bad' ? 'border-bad' : holder.state === 'ok' ? 'border-ok' : 'border-line hover:border-mute/40'" @input="onNumber">
@@ -237,9 +307,9 @@ const numberId = useId()
                   <!-- Whose account it is, straight from the bank -->
                   <div :id="`${numberId}-s`" class="mt-2 min-h-[1.25rem]" aria-live="polite">
                     <Transition name="fade" mode="out-in">
-                      <p v-if="holder.state === 'checking'" key="c" class="flex items-center gap-2 text-sm text-mute"><Loader2 class="h-4 w-4 animate-spin" aria-hidden /> {{ t('org.payouts.bank.checking') }}</p>
+                      <p v-if="holder.state === 'checking'" key="c" class="flex items-center gap-2 text-sm text-mute"><Loader2 class="h-4 w-4 animate-spin" aria-hidden /> {{ m('checking') }}</p>
                       <div v-else-if="holder.state === 'ok'" key="o" class="flex items-center gap-3 rounded-ctl bg-ok-tint px-3 py-2.5">
-                        <OrgBankLogo v-if="bank" :name="bank.name" :code="bank.code" size="md" />
+                        <OrgBankLogo v-if="bank" :name="bank.name" :code="bank.code" :country="s.country" size="md" />
                         <div class="min-w-0 flex-1">
                           <p class="text-xs font-medium text-ok">{{ t('org.payouts.bank.accountName') }}</p>
                           <p class="font-semibold uppercase leading-snug tracking-wide text-ink [overflow-wrap:anywhere]">{{ holder.name }}</p>
@@ -247,8 +317,8 @@ const numberId = useId()
                         <BadgeCheck class="h-6 w-6 shrink-0 text-ok" aria-hidden />
                       </div>
                       <p v-else-if="holder.state === 'bad'" key="b" class="flex items-start gap-2 text-sm text-bad" role="alert"><CircleAlert class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ holder.message }}</p>
-                      <p v-else-if="holder.state === 'unknown'" key="u" class="text-sm text-mute">{{ t('org.payouts.bank.checkLater') }}</p>
-                      <p v-else key="i" class="text-[0.82rem] text-mute">{{ t('org.payouts.bank.numberHint') }}</p>
+                      <p v-else-if="holder.state === 'unknown'" key="u" class="text-sm text-mute">{{ m('checkLater') }}</p>
+                      <p v-else key="i" class="text-[0.82rem] text-mute">{{ hint }}</p>
                     </Transition>
                   </div>
                 </div>
@@ -271,7 +341,7 @@ const numberId = useId()
 
             <footer class="flex shrink-0 flex-col-reverse gap-2 border-t border-sep px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:flex-row sm:gap-3 sm:px-6 sm:pb-6 sm:pt-4">
               <UiAppButton type="button" variant="soft" block :disabled="busy" @click="shut">{{ t('common.cancel') }}</UiAppButton>
-              <UiAppButton type="submit" block :disabled="!ready || busy"><Loader2 v-if="busy" class="h-4 w-4 animate-spin" aria-hidden /> {{ bankForm ? t('org.payouts.bank.save') : t('org.payouts.continue') }}</UiAppButton>
+              <UiAppButton type="submit" block :disabled="!ready || busy"><Loader2 v-if="busy" class="h-4 w-4 animate-spin" aria-hidden /> {{ bankForm ? m('save') : t('org.payouts.continue') }}</UiAppButton>
             </footer>
           </form>
         </div>

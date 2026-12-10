@@ -592,7 +592,32 @@
         "none": "Keine Bank gefunden.",
         "checking": "Wird bei deiner Bank geprüft…",
         "accountName": "Kontoinhaber",
-        "checkLater": "Der Name ließ sich gerade nicht bestätigen. Deine Bank wird beim Speichern erneut gefragt."
+        "checkLater": "Der Name ließ sich gerade nicht bestätigen. Deine Bank wird beim Speichern erneut gefragt.",
+        "missingAny": "Noch kein Auszahlungskonto. Füge ein Bankkonto oder Mobile Money hinzu, um hier ausgezahlt zu werden.",
+        "addAny": "Auszahlungskonto hinzufügen",
+        "changeAny": "Auszahlungskonto ändern",
+        "titleAny": "Auszahlung in {country}",
+        "numberHintAny": "So wie auf deinem Kontoauszug."
+      },
+      "momo": {
+        "how": "Wohin sollen wir auszahlen?",
+        "method": {
+          "BANK": "Bankkonto",
+          "MOBILE_MONEY": "Mobile Money"
+        },
+        "methodSub": {
+          "BANK": "Auf dein Konto",
+          "MOBILE_MONEY": "Aufs Handy"
+        },
+        "dlgText": "Dein Netzbetreiber bestätigt, dass das Wallet auf deinen Namen läuft (bei einer Firma auf ihren Namen). Lykpass gibt die Nummer an den Zahlungsanbieter weiter und speichert sie nie.",
+        "bank": "Netz",
+        "pick": "Wähle dein Netz",
+        "banksError": "Die Netze konnten nicht geladen werden.",
+        "number": "Mobile-Money-Nummer",
+        "numberHint": "Die Nummer, auf die dein Wallet registriert ist.",
+        "checking": "Wird bei deinem Netz geprüft…",
+        "checkLater": "Der Name ließ sich gerade nicht bestätigen. Dein Netz wird beim Speichern erneut gefragt.",
+        "save": "Mobile Money speichern"
       }
     },
     "stream": {

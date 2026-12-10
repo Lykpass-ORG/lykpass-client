@@ -7,7 +7,7 @@ import type { ApiBank } from '~/utils/api'
  * list with the search at the top, so the keyboard never covers it. The value is the bank code.
  */
 const model = defineModel<string>({ required: true })
-const props = defineProps<{ banks: ApiBank[]; label: string; placeholder?: string }>()
+const props = defineProps<{ banks: ApiBank[]; label: string; placeholder?: string; country?: string }>()
 const { t } = useI18n()
 const uid = useId()
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ matchTrigger: true, minWidth: 280, estHeight: 380 })
@@ -49,7 +49,7 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
       class="group mt-1.5 flex min-h-[3.25rem] w-full items-center justify-between gap-3 rounded-ctl border bg-surface px-3 py-2 text-left field-draw focus-visible:outline-none"
       :class="open ? 'is-drawn bg-tint' : 'border-line hover:border-mute/40'" @click="toggle" @keydown="openKey">
       <span class="flex min-w-0 items-center gap-3">
-        <OrgBankLogo v-if="current" :name="current.name" :code="current.code" size="md" /><span v-else class="grid h-9 w-9 shrink-0 place-items-center rounded-[0.6rem] bg-tint"><Landmark class="h-[1.125rem] w-[1.125rem] text-mute" :stroke-width="1.5" aria-hidden /></span>
+        <OrgBankLogo v-if="current" :name="current.name" :code="current.code" :country="country" size="md" /><span v-else class="grid h-9 w-9 shrink-0 place-items-center rounded-[0.6rem] bg-tint"><Landmark class="h-[1.125rem] w-[1.125rem] text-mute" :stroke-width="1.5" aria-hidden /></span>
         <span class="truncate text-base" :class="current ? 'font-medium' : 'text-mute/70'">{{ current?.name ?? placeholder ?? t('ui.select.placeholder') }}</span>
       </span>
       <ChevronsUpDown class="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" aria-hidden />
@@ -72,7 +72,7 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
             <ul :id="`${uid}-list`" role="listbox" :aria-labelledby="`${uid}-l`" class="min-h-0 flex-1 overflow-y-auto overscroll-contain" :class="sheet ? 'px-2 pb-[max(1rem,env(safe-area-inset-bottom))]' : 'max-h-80 p-1.5'">
               <li v-for="(b, i) in list" :id="`${uid}-${b.code}`" :key="b.code" role="option" :aria-selected="b.code === model" :data-active="i === active"
                 class="flex cursor-pointer items-center gap-3 rounded-ctl px-3 text-[0.95rem]" :class="[sheet ? 'min-h-14 py-2' : 'min-h-12 py-1.5', (i === active && !sheet) || b.code === model ? 'bg-tint' : 'active:bg-tint', b.code === model ? 'font-semibold' : '']" @mouseenter="active = i" @click="choose(b.code)">
-                <OrgBankLogo :name="b.name" :code="b.code" :size="sheet ? 'md' : 'sm'" /><span class="min-w-0 flex-1 truncate">{{ b.name }}</span><Check v-if="b.code === model" class="h-5 w-5 shrink-0 text-brand-ink" :stroke-width="2" aria-hidden />
+                <OrgBankLogo :name="b.name" :code="b.code" :country="country" :size="sheet ? 'md' : 'sm'" /><span class="min-w-0 flex-1 truncate">{{ b.name }}</span><Check v-if="b.code === model" class="h-5 w-5 shrink-0 text-brand-ink" :stroke-width="2" aria-hidden />
               </li>
               <li v-if="!list.length" class="px-3 py-10 text-center text-sm text-mute" role="presentation">{{ t('org.payouts.bank.none') }}</li>
             </ul>

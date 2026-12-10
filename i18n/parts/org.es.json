@@ -592,7 +592,32 @@
         "none": "Ningún banco coincide.",
         "checking": "Comprobando con tu banco…",
         "accountName": "Titular de la cuenta",
-        "checkLater": "No pudimos confirmar el nombre ahora. Se volverá a consultar a tu banco al guardar."
+        "checkLater": "No pudimos confirmar el nombre ahora. Se volverá a consultar a tu banco al guardar.",
+        "missingAny": "Aún no hay cuenta de cobro. Añade una cuenta bancaria o dinero móvil para cobrar aquí.",
+        "addAny": "Añadir cuenta de cobro",
+        "changeAny": "Cambiar cuenta de cobro",
+        "titleAny": "Cobrar en {country}",
+        "numberHintAny": "Tal como aparece en tu extracto bancario."
+      },
+      "momo": {
+        "how": "¿Dónde quieres cobrar?",
+        "method": {
+          "BANK": "Cuenta bancaria",
+          "MOBILE_MONEY": "Dinero móvil"
+        },
+        "methodSub": {
+          "BANK": "En tu banco",
+          "MOBILE_MONEY": "En tu teléfono"
+        },
+        "dlgText": "Tu operador confirma que la billetera está a tu nombre (a nombre de tu empresa si es una sociedad). Lykpass pasa el número al proveedor de pagos y nunca lo guarda.",
+        "bank": "Operador",
+        "pick": "Elige tu operador",
+        "banksError": "No pudimos cargar los operadores.",
+        "number": "Número de dinero móvil",
+        "numberHint": "El número con el que está registrada tu billetera.",
+        "checking": "Comprobando con tu operador…",
+        "checkLater": "No pudimos confirmar el nombre ahora. Se volverá a consultar a tu operador al guardar.",
+        "save": "Guardar dinero móvil"
       }
     },
     "stream": {
