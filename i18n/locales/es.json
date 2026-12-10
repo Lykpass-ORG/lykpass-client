@@ -1771,7 +1771,9 @@
         "unavailable": "Los pagos aún no están disponibles en este país.",
         "dlgTitle": "Pagos en {country}",
         "statement": "Confirmo que vivo en {country} o que mi empresa está registrada allí, y que la cuenta de cobro está allí a mi nombre o al de mi empresa. El proveedor de pagos lo verificará.",
-        "currencyNote": "Los ingresos por entradas de {country} se pagan en esta cuenta, en la moneda local."
+        "currencyNote": "Los ingresos por entradas de {country} se pagan en esta cuenta, en la moneda local.",
+        "search": "Buscar país",
+        "noMatch": "Ningún país coincide."
       },
       "bank": {
         "title": "Cuenta bancaria en {country}",
@@ -1789,7 +1791,10 @@
         "add": "Añadir cuenta bancaria",
         "change": "Cambiar cuenta bancaria",
         "search": "Buscar banco",
-        "none": "Ningún banco coincide."
+        "none": "Ningún banco coincide.",
+        "checking": "Comprobando con tu banco…",
+        "accountName": "Titular de la cuenta",
+        "checkLater": "No pudimos confirmar el nombre ahora. Se volverá a consultar a tu banco al guardar."
       }
     },
     "stream": {

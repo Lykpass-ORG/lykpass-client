@@ -40,6 +40,12 @@ export function usePayouts() {
       }, true)).data,
     /** The banks of a country where the account number is typed here. */
     banks: async (country: string) => (await api.get<ApiBank[]>(`${base}/banks${q(country)}`, true)).data,
+    /**
+     * Whose account it is, before saving: the bank's name for it, only ever when it is the organizer's own
+     * (PAYOUT_BANK_ACCOUNT_NAME_MISMATCH otherwise, without the name). Nothing is stored.
+     */
+    checkBankAccount: async (country: string, body: { bank_code: string; account_number: string }) =>
+      (await api.post<{ account_name: string }>(`${base}/bank-account/check`, { country, ...body }, true)).data,
     /** Register (or change) the bank account paid in `country`. The bank checks it is in the organizer's name. */
     setBankAccount: async (country: string, body: { bank_code: string; account_number: string; accepted_terms_version?: string; confirms_establishment?: boolean }) =>
       keep((await api.put<ApiPayoutSetup>(`${base}/bank-account`, { country, ...body }, true)).data),

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Banknote, Globe, Plus, RefreshCw } from 'lucide-vue-next'
+import { Banknote, ChevronRight, Loader2, Plus, RefreshCw, Search, X } from 'lucide-vue-next'
 import type { ApiPayoutSetup } from '~/utils/api'
 
 // The organizer's payout accounts: one per country it sells tickets in, each at that country's payment
@@ -43,8 +43,9 @@ watch([() => workspace.value?.organizer_id, allowed], () => { payouts.clear(); a
 
 /* ---- adding a country ---- */
 const picker = ref(false)
-const pick = ref('')
+const pick = ref('') // the country being opened (its row shows a spinner)
 const picking = ref(false)
+const q = ref('')
 const names = computed(() => new Intl.DisplayNames([locale.value], { type: 'region' }))
 const collator = computed(() => new Intl.Collator(locale.value))
 // Countries where payouts are open and the organizer has no account yet.
@@ -52,20 +53,29 @@ const offered = computed(() => {
   const have = new Set((setups.value ?? []).map((s) => s.country))
   return (countries.countries.value ?? [])
     .filter((c) => c.payout_provider && !have.has(c.code))
-    .map((c) => ({ value: c.code, label: names.value.of(c.code) ?? c.code }))
-    .sort((a, b) => collator.value.compare(a.label, b.label))
+    .map((c) => ({ code: c.code, name: names.value.of(c.code) ?? c.code, provider: c.payout_provider!, currency: c.currency }))
+    .sort((a, b) => collator.value.compare(a.name, b.name))
 })
-// Escape closes an open country list first (it listens on the document, after this dialog), then the dialog.
-const listOpen = () => !!document.querySelector('[role=combobox][aria-expanded=true]')
-const openPicker = () => { pick.value = ''; picker.value = true; void countries.load() }
-const choose = async () => {
-  if (!pick.value || picking.value) return
+const fold = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+// Search by the country's name in the reader's language, its English name or its code ("de", "Allemagne").
+const shown = computed(() => {
+  const n = fold(q.value.trim())
+  if (!n) return offered.value
+  const english = new Intl.DisplayNames(['en'], { type: 'region' })
+  return offered.value.filter((c) => fold(c.name).includes(n) || fold(english.of(c.code) ?? '').includes(n) || c.code.toLowerCase() === n)
+})
+const openPicker = () => { pick.value = ''; q.value = ''; picker.value = true; void countries.load() }
+const closePicker = () => { if (!picking.value) picker.value = false }
+// One tap: the country's payout row opens with its setup straight away.
+const choose = async (code: string) => {
+  if (picking.value) return
+  pick.value = code
   picking.value = true
   try {
-    adding.value = await payouts.get(pick.value)
+    adding.value = await payouts.get(code)
     picker.value = false
   } catch (e) { toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' }) }
-  finally { picking.value = false }
+  finally { picking.value = false; pick.value = '' }
 }
 // Its account is open: it is part of the list now.
 const onOpened = async (country: string) => { if (adding.value?.country === country) adding.value = null; await fetchAll() }
@@ -80,15 +90,15 @@ const canAdd = computed(() => allowed.value && !!setups.value && !adding.value)
 
 <template>
   <section class="overflow-hidden rounded-card bg-surface ring-1 ring-sep" aria-labelledby="acc-h" :aria-busy="allowed && !setups && !loadFailed">
-    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-sep p-5">
-      <div class="flex min-w-0 flex-1 basis-64 items-start gap-3">
+    <header class="flex flex-col gap-4 border-b border-sep p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div class="flex min-w-0 flex-1 items-start gap-3">
         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl bg-tint text-ink-2"><Banknote class="h-5 w-5" aria-hidden /></span>
         <div class="min-w-0">
           <h3 id="acc-h" class="font-semibold">{{ t('org.payouts.countries.title') }}</h3>
           <p class="text-sm text-mute">{{ allowed ? t('org.payouts.countries.intro') : t('org.payouts.setup.ownerOnly') }}</p>
         </div>
       </div>
-      <UiAppButton v-if="canAdd" variant="outline" @click="openPicker"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.payouts.countries.add') }}</UiAppButton>
+      <UiAppButton v-if="canAdd" variant="outline" class="w-full sm:w-auto" @click="openPicker"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.payouts.countries.add') }}</UiAppButton>
     </header>
 
     <template v-if="allowed">
@@ -105,22 +115,54 @@ const canAdd = computed(() => allowed.value && !!setups.value && !adding.value)
     </template>
 
     <Teleport to="body">
-      <div v-if="picker" class="fixed inset-0 z-[85] grid place-items-end bg-night/50 backdrop-blur-sm sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pc-h" @click.self="picker = false" @keydown.esc="!listOpen() && (picker = false)">
-        <form class="w-full max-w-md rounded-t-panel bg-surface p-6 shadow-lift sm:rounded-panel" @submit.prevent="choose">
-          <h2 id="pc-h" class="font-display text-2xl font-semibold">{{ t('org.payouts.countries.add') }}</h2>
-          <p class="mt-2 text-sm text-mute">{{ t('org.payouts.countries.pickText') }}</p>
-          <div class="mt-5">
-            <UiAppSelect v-if="offered.length" v-model="pick" :options="offered" :label="t('org.payouts.countries.country')" :placeholder="t('org.payouts.countries.pick')" :icon="Globe" />
-            <p v-else-if="countries.failed.value" class="text-sm text-bad" role="alert">{{ t('org.payouts.countries.loadError') }}</p>
-            <span v-else-if="countries.loading.value" class="block h-12 w-full animate-pulse rounded-card bg-line" />
-            <p v-else class="text-sm text-mute">{{ t('org.payouts.countries.none') }}</p>
+      <Transition name="sheet">
+        <div v-if="picker" class="fixed inset-0 z-[85] flex items-end justify-center bg-night/50 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pc-h" @click.self="closePicker" @keydown.esc="closePicker">
+          <div class="sheet-panel flex h-[88dvh] w-full max-w-md flex-col rounded-t-panel bg-surface shadow-lift sm:h-auto sm:max-h-[80dvh] sm:rounded-panel">
+            <div class="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line sm:hidden" aria-hidden="true" />
+            <header class="flex shrink-0 items-start gap-3 px-5 pt-4 sm:px-6 sm:pt-6">
+              <div class="min-w-0 flex-1">
+                <h2 id="pc-h" class="font-display text-2xl font-semibold leading-tight">{{ t('org.payouts.countries.add') }}</h2>
+                <p class="mt-1.5 text-sm text-mute">{{ t('org.payouts.countries.pickText') }}</p>
+              </div>
+              <button type="button" class="-mr-1.5 -mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink" :aria-label="t('common.close')" @click="closePicker"><X class="h-5 w-5" aria-hidden /></button>
+            </header>
+            <div v-if="offered.length > 6" class="relative shrink-0 px-5 pt-4 sm:px-6">
+              <Search class="pointer-events-none absolute left-8 top-1/2 mt-2 h-4 w-4 -translate-y-1/2 text-mute sm:left-9" aria-hidden />
+              <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" :spellcheck="false" :aria-label="t('org.payouts.countries.search')" :placeholder="t('org.payouts.countries.search')" aria-controls="pc-list"
+                class="field-bare w-full rounded-ctl bg-tint py-2.5 pl-10 pr-3 text-base placeholder:text-mute/70">
+            </div>
+            <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-3 sm:pb-4">
+              <ul v-if="offered.length" id="pc-list" :aria-label="t('org.payouts.countries.country')">
+                <li v-for="c in shown" :key="c.code">
+                  <button type="button" class="flex min-h-14 w-full items-center gap-3 rounded-ctl px-3 py-2 text-left transition-colors hover:bg-tint active:bg-tint disabled:opacity-60" :disabled="picking" @click="choose(c.code)">
+                    <UiFlag :country="c.code" class="!h-6 !w-8 !rounded-[0.3rem]" />
+                    <span class="min-w-0 flex-1">
+                      <span class="block truncate font-medium">{{ c.name }}</span>
+                      <span class="block text-xs text-mute">{{ c.currency }}</span>
+                    </span>
+                    <OrgProviderBadge :provider="c.provider" />
+                    <Loader2 v-if="picking && pick === c.code" class="h-4 w-4 shrink-0 animate-spin text-mute" aria-hidden />
+                    <ChevronRight v-else class="h-4 w-4 shrink-0 text-mute" aria-hidden />
+                  </button>
+                </li>
+                <li v-if="!shown.length" class="px-3 py-10 text-center text-sm text-mute">{{ t('org.payouts.countries.noMatch') }}</li>
+              </ul>
+              <p v-else-if="countries.failed.value" class="px-3 py-6 text-sm text-bad" role="alert">{{ t('org.payouts.countries.loadError') }}</p>
+              <div v-else-if="countries.loading.value" class="space-y-2 px-3 py-2"><span v-for="n in 4" :key="n" class="block h-12 animate-pulse rounded-ctl bg-line" /></div>
+              <p v-else class="px-3 py-6 text-sm text-mute">{{ t('org.payouts.countries.none') }}</p>
+            </div>
           </div>
-          <div class="mt-6 flex gap-3">
-            <UiAppButton variant="soft" block :disabled="picking" @click="picker = false">{{ t('common.cancel') }}</UiAppButton>
-            <UiAppButton type="submit" block :disabled="!pick || picking">{{ t('org.payouts.countries.next') }}</UiAppButton>
-          </div>
-        </form>
-      </div>
+        </div>
+      </Transition>
     </Teleport>
   </section>
 </template>
+
+<style scoped>
+.sheet-enter-active, .sheet-leave-active { transition: opacity .2s ease; }
+.sheet-enter-active .sheet-panel, .sheet-leave-active .sheet-panel { transition: transform .34s cubic-bezier(.32, .72, 0, 1); }
+.sheet-enter-from, .sheet-leave-to { opacity: 0; }
+.sheet-enter-from .sheet-panel, .sheet-leave-to .sheet-panel { transform: translateY(100%); }
+@media (min-width: 640px) { .sheet-enter-from .sheet-panel, .sheet-leave-to .sheet-panel { transform: translateY(12px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .sheet-enter-from .sheet-panel, .sheet-leave-to .sheet-panel { transform: none; } }
+</style>

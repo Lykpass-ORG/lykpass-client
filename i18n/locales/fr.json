@@ -1771,7 +1771,9 @@
         "unavailable": "Les versements ne sont pas encore ouverts dans ce pays.",
         "dlgTitle": "Versements : {country}",
         "statement": "Je confirme résider dans ce pays ({country}) ou que mon entreprise y est immatriculée, et que le compte de versement s'y trouve à mon nom ou à celui de mon entreprise. Le prestataire de paiement le vérifiera.",
-        "currencyNote": "Les recettes de billetterie réalisées dans ce pays ({country}) sont versées sur ce compte, dans la devise locale."
+        "currencyNote": "Les recettes de billetterie réalisées dans ce pays ({country}) sont versées sur ce compte, dans la devise locale.",
+        "search": "Rechercher un pays",
+        "noMatch": "Aucun pays ne correspond."
       },
       "bank": {
         "title": "Compte bancaire : {country}",
@@ -1789,7 +1791,10 @@
         "add": "Ajouter un compte bancaire",
         "change": "Changer de compte bancaire",
         "search": "Rechercher une banque",
-        "none": "Aucune banque ne correspond."
+        "none": "Aucune banque ne correspond.",
+        "checking": "Vérification auprès de votre banque…",
+        "accountName": "Titulaire du compte",
+        "checkLater": "Nous n'avons pas pu confirmer le nom pour l'instant. Votre banque sera de nouveau interrogée à l'enregistrement."
       }
     },
     "stream": {

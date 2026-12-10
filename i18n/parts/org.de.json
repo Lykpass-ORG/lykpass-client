@@ -567,7 +567,9 @@
         "unavailable": "Auszahlungen sind in diesem Land noch nicht verfügbar.",
         "dlgTitle": "Auszahlungen: {country}",
         "statement": "Ich bestätige, dass ich in diesem Land ({country}) wohne oder mein Unternehmen dort eingetragen ist und dass das Auszahlungskonto dort auf meinen Namen oder den meines Unternehmens läuft. Der Zahlungsanbieter prüft das.",
-        "currencyNote": "Ticketeinnahmen aus diesem Land ({country}) werden auf dieses Konto ausgezahlt, in der Landeswährung."
+        "currencyNote": "Ticketeinnahmen aus diesem Land ({country}) werden auf dieses Konto ausgezahlt, in der Landeswährung.",
+        "search": "Land suchen",
+        "noMatch": "Kein Land gefunden."
       },
       "bank": {
         "title": "Bankkonto: {country}",
@@ -585,7 +587,10 @@
         "add": "Bankkonto hinzufügen",
         "change": "Bankkonto ändern",
         "search": "Bank suchen",
-        "none": "Keine Bank gefunden."
+        "none": "Keine Bank gefunden.",
+        "checking": "Wird bei deiner Bank geprüft…",
+        "accountName": "Kontoinhaber",
+        "checkLater": "Der Name ließ sich gerade nicht bestätigen. Deine Bank wird beim Speichern erneut gefragt."
       }
     },
     "stream": {

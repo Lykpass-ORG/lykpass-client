@@ -52,8 +52,8 @@ export interface ApiPayoutSetup {
   establishment_confirmation_required: boolean
   status_reason: string | null; requirements_deadline: string | null; terms: ApiPayoutTerms; synced_at: string | null
 }
-/** A bank the organizer can be paid into (GET …/payouts/banks). */
-export interface ApiBank { code: string; name: string; /** A small PNG where one is known; show the initials otherwise. */ logo_url: string | null }
+/** A bank the organizer can be paid into. Its logo is Lykpass's own copy: `bankLogo(code, name)`. */
+export interface ApiBank { code: string; name: string }
 /**
  * A single-use link to the payment provider's own pages: redirect to it straight away.
  * `url` is null for a provider that has no such page (Xendit); `by_email` then says the provider

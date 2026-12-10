@@ -567,7 +567,9 @@
         "unavailable": "Payouts aren't open in this country yet.",
         "dlgTitle": "Payouts in {country}",
         "statement": "I confirm that I live in {country} or that my business is registered there, and that the payout account is there in my own or my business's name. The payment provider will verify this.",
-        "currencyNote": "Ticket revenue from {country} is paid out to this account, in the local currency."
+        "currencyNote": "Ticket revenue from {country} is paid out to this account, in the local currency.",
+        "search": "Search countries",
+        "noMatch": "No country matches that."
       },
       "bank": {
         "title": "Bank account in {country}",
@@ -585,7 +587,10 @@
         "add": "Add bank account",
         "change": "Change bank account",
         "search": "Search banks",
-        "none": "No bank matches that."
+        "none": "No bank matches that.",
+        "checking": "Checking with your bank…",
+        "accountName": "Account name",
+        "checkLater": "We couldn't confirm the name just now. Your bank will be asked again when you save."
       }
     },
     "stream": {
