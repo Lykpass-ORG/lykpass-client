@@ -8,6 +8,10 @@ import type { ApiNotification, UnreadCount } from '~/utils/api'
  * is the truth and the socket only makes it immediate, so every (re)connection starts by reading the
  * list again and nothing is lost while offline.
  *
+ * Each organizer has its own bell: the list, the count and the socket are scoped to the organizer being
+ * worked in, so it shows the account's own news (sign-ins, invitations) and that organizer's, never another
+ * organizer's. Switching organizer re-reads them (see `rescope`).
+ *
  * One socket per tab, shared by every component through useState and the module-level handles below.
  */
 interface NotificationsState {
@@ -41,6 +45,8 @@ let steadyTimer: ReturnType<typeof setTimeout> | undefined
 let pingTimer: ReturnType<typeof setInterval> | undefined
 let pongTimer: ReturnType<typeof setTimeout> | undefined
 let wired = false
+/** Bumped on every organizer switch, so an answer for the organizer left behind is thrown away. */
+let generation = 0
 
 export function useNotifications() {
   const state = useState<NotificationsState>('notifications', empty)
@@ -52,16 +58,23 @@ export function useNotifications() {
   const lang = () => String(unref(nuxt.$i18n?.locale) ?? 'en')
   const base = String(useRuntimeConfig().public.apiBase).replace(/\/$/, '')
 
+  /** The organizer being worked in: its bell is the one shown. None for someone who isn't an organizer. */
+  const scope = () => auth.activeWorkspace.value?.organizer_id ?? null
+  const scoped = (sep: '?' | '&') => { const o = scope(); return o ? `${sep}organizer=${encodeURIComponent(o)}` : '' }
   // The language is named in the address: the list must match the page even before the account's saved language catches up.
-  const page = (cursor?: string | null) => api.get<ApiNotification[]>(`/notifications?limit=${PAGE}&lang=${lang()}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
+  const page = (cursor?: string | null) => api.get<ApiNotification[]>(`/notifications?limit=${PAGE}&lang=${lang()}${scoped('&')}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
   const count = async () => {
-    const { data } = await api.get<UnreadCount>('/notifications/unread-count', true)
+    const asked = generation
+    const { data } = await api.get<UnreadCount>(`/notifications/unread-count${scoped('?')}`, true)
+    if (asked !== generation) return // another organizer was opened meanwhile
     state.value.unread = data.count
     state.value.capped = data.capped
   }
   /** Read the first page and the unread count again. */
   const sync = async () => {
+    const asked = generation
     const [list] = await Promise.all([page(), count()])
+    if (asked !== generation) return
     state.value.items = list.data
     state.value.cursor = list.meta.pagination?.next_cursor ?? null
     state.value.loaded = true
@@ -69,8 +82,10 @@ export function useNotifications() {
   const loadMore = async () => {
     if (!state.value.cursor || state.value.loadingMore) return
     state.value.loadingMore = true
+    const asked = generation
     try {
       const list = await page(state.value.cursor)
+      if (asked !== generation) return
       const have = new Set(state.value.items.map((n) => n.id))
       state.value.items = [...state.value.items, ...list.data.filter((n) => !have.has(n.id))]
       state.value.cursor = list.meta.pagination?.next_cursor ?? null
@@ -100,7 +115,7 @@ export function useNotifications() {
   const markAllRead = async () => {
     if (!state.value.unread && state.value.items.every((n) => n.is_read)) return
     applyReadAll()
-    try { await api.post('/notifications/read-all', undefined, true) } catch { void sync().catch(() => {}) }
+    try { await api.post(`/notifications/read-all${scoped('?')}`, undefined, true) } catch { void sync().catch(() => {}) }
   }
 
   /* ---- the socket ---- */
@@ -132,7 +147,7 @@ export function useNotifications() {
     if (n.category === 'team') void auth.loadWorkspaces()
     if (n.type.startsWith('account.role_')) void auth.refreshUser().catch(() => {})
   }
-  const onMessage = (m: { type?: string; data?: ApiNotification; id?: string; own?: boolean }) => {
+  const onMessage = (m: { type?: string; data?: ApiNotification; id?: string; own?: boolean; organizer?: string }) => {
     if (m.type === 'ready') {
       state.value.live = true
       steadyTimer = setTimeout(() => { attempt = 0 }, 10_000) // a connection that lasts resets the back-off
@@ -145,7 +160,8 @@ export function useNotifications() {
     } else if (m.type === 'pong') clearTimeout(pongTimer)
     else if (m.type === 'notification.created' && m.data) onCreated(m.data, !!m.own)
     else if (m.type === 'notification.read' && m.id) applyRead(m.id)
-    else if (m.type === 'notification.read_all') applyReadAll()
+    // Cleared in another organizer: this one's own stay unread, so ask for the truth rather than guess.
+    else if (m.type === 'notification.read_all') { if (m.organizer && m.organizer !== scope()) void sync().catch(() => {}); else applyReadAll() }
     else if (m.type === 'notification.deleted' && m.id) {
       state.value.items = state.value.items.filter((n) => n.id !== m.id)
       void count().catch(() => {})
@@ -169,7 +185,7 @@ export function useNotifications() {
     const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/notifications/ws`)
     socket = ws
     // The token goes in the first message, never in the address (addresses end up in logs and history).
-    ws.onopen = () => ws.send(JSON.stringify({ type: 'auth', token, lang: lang() }))
+    ws.onopen = () => ws.send(JSON.stringify({ type: 'auth', token, lang: lang(), organizer: scope() }))
     ws.onmessage = (e) => { try { onMessage(JSON.parse(String(e.data))) } catch { /* not for us */ } }
     ws.onclose = (e) => {
       if (socket !== ws) return
@@ -211,5 +227,14 @@ export function useNotifications() {
     if (state.value.loaded) void sync().catch(() => {})
   }
 
-  return { state, sync, loadMore, markRead, markAllRead, start, stop, relocalize }
+  /** Another organizer was opened: show its bell, and have the socket send its news from now on. */
+  const rescope = () => {
+    if (!wanted) return
+    generation++
+    Object.assign(state.value, { items: [], unread: 0, capped: false, cursor: null, loaded: false, loadingMore: false })
+    send({ type: 'organizer', id: scope() })
+    void sync().catch(() => {})
+  }
+
+  return { state, sync, loadMore, markRead, markAllRead, start, stop, relocalize, rescope }
 }
