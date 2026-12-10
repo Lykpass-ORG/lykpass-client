@@ -1,8 +1,10 @@
 import { events } from '~/data/events'
-import type { LykEvent, Moderation, Order } from '~/types'
+import type { EventStatus, LykEvent, Moderation, Order } from '~/types'
 
 export const isPublic = (e: LykEvent) => !e.moderation || e.moderation.state === 'clear'
 export const isOver = (e: Pick<LykEvent, 'status' | 'endsAt'>) => ['ended', 'cancelled'].includes(e.status) || new Date(e.endsAt) < new Date()
+/** The status to show: an event whose end time has passed reads as ended, even before its stored status catches up. Replays and cancellations keep theirs. */
+export const shownStatus = (e: Pick<LykEvent, 'status' | 'endsAt'>): EventStatus => (['scheduled', 'starting-soon', 'live'].includes(e.status) && isOver(e) ? 'ended' : e.status)
 
 export type BlockKind = 'unavailable' | 'cancelled' | 'paused' | 'ended'
 /** Which kind of block bookingBlock() reports, for pages that show more than its sentence. Keep the order the same. */

@@ -72,7 +72,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
         <div class="p-6 sm:p-8">
           <div class="flex flex-wrap items-center gap-2">
             <span class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="statusMap[o.status].c">{{ statusMap[o.status].l }}</span>
-            <UiStatusBadge :status="e.status" />
+            <UiStatusBadge :status="shownStatus(e)" />
             <span v-if="o.groupSize > 1" class="inline-flex items-center gap-1 rounded-tag bg-night px-2.5 py-1 text-xs font-semibold text-white"><Users class="h-3 w-3" aria-hidden /> {{ t('tickets.groupPeople', { tier: o.tierName, n: o.groupSize }, o.groupSize) }}</span>
           </div>
           <NuxtLink :to="localePath(`/events/${e.slug}`)" class="mt-3 block font-display text-4xl font-semibold leading-none underline-offset-4 hover:underline">{{ e.title }}</NuxtLink>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { events, categories } from '~/data/events'
-import { bookingBlock, cancelEvent, isOver, moderationCheck, moderationText, patchEvent } from '~/composables/useEventOps'
+import { bookingBlock, cancelEvent, isOver, shownStatus, moderationCheck, moderationText, patchEvent } from '~/composables/useEventOps'
 import { ChevronLeft, Copy, Lock, PauseCircle, PlayCircle, ShieldAlert, TriangleAlert, XCircle } from 'lucide-vue-next'
 import type { Category } from '~/types'
 
@@ -102,7 +102,7 @@ const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputEl
       <NuxtLink :to="localePath('/organizer')" class="inline-flex items-center gap-1 text-sm font-medium text-brand-ink hover:opacity-70"><ChevronLeft class="h-4 w-4" aria-hidden /> {{ t('org.nav.dashboard') }}</NuxtLink>
       <div class="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div class="min-w-0"><h2 class="font-display text-3xl font-semibold">{{ ev.title }}</h2><p class="mt-1 text-mute">{{ fmtDate(ev.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }) }} · {{ t('org.event.soldOf', { sold: fmtNumber(sold), total: fmtNumber(capacityOf(ev)) }) }}</p></div>
-        <div class="flex flex-wrap items-center gap-2"><UiStatusBadge :status="ev.status" /><span v-if="ev.salesPaused" class="rounded-tag bg-warn-tint px-2.5 py-1 text-xs font-semibold text-warn">{{ t('org.event.salesPaused') }}</span><UiAppButton v-if="!ev.moderation || ev.moderation.state === 'clear'" :to="localePath(`/events/${ev.slug}`)" variant="outline">{{ t('org.event.viewPublic') }}</UiAppButton></div>
+        <div class="flex flex-wrap items-center gap-2"><UiStatusBadge :status="shownStatus(ev)" /><span v-if="ev.salesPaused" class="rounded-tag bg-warn-tint px-2.5 py-1 text-xs font-semibold text-warn">{{ t('org.event.salesPaused') }}</span><UiAppButton v-if="!ev.moderation || ev.moderation.state === 'clear'" :to="localePath(`/events/${ev.slug}`)" variant="outline">{{ t('org.event.viewPublic') }}</UiAppButton></div>
       </div>
     </div>
 

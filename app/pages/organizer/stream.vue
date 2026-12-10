@@ -34,7 +34,7 @@ const inputCls = 'mt-1 w-full rounded-card border border-line bg-paper px-3 py-2
       <li v-for="e in online" :key="e.id" class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div><p class="font-display text-xl font-semibold">{{ e.title }}</p><p class="text-sm text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }) }} · {{ fmtTime(e.startsAt) }}–{{ fmtTime(e.endsAt) }}</p></div>
-          <UiStatusBadge :status="e.status" />
+          <UiStatusBadge :status="shownStatus(e)" />
         </div>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           <div><label :for="`src-${e.id}`" class="text-xs font-medium text-mute">{{ t('org.stream.f.source') }}</label>
