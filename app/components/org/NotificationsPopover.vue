@@ -7,7 +7,7 @@ import type { BellExtra } from '~/components/NotificationBell.vue'
  * worked out from what is on this device (a tier about to sell out, a refund waiting, ...).
  */
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const list = useOrgEvents()
 const orders = useOrders()
 const org = useOrganizer()
@@ -25,7 +25,7 @@ const reminders = computed<BellExtra[]>(() => {
     out.push({ id: `refund-${o.id}`, icon: RotateCcw, tone: 'bg-bad text-white', title: t('org.notifications.refundTitle'), text: t('org.notifications.refundText', { tier: o.tierName, id: o.id }), to: '/organizer/attendees' })
   if (list.value.some((e) => e.format !== 'in-person') && !org.value.lyklukLinked) out.push({ id: 'lykluk', icon: Link2Off, tone: 'bg-brand text-on-brand', title: t('org.notifications.streamTitle'), text: t('org.notifications.streamText'), to: '/organizer/stream' })
   for (const g of org.value.guests.slice(-3)) out.push({ id: `guest-${g.id}`, icon: UserPlus, tone: 'bg-ok text-white', title: t('org.notifications.guestTitle'), text: t('org.notifications.guestText', { name: g.name }), to: '/organizer/attendees?tab=guestlist' })
-  return out.map(({ to, ...item }) => ({ ...item, read: read.value.includes(item.id), open: () => { mark([item.id]); void navigateTo(localePath(to)) } }))
+  return out.map(({ to, ...item }) => ({ ...item, read: read.value.includes(item.id), open: () => { mark([item.id]); void navigateTo(orgPath(to)) } }))
 })
 </script>
 

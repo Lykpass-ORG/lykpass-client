@@ -5,7 +5,7 @@ import type { SupportAction } from '~/composables/useSupport'
 interface Msg { role: 'you' | 'boris' | 'system'; text: string; key?: string; params?: Record<string, string>; tool?: string; actions?: SupportAction[]; confident?: boolean; done?: boolean }
 const emit = defineEmits<{ handoff: [summary: string] }>()
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const orders = useOrders()
 const msgs = useState<Msg[]>('support-boris', () => [{ role: 'boris', text: '', key: 'support.boris.greeting' }])
 const text = ref('')
@@ -21,7 +21,7 @@ const send = (q: string) => {
   setTimeout(() => { const r = answerSupport(q, orders.value); msgs.value.push({ role: 'boris', text: r.text, tool: r.tool, actions: r.actions, confident: r.confident }); thinking.value = false; toEnd() }, 700)
 }
 const act = (a: SupportAction, m: Msg) => {
-  if (a.kind === 'link') return navigateTo(localePath(a.to))
+  if (a.kind === 'link') return navigateTo(orgPath(a.to))
   if (a.kind === 'refund') { pendingRefund.value = a.orderId; toEnd(); return }
   const asked = msgs.value.filter((x) => x.role === 'you').map((x) => x.text)
   m.done = true

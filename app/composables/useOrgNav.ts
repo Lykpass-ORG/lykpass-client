@@ -24,24 +24,53 @@ export const orgSections: NavSection[] = [
 ]
 export const orgHelp: OrgLink = { name: 'org.nav.help', href: '/support', icon: LifeBuoy }
 
+/*
+ * The organizer being worked in is part of the address: /organizer/<id>/payouts. Links and navigation
+ * data are written without it ("/organizer/payouts") and get it added when they are turned into a real
+ * address (useOrgPath). Pages that belong to no organizer yet (onboarding) keep theirs.
+ */
+/** An organizer id as it appears in the address. */
+export const ORG_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const OUTSIDE_ORG = new Set(['onboarding'])
+/**
+ * "/de/organizer/<id>/payouts" → { org: "<id>", rel: "/organizer/payouts" }. Without an id in the
+ * address (an old link, "/organizer"), `org` is null and `rel` is the path as it is.
+ */
+export function splitOrgPath(path: string): { org: string | null; rel: string } {
+  const p = stripLocale(path)
+  const m = /^\/organizer\/([^/?#]+)(.*)$/.exec(p)
+  if (!m || !ORG_ID.test(m[1]!)) return { org: null, rel: p }
+  return { org: m[1]!.toLowerCase(), rel: `/organizer${m[2]}` }
+}
+/** A path inside the dashboard, without language or organizer: what the navigation data is written in. */
+export const orgRel = (path: string) => splitOrgPath(path).rel
+/** "/organizer/attendees?tab=x" → "/organizer/<id>/attendees?tab=x". Any other path is returned as it is. */
+export function withOrg(path: string, id: string | null | undefined): string {
+  const m = /^\/organizer(?=$|[/?#])(.*)$/.exec(path)
+  if (!id || !m) return path
+  const first = m[1]!.replace(/^\//, '').split(/[/?#]/)[0]!
+  if (OUTSIDE_ORG.has(first) || ORG_ID.test(first)) return path
+  return `/organizer/${id}${m[1]}`
+}
+
 const flat = (secs: NavSection[]) => secs.flatMap((s) => s.links)
-/** Paths may carry a language prefix (/de/organizer/...); it is stripped before comparing. */
-export function linkActive(l: OrgLink, path: string): boolean { const p = stripLocale(path); return l.exact ? p === l.href : p === l.href || p.startsWith(`${l.href}/`) }
+/** Paths may carry a language prefix and an organizer (/de/organizer/<id>/...); both are stripped before comparing. */
+export function linkActive(l: OrgLink, path: string): boolean { const p = orgRel(path); return l.exact ? p === l.href : p === l.href || p.startsWith(`${l.href}/`) }
 export function orgLinkActive(l: OrgLink, path: string): boolean { return linkActive(l, path) }
 /** The translated page title for a path. */
 export function titleFor(secs: NavSection[], path: string, fallback = 'org.nav.dashboard'): string {
   const hit = flat(secs).filter((l) => linkActive(l, path)).sort((a, b) => b.href.length - a.href.length)[0]
   return tr(hit?.name ?? fallback)
 }
-export function orgTitleFor(path: string): string { return stripLocale(path).startsWith('/organizer/events/') ? tr('org.nav.manageEvent') : titleFor(orgSections, path) }
+export function orgTitleFor(path: string): string { return orgRel(path).startsWith('/organizer/events/') ? tr('org.nav.manageEvent') : titleFor(orgSections, path) }
 export const roleAllows = (l: { roles?: string[] }, role: string) => !l.roles || l.roles.includes(role)
 export function routeAllowed(path: string, role: OrgRole): boolean {
   if (role === 'owner') return true
-  const p = stripLocale(path)
+  const p = orgRel(path)
   const hit = flat(orgSections).filter((l) => linkActive(l, p)).sort((a, b) => b.href.length - a.href.length)[0]
   if (!hit) return p.startsWith('/organizer/events/') ? role !== 'door' : true
   return roleAllows(hit, role)
 }
-/** The raw home path for a role; localize it (localePath/localize) before navigating. */
+/** The raw home path for a role; turn it into an address with useOrgPath before navigating. */
 export const homeFor = (role: OrgRole) => (role === 'door' ? '/organizer/attendees' : '/organizer')
 export { Inbox }

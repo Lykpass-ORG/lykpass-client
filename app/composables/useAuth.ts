@@ -52,7 +52,8 @@ export function useAuth() {
     wired = true
     setTokenPersister((tokens: TokenPair | null) => { if (tokens) save(); else clear() })
     onSessionLost(clear)
-    // Signing out (or in) in one tab applies to the others straight away.
+    // Signing out (or in) in one tab applies to the others straight away. Which organizer a tab works
+    // in is not shared: each tab's address decides (/organizer/<id>/...), so two tabs can hold two.
     window.addEventListener('storage', (e) => {
       if (e.key !== STORE) return
       const s = read<Stored>(localStorage, STORE)
@@ -60,7 +61,7 @@ export function useAuth() {
       state.value.user = s?.user ?? null
       state.value.organizer = s ? s.organizer : undefined
       state.value.workspaces = s?.workspaces ?? []
-      session.value.organizerId = s?.workspaceId ?? null
+      if (!s) session.value.organizerId = null
     })
   }
 
@@ -86,12 +87,18 @@ export function useAuth() {
   }
   /**
    * Work in another organizer. Every organizer request after this carries its id, and the profile
-   * (what settings edits) follows when it is one they own.
+   * (what settings edits) follows when it is one they own. Pages call this through their address
+   * (see auth.global.ts): navigate to /organizer/<id>/... rather than calling it directly.
    */
   const switchWorkspace = (id: string) => {
     pick(id)
     save()
     void loadOrganizer().catch(() => { /* keep the profile we had; the next page load re-reads it */ })
+  }
+  /** The address names this organizer: work in it, reading its profile only when it changed. */
+  const enterWorkspace = (id: string) => {
+    if (activeWorkspace.value?.organizer_id === id) return
+    switchWorkspace(id)
   }
   /** Open another organizer under this account, then work in it straight away. */
   const createOrganizer = async (input: OrganizerProfileInput) => {
@@ -234,7 +241,7 @@ export function useAuth() {
   }
 
   return {
-    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, createOrganizer, leaveWorkspace, refreshUser,
+    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, createOrganizer, enterWorkspace, leaveWorkspace, refreshUser,
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
     updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,

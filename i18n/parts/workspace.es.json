@@ -20,7 +20,9 @@
         "blank": "Empezar en blanco"
       },
       "find": "Buscar un organizador",
-      "noMatch": "Ningún organizador coincide."
+      "noMatch": "Ningún organizador coincide.",
+      "noAccess": "No puedes abrir ese organizador, así que aquí tienes uno de los tuyos.",
+      "unread": "{n} sin leer"
     },
     "team": {
       "leave": "Salir del equipo",

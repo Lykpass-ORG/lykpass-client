@@ -20,7 +20,9 @@
         "blank": "Start blank"
       },
       "find": "Find an organizer",
-      "noMatch": "No organizer matches that."
+      "noMatch": "No organizer matches that.",
+      "noAccess": "You can’t open that organizer, so here is one you can.",
+      "unread": "{n} unread"
     },
     "team": {
       "leave": "Leave team",

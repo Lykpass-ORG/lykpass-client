@@ -29,6 +29,7 @@ export function useLeaveTeam() {
   const { confirm } = useConfirm()
   const { t } = useI18n()
   const localePath = useLocalePath()
+  const orgPath = useOrgPath()
   return async (team: { organizer_id: string; organizer_name: string }) => {
     if (!(await confirm({ icon: LogOut, title: t('confirm.team.leave.title', { org: team.organizer_name }), body: t('confirm.team.leave.body'), confirmLabel: t('org.team.leave') }))) return false
     const wasActive = auth.activeWorkspace.value?.organizer_id === team.organizer_id
@@ -36,7 +37,7 @@ export function useLeaveTeam() {
     catch (e) { toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' }); return false }
     const next = auth.activeWorkspace.value
     if (!next) await navigateTo(localePath('/'), { replace: true })
-    else if (wasActive) await navigateTo(localePath(homeFor(next.is_account_owner ? 'owner' : (next.role.toLowerCase() as OrgRole))), { replace: true })
+    else if (wasActive) await navigateTo(orgPath(homeFor(next.is_account_owner ? 'owner' : (next.role.toLowerCase() as OrgRole)), next.organizer_id), { replace: true })
     return true
   }
 }

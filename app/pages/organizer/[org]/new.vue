@@ -7,7 +7,7 @@ import type { DraftTier } from '~/composables/useCopilot'
 
 definePageMeta({ layout: false })
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 useHead({ title: () => t('builder.pageTitle') })
 const org = useOrganizer()
 const steps = computed(() => [t('builder.steps.describe'), t('builder.steps.details'), t('builder.steps.tickets'), t('builder.steps.review')])
@@ -120,7 +120,7 @@ const ago = (at: number) => { const m = Math.round((Date.now() - at) / 60000); r
 const toast = useToast()
 const boris = useBorisOpen()
 const flush = () => { if (dirty.value && !published.value) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshot())); savedAt.value = Date.now() } catch { /* private mode */ } } }
-const exit = () => { flush(); if (dirty.value && !published.value) toast.push(t('builder.toastSaved')); navigateTo(localePath('/organizer')) }
+const exit = () => { flush(); if (dirty.value && !published.value) toast.push(t('builder.toastSaved')); navigateTo(orgPath('/organizer')) }
 const fromPrice = computed(() => { const open = tiers.value.filter((x) => x.capacity > 0); return open.length ? Math.min(...open.map((x) => x.price)) : null })
 const checklist = computed(() => [
   { ok: !!d.title.trim(), label: t('builder.fields.title') },
@@ -153,7 +153,7 @@ const publish = async () => {
   published.value = true
   clearTimeout(saveT)
   try { localStorage.removeItem(DRAFT_KEY) } catch { /* ignore */ }
-  await navigateTo({ path: localePath('/organizer'), query: { published: slug } })
+  await navigateTo({ path: orgPath('/organizer'), query: { published: slug } })
 }
 const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none'
 

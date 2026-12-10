@@ -6,7 +6,7 @@ import type { ApiWorkspace } from '~/utils/api'
 // Teams this person was invited to: open one, or leave it. Their own organizer account is not listed.
 const { t } = useI18n()
 const auth = useAuth()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const toast = useToast()
 const leave = useLeaveTeam()
 const teams = computed(() => auth.state.value.workspaces.filter((w) => !w.is_account_owner))
@@ -14,9 +14,8 @@ const active = computed(() => auth.activeWorkspace.value?.organizer_id)
 const lower = (w: ApiWorkspace) => w.role.toLowerCase() as OrgRole
 const busy = ref('')
 const open = async (w: ApiWorkspace) => {
-  auth.switchWorkspace(w.organizer_id)
+  await navigateTo(orgPath(homeFor(lower(w)), w.organizer_id))
   toast.push(t('org.workspace.switched', { org: w.organizer_name, role: roleLabel(lower(w)) }))
-  await navigateTo(localePath(homeFor(lower(w))))
 }
 const go = async (w: ApiWorkspace) => { busy.value = w.organizer_id; try { await leave(w) } finally { busy.value = '' } }
 </script>

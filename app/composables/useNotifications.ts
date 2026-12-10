@@ -1,5 +1,10 @@
 import type { ApiNotification, UnreadCount } from '~/utils/api'
 
+/** A notification, and the organizer it is about (null: about the account, shown in every organizer). */
+export type OrgNotification = ApiNotification & { organizer_id?: string | null }
+/** What waits in one organizer's own bell (GET /notifications/unread-counts), for the switcher. */
+export interface OrganizerUnread { organizer_id: string; count: number; capped: boolean }
+
 /**
  * The signed-in person's notifications, kept live.
  *
@@ -10,12 +15,15 @@ import type { ApiNotification, UnreadCount } from '~/utils/api'
  *
  * Each organizer has its own bell: the list, the count and the socket are scoped to the organizer being
  * worked in, so it shows the account's own news (sign-ins, invitations) and that organizer's, never another
- * organizer's. Switching organizer re-reads them (see `rescope`).
+ * organizer's. Switching organizer re-reads them (see `rescope`). `byOrganizer` counts what waits in
+ * each organizer's own bell, for the switcher: the socket announces news elsewhere without its content.
  *
  * One socket per tab, shared by every component through useState and the module-level handles below.
  */
 interface NotificationsState {
-  items: ApiNotification[]
+  items: OrgNotification[]
+  /** Unread about each organizer (not the account's own), by organizer id. Missing = nothing unread. */
+  byOrganizer: Record<string, { count: number; capped: boolean }>
   unread: number
   /** More unread than `unread` says: show "99+". */
   capped: boolean
@@ -28,7 +36,7 @@ interface NotificationsState {
 }
 const PAGE = 20
 const MAX_UNREAD = 99
-const empty = (): NotificationsState => ({ items: [], unread: 0, capped: false, cursor: null, loaded: false, loadingMore: false, live: false })
+const empty = (): NotificationsState => ({ items: [], byOrganizer: {}, unread: 0, capped: false, cursor: null, loaded: false, loadingMore: false, live: false })
 
 /** Close codes the API uses (see socket.py there). */
 const REPLACED = 4409 // too many tabs: this one was closed to make room
@@ -70,9 +78,24 @@ export function useNotifications() {
     state.value.unread = data.count
     state.value.capped = data.capped
   }
+  /** Each organizer's own unread, for the switcher. Not tied to the open organizer, so no generation check. */
+  const counts = async () => {
+    const { data } = await api.get<OrganizerUnread[]>('/notifications/unread-counts', true)
+    state.value.byOrganizer = Object.fromEntries(data.map((c) => [c.organizer_id, { count: c.count, capped: c.capped }]))
+  }
+  let countsTimer: ReturnType<typeof setTimeout> | undefined
+  /** Read state changed somewhere (another tab, another device): re-read the switcher's counts, once. */
+  const recount = () => { clearTimeout(countsTimer); countsTimer = setTimeout(() => void counts().catch(() => {}), 400) }
+  const bump = (organizer: string, by: number) => {
+    const c = state.value.byOrganizer[organizer] ?? { count: 0, capped: false }
+    const n = c.count + by
+    if (n <= 0 && !c.capped) { const { [organizer]: _, ...rest } = state.value.byOrganizer; state.value.byOrganizer = rest; return }
+    state.value.byOrganizer = { ...state.value.byOrganizer, [organizer]: { count: Math.max(0, Math.min(MAX_UNREAD, n)), capped: c.capped || n > MAX_UNREAD } }
+  }
   /** Read the first page and the unread count again. */
   const sync = async () => {
     const asked = generation
+    void counts().catch(() => {})
     const [list] = await Promise.all([page(), count()])
     if (asked !== generation) return
     state.value.items = list.data
@@ -98,11 +121,15 @@ export function useNotifications() {
     if (item?.is_read) return // this tab did it: already counted
     if (item) { item.is_read = true; item.read_at = new Date().toISOString() }
     setUnread(state.value.unread - 1)
+    if (item?.organizer_id) bump(item.organizer_id, -1)
+    else if (!item) recount() // not on screen here: ask which organizer it was in
   }
   const applyReadAll = () => {
     const now = new Date().toISOString()
     for (const n of state.value.items) if (!n.is_read) { n.is_read = true; n.read_at = now }
     setUnread(0)
+    const open = scope()
+    if (open) { const { [open]: _, ...rest } = state.value.byOrganizer; state.value.byOrganizer = rest } else state.value.byOrganizer = {}
   }
 
   /** Shown straight away; if the API refuses, the truth is read back. */
@@ -137,17 +164,18 @@ export function useNotifications() {
     retryTimer = setTimeout(() => void connect(), wait + Math.random() * 500)
   }
 
-  const onCreated = (n: ApiNotification, own: boolean) => {
+  const onCreated = (n: OrgNotification, own: boolean) => {
     if (state.value.items.some((x) => x.id === n.id)) return
     state.value.items = [n, ...state.value.items]
     setUnread(state.value.unread + 1)
+    if (n.organizer_id) bump(n.organizer_id, 1)
     // What this very session did was already confirmed on screen; everything else is news.
     if (!own) toast.push(n.title, { tone: n.category === 'security' ? 'warn' : 'ok', ms: 7000 })
     // Being added to, moved within or removed from a team changes where this person can work.
     if (n.category === 'team') void auth.loadWorkspaces()
     if (n.type.startsWith('account.role_')) void auth.refreshUser().catch(() => {})
   }
-  const onMessage = (m: { type?: string; data?: ApiNotification; id?: string; own?: boolean; organizer?: string }) => {
+  const onMessage = (m: { type?: string; data?: OrgNotification; id?: string; own?: boolean; organizer?: string }) => {
     if (m.type === 'ready') {
       state.value.live = true
       steadyTimer = setTimeout(() => { attempt = 0 }, 10_000) // a connection that lasts resets the back-off
@@ -159,12 +187,14 @@ export function useNotifications() {
       void sync().catch(() => {}) // catch up on whatever happened while not connected
     } else if (m.type === 'pong') clearTimeout(pongTimer)
     else if (m.type === 'notification.created' && m.data) onCreated(m.data, !!m.own)
+    else if (m.type === 'notification.elsewhere' && m.organizer) bump(m.organizer, 1) // news in another organizer
     else if (m.type === 'notification.read' && m.id) applyRead(m.id)
     // Cleared in another organizer: this one's own stay unread, so ask for the truth rather than guess.
-    else if (m.type === 'notification.read_all') { if (m.organizer && m.organizer !== scope()) void sync().catch(() => {}); else applyReadAll() }
+    else if (m.type === 'notification.read_all') { if (m.organizer && m.organizer !== scope()) void sync().catch(() => {}); else { applyReadAll(); recount() } }
     else if (m.type === 'notification.deleted' && m.id) {
       state.value.items = state.value.items.filter((n) => n.id !== m.id)
       void count().catch(() => {})
+      recount()
     }
   }
 
@@ -216,6 +246,7 @@ export function useNotifications() {
   /** Signed out: forget everything. */
   const stop = () => {
     wanted = false
+    clearTimeout(countsTimer)
     connecting = false
     drop()
     state.value = empty()
@@ -231,6 +262,7 @@ export function useNotifications() {
   const rescope = () => {
     if (!wanted) return
     generation++
+    // The switcher's counts are for every organizer: they stay.
     Object.assign(state.value, { items: [], unread: 0, capped: false, cursor: null, loaded: false, loadingMore: false })
     send({ type: 'organizer', id: scope() })
     void sync().catch(() => {})

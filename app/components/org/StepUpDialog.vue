@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ShieldCheck } from 'lucide-vue-next'
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const { st, done } = useStepUp()
 const acct = computed(() => useAccount(st.value.scope).value)
 const open = computed({ get: () => st.value.open, set: (v) => { if (!v) done(false) } })
@@ -11,7 +11,7 @@ const panel = ref<HTMLElement | null>(null)
 useFocusTrap(panel, open)
 watch(open, (v) => { if (v) { code.value = ''; err.value = '' } })
 const submit = () => { if (!isValidCode(code.value.trim())) { err.value = code.value.trim() === '000000' ? t('org.stepUp.wrong') : t('org.stepUp.enterDigits'); return } done(true) }
-const settingsHref = computed(() => localePath('/organizer/settings'))
+const settingsHref = computed(() => orgPath('/organizer/settings'))
 </script>
 
 <template>

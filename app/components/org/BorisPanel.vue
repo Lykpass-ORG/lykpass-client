@@ -2,7 +2,7 @@
 import { ArrowUp, Eraser, RefreshCw, X } from 'lucide-vue-next'
 const emit = defineEmits<{ close: [] }>()
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const msgs = useBorisChat()
 const flags = useAiFlags()
 const pending = useBorisPending()
@@ -17,7 +17,7 @@ const scroller = ref<HTMLElement | null>(null)
 const input = ref<HTMLTextAreaElement | null>(null)
 
 const chips = computed(() => {
-  const p = stripLocale(route.path)
+  const p = orgRel(route.path)
   const keys = p.startsWith('/organizer/attendees') ? ['findAda', 'createGuestList', 'groupTickets', 'showUp']
     : p.startsWith('/organizer/new') ? ['charge', 'howGroups', 'createEvent']
       : p.startsWith('/organizer/marketing') ? ['draftCampaign', 'bestTier', 'soldOut']
@@ -50,7 +50,7 @@ const send = (q: string) => {
 }
 const onKey = (e: KeyboardEvent) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(text.value) } }
 const clear = () => { msgs.value = [borisWelcome()]; failed.value = null }
-const go = (to: string) => { navigateTo(localePath(to)); emit('close') }
+const go = (to: string) => { navigateTo(orgPath(to)); emit('close') }
 onMounted(() => {
   toEnd()
   if (pending.value) { const q = pending.value; pending.value = ''; send(q) }

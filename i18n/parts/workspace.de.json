@@ -20,7 +20,9 @@
         "blank": "Leer beginnen"
       },
       "find": "Veranstalter finden",
-      "noMatch": "Kein Veranstalter passt dazu."
+      "noMatch": "Kein Veranstalter passt dazu.",
+      "noAccess": "Diesen Veranstalter kannst du nicht öffnen, hier ist einer von deinen.",
+      "unread": "{n} ungelesen"
     },
     "team": {
       "leave": "Team verlassen",

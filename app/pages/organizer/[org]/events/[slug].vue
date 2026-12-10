@@ -6,7 +6,7 @@ import type { Category } from '~/types'
 
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const route = useRoute()
 const org = useOrganizer()
 const orders = useOrders()
@@ -88,21 +88,21 @@ const duplicate = () => {
   if (!e) return
   const snap = { brief: '', d: { title: t('org.event.copyTitle', { title: e.title }), summary: e.summary, description: e.description, category: e.category, tags: e.tags.join(', '), ageGuidance: e.ageGuidance, format: e.format, city: e.city, venue: e.venue, address: e.address, date: '', start: '19:00', end: '22:00', refund: e.refundPolicy, streamSource: e.stream?.source ?? 'lykluk', fallbackLink: '', replayDays: e.stream?.replayDays ?? 0, joinOpens: e.stream?.joinOpensMinutesBefore ?? 30, image: e.image }, aiDrafted: false, mode: 'standard', tiers: e.tiers.map((t, i) => ({ uid: `dup-${i}`, name: t.name, preset: t.preset, groupSize: t.groupSize, price: t.price, capacity: t.capacity, maxPerOrder: t.maxPerOrder, description: t.description })), step: 1, venueCap: null, at: Date.now() }
   try { localStorage.setItem('org:draft', JSON.stringify(snap)) } catch { /* private mode */ }
-  navigateTo(localePath('/organizer/new'))
+  navigateTo(orgPath('/organizer/new'))
 }
 const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none'
 const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputElement).value) || 0))
 </script>
 
 <template>
-  <div v-if="!ev" class="mx-auto mt-16 max-w-md py-6 text-center"><BrandBoris :size="72" class="mx-auto" /><h2 class="mt-4 font-display text-2xl font-semibold">{{ t('org.event.notFound') }}</h2><p class="mt-1 text-mute">{{ t('org.event.notFoundText') }}</p><UiAppButton :to="localePath('/organizer')" class="mt-6">{{ t('org.event.backToDashboard') }}</UiAppButton></div>
+  <div v-if="!ev" class="mx-auto mt-16 max-w-md py-6 text-center"><BrandBoris :size="72" class="mx-auto" /><h2 class="mt-4 font-display text-2xl font-semibold">{{ t('org.event.notFound') }}</h2><p class="mt-1 text-mute">{{ t('org.event.notFoundText') }}</p><UiAppButton :to="orgPath('/organizer')" class="mt-6">{{ t('org.event.backToDashboard') }}</UiAppButton></div>
 
   <div v-else class="max-w-4xl space-y-8">
     <div>
-      <NuxtLink :to="localePath('/organizer')" class="inline-flex items-center gap-1 text-sm font-medium text-brand-ink hover:opacity-70"><ChevronLeft class="h-4 w-4" aria-hidden /> {{ t('org.nav.dashboard') }}</NuxtLink>
+      <NuxtLink :to="orgPath('/organizer')" class="inline-flex items-center gap-1 text-sm font-medium text-brand-ink hover:opacity-70"><ChevronLeft class="h-4 w-4" aria-hidden /> {{ t('org.nav.dashboard') }}</NuxtLink>
       <div class="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div class="min-w-0"><h2 class="font-display text-3xl font-semibold">{{ ev.title }}</h2><p class="mt-1 text-mute">{{ fmtDate(ev.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }) }} · {{ t('org.event.soldOf', { sold: fmtNumber(sold), total: fmtNumber(capacityOf(ev)) }) }}</p></div>
-        <div class="flex flex-wrap items-center gap-2"><UiStatusBadge :status="shownStatus(ev)" /><span v-if="ev.salesPaused" class="rounded-tag bg-warn-tint px-2.5 py-1 text-xs font-semibold text-warn">{{ t('org.event.salesPaused') }}</span><UiAppButton v-if="!ev.moderation || ev.moderation.state === 'clear'" :to="localePath(`/events/${ev.slug}`)" variant="outline">{{ t('org.event.viewPublic') }}</UiAppButton></div>
+        <div class="flex flex-wrap items-center gap-2"><UiStatusBadge :status="shownStatus(ev)" /><span v-if="ev.salesPaused" class="rounded-tag bg-warn-tint px-2.5 py-1 text-xs font-semibold text-warn">{{ t('org.event.salesPaused') }}</span><UiAppButton v-if="!ev.moderation || ev.moderation.state === 'clear'" :to="orgPath(`/events/${ev.slug}`)" variant="outline">{{ t('org.event.viewPublic') }}</UiAppButton></div>
       </div>
     </div>
 

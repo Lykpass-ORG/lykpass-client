@@ -4,7 +4,7 @@ import type { Component } from 'vue'
 const open = defineModel<boolean>({ required: true })
 const props = defineProps<{ role?: OrgRole }>()
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const router = useRouter()
 const borisOpen = useBorisOpen()
 const pending = useBorisPending()
@@ -14,7 +14,7 @@ const panel = ref<HTMLElement | null>(null)
 const input = ref<HTMLInputElement | null>(null)
 useFocusTrap(panel, open)
 interface Item { id: string; label: string; hint?: string; icon: Component; group: string; run: () => void }
-const go = (to: string) => () => { router.push(localePath(to)) }
+const go = (to: string) => () => { router.push(orgPath(to)) }
 // Labels, hints and groups are i18n keys, translated when the list is built (inside `items`), so a language switch re-renders them.
 const base: Item[] = [
   { id: 'p-dash', label: 'org.nav.dashboard', icon: LayoutDashboard, group: 'org.palette.pages', run: go('/organizer') },

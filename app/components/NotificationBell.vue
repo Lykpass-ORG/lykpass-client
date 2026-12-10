@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Bell, CheckCheck, PartyPopper, ShieldAlert, UserCog, Users } from 'lucide-vue-next'
 import type { Component } from 'vue'
-import type { RouteLocationRaw } from 'vue-router'
 import type { ApiNotification } from '~/utils/api'
+import type { OrgNotification } from '~/composables/useNotifications'
 
 /**
  * The bell: the account's notifications from the API, live (useNotifications), newest first.
@@ -14,7 +14,7 @@ const emit = defineEmits<{ readAll: [] }>()
 
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ minWidth: 380, estHeight: 420 })
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const auth = useAuth()
 const { state, loadMore, markRead, markAllRead } = useNotifications()
 
@@ -27,18 +27,22 @@ const look: Record<string, { icon: Component; tone: string }> = {
 const lookOf = (n: ApiNotification) => look[n.category] ?? { icon: Bell, tone: 'bg-grp text-ink' }
 
 /** Where a notification leads, when there is somewhere useful to go. */
-const target = (n: ApiNotification): RouteLocationRaw | null => {
+const target = (n: ApiNotification): { path: string; query?: Record<string, string> } | null => {
   if (n.category === 'security') return { path: auth.hasWorkspace.value ? '/organizer/settings' : '/account', query: { tab: 'security' } }
   if (n.type === 'team.invitation_accepted' || n.type === 'team.member_left') return { path: '/organizer/team' }
   if (n.type === 'team.role_changed' || n.type === 'organizer.profile_created') return { path: '/organizer' }
+  if (n.type.startsWith('payouts.')) return { path: '/organizer/payouts' }
+  if (n.type === 'organizer.country_changed') return { path: '/organizer/settings' }
   return null
 }
-const openItem = (n: ApiNotification) => {
+const openItem = (n: OrgNotification) => {
   void markRead(n.id)
   const to = target(n)
   if (!to) return
   close()
-  void navigateTo(localePath(to))
+  // News about one organizer opens in that organizer, whichever one is open now.
+  const org = n.organizer_id && auth.state.value.workspaces.some((w) => w.organizer_id === n.organizer_id) ? n.organizer_id : null
+  void navigateTo(orgPath(to, org))
 }
 
 // Recomputed each time the panel opens, so "5 minutes ago" is true when it is read.

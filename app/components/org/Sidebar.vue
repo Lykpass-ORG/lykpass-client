@@ -2,7 +2,7 @@
 import { ChevronDown, ExternalLink, PanelLeftClose, PanelLeftOpen, X } from 'lucide-vue-next'
 const props = withDefaults(defineProps<{ sections?: NavSection[]; help?: OrgLink; chip?: string; role?: string }>(), { chip: '' })
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const drawer = useState('org-drawer', () => false)
 const secs = computed(() => (props.sections ?? orgSections).map((s) => ({ ...s, links: s.links.filter((l) => !props.role || roleAllows(l, props.role)) })).filter((s) => s.links.length))
 const helpLink = computed(() => props.help ?? orgHelp)
@@ -36,7 +36,7 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
       :class="[drawer ? 'translate-x-0 shadow-lift' : '-translate-x-full', minimized ? 'lg:w-[72px]' : '']" :aria-label="t('org.sidebar.label')" :data-minimized="minimized || undefined">
       <!-- Collapsed, the logo and the toggle stack inside the rail, so the toggle is never cut off by its edge. -->
       <div class="flex h-14 shrink-0 items-center justify-between px-3.5" :class="minimized ? 'lg:h-auto lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:pb-2 lg:pt-3.5' : ''">
-        <NuxtLink :to="localePath('/')" class="flex min-w-0 items-center overflow-hidden rounded-lg" :aria-label="t('org.sidebar.siteHome')">
+        <NuxtLink :to="orgPath('/')" class="flex min-w-0 items-center overflow-hidden rounded-lg" :aria-label="t('org.sidebar.siteHome')">
           <span v-if="minimized" class="hidden lg:block"><img src="/icon.svg" alt="" class="h-7 w-7 rounded-md"></span>
           <span class="flex items-center gap-2" :class="minimized ? 'lg:hidden' : ''"><BrandLogo /><span v-if="chip" class="rounded-tag bg-tint px-1.5 py-0.5 text-[0.7rem] font-medium text-ink-2">{{ chip }}</span></span>
         </NuxtLink>
@@ -52,7 +52,7 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
           <div class="grid transition-[grid-template-rows,opacity] duration-300 ease-expo" :class="collapsed.includes(s.title) && !minimized ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr]'">
             <ul class="min-h-0 overflow-hidden">
               <li v-for="l in s.links" :key="l.href">
-                <NuxtLink :to="localePath(l.href)" class="relative mb-0.5 flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-[0.9rem] transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                <NuxtLink :to="orgPath(l.href)" class="relative mb-0.5 flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-[0.9rem] transition-[background-color,transform] duration-150 active:scale-[0.98]"
                   :class="orgLinkActive(l, route.path) ? 'bg-tint font-medium text-ink shadow-[inset_2px_0_0_var(--brand)]' : 'text-ink-2 hover:bg-tint'" :aria-current="orgLinkActive(l, route.path) ? 'page' : undefined" :aria-label="minimized ? t(l.name) : undefined"
                   @mouseenter="showTip($event, t(l.name))" @mouseleave="tip = null" @focus="showTip($event, t(l.name))" @blur="tip = null">
                   <component :is="l.icon" class="h-[1.15rem] w-[1.15rem] shrink-0" :class="orgLinkActive(l, route.path) ? 'text-ink' : 'text-mute'" :stroke-width="1.5" aria-hidden />
@@ -65,8 +65,8 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
       </nav>
 
       <div class="shrink-0 space-y-px border-t border-sep p-2.5 text-[0.9rem]">
-        <NuxtLink :to="localePath(helpLink.href)" class="flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t(helpLink.name) : undefined" @mouseenter="showTip($event, t(helpLink.name))" @mouseleave="tip = null"><component :is="helpLink.icon" class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t(helpLink.name) }}</span></NuxtLink>
-        <NuxtLink :to="localePath('/')" class="flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t('org.nav.viewSite') : undefined" @mouseenter="showTip($event, t('org.nav.viewSite'))" @mouseleave="tip = null"><ExternalLink class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t('org.nav.viewSite') }}</span></NuxtLink>
+        <NuxtLink :to="orgPath(helpLink.href)" class="flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t(helpLink.name) : undefined" @mouseenter="showTip($event, t(helpLink.name))" @mouseleave="tip = null"><component :is="helpLink.icon" class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t(helpLink.name) }}</span></NuxtLink>
+        <NuxtLink :to="orgPath('/')" class="flex h-9 items-center gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t('org.nav.viewSite') : undefined" @mouseenter="showTip($event, t('org.nav.viewSite'))" @mouseleave="tip = null"><ExternalLink class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t('org.nav.viewSite') }}</span></NuxtLink>
       </div>
     </aside>
     <Teleport to="body"><Transition name="tip"><span v-if="tip" class="pointer-events-none fixed z-[95] -translate-y-1/2 rounded-lg bg-night px-2.5 py-1.5 text-xs font-medium text-white shadow-lift" :style="{ left: '80px', top: tip.y + 'px' }" role="tooltip">{{ tip.text }}</span></Transition></Teleport>

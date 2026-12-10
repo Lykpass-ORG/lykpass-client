@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { Check, ChevronsUpDown, ExternalLink, LifeBuoy, LogOut, Plus, Search, Settings } from 'lucide-vue-next'
-import { homeFor, roleLabel, type OrgRole } from '~/composables/useOrgNav'
+import { homeFor, orgRel, roleLabel, routeAllowed, type OrgRole } from '~/composables/useOrgNav'
 import type { ApiWorkspace } from '~/utils/api'
 const props = withDefaults(defineProps<{ name?: string; sub?: string; initial?: string; roles?: boolean; switcher?: boolean }>(), { name: undefined, sub: undefined, initial: undefined })
 const { t } = useI18n()
 const localePath = useLocalePath()
+const orgPath = useOrgPath()
+const route = useRoute()
 const org = useOrganizer()
 const roleList = ['owner', 'manager', 'door'] as const
 // Header and footer stay put; only the middle scrolls, so Sign out is always inside the menu.
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ minWidth: 304, estHeight: 480, maxHeight: 620 })
-const go = (to: string) => { close(); navigateTo(localePath(to)) }
+const go = (to: string) => { close(); navigateTo(orgPath(to)) }
 const auth = useAuth()
 const { workspaceName, workspace } = useOrgRole()
 
@@ -37,16 +39,24 @@ const groups = computed(() => {
 })
 const lower = (w: ApiWorkspace) => w.role.toLowerCase() as OrgRole
 const isActive = (w: ApiWorkspace) => workspace.value?.organizer_id === w.organizer_id
-const switchTo = (w: ApiWorkspace) => {
+// What waits in each organizer's own bell (the account's own news is in every bell, so it isn't counted here).
+const { state: inbox } = useNotifications()
+const unread = (w: ApiWorkspace) => inbox.value.byOrganizer[w.organizer_id] ?? null
+const badge = (c: { count: number; capped: boolean }) => (c.capped ? '99+' : String(c.count))
+// The address names the organizer: switching is going to the same section of the other one, when its
+// role there allows it (an event belongs to one organizer, so from an event page it is the dashboard).
+const switchTo = async (w: ApiWorkspace) => {
   close()
   if (isActive(w)) return
-  auth.switchWorkspace(w.organizer_id)
-  toast.push(t('org.workspace.switched', { org: w.organizer_name, role: roleLabel(lower(w)) }))
-  void navigateTo(localePath(homeFor(lower(w))))
+  const here = orgRel(route.path)
+  const section = here.startsWith('/organizer/events/') || here === '/organizer/new' ? '/organizer' : here
+  const page = routeAllowed(section, lower(w)) && section !== '/organizer' ? section : homeFor(lower(w))
+  await navigateTo(orgPath(page, w.organizer_id))
+  if (isActive(w)) toast.push(t('org.workspace.switched', { org: w.organizer_name, role: roleLabel(lower(w)) }))
 }
 const creating = ref(false)
 const askCreate = () => { close(); creating.value = true }
-const created = () => navigateTo(localePath('/organizer'))
+const created = (profile: { id: string }) => navigateTo(orgPath('/organizer', profile.id))
 
 // Opening: a fresh search, the current organizer in view, and on phones the page behind stays still.
 const body = ref<HTMLElement | null>(null)
@@ -98,6 +108,7 @@ const item = 'flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-
                   <button v-for="w in g.items" :key="w.organizer_id" type="button" role="menuitemradio" :aria-checked="isActive(w)" :class="[item, isActive(w) ? 'bg-tint/60' : '']" @click="switchTo(w)">
                     <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-semibold" :class="isActive(w) ? 'bg-pick text-on-pick' : 'bg-tint-2 text-ink'" aria-hidden="true">{{ w.organizer_name.slice(0, 1).toUpperCase() }}</span>
                     <span class="min-w-0 flex-1"><span class="block truncate font-semibold">{{ w.organizer_name }}</span><span class="flex min-w-0 items-center gap-1.5 text-xs text-mute"><UiFlag v-if="w.country" :country="w.country" class="!h-[11px] !w-[15px]" /><span class="truncate">{{ w.is_account_owner ? t('org.workspace.owner') : roleLabel(lower(w)) }}</span></span></span>
+                    <span v-if="unread(w)" class="min-w-5 shrink-0 rounded-full bg-brand px-1.5 py-px text-center text-[0.7rem] font-semibold tabular-nums leading-[1.125rem] text-on-brand"><span aria-hidden="true">{{ badge(unread(w)!) }}</span><span class="sr-only">{{ t('org.workspace.unread', { n: badge(unread(w)!) }) }}</span></span>
                     <Check v-if="isActive(w)" class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />
                   </button>
                 </div>

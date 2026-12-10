@@ -2,7 +2,7 @@
 import { Link2, Link2Off, Radio } from 'lucide-vue-next'
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
-const localePath = useLocalePath()
+const orgPath = useOrgPath()
 useHead(() => ({ title: `${t('org.nav.stream')} · Lykpass` }))
 const org = useOrganizer()
 const list = useOrgEvents()
@@ -28,7 +28,7 @@ const inputCls = 'mt-1 w-full rounded-card border border-line bg-paper px-3 py-2
       <UiAppButton v-else variant="outline" @click="unlink">{{ t('org.stream.unlink') }}</UiAppButton>
     </section>
 
-    <p v-if="!online.length" class="mt-8 rounded-card bg-tint p-6 text-mute"><i18n-t keypath="org.stream.none" scope="global"><template #link><NuxtLink :to="localePath('/organizer/new')" class="font-medium text-brand-ink underline underline-offset-4">{{ t('org.stream.noneLink') }}</NuxtLink></template></i18n-t></p>
+    <p v-if="!online.length" class="mt-8 rounded-card bg-tint p-6 text-mute"><i18n-t keypath="org.stream.none" scope="global"><template #link><NuxtLink :to="orgPath('/organizer/new')" class="font-medium text-brand-ink underline underline-offset-4">{{ t('org.stream.noneLink') }}</NuxtLink></template></i18n-t></p>
 
     <ul class="mt-8 space-y-6">
       <li v-for="e in online" :key="e.id" class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6">

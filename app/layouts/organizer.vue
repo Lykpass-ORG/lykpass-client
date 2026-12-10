@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Menu, Search } from 'lucide-vue-next'
-import { homeFor, orgTitleFor, routeAllowed, roleLabel } from '~/composables/useOrgNav'
+import { homeFor, orgTitleFor, routeAllowed, roleLabel, splitOrgPath } from '~/composables/useOrgNav'
 const { t } = useI18n()
 const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const route = useRoute()
 const drawer = useState('org-drawer', () => false)
 const boris = useBorisOpen()
@@ -25,9 +26,18 @@ watch(() => auth.signedIn.value, (ok) => {
 })
 // Removed from the last team while working: there is nothing left here to open.
 watch(() => auth.hasWorkspace.value, (has) => { if (!has && auth.signedIn.value && import.meta.client) void navigateTo(localePath('/'), { replace: true }) })
+// Removed from the team open in this tab (or it was deleted) while others remain: move to one still theirs.
+watch(() => auth.state.value.workspaces, (list) => {
+  const open = splitOrgPath(route.path).org
+  if (!import.meta.client || !open || !list.length || list.some((w) => w.organizer_id === open)) return
+  const next = auth.activeWorkspace.value
+  if (!next) return
+  toast.push(t('org.workspace.noAccess'), { tone: 'warn' })
+  void navigateTo(orgPath('/organizer', next.organizer_id), { replace: true })
+})
 const title = computed(() => orgTitleFor(route.path))
 // Roles are enforced on the way in: a door-staff member who opens a manager page lands back at check-in, with a reason.
-watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(route.path, role.value)) { toast.push(t('org.layout.roleBlocked', { role: roleLabel(role.value) }), { tone: 'warn' }); navigateTo(localePath(homeFor(role.value))) } }, { immediate: true })
+watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(route.path, role.value)) { toast.push(t('org.layout.roleBlocked', { role: roleLabel(role.value) }), { tone: 'warn' }); navigateTo(orgPath(homeFor(role.value))) } }, { immediate: true })
 </script>
 
 <template>

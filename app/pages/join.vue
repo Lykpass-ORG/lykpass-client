@@ -9,6 +9,7 @@ definePageMeta({ layout: 'auth' })
 const { t } = useI18n()
 const route = useRoute()
 const localePath = useLocalePath()
+const orgPath = useOrgPath()
 const auth = useAuth()
 const api = useTeam()
 const toast = useToast()
@@ -56,7 +57,7 @@ const accept = async () => {
     // Straight into the team they just joined, on the page their role works from. Their own
     // organizer account (if they have one) stays one tap away in the switcher.
     auth.switchWorkspace(res.data.organizer_id)
-    await navigateTo(localePath(homeFor(role.value)), { replace: true })
+    await navigateTo(orgPath(homeFor(role.value), res.data.organizer_id), { replace: true })
   } catch (e) {
     if (isApiError(e) && ['INVITATION_INVALID', 'INVITATION_EXPIRED'].includes(e.code)) { invite.value = null; problem.value = e.message }
     else error.value = isApiError(e) && e.code !== NETWORK_ERROR && e.message ? e.message : t('auth.err.network')

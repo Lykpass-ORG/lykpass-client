@@ -20,7 +20,9 @@
         "blank": "Partir de zéro"
       },
       "find": "Trouver un organisateur",
-      "noMatch": "Aucun organisateur ne correspond."
+      "noMatch": "Aucun organisateur ne correspond.",
+      "noAccess": "Vous ne pouvez pas ouvrir cet organisateur ; voici l’un des vôtres.",
+      "unread": "{n} non lues"
     },
     "team": {
       "leave": "Quitter l’équipe",
