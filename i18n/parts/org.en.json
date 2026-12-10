@@ -552,6 +552,40 @@
       },
       "toast": {
         "requested": "Payout requested. A person at Lykpass reviews it; you can't speed it up or approve it yourself."
+      },
+      "countries": {
+        "title": "Payout accounts",
+        "intro": "One for each country you sell tickets in. Revenue from a country is paid out there, in its currency.",
+        "add": "Add a country",
+        "pickText": "Add a country where you hold events. You'll set up a payout account with the payment provider that serves it.",
+        "country": "Country",
+        "pick": "Choose a country",
+        "loadError": "We couldn't load the countries. Try again in a moment.",
+        "none": "You already have a payout account in every country where payouts are open.",
+        "next": "Next",
+        "home": "Your country",
+        "unavailable": "Payouts aren't open in this country yet.",
+        "dlgTitle": "Payouts in {country}",
+        "statement": "I confirm that I live in {country} or that my business is registered there, and that the payout account is there in my own or my business's name. The payment provider will verify this.",
+        "currencyNote": "Ticket revenue from {country} is paid out to this account, in the local currency."
+      },
+      "bank": {
+        "title": "Bank account in {country}",
+        "dlgText": "Your bank confirms the account is in your name (your business's name for a company). Lykpass passes the number to the payment provider and never stores it.",
+        "bank": "Bank",
+        "pick": "Choose your bank",
+        "banksError": "We couldn't load the banks.",
+        "number": "Account number",
+        "numberHint": "10 digits (NUBAN).",
+        "save": "Save bank account",
+        "saved": "Payouts will go to {bank} ••••{last4}.",
+        "savedPlain": "Bank account saved.",
+        "paidInto": "Paid into {bank} ••••{last4}.",
+        "missing": "No bank account yet. Add one to be paid out here.",
+        "add": "Add bank account",
+        "change": "Change bank account",
+        "search": "Search banks",
+        "none": "No bank matches that."
       }
     },
     "stream": {

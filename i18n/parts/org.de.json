@@ -552,6 +552,40 @@
       },
       "toast": {
         "requested": "Auszahlung beantragt. Ein Mensch bei Lykpass prüft sie; du kannst sie weder beschleunigen noch selbst freigeben."
+      },
+      "countries": {
+        "title": "Auszahlungskonten",
+        "intro": "Eins für jedes Land, in dem du Tickets verkaufst. Einnahmen aus einem Land werden dort ausgezahlt, in dessen Währung.",
+        "add": "Land hinzufügen",
+        "pickText": "Füge ein Land hinzu, in dem du Events veranstaltest. Du richtest dort ein Auszahlungskonto beim zuständigen Zahlungsanbieter ein.",
+        "country": "Land",
+        "pick": "Land wählen",
+        "loadError": "Die Länder konnten nicht geladen werden. Versuch es gleich noch einmal.",
+        "none": "Du hast bereits in jedem Land mit Auszahlungen ein Auszahlungskonto.",
+        "next": "Weiter",
+        "home": "Dein Land",
+        "unavailable": "Auszahlungen sind in diesem Land noch nicht verfügbar.",
+        "dlgTitle": "Auszahlungen: {country}",
+        "statement": "Ich bestätige, dass ich in diesem Land ({country}) wohne oder mein Unternehmen dort eingetragen ist und dass das Auszahlungskonto dort auf meinen Namen oder den meines Unternehmens läuft. Der Zahlungsanbieter prüft das.",
+        "currencyNote": "Ticketeinnahmen aus diesem Land ({country}) werden auf dieses Konto ausgezahlt, in der Landeswährung."
+      },
+      "bank": {
+        "title": "Bankkonto: {country}",
+        "dlgText": "Deine Bank bestätigt, dass das Konto auf deinen Namen läuft (bei einer Firma auf den Firmennamen). Lykpass gibt die Nummer an den Zahlungsanbieter weiter und speichert sie nie.",
+        "bank": "Bank",
+        "pick": "Bank wählen",
+        "banksError": "Die Banken konnten nicht geladen werden.",
+        "number": "Kontonummer",
+        "numberHint": "10 Ziffern (NUBAN).",
+        "save": "Bankkonto speichern",
+        "saved": "Auszahlungen gehen an {bank} ••••{last4}.",
+        "savedPlain": "Bankkonto gespeichert.",
+        "paidInto": "Auszahlung an {bank} ••••{last4}.",
+        "missing": "Noch kein Bankkonto. Füge eins hinzu, um hier ausgezahlt zu werden.",
+        "add": "Bankkonto hinzufügen",
+        "change": "Bankkonto ändern",
+        "search": "Bank suchen",
+        "none": "Keine Bank gefunden."
       }
     },
     "stream": {

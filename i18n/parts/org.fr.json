@@ -552,6 +552,40 @@
       },
       "toast": {
         "requested": "Virement demandé. Une personne chez Lykpass le vérifie ; vous ne pouvez ni l’accélérer ni le valider vous-même."
+      },
+      "countries": {
+        "title": "Comptes de versement",
+        "intro": "Un par pays où vous vendez des billets. Les recettes d'un pays y sont versées, dans sa devise.",
+        "add": "Ajouter un pays",
+        "pickText": "Ajoutez un pays où vous organisez des événements. Vous configurerez un compte de versement auprès du prestataire de paiement qui le dessert.",
+        "country": "Pays",
+        "pick": "Choisissez un pays",
+        "loadError": "Impossible de charger les pays. Réessayez dans un instant.",
+        "none": "Vous avez déjà un compte de versement dans chaque pays où les versements sont ouverts.",
+        "next": "Suivant",
+        "home": "Votre pays",
+        "unavailable": "Les versements ne sont pas encore ouverts dans ce pays.",
+        "dlgTitle": "Versements : {country}",
+        "statement": "Je confirme résider dans ce pays ({country}) ou que mon entreprise y est immatriculée, et que le compte de versement s'y trouve à mon nom ou à celui de mon entreprise. Le prestataire de paiement le vérifiera.",
+        "currencyNote": "Les recettes de billetterie réalisées dans ce pays ({country}) sont versées sur ce compte, dans la devise locale."
+      },
+      "bank": {
+        "title": "Compte bancaire : {country}",
+        "dlgText": "Votre banque confirme que le compte est à votre nom (au nom de votre entreprise pour une société). Lykpass transmet le numéro au prestataire de paiement et ne le conserve jamais.",
+        "bank": "Banque",
+        "pick": "Choisissez votre banque",
+        "banksError": "Impossible de charger les banques.",
+        "number": "Numéro de compte",
+        "numberHint": "10 chiffres (NUBAN).",
+        "save": "Enregistrer le compte bancaire",
+        "saved": "Les versements iront sur {bank} ••••{last4}.",
+        "savedPlain": "Compte bancaire enregistré.",
+        "paidInto": "Versé sur {bank} ••••{last4}.",
+        "missing": "Pas encore de compte bancaire. Ajoutez-en un pour être payé ici.",
+        "add": "Ajouter un compte bancaire",
+        "change": "Changer de compte bancaire",
+        "search": "Rechercher une banque",
+        "none": "Aucune banque ne correspond."
       }
     },
     "stream": {

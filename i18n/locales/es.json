@@ -1756,6 +1756,40 @@
       },
       "toast": {
         "requested": "Pago solicitado. Lo revisa una persona de Lykpass; no puedes acelerarlo ni aprobarlo tú."
+      },
+      "countries": {
+        "title": "Cuentas de cobro",
+        "intro": "Una por cada país donde vendes entradas. Los ingresos de un país se pagan allí, en su moneda.",
+        "add": "Añadir un país",
+        "pickText": "Añade un país donde organizas eventos. Configurarás una cuenta de cobro con el proveedor de pagos que opera allí.",
+        "country": "País",
+        "pick": "Elige un país",
+        "loadError": "No pudimos cargar los países. Inténtalo de nuevo en un momento.",
+        "none": "Ya tienes una cuenta de cobro en todos los países donde los pagos están disponibles.",
+        "next": "Siguiente",
+        "home": "Tu país",
+        "unavailable": "Los pagos aún no están disponibles en este país.",
+        "dlgTitle": "Pagos en {country}",
+        "statement": "Confirmo que vivo en {country} o que mi empresa está registrada allí, y que la cuenta de cobro está allí a mi nombre o al de mi empresa. El proveedor de pagos lo verificará.",
+        "currencyNote": "Los ingresos por entradas de {country} se pagan en esta cuenta, en la moneda local."
+      },
+      "bank": {
+        "title": "Cuenta bancaria en {country}",
+        "dlgText": "Tu banco confirma que la cuenta está a tu nombre (al de tu empresa si es una sociedad). Lykpass pasa el número al proveedor de pagos y nunca lo guarda.",
+        "bank": "Banco",
+        "pick": "Elige tu banco",
+        "banksError": "No pudimos cargar los bancos.",
+        "number": "Número de cuenta",
+        "numberHint": "10 dígitos (NUBAN).",
+        "save": "Guardar cuenta bancaria",
+        "saved": "Los pagos irán a {bank} ••••{last4}.",
+        "savedPlain": "Cuenta bancaria guardada.",
+        "paidInto": "Se paga en {bank} ••••{last4}.",
+        "missing": "Aún no hay cuenta bancaria. Añade una para cobrar aquí.",
+        "add": "Añadir cuenta bancaria",
+        "change": "Cambiar cuenta bancaria",
+        "search": "Buscar banco",
+        "none": "Ningún banco coincide."
       }
     },
     "stream": {

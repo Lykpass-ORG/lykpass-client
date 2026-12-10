@@ -23,7 +23,7 @@ export interface AuthResult { user: ApiUser; tokens: TokenPair; is_new_user: boo
 export interface VerificationPending { email: string; code_expires_in: number | null; resend_available_in: number }
 
 /** A country LykPass is open in (GET /countries). `name` is English; render `code` with Intl for the reader's language. */
-export interface ApiCountry { code: string; name: string; continent: string; currency: string; tax_percent: number; platform_fee: { type: 'PERCENT' | 'FLAT'; percent: number | null; flat_amount: number | null } }
+export interface ApiCountry { code: string; name: string; continent: string; currency: string; tax_percent: number; platform_fee: { type: 'PERCENT' | 'FLAT'; percent: number | null; flat_amount: number | null }; /** Who pays organizers out here; null: payouts aren't open here yet. */ payout_provider?: PayoutProvider | null }
 export type OrganizerAccountType = 'INDIVIDUAL' | 'CORPORATE'
 export interface OrganizerProfileInput {
   account_type: OrganizerAccountType; display_name: string; country: string
@@ -35,11 +35,25 @@ export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: 
 export type PayoutSetupStatus = 'NOT_STARTED' | 'ACTION_REQUIRED' | 'IN_REVIEW' | 'ACTIVE' | 'REJECTED'
 /** What the organizer agrees to before a payout account is opened. Send `version` back when they tick the box. */
 export interface ApiPayoutTerms { version: string; accepted: boolean; accepted_at: string | null; platform_terms_url: string; provider_agreement_url: string | null; provider_privacy_url: string | null }
-/** Where payout setup stands (GET /organizers/me/payouts). `available` is false where payouts aren't open yet. */
+export type PayoutProvider = 'STRIPE' | 'XENDIT' | 'PAYSTACK' | 'STARTBUTTON'
+/**
+ * Where payout setup stands in one country (GET /organizers/me/payouts?country=XX). An organizer has one
+ * per country it sells in (GET …/payouts/accounts): revenue from a country is paid out there, in its currency.
+ * `available` is false where payouts aren't open yet.
+ */
 export interface ApiPayoutSetup {
-  available: boolean; provider: 'STRIPE' | 'XENDIT' | 'PAYSTACK' | 'STARTBUTTON' | null; status: PayoutSetupStatus; can_receive_payouts: boolean
+  country: string; /** The organizer's own country. */ home: boolean
+  available: boolean; provider: PayoutProvider | null; status: PayoutSetupStatus; can_receive_payouts: boolean
+  /** True: no provider pages; the organizer picks a bank and types the account number here (Paystack). */
+  collects_bank_details: boolean
+  /** The account being paid, masked. Only where `collects_bank_details`. */
+  bank_account: { bank_name: string; last4: string } | null
+  /** Outside the home country, before an account is opened: ask for the statement that they are established there. */
+  establishment_confirmation_required: boolean
   status_reason: string | null; requirements_deadline: string | null; terms: ApiPayoutTerms; synced_at: string | null
 }
+/** A bank the organizer can be paid into (GET …/payouts/banks). */
+export interface ApiBank { code: string; name: string; /** A small PNG where one is known; show the initials otherwise. */ logo_url: string | null }
 /**
  * A single-use link to the payment provider's own pages: redirect to it straight away.
  * `url` is null for a provider that has no such page (Xendit); `by_email` then says the provider
