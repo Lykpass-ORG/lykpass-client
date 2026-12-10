@@ -1891,11 +1891,22 @@
       }
     },
     "workspace": {
-      "switch": "Cambiar de organizador",
       "menu": "{org}: cuenta y organizadores",
-      "yours": "Tu cuenta · Propietario",
       "current": "Abierto",
-      "switched": "Ahora trabajas en {org} como {role}."
+      "switched": "Ahora trabajas en {org} como {role}.",
+      "yourOrganizers": "Tus organizadores",
+      "teams": "Equipos a los que te uniste",
+      "owner": "Propietario",
+      "create": {
+        "open": "Nuevo organizador",
+        "title": "Nuevo organizador",
+        "sub": "Organiza eventos con otro nombre. Tiene su propio equipo, pagos y eventos, y puedes cambiar entre tus organizadores cuando quieras.",
+        "individual": "Particular",
+        "corporate": "Empresa",
+        "name": "Nombre del organizador",
+        "note": "El teléfono, el sitio web y los datos de pago se añaden más tarde en la configuración.",
+        "submit": "Crear organizador"
+      }
     }
   },
   "privacy": {

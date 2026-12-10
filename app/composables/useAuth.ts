@@ -7,9 +7,9 @@ export type SignupKind = 'organizer' | 'attendee'
 
 interface AuthState {
   user: ApiUser | null
-  /** undefined = not loaded yet, null = onboarding not done. */
+  /** Their own organizer being worked in (else their default one). undefined = not loaded yet, null = onboarding not done. */
   organizer: OrganizerProfile | null | undefined
-  /** Every organizer this person can work in: their own account first, then teams they joined. */
+  /** Every organizer this person can work in: the ones they own (their default first), then teams they joined. */
   workspaces: ApiWorkspace[]
   /** True once the stored session has been read (client only). */
   ready: boolean
@@ -36,7 +36,7 @@ export function useAuth() {
   const onboarded = computed(() => !!state.value.organizer)
   /** Has somewhere to work: their own organizer profile, or a team they were invited to. */
   const hasWorkspace = computed(() => onboarded.value || state.value.workspaces.length > 0)
-  /** The organizer being worked in: the one picked in the switcher, else their own account, else the first team. */
+  /** The organizer being worked in: the one picked in the switcher, else their default one, else the first team. */
   const activeWorkspace = computed<ApiWorkspace | null>(() => {
     const all = state.value.workspaces
     return all.find((w) => w.organizer_id === session.value.organizerId) ?? all.find((w) => w.is_account_owner) ?? all[0] ?? null
@@ -69,10 +69,11 @@ export function useAuth() {
     save()
     return state.value.organizer
   }
-  // Only a team is named to the API; the person's own account is what it assumes without a name.
+  // The default organizer (the oldest one they own) is what the API assumes without a name; any other is named.
   const pick = (id: string | null) => {
     const w = state.value.workspaces.find((x) => x.organizer_id === id)
-    session.value.organizerId = w && !w.is_account_owner ? w.organizer_id : null
+    const fallback = state.value.workspaces.find((x) => x.is_account_owner)
+    session.value.organizerId = w && w !== fallback ? w.organizer_id : null
   }
   /** Never fatal: when the API can't answer we keep the list we had. */
   const loadWorkspaces = async () => {
@@ -83,8 +84,29 @@ export function useAuth() {
     } catch { /* keep what we had */ }
     return state.value.workspaces
   }
-  /** Work in another organizer. Every team request after this carries its id. */
-  const switchWorkspace = (id: string) => { pick(id); save() }
+  /**
+   * Work in another organizer. Every organizer request after this carries its id, and the profile
+   * (what settings edits) follows when it is one they own.
+   */
+  const switchWorkspace = (id: string) => {
+    pick(id)
+    save()
+    void loadOrganizer().catch(() => { /* keep the profile we had; the next page load re-reads it */ })
+  }
+  /** Open another organizer under this account, then work in it straight away. */
+  const createOrganizer = async (input: OrganizerProfileInput) => {
+    const res = await api.post<OrganizerProfile>('/organizers', input, true)
+    if (state.value.user && !state.value.user.roles.includes('ORGANIZER')) state.value.user = { ...state.value.user, roles: [...state.value.user.roles, 'ORGANIZER'] }
+    const listed = await loadWorkspaces()
+    if (!listed.some((w) => w.organizer_id === res.data.id)) {
+      // The list couldn't be re-read: add the new one so the switch still lands somewhere real.
+      state.value.workspaces = [...listed, { organizer_id: res.data.id, organizer_name: res.data.display_name, role: 'OWNER', is_account_owner: true, permissions: [], joined_at: res.data.created_at, country: res.data.country }]
+    }
+    pick(res.data.id)
+    state.value.organizer = res.data
+    save()
+    return res
+  }
   const leaveWorkspace = async (id: string) => {
     const res = await api.del<ApiMembership>(`/organizers/memberships/${id}`)
     state.value.workspaces = state.value.workspaces.filter((w) => w.organizer_id !== id)
@@ -212,7 +234,7 @@ export function useAuth() {
   }
 
   return {
-    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, leaveWorkspace, refreshUser,
+    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, createOrganizer, leaveWorkspace, refreshUser,
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
     updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,

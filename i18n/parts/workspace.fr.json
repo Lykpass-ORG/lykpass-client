@@ -1,11 +1,22 @@
 {
   "org": {
     "workspace": {
-      "switch": "Changer d’organisateur",
       "menu": "{org} : compte et organisateurs",
-      "yours": "Votre compte · Propriétaire",
       "current": "Ouvert",
-      "switched": "Vous travaillez maintenant dans {org} en tant que {role}."
+      "switched": "Vous travaillez maintenant dans {org} en tant que {role}.",
+      "yourOrganizers": "Vos organisateurs",
+      "teams": "Équipes rejointes",
+      "owner": "Propriétaire",
+      "create": {
+        "open": "Nouvel organisateur",
+        "title": "Nouvel organisateur",
+        "sub": "Organisez des événements sous un autre nom. Il a sa propre équipe, ses versements et ses événements, et vous passez de l’un à l’autre à tout moment.",
+        "individual": "Particulier",
+        "corporate": "Entreprise",
+        "name": "Nom de l’organisateur",
+        "note": "Le téléphone, le site web et les informations de versement s’ajoutent plus tard dans les paramètres.",
+        "submit": "Créer l’organisateur"
+      }
     },
     "team": {
       "leave": "Quitter l’équipe"

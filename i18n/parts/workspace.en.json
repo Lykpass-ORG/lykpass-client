@@ -1,11 +1,22 @@
 {
   "org": {
     "workspace": {
-      "switch": "Switch organizer",
       "menu": "{org}: account and organizers",
-      "yours": "Your account · Owner",
       "current": "Open now",
-      "switched": "You’re now working in {org} as {role}."
+      "switched": "You’re now working in {org} as {role}.",
+      "yourOrganizers": "Your organizers",
+      "teams": "Teams you joined",
+      "owner": "Owner",
+      "create": {
+        "open": "New organizer",
+        "title": "New organizer",
+        "sub": "Run events under another name. It gets its own team, payouts and events, and you can switch between your organizers any time.",
+        "individual": "Individual",
+        "corporate": "Business",
+        "name": "Organizer name",
+        "note": "Phone, website and payout details can be added later in settings.",
+        "submit": "Create organizer"
+      }
     },
     "team": {
       "leave": "Leave team"

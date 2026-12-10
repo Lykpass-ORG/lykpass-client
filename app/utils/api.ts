@@ -65,7 +65,8 @@ export interface TeamInviteInput { email: string; name: string; role: TeamRole }
 /** A team the signed-in person joined by accepting an invitation. */
 export interface ApiMembership { organizer_id: string; organizer_name: string; role: TeamRole; joined_at: string | null }
 /** An organizer the signed-in person can work in: their own account, or a team they joined. */
-export interface ApiWorkspace { organizer_id: string; organizer_name: string; role: TeamRole; is_account_owner: boolean; permissions: string[]; joined_at: string | null }
+/** An organizer this person can work in: one they own (an account may own several), or a team they joined. */
+export interface ApiWorkspace { organizer_id: string; organizer_name: string; role: TeamRole; is_account_owner: boolean; permissions: string[]; joined_at: string | null; country?: string | null }
 export interface InvitationPreview { organizer_name: string; role: TeamRole; invited_by: string | null; email_hint: string; expires_at: string }
 /** A device signed in to the account. */
 export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean }

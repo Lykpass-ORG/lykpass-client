@@ -55,7 +55,8 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
           <OrgAccountMenu :roles="own" switcher />
         </div>
       </header>
-      <main id="main" class="mx-auto max-w-[78rem] p-4 pb-28 sm:p-6 lg:p-8"><slot /></main>
+      <!-- Keyed by organizer: switching remounts the page, so everything on it is read again for the new one. -->
+      <main id="main" :key="auth.activeWorkspace.value?.organizer_id ?? 'none'" class="mx-auto max-w-[78rem] p-4 pb-28 sm:p-6 lg:p-8"><slot /></main>
     </div>
     <OrgCommandPalette v-model="palette" :role="role" />
     <OrgBorisSheet />

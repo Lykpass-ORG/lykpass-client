@@ -1891,11 +1891,22 @@
       }
     },
     "workspace": {
-      "switch": "Veranstalter wechseln",
       "menu": "{org}: Konto und Veranstalter",
-      "yours": "Dein Konto · Inhaber",
       "current": "Geöffnet",
-      "switched": "Du arbeitest jetzt in {org} als {role}."
+      "switched": "Du arbeitest jetzt in {org} als {role}.",
+      "yourOrganizers": "Deine Veranstalter",
+      "teams": "Teams, denen du angehörst",
+      "owner": "Inhaber",
+      "create": {
+        "open": "Neuer Veranstalter",
+        "title": "Neuer Veranstalter",
+        "sub": "Veranstalte Events unter einem anderen Namen. Er bekommt sein eigenes Team, eigene Auszahlungen und Events, und du kannst jederzeit zwischen deinen Veranstaltern wechseln.",
+        "individual": "Privatperson",
+        "corporate": "Unternehmen",
+        "name": "Name des Veranstalters",
+        "note": "Telefon, Website und Auszahlungsdaten kannst du später in den Einstellungen ergänzen.",
+        "submit": "Veranstalter erstellen"
+      }
     }
   },
   "privacy": {
