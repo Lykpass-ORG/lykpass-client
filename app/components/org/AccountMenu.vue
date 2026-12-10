@@ -254,7 +254,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
             <div class="flex shrink-0 items-center gap-3 px-4 pb-3 pt-3.5"><UiAvatar :avatar="avatar" :name="initial" class="h-10 w-10" /><span class="min-w-0"><span class="block truncate text-sm font-semibold">{{ person }}</span><span class="block truncate text-xs text-mute">{{ sub }}</span></span></div>
 
             <div class="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain border-t border-sep">
-              <div v-if="switcher" class="flex min-h-0 flex-col px-1.5 py-1.5" :class="many ? 'flex-1' : ''">
+              <div v-if="switcher" class="flex shrink-0 flex-col px-1.5 py-1.5">
                 <!-- A long list: find by name, and the list scrolls on its own so everything below stays in view. -->
                 <div v-if="many" class="shrink-0 px-1.5 pb-1 pt-0.5">
                   <label class="flex items-center gap-2 rounded-ctl bg-tint px-2.5 py-1.5 text-sm">
