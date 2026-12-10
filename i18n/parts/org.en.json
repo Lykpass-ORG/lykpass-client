@@ -529,7 +529,9 @@
         },
         "provider": "Payment provider: {provider}",
         "invited": "{provider} has emailed you an invitation. Open it to finish setting up your payout account.",
-        "providerTermsLink": "{provider} terms and conditions"
+        "providerTermsLink": "{provider} terms and conditions",
+        "notSetUp": "Not set up",
+        "actionNeeded": "Action needed"
       },
       "st": {
         "ready": "Ready to request",

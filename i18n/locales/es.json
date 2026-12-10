@@ -1733,7 +1733,9 @@
         },
         "provider": "Proveedor de pagos: {provider}",
         "invited": "{provider} te ha enviado una invitación por correo. Ábrela para terminar de configurar tu cuenta para pagos.",
-        "providerTermsLink": "términos y condiciones de {provider}"
+        "providerTermsLink": "términos y condiciones de {provider}",
+        "notSetUp": "Sin configurar",
+        "actionNeeded": "Acción necesaria"
       },
       "st": {
         "ready": "Listo para solicitar",

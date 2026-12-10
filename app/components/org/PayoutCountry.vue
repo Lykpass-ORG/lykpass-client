@@ -125,12 +125,14 @@ const check = async () => { busy.value = true; try { await payouts.refresh(s.val
 onMounted(() => { if (props.autoStart) open() })
 
 /* ---- what to show ---- */
-type Tone = 'ok' | 'warn' | 'bad' | 'mute'
+// Every status has its own colour, the same on the dot, the badge and the button: green is paid, blue is
+// waiting on the provider (nothing to do), amber needs the organizer, red was refused, grey isn't open.
+type Tone = 'ok' | 'info' | 'warn' | 'bad' | 'mute'
 type Action = 'addAccount' | 'continue' | 'update' | 'check' | 'support' | 'changeBank'
 const views: Record<PayoutSetupStatus, { tone: Tone; text: string; action?: Action; badge?: string }> = {
-  NOT_STARTED: { tone: 'warn', text: 'org.payouts.accountMissing', action: 'addAccount' },
-  ACTION_REQUIRED: { tone: 'warn', text: 'org.payouts.setup.s.ACTION_REQUIRED', action: 'continue' },
-  IN_REVIEW: { tone: 'mute', text: 'org.payouts.setup.s.IN_REVIEW', action: 'check', badge: 'org.payouts.setup.inReview' },
+  NOT_STARTED: { tone: 'warn', text: 'org.payouts.accountMissing', action: 'addAccount', badge: 'org.payouts.setup.notSetUp' },
+  ACTION_REQUIRED: { tone: 'warn', text: 'org.payouts.setup.s.ACTION_REQUIRED', action: 'continue', badge: 'org.payouts.setup.actionNeeded' },
+  IN_REVIEW: { tone: 'info', text: 'org.payouts.setup.s.IN_REVIEW', action: 'check', badge: 'org.payouts.setup.inReview' },
   ACTIVE: { tone: 'ok', text: 'org.payouts.accountVerified', action: 'update', badge: 'org.payouts.verified' },
   REJECTED: { tone: 'bad', text: 'org.payouts.setup.s.REJECTED', action: 'support', badge: 'org.payouts.setup.notApproved' },
 }
@@ -149,8 +151,11 @@ const view = computed(() => {
 })
 const deadline = computed(() => (s.value.status === 'ACTION_REQUIRED' && s.value.requirements_deadline ? fmtDate(s.value.requirements_deadline, { day: 'numeric', month: 'long' }) : ''))
 const agreementKey = computed(() => (s.value.provider === 'STRIPE' ? 'org.payouts.setup.agreementLink' : 'org.payouts.setup.providerTermsLink'))
-const tones: Record<Tone, string> = { ok: 'bg-ok-tint text-ok', warn: 'bg-warn-tint text-warn', bad: 'bg-bad-tint text-bad', mute: 'bg-line text-mute' }
-const dots: Record<Tone, string> = { ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad', mute: 'bg-mute' }
+const tones: Record<Tone, string> = {
+  ok: 'bg-ok-tint text-ok ring-ok/25', info: 'bg-info-tint text-info ring-info/25', warn: 'bg-warn-tint text-warn ring-warn/25',
+  bad: 'bg-bad-tint text-bad ring-bad/25', mute: 'bg-tint text-mute ring-line',
+}
+const dots: Record<Tone, string> = { ok: 'bg-ok', info: 'bg-info', warn: 'bg-warn', bad: 'bg-bad', mute: 'bg-mute' }
 const actionLabel = (a: Action) => (a === 'addAccount' ? t(bankForm.value ? 'org.payouts.bank.add' : 'org.payouts.addAccount') : a === 'changeBank' ? t('org.payouts.bank.change') : t(`org.payouts.setup.a.${a}`))
 const title = computed(() => (bankForm.value ? t('org.payouts.bank.title', { country: countryName.value }) : needsStatement.value ? t('org.payouts.countries.dlgTitle', { country: countryName.value }) : t('org.payouts.dlgTitle')))
 const onNumber = (e: Event) => {
@@ -173,7 +178,7 @@ const numberId = useId()
           <h4 class="font-semibold leading-tight [overflow-wrap:anywhere]">{{ countryName }}</h4>
           <span v-if="s.home" class="rounded-tag bg-line px-2 py-0.5 text-xs font-semibold text-mute">{{ t('org.payouts.countries.home') }}</span>
           <OrgProviderBadge v-if="s.provider" :provider="s.provider" />
-          <span v-if="'badge' in view && view.badge" class="rounded-tag px-2 py-0.5 text-xs font-semibold" :class="tones[view.tone]">{{ view.badge }}</span>
+          <span v-if="'badge' in view && view.badge" class="inline-flex items-center gap-1.5 rounded-tag px-2 py-0.5 text-xs font-semibold ring-1 ring-inset" :class="tones[view.tone]"><span class="h-1.5 w-1.5 rounded-full" :class="[dots[view.tone], view.tone === 'info' ? 'animate-pulse motion-reduce:animate-none' : '']" aria-hidden="true" />{{ view.badge }}</span>
         </div>
         <!-- Paystack: the bank account being paid, as a small card -->
         <div v-if="bankForm && s.bank_account" class="mt-2 flex max-w-sm items-center gap-3 rounded-ctl bg-tint px-3 py-2">

@@ -1733,7 +1733,9 @@
         },
         "provider": "Prestataire de paiement : {provider}",
         "invited": "{provider} vous a envoyé une invitation par e-mail. Ouvrez-la pour terminer la configuration de votre compte de virement.",
-        "providerTermsLink": "conditions générales de {provider}"
+        "providerTermsLink": "conditions générales de {provider}",
+        "notSetUp": "Non configuré",
+        "actionNeeded": "Action requise"
       },
       "st": {
         "ready": "Prêt à demander",

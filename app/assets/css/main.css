@@ -36,6 +36,8 @@
   --warn-tint: #f6e8c8;
   --bad: #b3261e;
   --bad-tint: #f7e0dc;
+  --info: #1c5da6;
+  --info-tint: #dde9f8;
   --font-body: "Geist", system-ui, sans-serif;
   --sh-soft: 0 1px 2px rgba(14, 38, 34, 0.06), 0 6px 16px -8px rgba(14, 38, 34, 0.14);
   --sh-lift: 0 2px 4px rgba(14, 38, 34, 0.06), 0 18px 40px -18px rgba(14, 38, 34, 0.28);
@@ -64,6 +66,8 @@
   --warn-tint: #33260d;
   --bad: #ff8a80;
   --bad-tint: #3a1815;
+  --info: #8ec0f7;
+  --info-tint: #12253d;
   --sh-soft: 0 1px 2px rgba(0, 0, 0, 0.3);
   --sh-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
 }
@@ -106,6 +110,8 @@
   --color-warn-tint: var(--warn-tint);
   --color-bad: var(--bad);
   --color-bad-tint: var(--bad-tint);
+  --color-info: var(--info);
+  --color-info-tint: var(--info-tint);
   --shadow-soft: var(--sh-soft);
   --shadow-lift: var(--sh-lift);
   --ease-expo: var(--ease-out-expo);

@@ -529,7 +529,9 @@
         },
         "provider": "Zahlungsanbieter: {provider}",
         "invited": "{provider} hat dir eine Einladung per E-Mail geschickt. Öffne sie, um dein Auszahlungskonto fertig einzurichten.",
-        "providerTermsLink": "Geschäftsbedingungen von {provider}"
+        "providerTermsLink": "Geschäftsbedingungen von {provider}",
+        "notSetUp": "Nicht eingerichtet",
+        "actionNeeded": "Handlung nötig"
       },
       "st": {
         "ready": "Bereit zur Anfrage",
