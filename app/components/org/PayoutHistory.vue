@@ -13,20 +13,27 @@ const cursor = ref<string | null>(null)
 const loaded = ref(false)
 const loading = ref(false)
 const failed = ref(false)
+// What each payout paid for, fetched the first time it is opened. Declared before the watcher below,
+// which runs at once and clears them.
+const open = ref<string | null>(null)
+const details = ref<Record<string, ApiPayoutDetail | 'error'>>({})
 
 const load = async (more = false) => {
-  if (loading.value) return
+  if (more && loading.value) return
+  const org = workspace.value?.organizer_id
+  const stale = () => org !== workspace.value?.organizer_id // another organizer was picked meanwhile
   loading.value = true
   failed.value = false
   try {
     const page = await payouts.history(more ? cursor.value : null)
+    if (stale()) return
     items.value = more ? [...items.value, ...page.items] : page.items
     cursor.value = page.next
     loaded.value = true
-  } catch { failed.value = true } finally { loading.value = false }
+  } catch { if (!stale()) failed.value = true } finally { if (!stale()) loading.value = false }
 }
 watch([() => workspace.value?.organizer_id, allowed], () => {
-  items.value = []; cursor.value = null; loaded.value = false; details.value = {}
+  items.value = []; cursor.value = null; loaded.value = false; open.value = null; details.value = {}
   if (allowed.value) void load()
 }, { immediate: true })
 
@@ -41,9 +48,6 @@ const tones: Record<PayoutStatus, string> = { PENDING: 'bg-line text-mute', PROC
 /** The date that says the most about where it stands. */
 const when = (p: ApiPayout) => p.paid_at ?? p.failed_at ?? p.sent_at ?? p.created_at
 
-// What each payout paid for, fetched the first time it is opened.
-const open = ref<string | null>(null)
-const details = ref<Record<string, ApiPayoutDetail | 'error'>>({})
 const toggle = async (id: string) => {
   open.value = open.value === id ? null : id
   if (open.value !== id || (details.value[id] && details.value[id] !== 'error')) return

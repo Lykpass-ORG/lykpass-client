@@ -15,7 +15,9 @@ const failed = ref(false)
 const fetchAll = async () => {
   failed.value = false
   data.value = null
-  try { data.value = await payouts.overview() } catch { failed.value = true }
+  const org = workspace.value?.organizer_id
+  const stale = () => org !== workspace.value?.organizer_id // another organizer was picked meanwhile
+  try { const got = await payouts.overview(); if (!stale()) data.value = got } catch { if (!stale()) failed.value = true }
 }
 watch([() => workspace.value?.organizer_id, allowed], () => { if (allowed.value) void fetchAll() }, { immediate: true })
 
