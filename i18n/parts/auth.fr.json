@@ -19,7 +19,7 @@
       "code": "Saisissez le code à 6 chiffres reçu par e-mail.",
       "password": {
         "short": "Utilisez au moins 8 caractères.",
-        "weak": "Ajoutez un chiffre ou un symbole : pas uniquement des lettres ou des chiffres."
+        "weak": "Ajoutez un chiffre ou un symbole : pas uniquement des lettres ou des chiffres."
       }
     },
     "footer": {
@@ -52,9 +52,9 @@
       "title": "Bon retour",
       "sub": "Connectez-vous à votre compte Lykpass.",
       "subOrganizer": "Connectez-vous pour gérer vos événements.",
-      "forgot": "Mot de passe oublié ?",
+      "forgot": "Mot de passe oublié ?",
       "submit": "Se connecter",
-      "noAccount": "Nouveau sur Lykpass ?",
+      "noAccount": "Nouveau sur Lykpass ?",
       "toSignup": "Créer un compte"
     },
     "signup": {
@@ -63,10 +63,10 @@
       "sub": "Trouvez des événements et gardez vos billets au même endroit.",
       "subOrganizer": "Créez votre compte maintenant. La configuration organisateur prend environ une minute.",
       "submit": "Créer le compte",
-      "haveAccount": "Vous avez déjà un compte ?",
+      "haveAccount": "Vous avez déjà un compte ?",
       "toLogin": "Se connecter",
       "kind": {
-        "label": "Qu’est-ce qui vous amène sur Lykpass ?",
+        "label": "Qu’est-ce qui vous amène sur Lykpass ?",
         "organizer": "J’organise",
         "attendee": "Je participe"
       }
@@ -77,7 +77,7 @@
       "code": "Code de vérification",
       "submit": "Vérifier et continuer",
       "resendIn": "Vous pourrez demander un nouveau code dans {n} s.",
-      "noCode": "Vous ne l’avez pas reçu ?",
+      "noCode": "Vous ne l’avez pas reçu ?",
       "resend": "Envoyer un nouveau code",
       "resent": "Un nouveau code est en route.",
       "wrongEmail": "Utiliser une autre adresse e-mail",
@@ -105,7 +105,7 @@
       "progress": "Étape {n} sur {total}",
       "signedInAs": "Connecté en tant que {email}.",
       "type": {
-        "title": "Comment organisez-vous vos événements ?",
+        "title": "Comment organisez-vous vos événements ?",
         "sub": "Choisissez ce qui correspond à votre activité aujourd’hui.",
         "label": "Type d’organisateur",
         "note": "Dans les deux cas, vous pourrez publier votre premier événement dès la fin de la configuration.",
@@ -115,11 +115,11 @@
         },
         "corporate": {
           "title": "Entreprise",
-          "body": "Une structure enregistrée : société, salle, agence ou association."
+          "body": "Une structure enregistrée : société, salle, agence ou association."
         }
       },
       "details": {
-        "titleIndividual": "Comment doit-on vous appeler ?",
+        "titleIndividual": "Comment doit-on vous appeler ?",
         "titleCorporate": "Parlez-nous de votre entreprise",
         "sub": "C’est tout ce qu’il nous faut pour ouvrir votre tableau de bord.",
         "name": "Nom d’organisateur",

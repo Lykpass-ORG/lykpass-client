@@ -1,6 +1,6 @@
 import { removeEvent, upsertEvent } from '~/data/events'
 import type { LykEvent } from '~/types'
-import type { ApiEnvelope, ApiEvent, ApiEventInput, ApiEventTierInput, ApiEventTierUpdate, ApiEventUpdate, ApiUploadTicket } from '~/utils/api'
+import type { ApiEnvelope, ApiEvent, ApiEventInput, ApiEventTierInput, ApiEventTierUpdate, ApiEventUpdate, ApiLineupPhoto, ApiUploadTicket } from '~/utils/api'
 import type { DraftTier } from '~/composables/useCopilot'
 
 /** `idle`: nothing asked for yet (signed out, or no organizer); `error`: the list could not be read. */
@@ -162,8 +162,18 @@ export function useMyEvents() {
   /** Back to one of our own pictures if one was chosen, else none. */
   const removeCover = async (id: string) => changed(await api.del<ApiEvent>(`${BASE}/${id}/cover`))
 
+  /**
+   * A picture of someone in the line-up: the same three steps, but it needs no event yet (the wizard
+   * uploads before the draft exists). Answers the `key` to save with the person and the `url` to show.
+   */
+  const uploadLineupPhoto = async (file: Blob, onProgress?: (fraction: number) => void, signal?: AbortSignal): Promise<ApiLineupPhoto> => {
+    const ticket = (await api.post<ApiUploadTicket>(`${BASE}/lineup-photos/uploads`, { content_type: file.type, size_bytes: file.size }, true)).data
+    await sendToStorage(ticket, file, { onProgress, signal })
+    return (await api.post<ApiLineupPhoto>(`${BASE}/lineup-photos`, { upload_id: ticket.upload_id }, true)).data
+  }
+
   return {
-    events, status, loading, failed, error, load, byId, find, refresh,
+    uploadLineupPhoto, events, status, loading, failed, error, load, byId, find, refresh,
     create, update, publish, unpublish, duplicate, cancel, remove, setSalesPaused,
     addTier, updateTier, removeTier, reorderTiers, syncTiers, uploadCover, removeCover,
   }

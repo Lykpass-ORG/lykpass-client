@@ -1,5 +1,6 @@
 {
   "site": {
+    "error": { "notFoundTitle": "Page introuvable", "notFoundBody": "Cette page n’existe pas ou a été déplacée.", "title": "Une erreur est survenue", "body": "Impossible de charger cette page. Vérifiez votre connexion et réessayez.", "retry": "Réessayer", "home": "Retour à Lykpass" },
     "nav": {
       "label": "Principal",
       "discover": "Découvrir",

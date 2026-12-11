@@ -9,13 +9,18 @@
     "askBoris": "Ask Boris",
     "toastSaved": "Draft saved. Pick it up any time from Create event.",
     "steps": {
-      "describe": "Describe",
-      "details": "Details",
       "tickets": "Tickets",
-      "review": "Review"
+      "basics": "Basics",
+      "where": "Where",
+      "when": "When",
+      "story": "Look & story",
+      "extras": "Extras",
+      "publish": "Publish"
     },
     "stepper": {
-      "progress": "Progress"
+      "progress": "Progress",
+      "stepOf": "Step {n} of {total}",
+      "goTo": "Go to {name}"
     },
     "resume": {
       "saved": "You have a saved draft:",
@@ -36,12 +41,10 @@
       "tooShort": "Add a little more detail, a sentence is enough.",
       "drafting": "Drafting…",
       "draft": "Draft with AI",
-      "skip": "Skip, I'll write it myself"
+      "optional": "Optional",
+      "drafted": "Boris filled in a draft. Read it through and change anything."
     },
     "details": {
-      "title": "Event details",
-      "aiTitle": "AI-assisted draft",
-      "aiHint": "Review before publishing",
       "aiBody": "Boris drafted the title, description, tags, category and age guidance from your sentence. Read it through and change anything. Nothing is published until you do it yourself."
     },
     "fields": {
@@ -85,21 +88,20 @@
       "replay": "Replay (days, 0 = none)"
     },
     "errors": {
-      "noTiers": "Add at least one ticket tier",
+      "noTiers": "Add at least one ticket.",
       "tierName": "Every tier needs a name",
       "tierNamesUnique": "Tier names must be different",
-      "overCap": "Your tickets admit {people} people but the venue holds {cap}. Lower the tickets to sell or raise the venue capacity."
-    },
-    "tickets": {
-      "title": "Tickets",
-      "intro": "Offer individual tickets, group tickets or both. For group tickets the buyer enters every guest's full name and email at checkout."
+      "overCap": "Your tickets admit {people} people but the venue holds {cap}. Lower the tickets to sell or raise the venue capacity.",
+      "chooseKind": "Choose whether the event is free or paid.",
+      "paidNoPrice": "You chose paid: give at least one ticket a price, or switch to free."
     },
     "review": {
-      "title": "Review and publish",
       "ticketsTotal": "Tickets · {n} person in total | Tickets · {n} people in total",
-      "tierMeta": "· admits {size} · {cap} to sell",
       "publishNote": "Publishing is your decision only. Nothing goes live until you press Publish.",
-      "reviewedCheck": "I've read and edited the AI-assisted title and description, and they're accurate."
+      "reviewedCheck": "I've read and edited the AI-assisted title and description, and they're accurate.",
+      "toFix": "A few things to fix before you publish",
+      "payoutNote": "Ticket sales in {country} are paid out in {currency}. You can publish now and set up payouts whenever you are ready.",
+      "payoutLink": "Set up payouts"
     },
     "preview": {
       "label": "Live preview",
@@ -118,25 +120,26 @@
     "footer": {
       "stepOf": "Step {n} of {total}: {name}",
       "publishing": "Publishing…",
-      "publish": "Publish event"
+      "publish": "Publish event",
+      "nextUp": "Next: {name}",
+      "skip": "Skip for now"
     },
     "tiers": {
       "add": "Add a tier",
-      "addCustom": "Add custom tier",
-      "empty": "No tiers yet. Add at least one to sell tickets.",
-      "name": "Tier name",
-      "namePlaceholder": "e.g. Squad, Birthday table, Backstage",
-      "nameRequired": "Give this tier a name",
+      "addCustom": "Your own",
+      "empty": "No tickets yet. Add one below.",
+      "name": "Ticket name",
+      "namePlaceholder": "e.g. General admission",
+      "nameRequired": "Give this ticket a name",
       "remove": "Remove {name}",
-      "fallback": "tier",
+      "fallback": "this ticket",
       "peoplePerTicket": "People per ticket",
-      "price": "Price per ticket ({currency})",
-      "toSell": "Tickets to sell",
+      "price": "Price",
+      "toSell": "How many",
       "maxPerOrder": "Max per order",
       "free": "Free ticket.",
       "freeNote": "Guests still add name and email.",
       "perPerson": "That's {price} per person.",
-      "admitsTotal": "Admits {n} person in total. | Admits {n} people in total.",
       "groupNote": "The buyer adds every guest's name and email.",
       "suggest": "Suggest a price",
       "suggestion": "Price suggestion",
@@ -146,7 +149,8 @@
       "totalTickets": "Tickets",
       "totalPeople": "People",
       "totalPeopleRoom": "People (room: {n})",
-      "ifAllSold": "If all sold"
+      "ifAllSold": "If all sold",
+      "freeAtZero": "Free ticket. Type a price to charge for it."
     },
     "presets": {
       "hints": {
@@ -193,6 +197,73 @@
       "sold": "Sold so far",
       "expected": "Expected",
       "range": "Likely range"
+    },
+    "step": {
+      "basics": {
+        "title": "Let’s start with the basics",
+        "intro": "A name, what kind of event it is, and whether people come in person."
+      },
+      "where": {
+        "title": "Where is it happening?",
+        "intro": "The country sets the currency of your tickets. Pick the venue from the list and we fill in the rest."
+      },
+      "when": {
+        "title": "When is it?",
+        "intro": "Dates and times are in the event’s own time zone."
+      },
+      "story": {
+        "title": "Make it look good",
+        "intro": "A cover picture and a few words that tell people why they should come."
+      },
+      "tickets": {
+        "title": "Set up your tickets",
+        "intro": "Free or paid? Start with one ticket. You can add more at any time."
+      },
+      "extras": {
+        "title": "Anything to add?",
+        "intro": "All of this is optional. Skip it now and add it later if you like."
+      },
+      "publish": {
+        "title": "Check it over and publish",
+        "intro": "This is what people will see. Go back to any step to change it."
+      }
+    },
+    "where": {
+      "currencyChanged": "Your prices were typed in {from}. They are now in {to}: the numbers have not changed, so check them.",
+      "currencyOk": "Got it"
+    },
+    "when": {
+      "zoneFromCountry": "Set from the country ({country}). Change it if the event is in another time zone."
+    },
+    "extras": {
+      "goodToKnow": "Good to know"
+    },
+    "kind": {
+      "title": "Is the event free or paid?",
+      "free": "Free",
+      "freeHint": "Nobody pays. Guests just register.",
+      "paid": "Paid",
+      "paidHint": "You set the price, in {currency}.",
+      "paidHintPlain": "You set the price.",
+      "toFreeQ": "Make every ticket free?",
+      "toFreeBody": "The prices you typed are set to 0.",
+      "toFreeYes": "Make it free"
+    },
+    "quick": {
+      "first": "Add a ticket",
+      "another": "Add another ticket",
+      "hint": "Start from a ready-made ticket and change anything, or make your own.",
+      "general": "General",
+      "generalName": "General admission",
+      "generalHint": "One ticket, one person.",
+      "vip": "VIP",
+      "vipHint": "A premium ticket with extras.",
+      "early": "Early bird",
+      "earlyHint": "A lower price for the first buyers.",
+      "duo": "Duo",
+      "duoHint": "One ticket for two people.",
+      "table": "Table",
+      "tableHint": "One ticket for a group at a table."
     }
   }
 }

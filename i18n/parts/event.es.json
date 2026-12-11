@@ -29,6 +29,7 @@
       "byOrganizer": "Indicado por el organizador"
     },
     "unlisted": "Este evento no aparece en los listados. Solo quien tenga el enlace puede verlo.",
+    "translation": { "note": "Traducido automáticamente del {language}", "noteAny": "Traducido automáticamente", "original": "Texto original ({language})", "originalAny": "Texto original, tal como lo escribió el organizador", "showOriginal": "Ver original", "showTranslation": "Ver traducción", "failed": "No se pudo cargar el original. Inténtalo de nuevo." },
     "error": { "title": "No se ha podido cargar este evento", "body": "Comprueba tu conexión e inténtalo de nuevo." },
     "tags": "Etiquetas",
     "lineup": "Cartel",

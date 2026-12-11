@@ -50,7 +50,7 @@
       "body": "Les conversations avec Boris sont conservées brièvement pour améliorer les réponses, puis supprimées ou anonymisées. Les noms, e-mails et données de paiement ne sont jamais inclus dans les requêtes envoyées à l’IA.",
       "export": "Exporter mes données",
       "delete": "Supprimer mes données IA",
-      "confirmTitle": "Supprimer votre profil d’intérêts et vos données d’interaction avec l’IA ?",
+      "confirmTitle": "Supprimer votre profil d’intérêts et vos données d’interaction avec l’IA ?",
       "confirmBody": "Cette action est irréversible. Vos billets et commandes ne sont pas concernés.",
       "confirmYes": "Oui, supprimer"
     }

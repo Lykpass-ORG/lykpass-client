@@ -20,6 +20,9 @@ const RESERVED_SLUGS = new Set(['saved', 'cities', 'new', 'search'])
 export interface EventForm {
   title: string; summary: string; description: string; category: Category; tags: string[]; ageGuidance: string; refund: string; parking: boolean
   format: EventFormat; city: string; venue: string; address: string
+  /** ISO 3166-1 alpha-2: where it is held. Decides the currency tickets are priced in. '' until chosen. */ country: string
+  /** Where the venue is on the map, held only while it was picked from the suggestions and not retyped. */ latitude: number | null; longitude: number | null
+  /** Google's id for that place, or ''. */ placeId: string
   /** Calendar dates ("YYYY-MM-DD") and clock times ("HH:MM") as they read in `timezone`. */
   date: string; endDate: string; start: string; end: string
   /** IANA name, e.g. "Africa/Lagos". */ timezone: string
@@ -34,7 +37,7 @@ export interface EventForm {
 
 export const blankEventForm = (over: Partial<EventForm> = {}): EventForm => ({
   title: '', summary: '', description: '', category: 'Music', tags: [], ageGuidance: '', refund: '', parking: false,
-  format: 'in-person', city: '', venue: '', address: '', date: '', endDate: '', start: '19:00', end: '22:00', timezone: browserTimeZone(),
+  format: 'in-person', city: '', venue: '', address: '', country: '', latitude: null, longitude: null, placeId: '', date: '', endDate: '', start: '19:00', end: '22:00', timezone: browserTimeZone(),
   visibility: 'public', slug: '', image: '/images/party-crowd.jpg', streamSource: 'lykluk', onlineUrl: '', replayDays: 0, joinOpens: 30,
   faqs: [], agenda: [], lineup: [], ...over,
 })
@@ -44,10 +47,10 @@ export function formFromEvent(e: LykEvent): EventForm {
   const s = utcToZoned(e.startsAt, e.timezone), en = utcToZoned(e.endsAt, e.timezone)
   return {
     title: e.title, summary: e.summary, description: e.description, category: e.category, tags: [...e.tags], ageGuidance: e.ageGuidance, refund: e.refundPolicy, parking: e.parking,
-    format: e.format, city: e.city, venue: e.venue, address: e.address, date: s.date, endDate: en.date, start: s.time, end: en.time, timezone: e.timezone,
+    format: e.format, city: e.city, venue: e.venue, address: e.address, country: e.country, latitude: e.latitude ?? null, longitude: e.longitude ?? null, placeId: e.placeId ?? '', date: s.date, endDate: en.date, start: s.time, end: en.time, timezone: e.timezone,
     visibility: e.visibility, slug: e.slug, image: e.hasUploadedCover ? '' : e.image,
     streamSource: e.stream?.source ?? 'lykluk', onlineUrl: e.onlineUrl ?? '', replayDays: e.stream?.replayDays ?? 0, joinOpens: e.stream?.joinOpensMinutesBefore ?? 30,
-    faqs: e.faqs.map((x) => ({ ...x })), agenda: e.agenda.map((x) => ({ ...x })), lineup: e.lineup.map((x) => ({ ...x })),
+    faqs: e.faqs.map((x) => ({ ...x })), agenda: e.agenda.map((x) => ({ ...x })), lineup: e.lineup.map((x) => ({ name: x.name, role: x.role, photoKey: x.photoKey ?? null, photoUrl: x.photoUrl ?? null })),
   }
 }
 
@@ -65,6 +68,15 @@ export function reviveEventForm(raw: unknown): EventForm {
   if (!categoryCode(f.category)) f.category = base.category
   if (!isTimeZone(f.timezone)) f.timezone = base.timezone
   for (const k of ['faqs', 'agenda', 'lineup'] as const) if (!Array.isArray(f[k])) (f[k] as unknown[]) = []
+  const str = (x: unknown) => (typeof x === 'string' ? x : '')
+  f.lineup = (f.lineup as unknown[]).filter((x): x is Record<string, unknown> => !!x && typeof x === 'object').map((x) => ({ name: str(x.name), role: str(x.role), photoKey: str(x.photoKey) || null, photoUrl: str(x.photoUrl) || null }))
+  // The pin is two numbers or nothing (null isn't caught by the type check above).
+  const lat = v.latitude, lng = v.longitude
+  const pinned = typeof lat === 'number' && typeof lng === 'number' && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+  f.latitude = pinned ? lat : null
+  f.longitude = pinned ? lng : null
+  if (!pinned) f.placeId = ''
+  if (!/^[A-Z]{2}$/.test(f.country)) f.country = ''
   return f
 }
 
@@ -101,7 +113,7 @@ const filled = (s: string) => s.trim().length > 0
 /** Rows someone started; fully empty rows are dropped when saving. */
 const cleanFaqs = (f: EventForm) => f.faqs.filter((x) => filled(x.question) || filled(x.answer)).map((x) => ({ question: x.question.trim(), answer: x.answer.trim() }))
 const cleanAgenda = (f: EventForm) => f.agenda.filter((x) => filled(x.title) || filled(x.description)).map((x) => ({ time: x.time, title: x.title.trim(), description: x.description.trim() }))
-const cleanLineup = (f: EventForm) => f.lineup.filter((x) => filled(x.name) || filled(x.role)).map((x) => ({ name: x.name.trim(), role: x.role.trim() }))
+const cleanLineup = (f: EventForm) => f.lineup.filter((x) => filled(x.name) || filled(x.role) || !!x.photoKey).map((x) => ({ name: x.name.trim(), role: x.role.trim(), photo_key: x.photoKey || null }))
 const streamUrl = (f: EventForm) => (f.format !== 'in-person' && f.streamSource === 'external' ? f.onlineUrl.trim() : '')
 
 /** Everything about the event except its tiers, as the API takes it. Needs a date (see formProblems). */
@@ -109,7 +121,11 @@ export function eventBody(f: EventForm): Omit<ApiEventInput, 'tiers' | 'publish'
   const { start, end } = formTimes(f)
   const online = f.format === 'online'
   const slug = f.slug.trim().toLowerCase()
+  // The pin describes the venue: an online event has none.
+  const pinned = !online && f.latitude !== null && f.longitude !== null
   return {
+    ...(f.country ? { country: f.country } : {}),
+    latitude: pinned ? f.latitude : null, longitude: pinned ? f.longitude : null, place_id: pinned && f.placeId ? f.placeId.slice(0, 255) : null,
     title: f.title.trim(), summary: f.summary.trim(), description: f.description.trim(), category: categoryCode(f.category), tags: cleanTags(f.tags), format: formatCode(f.format),
     city: online ? '' : f.city.trim(), venue: online ? '' : f.venue.trim(), address: online ? '' : f.address.trim(),
     starts_at: start?.toISOString() ?? '', ends_at: end?.toISOString() ?? '', timezone: f.timezone, visibility: visibilityCode(f.visibility),
@@ -128,28 +144,52 @@ export function changedFields(prev: ApiEventUpdate, next: ApiEventUpdate): ApiEv
 }
 
 /**
- * What stops the details from being saved, as sentences in the reader's language. `strict` adds what a
- * public event needs on top (a place to go, somewhere to watch); a draft needs only a title and a date.
+ * What stops the details from being saved, by the API's name for the field it is about, as sentences in
+ * the reader's language. `strict` adds what a public event needs on top (a country, a place to go,
+ * somewhere to watch); a draft needs only a title and a date.
  */
-export function formProblems(f: EventForm, opts: { strict?: boolean; mustBeFuture?: boolean } = {}): string[] {
-  const e: string[] = []
+export function fieldProblems(f: EventForm, opts: { strict?: boolean; mustBeFuture?: boolean } = {}): Record<string, string> {
+  const e: Record<string, string> = {}
   const { start, end, sameInstant } = formTimes(f)
-  if (f.title.trim().length < EVENT_LIMITS.titleMin) e.push(tr('orgEvents.form.err.title'))
-  if (!start || !end) e.push(tr('orgEvents.form.err.date'))
-  else if (sameInstant) e.push(tr('orgEvents.form.err.endSame'))
-  else if (opts.mustBeFuture && start.getTime() <= Date.now()) e.push(tr('orgEvents.form.err.future'))
-  if (slugProblem(f.slug)) e.push(tr(slugProblem(f.slug)))
+  if (f.title.trim().length < EVENT_LIMITS.titleMin) e.title = tr('orgEvents.form.err.title')
+  if (!start || !end) e.starts_at = tr('orgEvents.form.err.date')
+  else if (sameInstant) e.starts_at = tr('orgEvents.form.err.endSame')
+  else if (opts.mustBeFuture && start.getTime() <= Date.now()) e.starts_at = tr('orgEvents.form.err.future')
+  if (slugProblem(f.slug)) e.slug = tr(slugProblem(f.slug))
   const url = streamUrl(f)
-  if (url && (!url.startsWith('https://') || url.length < 12 || /\s/.test(url))) e.push(tr('orgEvents.form.err.streamLink'))
-  if (f.faqs.some((x) => filled(x.question) !== filled(x.answer))) e.push(tr('orgEvents.form.err.faq'))
-  if (f.agenda.some((x) => filled(x.description) && !filled(x.title))) e.push(tr('orgEvents.form.err.agenda'))
-  if (f.lineup.some((x) => filled(x.role) && !filled(x.name))) e.push(tr('orgEvents.form.err.lineup'))
+  if (url && (!url.startsWith('https://') || url.length < 12 || /\s/.test(url))) e.online_url = tr('orgEvents.form.err.streamLink')
+  if (f.faqs.some((x) => filled(x.question) !== filled(x.answer))) e.faqs = tr('orgEvents.form.err.faq')
+  if (f.agenda.some((x) => filled(x.description) && !filled(x.title))) e.agenda = tr('orgEvents.form.err.agenda')
+  if (f.lineup.some((x) => (filled(x.role) || !!x.photoKey) && !filled(x.name))) e.lineup = tr('orgEvents.form.err.lineup')
   if (opts.strict) {
-    if (f.format !== 'online' && (!f.venue.trim() || !f.city.trim())) e.push(tr('orgEvents.form.err.venue'))
-    if (f.format !== 'in-person' && f.streamSource === 'external' && !url) e.push(tr('orgEvents.form.err.streamLink'))
+    if (!f.country) e.country = tr('orgEvents.form.err.country')
+    if (f.format !== 'online') {
+      if (!f.venue.trim()) e.venue = tr('orgEvents.form.err.venue')
+      if (!f.city.trim()) e.city = tr('orgEvents.form.err.city')
+    }
+    if (f.format !== 'in-person' && f.streamSource === 'external' && !url) e.online_url = tr('orgEvents.form.err.streamLink')
   }
   return e
 }
+/** The same as a list of sentences, for a summary of everything in the way. */
+export const formProblems = (f: EventForm, opts: { strict?: boolean; mustBeFuture?: boolean } = {}): string[] => [...new Set(Object.values(fieldProblems(f, opts)))]
+
+/** The parts the form is filled in by (the wizard's steps; the manage page shows them all at once). */
+export type FormPart = 'basics' | 'where' | 'when' | 'story' | 'tickets' | 'extras' | 'publish'
+const PART_FIELDS: Record<Exclude<FormPart, 'tickets'>, string[]> = {
+  basics: ['title', 'category', 'format'],
+  where: ['country', 'venue', 'city', 'address', 'latitude', 'longitude', 'place_id', 'online_url', 'stream'],
+  when: ['starts_at', 'ends_at', 'timezone'],
+  story: ['summary', 'description', 'tags', 'image_url'],
+  extras: ['lineup', 'agenda', 'faqs', 'refund_policy', 'age_guidance', 'parking'],
+  publish: ['slug', 'visibility'],
+}
+/** Where a field (by the API's name for it) is edited. */
+export const partOfField = (field: string): FormPart =>
+  field.startsWith('tiers') ? 'tickets' : ((Object.keys(PART_FIELDS) as (keyof typeof PART_FIELDS)[]).find((p) => PART_FIELDS[p].includes(field)) ?? 'basics')
+/** Only the problems of one part. */
+export const partProblems = (all: Record<string, string>, part: FormPart): Record<string, string> =>
+  Object.fromEntries(Object.entries(all).filter(([k]) => partOfField(k) === part))
 
 /** The API's own publish rules (`publish_blockers`), worked out from the form so the checklist is live. */
 export function formBlockers(f: EventForm, tiers: Pick<DraftTier, 'hidden'>[]): PublishBlocker[] {

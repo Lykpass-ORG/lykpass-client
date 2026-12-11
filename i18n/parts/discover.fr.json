@@ -1,7 +1,7 @@
 {
   "discover": {
     "home": {
-      "title": "Lykpass : trouvez de vrais événements en les décrivant",
+      "title": "Lykpass : trouvez de vrais événements en les décrivant",
       "hero": {
         "eyebrow": "Dites à Boris ce qui vous fait envie",
         "title": "Dites ce que vous voulez. Obtenez de vrais événements à réserver.",
@@ -21,7 +21,7 @@
       },
       "personalize": {
         "label": "Personnalisation",
-        "title": "Envie de suggestions sur mesure ?",
+        "title": "Envie de suggestions sur mesure ?",
         "body": "Facultatif. Activez la personnalisation et Boris vous explique pourquoi chaque événement apparaît. La recherche fonctionne de la même façon dans tous les cas.",
         "cta": "Choisir ce que je partage"
       },
@@ -50,7 +50,7 @@
       },
       "soon": "À venir",
       "organizer": {
-        "title": "Vous organisez un événement ?",
+        "title": "Vous organisez un événement ?",
         "body": "Décrivez-le en une phrase. Lykpass rédige la page, suggère un prix à partir d’événements comparables et affiche une prévision de ventes. Vous validez tout avant la mise en ligne.",
         "cta": "Créer un événement"
       }
@@ -58,8 +58,8 @@
     "events": {
       "pageTitle": "Découvrir des événements · Lykpass",
       "thinking": "Je lis votre demande…",
-      "understood": "Boris a compris :",
-      "aiOff": "La recherche IA est désactivée pour le moment : vous voyez les résultats classiques par mots-clés et filtres.",
+      "understood": "Boris a compris :",
+      "aiOff": "La recherche IA est désactivée pour le moment : vous voyez les résultats classiques par mots-clés et filtres.",
       "bookingNormal": "La réservation fonctionne normalement.",
       "filters": {
         "title": "Filtres",

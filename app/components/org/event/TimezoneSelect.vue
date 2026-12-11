@@ -2,7 +2,7 @@
 import { Check, ChevronsUpDown, Globe, Search } from 'lucide-vue-next'
 /** A searchable time zone picker (same popover / bottom sheet as the other selects). The value is an IANA name. */
 const model = defineModel<string>({ required: true })
-const props = defineProps<{ id: string; label: string; /** Offsets are shown as they will be on this date ("YYYY-MM-DD"), so daylight saving is right. */ date?: string; disabled?: boolean }>()
+const props = defineProps<{ id: string; label: string; /** Offsets are shown as they will be on this date ("YYYY-MM-DD"), so daylight saving is right. */ date?: string; disabled?: boolean; /** An explanation behind a hint button beside the label. */ tip?: string }>()
 const { t } = useI18n()
 const uid = useId()
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ matchTrigger: true, minWidth: 280, estHeight: 380 })
@@ -43,7 +43,7 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
 
 <template>
   <div class="min-w-0">
-    <label :id="`${uid}-l`" :for="id" class="text-sm font-medium">{{ label }}</label>
+    <div class="flex min-w-0 items-center gap-1.5"><label :id="`${uid}-l`" :for="id" class="text-sm font-medium">{{ label }}</label><UiHint v-if="tip" :text="tip" :label="label" /></div>
     <button :id="id" ref="trigger" type="button" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :disabled="props.disabled"
       class="group mt-1.5 flex w-full min-w-0 items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3 text-left field-draw hover:border-mute/40 focus-visible:outline-none disabled:opacity-60"
       :class="open ? 'is-drawn bg-tint' : ''" @click="toggle" @keydown="openKey">

@@ -475,7 +475,7 @@
           "IN_REVIEW": "Informations reçues. Le prestataire de paiement les vérifie.",
           "ACTION_REQUIRED": "La configuration n'est pas terminée. Reprenez-la quand vous voulez."
         },
-        "provider": "Prestataire de paiement : {provider}",
+        "provider": "Prestataire de paiement : {provider}",
         "invited": "{provider} vous a envoyé une invitation par e-mail. Ouvrez-la pour terminer la configuration de votre compte de virement.",
         "providerTermsLink": "conditions générales de {provider}",
         "notSetUp": "Non configuré",

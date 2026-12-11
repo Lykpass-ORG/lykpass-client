@@ -46,7 +46,7 @@
     "fullName": "Nom complet",
     "email": "E-mail",
     "guests": {
-      "title": "Qui d’autre vient ?",
+      "title": "Qui d’autre vient ?",
       "body": "Ajoutez le nom complet et l’e-mail de chaque invité. Chacun reçoit son propre billet et son code d’entrée par e-mail.",
       "nameLabel": "{label}, nom complet"
     },
@@ -54,7 +54,7 @@
       "title": "Paiement",
       "note": "Les données de carte et bancaires sont saisies sur la page du prestataire de paiement. Lykpass ne les voit ni ne les conserve jamais. Ce prototype simule le paiement."
     },
-    "agree": "J’ai lu la politique de remboursement de cet événement : {policy}",
+    "agree": "J’ai lu la politique de remboursement de cet événement : {policy}",
     "ageConfirm": "Cet événement est réservé aux {age} ans et plus. Toutes les personnes présentes ont {age} ans ou plus et apporteront une pièce d’identité valide. Sans elle, l’entrée et l’accès au direct sont refusés.",
     "tooYoung": "Votre profil indique que vous avez {age} ans, et cet événement est réservé aux {min} ans et plus. Vous ne pouvez pas le réserver. Si votre date de naissance est erronée, corrigez-la dans {link}.",
     "yourAccount": "votre compte",

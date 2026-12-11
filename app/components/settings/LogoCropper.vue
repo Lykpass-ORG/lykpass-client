@@ -5,9 +5,12 @@ import { Maximize, Minimize, RotateCcw, ZoomIn, ZoomOut } from 'lucide-vue-next'
  * slider to zoom, "Fit" to show the whole of a wide wordmark. The previews show it at the sizes people
  * will see. "Use this logo" crops to 512×512, uploads with a progress bar and saves, so the dialog is its
  * own confirmation step. Escape, Cancel or the backdrop close it, except while uploading.
+ * The same frame serves other square pictures (a person in an event's line-up): `title`, `sub`,
+ * `useLabel`, `fitLabel`, `frameLabel` and `previewHint` replace the logo's wording, and `round` shows
+ * the previews as circles.
  */
 const open = defineModel<boolean>('open', { required: true })
-const props = defineProps<{ image: HTMLImageElement | null; name?: string | null; busy?: boolean; progress?: number; error?: string }>()
+const props = defineProps<{ image: HTMLImageElement | null; name?: string | null; busy?: boolean; progress?: number; error?: string; title?: string; sub?: string; useLabel?: string; fitLabel?: string; frameLabel?: string; previewHint?: string; round?: boolean }>()
 const emit = defineEmits<{ use: [crop: { cx: number; cy: number; half: number }] }>()
 const { t } = useI18n()
 const panel = ref<HTMLElement | null>(null)
@@ -121,15 +124,15 @@ const pct = computed(() => Math.round((props.progress ?? 0) * 100))
         <div class="absolute inset-0 bg-night/55 backdrop-blur-sm" aria-hidden="true" @click="close" />
         <div ref="panel" tabindex="-1" class="picker-panel relative flex max-h-full w-full min-w-0 flex-col overflow-y-auto rounded-panel bg-surface text-ink shadow-lift sm:max-w-[26rem]">
           <div class="p-5 pb-3 sm:p-6 sm:pb-3">
-            <h2 id="lc-t" class="font-display text-[1.375rem] font-semibold leading-tight sm:text-2xl">{{ t('settings.org.logo.cropTitle') }}</h2>
-            <p id="lc-s" class="mt-1 text-sm text-mute">{{ t('settings.org.logo.cropSub') }}</p>
+            <h2 id="lc-t" class="font-display text-[1.375rem] font-semibold leading-tight sm:text-2xl">{{ title ?? t('settings.org.logo.cropTitle') }}</h2>
+            <p id="lc-s" class="mt-1 text-sm text-mute">{{ sub ?? t('settings.org.logo.cropSub') }}</p>
           </div>
 
           <div class="px-5 sm:px-6">
             <!-- The frame: what is inside the square is the logo. A checkerboard shows transparent areas. -->
             <div ref="frame" class="lc-checker relative mx-auto aspect-square w-full max-w-[18rem] touch-none select-none overflow-hidden rounded-[1.25rem] outline-none ring-1 ring-line focus-visible:ring-2 focus-visible:ring-brand"
               :class="busy ? 'cursor-default' : dragging ? 'cursor-grabbing' : 'cursor-grab'"
-              tabindex="0" role="application" :aria-label="t('settings.org.logo.frameLabel')" :aria-roledescription="t('settings.org.logo.frameRole')"
+              tabindex="0" role="application" :aria-label="frameLabel ?? t('settings.org.logo.frameLabel')" :aria-roledescription="t('settings.org.logo.frameRole')"
               @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel" @keydown="keys">
               <img :src="image.src" alt="" class="pointer-events-none absolute left-0 top-0 max-w-none origin-top-left" :style="imgStyle" draggable="false">
               <!-- Thirds while moving, to line things up. -->
@@ -149,7 +152,7 @@ const pct = computed(() => Math.round((props.progress ?? 0) * 100))
             </div>
             <div class="mx-auto mt-2 flex max-w-[18rem] flex-wrap items-center justify-center gap-2">
               <button v-if="!square" type="button" class="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-tint px-3.5 text-sm font-semibold hover:bg-tint-2 disabled:opacity-40" :disabled="busy" :aria-pressed="fitted" @click="fitted ? reset() : fit()">
-                <component :is="fitted ? Maximize : Minimize" class="h-4 w-4" aria-hidden />{{ fitted ? t('settings.org.logo.fill') : t('settings.org.logo.fit') }}
+                <component :is="fitted ? Maximize : Minimize" class="h-4 w-4" aria-hidden />{{ fitted ? t('settings.org.logo.fill') : (fitLabel ?? t('settings.org.logo.fit')) }}
               </button>
               <button type="button" class="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-mute hover:bg-tint hover:text-ink disabled:opacity-40" :disabled="busy" @click="reset"><RotateCcw class="h-4 w-4" aria-hidden />{{ t('settings.org.logo.reset') }}</button>
             </div>
@@ -157,13 +160,13 @@ const pct = computed(() => Math.round((props.progress ?? 0) * 100))
             <!-- How it will look: in the menu and next to an event. -->
             <div class="mt-5 flex items-center gap-4 rounded-card bg-grp p-3.5">
               <div class="flex shrink-0 items-end gap-2.5" aria-hidden="true">
-                <span v-for="px in [56, 40, 28]" :key="px" class="lc-checker relative shrink-0 overflow-hidden ring-1 ring-line" :class="px > 30 ? 'rounded-xl' : 'rounded-lg'" :style="{ width: `${px}px`, height: `${px}px` }">
+                <span v-for="px in [56, 40, 28]" :key="px" class="lc-checker relative shrink-0 overflow-hidden ring-1 ring-line" :class="round ? 'rounded-full' : px > 30 ? 'rounded-xl' : 'rounded-lg'" :style="{ width: `${px}px`, height: `${px}px` }">
                   <img :src="image.src" alt="" class="absolute left-0 top-0 max-w-none origin-top-left" :style="preview(px)" draggable="false">
                 </span>
               </div>
               <div class="min-w-0">
                 <p class="truncate text-sm font-semibold">{{ name }}</p>
-                <p class="text-xs text-mute">{{ t('settings.org.logo.previewHint') }}</p>
+                <p class="text-xs text-mute">{{ previewHint ?? t('settings.org.logo.previewHint') }}</p>
               </div>
             </div>
 
@@ -173,7 +176,7 @@ const pct = computed(() => Math.round((props.progress ?? 0) * 100))
 
           <div class="flex flex-col-reverse gap-2.5 p-5 pt-5 sm:flex-row sm:p-6 sm:pt-5">
             <UiAppButton variant="soft" block :disabled="busy" @click="close">{{ t('common.cancel') }}</UiAppButton>
-            <UiAppButton block :disabled="busy" @click="use">{{ busy ? t('settings.org.logo.uploading', { pct }) : t('settings.org.logo.use') }}</UiAppButton>
+            <UiAppButton block :disabled="busy" @click="use">{{ busy ? t('settings.org.logo.uploading', { pct }) : (useLabel ?? t('settings.org.logo.use')) }}</UiAppButton>
           </div>
         </div>
       </div>

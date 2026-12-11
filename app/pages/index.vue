@@ -2,7 +2,7 @@
 import { events, categories } from '~/data/events'
 import { isListed, isOver } from '~/composables/useEventOps'
 import type { ApiEvent, ApiEventCity } from '~/utils/api'
-const { t, localeProperties } = useI18n()
+const { t, locale, localeProperties } = useI18n()
 const localePath = useLocalePath()
 const abs = useAbsoluteUrl()
 usePageSeo(() => ({
@@ -49,13 +49,14 @@ const forYou = computed(() => {
   return events.filter((e) => isListed(e) && !isOver(e)).map((e) => {
     const hay = `${e.title} ${e.summary} ${e.tags.join(' ')} ${e.category}`.toLowerCase()
     const hit = privacy.value.interests.filter((i) => hay.includes(i))
-    return { e, reasons: hit.map((i) => t('discover.home.forYou.because', { interest: i })).slice(0, 2), n: hit.length }
+    return { e, reasons: hit.map((i) => t('discover.home.forYou.because', { interest: interestLabel(i) })).slice(0, 2), n: hit.length }
   }).filter((x) => x.n).sort((a, b) => b.n - a.n).slice(0, 3)
 })
 // What is on next comes straight from the API (soonest first), so it is right however large the catalogue grows.
 const { readUpcoming } = useEvents()
 // If the API can't be reached the lists are left out: the rest of the page still stands.
-const { data: next } = await useAsyncData<ApiEvent[] | null>('home-upcoming', () => readUpcoming().catch(() => null))
+// Read again when the language changes: the API translates the events' texts into the page's language.
+const { data: next } = await useAsyncData<ApiEvent[] | null>(`home-upcoming:${locale.value}`, () => readUpcoming().catch(() => null), { watch: [locale] })
 const upcoming = computed(() => (next.value ?? []).map(toLykEvent).filter((e) => !isOver(e)))
 const featured = computed(() => [...upcoming.value].sort((a, b) => b.popularity - a.popularity).slice(0, 3))
 const soon = computed(() => upcoming.value.slice(0, 6))

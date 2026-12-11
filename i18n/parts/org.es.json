@@ -307,13 +307,13 @@
       "addedNotify": "{n} persona añadida a la lista de invitados. Recibe su propia entrada por email (simulado en este prototipo). | {n} personas añadidas a la lista de invitados. Cada una recibe su propia entrada por email (simulado en este prototipo).",
       "err": {
         "name": "Escribe nombre y apellido",
-        "email": "Escribe un email válido",
+        "email": "Escribe un correo válido",
         "exists": "Ya está en este evento",
         "twice": "Aparece dos veces"
       },
       "csv": {
         "name": "Nombre",
-        "email": "Email",
+        "email": "Correo electrónico",
         "tier": "Tipo de entrada",
         "party": "Grupo",
         "source": "Origen",
@@ -363,7 +363,7 @@
       "oneByOne": "Uno a uno",
       "paste": "Pegar una lista",
       "fullName": "Nombre completo",
-      "email": "Email",
+      "email": "Correo electrónico",
       "note": "Nota",
       "notePlaceholder": "Nota, p. ej. prensa, patrocinador, acompañante de artista",
       "removeRow": "Quitar este invitado",

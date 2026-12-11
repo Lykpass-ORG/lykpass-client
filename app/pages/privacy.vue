@@ -11,8 +11,7 @@ const toast = ref('')
 const flash = (m: string) => { toast.value = m; setTimeout(() => (toast.value = ''), 3500) }
 const suggested = computed(() => [...categories.map((c) => c.toLowerCase()), 'jazz', 'afrobeats', 'brunch'].filter((i) => !p.value.interests.includes(i)).slice(0, 8))
 const add = (i: string) => { const v = i.trim().toLowerCase(); if (v && !p.value.interests.includes(v)) p.value.interests.push(v); newInterest.value = '' }
-/** Interests are stored in English (they match event text); category names are shown in the active language. */
-const interestLabel = (i: string) => { const c = categories.find((x) => x.toLowerCase() === i); return c ? categoryLabel(c).toLowerCase() : i }
+// Interests are stored in English (they match event text); interestLabel() shows category names in the active language.
 const remove = (i: string) => (p.value.interests = p.value.interests.filter((x) => x !== i))
 const setPers = (on: boolean) => { p.value.personalization = on; if (!on) flash(t('privacy.toast.persOff')) }
 const resetProfile = () => { p.value.interests = []; flash(t('privacy.toast.reset')) }

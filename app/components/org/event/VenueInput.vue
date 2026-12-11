@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { MapPin } from 'lucide-vue-next'
-import { loadPlaces, type PlacePrediction } from '~/utils/googlePlaces'
+import { loadPlaces, type PickedPlace, type PlacePrediction } from '~/utils/googlePlaces'
 /**
- * The venue box. With a Google Maps key it suggests real places as you type; picking one also hands
- * back its address and city. Without a key, or when Google can't be reached, it is a plain text box:
+ * The venue box. With a Google Maps key it suggests real places as you type (in `country` only, when
+ * one is given); picking one also hands back its address, city, place on the map and Google's id for it.
+ * Typing by hand afterwards says so (`edit`), because the pin no longer describes what is written. Without a key, or when Google can't be reached, it is a plain text box:
  * whatever is typed is always kept, so suggestions are a help and never a requirement.
  */
 const model = defineModel<string>({ required: true })
-const props = defineProps<{ id: string; maxlength: number; inputClass?: string }>()
-const emit = defineEmits<{ pick: [place: { venue: string; address: string; city: string }] }>()
+const props = defineProps<{ id: string; maxlength: number; inputClass?: string; /** ISO 3166-1 alpha-2: only places in this country are suggested. */ country?: string; invalid?: boolean }>()
+const emit = defineEmits<{ pick: [place: PickedPlace]; edit: [] }>()
 const { t, locale } = useI18n()
 const key = String(useRuntimeConfig().public.googleMapsKey ?? '')
 
@@ -23,6 +24,7 @@ let timer: ReturnType<typeof setTimeout> | undefined
 
 const close = () => { open.value = false; active.value = -1 }
 function onInput() {
+  emit('edit')
   clearTimeout(timer)
   const q = model.value.trim()
   if (off.value || q.length < 3) { seq++; items.value = []; close(); return }
@@ -33,7 +35,7 @@ async function search(q: string) {
   try {
     const lib = await loadPlaces(key, locale.value)
     token ??= new lib.AutocompleteSessionToken()
-    const { suggestions } = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions({ input: q, sessionToken: token, language: locale.value })
+    const { suggestions } = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions({ input: q, sessionToken: token, language: locale.value, ...(props.country ? { includedRegionCodes: [props.country.toLowerCase()] } : {}) })
     if (n !== seq) return // a newer search is on its way
     items.value = suggestions.flatMap((s) => (s.placePrediction ? [s.placePrediction] : [])).slice(0, 5).map((p) => ({
       id: p.placeId, main: (p.mainText ?? p.text).toString(), secondary: p.secondaryText?.toString() ?? '', prediction: p,
@@ -50,14 +52,17 @@ async function pick(i: number) {
   model.value = it.main.slice(0, props.maxlength)
   try {
     const place = it.prediction.toPlace()
-    await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'addressComponents'] })
+    await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'addressComponents', 'location'] })
     const part = (type: string) => place.addressComponents?.find((c) => c.types.includes(type))?.longText ?? ''
+    const lat = place.location?.lat(), lng = place.location?.lng()
+    const pinned = typeof lat === 'number' && typeof lng === 'number' && Number.isFinite(lat) && Number.isFinite(lng)
     emit('pick', {
       venue: place.displayName || it.main,
       address: place.formattedAddress || it.secondary,
       city: part('locality') || part('postal_town') || part('administrative_area_level_2') || part('administrative_area_level_1'),
+      latitude: pinned ? lat! : null, longitude: pinned ? lng! : null, placeId: pinned ? it.id : '',
     })
-  } catch { emit('pick', { venue: it.main, address: it.secondary, city: '' }) }
+  } catch { emit('pick', { venue: it.main, address: it.secondary, city: '', latitude: null, longitude: null, placeId: '' }) }
   token = null
 }
 function onKey(e: KeyboardEvent) {
@@ -69,6 +74,8 @@ function onKey(e: KeyboardEvent) {
   else if (e.key === 'Enter' && active.value >= 0) { e.preventDefault(); pick(active.value) }
   else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close() }
 }
+// Suggestions for another country are no use once the country changes.
+watch(() => props.country, () => { seq++; items.value = []; close() })
 onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
@@ -76,7 +83,7 @@ onBeforeUnmount(() => clearTimeout(timer))
   <div class="min-w-0">
     <div class="relative">
     <input
-      :id="id" v-model="model" :maxlength="maxlength" :class="inputClass" autocomplete="off"
+      :id="id" v-model="model" :maxlength="maxlength" :class="inputClass" autocomplete="off" :aria-invalid="invalid ? 'true' : undefined"
       :role="off ? undefined : 'combobox'" :aria-autocomplete="off ? undefined : 'list'" :aria-expanded="off ? undefined : open" :aria-controls="off ? undefined : `${id}-list`"
       :aria-activedescendant="open && active >= 0 ? `${id}-o${active}` : undefined" :aria-describedby="off ? undefined : `${id}-hint`"
       @input="onInput" @keydown="onKey" @blur="close" @focus="open = items.length > 0 && model.trim().length >= 3"

@@ -3,7 +3,7 @@ import { Check, ChevronsUpDown, Globe, Search } from 'lucide-vue-next'
 /** A searchable country picker (same popover/bottom-sheet behaviour as AppSelect). The value is the ISO code.
  *  With `supported`, it offers only the countries LykPass is open in, read from the API (see useCountries). */
 const model = defineModel<string>({ required: true })
-const props = defineProps<{ label: string; error?: string; placeholder?: string; supported?: boolean }>()
+const props = defineProps<{ label: string; error?: string; placeholder?: string; supported?: boolean; disabled?: boolean }>()
 const { t, locale } = useI18n()
 const uid = useId()
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ matchTrigger: true, minWidth: 260, estHeight: 360 })
@@ -47,9 +47,10 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
 
 <template>
   <div>
-    <label :id="`${uid}-l`" :for="`${uid}-b`" class="text-sm font-medium">{{ label }}</label>
-    <button :id="`${uid}-b`" ref="trigger" type="button" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :aria-invalid="props.error ? 'true' : undefined" :aria-describedby="props.error ? `${uid}-e` : undefined"
-      class="group mt-1.5 flex w-full items-center justify-between gap-3 rounded-ctl border bg-surface px-3.5 py-3 text-left field-draw focus-visible:outline-none"
+    <!-- The `hint` slot takes a UiHint: beside the label, never in it. -->
+    <div class="flex min-w-0 items-center gap-1.5"><label :id="`${uid}-l`" :for="`${uid}-b`" class="text-sm font-medium">{{ label }}</label><slot name="hint" /></div>
+    <button :id="`${uid}-b`" ref="trigger" type="button" :disabled="props.disabled" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :aria-invalid="props.error ? 'true' : undefined" :aria-describedby="props.error ? `${uid}-e` : undefined"
+      class="group mt-1.5 flex w-full items-center justify-between gap-3 rounded-ctl border bg-surface px-3.5 py-3 text-left field-draw focus-visible:outline-none disabled:opacity-60"
       :class="open ? 'is-drawn bg-tint' : props.error ? 'border-bad' : 'border-line hover:border-mute/40'" @click="toggle" @keydown="openKey">
       <span class="flex min-w-0 items-center gap-3">
         <UiFlag v-if="current" :country="current.code" class="!h-[18px] !w-6" /><Globe v-else class="h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden />

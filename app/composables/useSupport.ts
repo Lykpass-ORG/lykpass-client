@@ -52,7 +52,7 @@ export function answerSupport(text: string, orders: Order[]): SupportReply {
     if (o.status === 'refunded') return { text: r('refund.refunded', { title: e.title }), tool: lookedUp, confident: true }
     const d = days(e.startsAt)
     return {
-      text: trn('support.reply.refund.offer', d, { title: e.title, qty: o.qty, tier: o.tierName, total: naira(o.total), policy: e.refundPolicy }),
+      text: trn('support.reply.refund.offer', d, { title: e.title, qty: o.qty, tier: o.tierName, total: naira(o.total, e.currency), policy: e.refundPolicy }),
       tool: r('tools.readPolicy'),
       actions: [{ kind: 'refund', orderId: o.id, label: r('actions.prepareRefund') }, talk()], confident: true,
     }
@@ -78,7 +78,7 @@ export function answerSupport(text: string, orders: Order[]): SupportReply {
   if (intents.status.test(q)) {
     const lines = mine.slice(0, 4).map((o) => r('status.line', {
       title: getEvent(o.eventSlug)!.title, qty: o.qty, tier: o.tierName,
-      attendees: trn('support.reply.status.attendees', o.attendees.length), total: naira(o.total), status: orderStatus(o.status),
+      attendees: trn('support.reply.status.attendees', o.attendees.length), total: naira(o.total, getEvent(o.eventSlug)!.currency), status: orderStatus(o.status),
     }))
     return { text: r('status.wrap', { lines: lines.join(' ') }), tool: lookedUp, actions: [openTickets(), talk()], confident: true }
   }

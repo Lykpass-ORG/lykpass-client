@@ -47,7 +47,8 @@
         "title": "Save your changes?",
         "body": "The event page is updated straight away.",
         "bodyDraft": "The draft is updated. Nothing is public until you publish.",
-        "bodyReschedule": "The date or time changes for people who already hold tickets. The event page is updated straight away."
+        "bodyReschedule": "The date or time changes for people who already hold tickets. The event page is updated straight away.",
+        "bodyCountry": "The event moves to {country}: ticket prices keep their numbers and are now in {currency}."
       },
       "tiers": {
         "title": "Save tickets?",
@@ -109,7 +110,20 @@
         "role": "Role",
         "rolePh": "e.g. Headliner, Host",
         "add": "Add a person",
-        "one": "this person"
+        "one": "this person",
+        "photoIntro": "Add a picture of each person if you have one.",
+        "photoAdd": "Add a picture of {name}",
+        "photoReplace": "Replace the picture of {name}",
+        "photoAddShort": "Add picture",
+        "photoReplaceShort": "Replace",
+        "photoRemove": "Remove the picture of {name}",
+        "photoRemoveShort": "Remove",
+        "cropTitle": "Frame the picture",
+        "cropSub": "Drag to move it and zoom to fit. Everything inside the circle is shown.",
+        "cropUse": "Use this picture",
+        "cropFit": "Fit whole picture",
+        "cropFrame": "Picture frame. Drag or use the arrow keys to move, plus and minus to zoom.",
+        "cropPreview": "How it looks on the event page."
       },
       "agenda": {
         "title": "Agenda",
@@ -170,7 +184,7 @@
         "date": "Pick the date of the event.",
         "endSame": "The end has to be after the start.",
         "future": "The event has to start in the future.",
-        "venue": "Add the venue and the city.",
+        "venue": "Add the venue.",
         "streamLink": "Add the link where people watch. It has to start with https://",
         "slugChars": "Use lowercase letters, numbers and single hyphens, with no hyphen at the start or end.",
         "slugShort": "The link needs at least 3 characters.",
@@ -179,8 +193,14 @@
         "agenda": "Say what happens for every agenda item that has a note.",
         "lineup": "Add a name for everyone in the line-up.",
         "allHidden": "At least one ticket has to be visible on the event page.",
-        "tooManyTiers": "An event can have up to {max} ticket types."
-      }
+        "tooManyTiers": "An event can have up to {max} ticket types.",
+        "country": "Choose the country where the event takes place.",
+        "city": "Add the city."
+      },
+      "titleHelp": "The name people see and search for. Short works best.",
+      "country": "Country",
+      "countryPlaceholder": "Choose a country",
+      "currencyNote": "Tickets are priced in {currency} ({code}, {symbol})."
     },
     "list": {
       "intro": "Every event you run: drafts, on sale, past and cancelled.",
@@ -233,14 +253,11 @@
       "missing": "Missing",
       "hint": {
         "starts_at": "Pick a start date and time that haven’t passed.",
-        "venue": "Add both under Details.",
+        "venue": "Add the venue and the city.",
         "tiers": "Add at least one ticket that isn’t hidden, with a name."
       }
     },
     "tier": {
-      "presetsNote": "Pick a ready-made ticket or start from scratch. You can rename and change everything.",
-      "kind": "Paid or free",
-      "paid": "Paid",
       "moveUp": "Move {name} up",
       "moveDown": "Move {name} down",
       "sold": "{n} sold | {n} sold",
@@ -249,7 +266,7 @@
       "descriptionPh": "What this ticket gets you",
       "perks": "What’s included",
       "perksPh": "e.g. Welcome drink",
-      "more": "Sales window, limits and visibility",
+      "more": "More options",
       "minPerOrder": "Minimum per order",
       "salesStart": "Sales start",
       "salesStartNow": "As soon as it’s published",
@@ -271,7 +288,14 @@
       },
       "why": {
         "removeSold": "{n} ticket is sold, so this can’t be removed. Hide it to stop selling it. | {n} tickets are sold, so this can’t be removed. Hide it to stop selling it."
-      }
+      },
+      "summary": "{n} ticket · {price} | {n} tickets · {price} each",
+      "summaryFree": "{n} free ticket | {n} free tickets",
+      "summaryGroup": "{size} people per ticket, {people} in total",
+      "less": "Fewer options",
+      "removeQ": "Remove {name}?",
+      "removeBody": "This ticket is removed from the event.",
+      "removeBodySaved": "It is removed from the event once you save the tickets."
     },
     "wizard": {
       "saveDraft": "Save draft",
@@ -327,12 +351,42 @@
       "delete": {
         "title": "Delete this event",
         "text": "Removes it for good. Only possible while no ticket is sold."
-      }
+      },
+      "countryLocked": "Tickets are sold, so the country can’t change any more.",
+      "countryChange": "Ticket prices are in {from} today. Once you save they are in {to}: the numbers stay the same, so check them."
     },
     "venue": {
       "hint": "Start typing and pick a place to fill in the address and city.",
       "suggestions": "Venue suggestions",
-      "count": "{n} suggestion. Use the arrow keys to choose. | {n} suggestions. Use the arrow keys to choose."
+      "count": "{n} suggestion. Use the arrow keys to choose. | {n} suggestions. Use the arrow keys to choose.",
+      "pinned": "Pinned on the map"
+    },
+    "hints": {
+      "category": "Helps people find your event when they browse by interest.",
+      "format": "In person: at a venue. Online: people watch a stream. Hybrid: both at once.",
+      "summary": "One sentence shown on event cards and in search results.",
+      "tags": "Words people might search for, like afrobeats or networking.",
+      "age": "Who the event is suitable for, such as 18+ or all ages.",
+      "refund": "What happens when a ticket holder can’t come. People see it before they pay.",
+      "country": "Where the event takes place. It sets the currency of your tickets. Only countries where Lykpass is open are listed.",
+      "venue": "Start typing and pick the place from the list: we fill in the address and city and pin it on the map.",
+      "address": "Street and number, so people can find the door.",
+      "zone": "Everyone sees the times in this zone, wherever they are.",
+      "endDate": "Only needed when the event ends on a later day.",
+      "visibility": "Public events show up in search. Unlisted ones open only with the link.",
+      "link": "The web address of your event page. Short and easy to type works best.",
+      "stream": "The link where ticket holders watch. Only they see it.",
+      "joinOpens": "How long before the start ticket holders can open the stream.",
+      "replay": "How many days ticket holders can watch again afterwards.",
+      "price": "What one ticket costs, in {currency}. 0 makes it free.",
+      "capacity": "How many of this ticket you want to sell. Sales stop when they are gone.",
+      "tierDescription": "A short line shown under the ticket’s name.",
+      "perks": "What comes with this ticket, shown as a list.",
+      "groupSize": "How many people one ticket lets in: 2 for a duo, 6 for a table of six.",
+      "minPerOrder": "The fewest tickets someone has to buy at once.",
+      "maxPerOrder": "The most tickets one person can buy at once.",
+      "salesStart": "When people can start buying. Leave it empty to sell as soon as the event is published.",
+      "salesEnd": "When this ticket stops selling. Leave it empty to sell until the event ends."
     }
   }
 }

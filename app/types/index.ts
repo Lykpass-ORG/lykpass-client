@@ -13,7 +13,8 @@ export type PublishBlocker = 'starts_at' | 'tiers' | 'venue' | 'city'
 export interface EventFaq { question: string; answer: string }
 /** One line of the programme. `time` is the clock time at the venue, "HH:MM". */
 export interface EventAgendaItem { time: string; title: string; description: string }
-export interface EventLineupItem { name: string; role: string }
+/** `photoKey` is what the API keeps (send it back as it was given); `photoUrl` is where the picture is shown from. */
+export interface EventLineupItem { name: string; role: string; photoKey?: string | null; photoUrl?: string | null }
 
 export type TierPreset = 'individual' | 'duo' | 'trio' | 'group-5' | 'table' | 'vip' | 'custom'
 
@@ -67,10 +68,18 @@ export interface LykEvent {
   faqs: EventFaq[]
   agenda: EventAgendaItem[]
   lineup: EventLineupItem[]
-  /** ISO 3166-1 alpha-2: where it is sold, the organizer's country. */
+  /** ISO 3166-1 alpha-2: where the event is held and sold. Its currency is the event's. */
   country: string
+  /** Where the venue is on the map (picked from Google's suggestions), with Google's id for it. */
+  latitude?: number | null
+  longitude?: number | null
+  placeId?: string | null
   /** ISO 4217. Tier prices are in its major units (8000 = ₦8,000). */
   currency: string
+  /** The language the organizer wrote in ("en" | "fr" | "es" | "de"), when the API knows it. */
+  language?: string | null
+  /** True when the texts are a machine translation into the page's language; never in the organizer's own view. */
+  translated?: boolean
   /** `logo` is the organizer's logo URL (the API's `logo_url`); without one their initial is shown. */
   organizer: { id: string; name: string; verified: boolean; events: number; logo?: string | null }
   tiers: TicketTier[]

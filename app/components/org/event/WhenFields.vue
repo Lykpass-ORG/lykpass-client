@@ -21,18 +21,19 @@ const err = computed(() => props.errors?.starts_at || props.errors?.ends_at || p
 
 <template>
   <fieldset class="min-w-0">
-    <legend class="text-sm font-semibold">{{ t('orgEvents.form.when') }}</legend>
+    <legend class="sr-only">{{ t('orgEvents.form.when') }}</legend>
     <div class="mt-2 grid gap-4 sm:grid-cols-2">
       <div class="min-w-0"><label :for="`${id}-d`" class="text-sm font-medium">{{ t('orgEvents.form.startDate') }}</label><UiAppDatePicker :id="`${id}-d`" v-model="f.date" :min="min" :label="t('orgEvents.form.startDate')" :placeholder="t('ui.datePicker.choose')" class="mt-1.5" /></div>
       <div class="min-w-0"><label :for="`${id}-s`" class="text-sm font-medium">{{ t('builder.fields.starts') }}</label><UiAppTimePicker :id="`${id}-s`" v-model="f.start" :label="t('builder.fields.startLabel')" class="mt-1.5" /></div>
-      <div class="min-w-0"><label :for="`${id}-ed`" class="text-sm font-medium">{{ t('orgEvents.form.endDate') }}</label><UiAppDatePicker :id="`${id}-ed`" v-model="f.endDate" :min="f.date || min" :label="t('orgEvents.form.endDate')" :placeholder="t('ui.datePicker.choose')" class="mt-1.5" /></div>
+      <div class="min-w-0"><UiFieldLabel :for="`${id}-ed`" :label="t('orgEvents.form.endDate')" :hint="t('orgEvents.hints.endDate')" /><UiAppDatePicker :id="`${id}-ed`" v-model="f.endDate" :min="f.date || min" :label="t('orgEvents.form.endDate')" :placeholder="t('ui.datePicker.choose')" class="mt-1.5" /></div>
       <div class="min-w-0"><label :for="`${id}-e`" class="text-sm font-medium">{{ t('builder.fields.ends') }}</label><UiAppTimePicker :id="`${id}-e`" v-model="f.end" :label="t('builder.fields.endLabel')" class="mt-1.5" /></div>
-      <OrgEventTimezoneSelect :id="`${id}-z`" v-model="f.timezone" :label="t('orgEvents.form.zone')" :date="f.date" class="sm:col-span-2" />
+      <OrgEventTimezoneSelect :id="`${id}-z`" v-model="f.timezone" :label="t('orgEvents.form.zone')" :tip="t('orgEvents.hints.zone')" :date="f.date" class="sm:col-span-2" />
     </div>
+    <p v-if="err" class="mt-2 text-sm text-bad" role="alert">{{ err }}</p>
     <p class="mt-2 text-xs text-mute" aria-live="polite">
       <template v-if="preview"><span class="font-medium text-ink">{{ preview }}</span>{{ ' ' }}</template>
       <span v-if="times.overnight" class="font-semibold text-brand-ink">{{ t('builder.fields.overnight') }}{{ ' ' }}</span>{{ t('orgEvents.form.zoneNote') }}
     </p>
-    <p v-if="err" class="mt-1 text-sm text-bad" role="alert">{{ err }}</p>
+    <slot />
   </fieldset>
 </template>

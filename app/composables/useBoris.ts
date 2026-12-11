@@ -41,6 +41,8 @@ export function answerOrganizer(text: string, events: LykEvent[], orders: Order[
   const tiers = events.flatMap((e) => e.tiers.map((x) => ({ e, x, sold: x.capacity - x.remaining })))
   const sold = tiers.reduce((s, a) => s + a.sold, 0)
   const gross = tiers.reduce((s, a) => s + a.sold * a.x.price, 0)
+  /** Money is shown in the currency the organizer sells in. */
+  const currency = events[0]?.currency
   const group = tiers.filter((a) => a.x.groupSize > 1).reduce((s, a) => s + a.sold, 0)
   const named = events.find((e) => t.includes(e.title.toLowerCase()) || e.title.toLowerCase().split(' ').filter((w) => w.length > 4).some((w) => t.includes(w)))
   const ev = named ?? events[0]
@@ -87,8 +89,8 @@ export function answerOrganizer(text: string, events: LykEvent[], orders: Order[
     return { text: so.length ? tr('org.boris.a.soldOut', { list: so.map((a) => tr('org.boris.a.soldOutItem', { tier: a.x.name, title: a.e.title })).join(', ') }) : tr('org.boris.a.noneSoldOut'), basis: tr('org.boris.basis.soldOut') }
   }
   if (reRevenue.test(t))
-    return { text: n('org.boris.a.revenue', sold, { gross: fmtNaira(gross) }), basis: tr('org.boris.basis.revenue') }
+    return { text: n('org.boris.a.revenue', sold, { gross: fmtNaira(gross, currency) }), basis: tr('org.boris.basis.revenue') }
   if (reTickets.test(t))
-    return { text: tr('org.boris.a.tickets', { tickets: n('org.count.ticketsSold', sold), events: n('org.count.events', events.length), gross: fmtNaira(gross) }), basis: tr('org.boris.basis.tickets') }
+    return { text: tr('org.boris.a.tickets', { tickets: n('org.count.ticketsSold', sold), events: n('org.count.events', events.length), gross: fmtNaira(gross, currency) }), basis: tr('org.boris.basis.tickets') }
   return { text: tr('org.boris.a.fallback'), basis: tr('org.boris.basis.unknown') }
 }

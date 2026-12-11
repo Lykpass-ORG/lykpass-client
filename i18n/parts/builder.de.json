@@ -9,13 +9,18 @@
     "askBoris": "Boris fragen",
     "toastSaved": "Entwurf gespeichert. Unter „Event erstellen“ machst du jederzeit weiter.",
     "steps": {
-      "describe": "Beschreiben",
-      "details": "Details",
       "tickets": "Tickets",
-      "review": "Prüfen"
+      "basics": "Basics",
+      "where": "Wo",
+      "when": "Wann",
+      "story": "Bild & Text",
+      "extras": "Extras",
+      "publish": "Veröffentlichen"
     },
     "stepper": {
-      "progress": "Fortschritt"
+      "progress": "Fortschritt",
+      "stepOf": "Schritt {n} von {total}",
+      "goTo": "Zu {name}"
     },
     "resume": {
       "saved": "Du hast einen gespeicherten Entwurf:",
@@ -36,12 +41,10 @@
       "tooShort": "Noch ein paar Details, ein Satz reicht.",
       "drafting": "Entwurf läuft…",
       "draft": "Mit KI entwerfen",
-      "skip": "Überspringen, ich schreibe selbst"
+      "optional": "Optional",
+      "drafted": "Boris hat einen Entwurf ausgefüllt. Lies ihn durch und ändere, was du willst."
     },
     "details": {
-      "title": "Event-Details",
-      "aiTitle": "KI-gestützter Entwurf",
-      "aiHint": "Vor Veröffentlichung prüfen",
       "aiBody": "Boris hat Titel, Beschreibung, Tags, Kategorie und Altersempfehlung aus deinem Satz entworfen. Lies alles durch und ändere, was du willst. Veröffentlicht wird erst, wenn du es selbst tust."
     },
     "fields": {
@@ -85,21 +88,20 @@
       "replay": "Replay (Tage, 0 = keins)"
     },
     "errors": {
-      "noTiers": "Füg mindestens eine Ticketkategorie hinzu",
+      "noTiers": "Füg mindestens ein Ticket hinzu.",
       "tierName": "Jede Ticketkategorie braucht einen Namen",
       "tierNamesUnique": "Die Kategorien brauchen unterschiedliche Namen",
-      "overCap": "Deine Tickets lassen {people} Personen zu, die Location fasst aber nur {cap}. Verkauf weniger Tickets oder erhöhe die Kapazität."
-    },
-    "tickets": {
-      "title": "Tickets",
-      "intro": "Biete Einzeltickets, Gruppentickets oder beides an. Bei Gruppentickets gibt der Käufer beim Bezahlen Namen und E-Mail aller Gäste an."
+      "overCap": "Deine Tickets lassen {people} Personen zu, die Location fasst aber nur {cap}. Verkauf weniger Tickets oder erhöhe die Kapazität.",
+      "chooseKind": "Wähl aus, ob das Event kostenlos oder bezahlt ist.",
+      "paidNoPrice": "Du hast „Bezahlt“ gewählt: Gib mindestens einem Ticket einen Preis oder wechsle zu „Kostenlos“."
     },
     "review": {
-      "title": "Prüfen und veröffentlichen",
       "ticketsTotal": "Tickets · {n} Person insgesamt | Tickets · {n} Personen insgesamt",
-      "tierMeta": "· für {size} · {cap} im Verkauf",
       "publishNote": "Ob veröffentlicht wird, entscheidest nur du. Nichts geht live, bis du auf „Veröffentlichen“ tippst.",
-      "reviewedCheck": "Ich habe den KI-gestützten Titel und die Beschreibung gelesen und bearbeitet, und sie stimmen."
+      "reviewedCheck": "Ich habe den KI-gestützten Titel und die Beschreibung gelesen und bearbeitet, und sie stimmen.",
+      "toFix": "Ein paar Dinge vor dem Veröffentlichen",
+      "payoutNote": "Ticketverkäufe ({country}) werden in {currency} ausgezahlt. Du kannst jetzt veröffentlichen und die Auszahlungen einrichten, wann du willst.",
+      "payoutLink": "Auszahlungen einrichten"
     },
     "preview": {
       "label": "Live-Vorschau",
@@ -118,25 +120,26 @@
     "footer": {
       "stepOf": "Schritt {n} von {total}: {name}",
       "publishing": "Wird veröffentlicht…",
-      "publish": "Veröffentlichen"
+      "publish": "Veröffentlichen",
+      "nextUp": "Als Nächstes: {name}",
+      "skip": "Erst mal überspringen"
     },
     "tiers": {
       "add": "Kategorie hinzufügen",
-      "addCustom": "Eigene Kategorie hinzufügen",
-      "empty": "Noch keine Kategorien. Füg mindestens eine hinzu, um Tickets zu verkaufen.",
-      "name": "Name der Kategorie",
-      "namePlaceholder": "z. B. Crew, Geburtstagstisch, Backstage",
-      "nameRequired": "Gib dieser Kategorie einen Namen",
+      "addCustom": "Eigenes",
+      "empty": "Noch keine Tickets. Füg unten eines hinzu.",
+      "name": "Ticketname",
+      "namePlaceholder": "z. B. Standardticket",
+      "nameRequired": "Gib diesem Ticket einen Namen",
       "remove": "{name} entfernen",
-      "fallback": "Kategorie",
+      "fallback": "dieses Ticket",
       "peoplePerTicket": "Personen pro Ticket",
-      "price": "Preis pro Ticket ({currency})",
-      "toSell": "Tickets im Verkauf",
+      "price": "Preis",
+      "toSell": "Wie viele",
       "maxPerOrder": "Max. pro Bestellung",
       "free": "Kostenloses Ticket.",
       "freeNote": "Gäste geben trotzdem Namen und E-Mail an.",
       "perPerson": "Das sind {price} pro Person.",
-      "admitsTotal": "Lässt insgesamt {n} Person zu. | Lässt insgesamt {n} Personen zu.",
       "groupNote": "Der Käufer gibt Namen und E-Mail aller Gäste an.",
       "suggest": "Preis vorschlagen",
       "suggestion": "Preisvorschlag",
@@ -146,7 +149,8 @@
       "totalTickets": "Tickets",
       "totalPeople": "Personen",
       "totalPeopleRoom": "Personen (Raum: {n})",
-      "ifAllSold": "Bei Ausverkauf"
+      "ifAllSold": "Bei Ausverkauf",
+      "freeAtZero": "Kostenloses Ticket. Gib einen Preis ein, wenn es etwas kosten soll."
     },
     "presets": {
       "hints": {
@@ -193,6 +197,73 @@
       "sold": "Bisher verkauft",
       "expected": "Erwartet",
       "range": "Wahrscheinlicher Bereich"
+    },
+    "step": {
+      "basics": {
+        "title": "Fangen wir mit den Basics an",
+        "intro": "Ein Name, die Art des Events und ob es vor Ort oder online stattfindet."
+      },
+      "where": {
+        "title": "Wo findet es statt?",
+        "intro": "Das Land legt die Währung deiner Tickets fest. Wähl die Location aus der Liste, den Rest füllen wir aus."
+      },
+      "when": {
+        "title": "Wann findet es statt?",
+        "intro": "Datum und Uhrzeit gelten in der Zeitzone des Events."
+      },
+      "story": {
+        "title": "Mach es ansprechend",
+        "intro": "Ein Titelbild und ein paar Worte, die Lust aufs Kommen machen."
+      },
+      "tickets": {
+        "title": "Richte deine Tickets ein",
+        "intro": "Kostenlos oder bezahlt? Fang mit einem Ticket an. Weitere kannst du jederzeit hinzufügen."
+      },
+      "extras": {
+        "title": "Noch etwas hinzufügen?",
+        "intro": "Alles hier ist optional. Überspring es jetzt und ergänze es später, wenn du magst."
+      },
+      "publish": {
+        "title": "Prüfen und veröffentlichen",
+        "intro": "Das sehen die Leute. Geh zu jedem Schritt zurück, um etwas zu ändern."
+      }
+    },
+    "where": {
+      "currencyChanged": "Deine Preise wurden in {from} eingegeben. Jetzt gelten sie in {to}: Die Zahlen sind gleich geblieben, prüf sie bitte.",
+      "currencyOk": "Verstanden"
+    },
+    "when": {
+      "zoneFromCountry": "Vom Land übernommen ({country}). Ändere sie, wenn das Event in einer anderen Zeitzone stattfindet."
+    },
+    "extras": {
+      "goodToKnow": "Gut zu wissen"
+    },
+    "kind": {
+      "title": "Ist das Event kostenlos oder bezahlt?",
+      "free": "Kostenlos",
+      "freeHint": "Niemand zahlt. Gäste melden sich einfach an.",
+      "paid": "Bezahlt",
+      "paidHint": "Du legst den Preis fest, in {currency}.",
+      "paidHintPlain": "Du legst den Preis fest.",
+      "toFreeQ": "Alle Tickets kostenlos machen?",
+      "toFreeBody": "Die eingegebenen Preise werden auf 0 gesetzt.",
+      "toFreeYes": "Kostenlos machen"
+    },
+    "quick": {
+      "first": "Ticket hinzufügen",
+      "another": "Weiteres Ticket hinzufügen",
+      "hint": "Starte mit einem fertigen Ticket und ändere alles, oder erstell dein eigenes.",
+      "general": "Standard",
+      "generalName": "Standardticket",
+      "generalHint": "Ein Ticket, eine Person.",
+      "vip": "VIP",
+      "vipHint": "Ein Premium-Ticket mit Extras.",
+      "early": "Early Bird",
+      "earlyHint": "Ein günstigerer Preis für die Ersten.",
+      "duo": "Duo",
+      "duoHint": "Ein Ticket für zwei Personen.",
+      "table": "Tisch",
+      "tableHint": "Ein Ticket für eine Gruppe an einem Tisch."
     }
   }
 }

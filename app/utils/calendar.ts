@@ -10,7 +10,11 @@ const stamp = (at: string | Date) => new Date(at).toISOString().replace(/[-:]/g,
 export const fullAddress = (e: Pick<LykEvent, 'venue' | 'address' | 'city'>) => [e.venue, e.address, e.city].map((s) => s.trim()).filter(Boolean).join(', ')
 
 /** A maps search for the venue: no map SDK, the visitor's own maps app or site opens it. */
-export const mapsUrl = (e: Pick<LykEvent, 'venue' | 'address' | 'city'>) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress(e))}`
+export const mapsUrl = (e: Pick<LykEvent, 'venue' | 'address' | 'city' | 'latitude' | 'longitude' | 'placeId'>) => {
+  // The pin the organizer picked beats a search for the address: it opens the exact place.
+  if (typeof e.latitude === 'number' && typeof e.longitude === 'number') return `https://www.google.com/maps/search/?api=1&query=${e.latitude},${e.longitude}${e.placeId ? `&query_place_id=${encodeURIComponent(e.placeId)}` : ''}`
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress(e))}`
+}
 
 export const googleCalendarUrl = (e: CalendarEvent, url: string) => {
   const q = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates: `${stamp(e.startsAt)}/${stamp(e.endsAt)}`, details: [e.summary, url].filter(Boolean).join('\n\n'), ctz: e.timezone })

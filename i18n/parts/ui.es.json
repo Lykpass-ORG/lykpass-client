@@ -18,6 +18,10 @@
     "collapse": {
       "show": "Mostrar",
       "hide": "Ocultar"
+    },
+    "hint": {
+      "about": "Más sobre {label}",
+      "more": "Más información"
     }
   }
 }

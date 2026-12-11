@@ -23,13 +23,13 @@ const gen = () => {
     const date = fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }, e.timezone)
     const from = priceFrom(e.tiers)
     const grp = e.tiers.find((t) => t.groupSize > 1)
-    const subjects = [t('org.marketing.subj.when', { title: e.title, date, city: e.city }), from !== null ? t('org.marketing.subj.from', { price: naira(from), title: e.title }) : t('org.marketing.subj.almost', { title: e.title }), grp ? t('org.marketing.subj.crew', { tier: grp.name, title: e.title }) : t('org.marketing.subj.spot', { title: e.title })]
+    const subjects = [t('org.marketing.subj.when', { title: e.title, date, city: e.city }), from !== null ? t('org.marketing.subj.from', { price: naira(from, e.currency), title: e.title }) : t('org.marketing.subj.almost', { title: e.title }), grp ? t('org.marketing.subj.crew', { tier: grp.name, title: e.title }) : t('org.marketing.subj.spot', { title: e.title })]
     draft.value = {
       subjects, subject: subjects[0]!,
       body: [
         t('org.marketing.body.hi', { token: '{first_name}' }),
         e.summary,
-        `${t('org.marketing.body.when', { date, time: `${fmtTime(e.startsAt, e.timezone)} ${zoneLabel(e.timezone, e.startsAt)}` })}\n${t('org.marketing.body.where', { venue: e.venue, city: e.city })}\n${from !== null ? t('org.marketing.body.from', { price: naira(from) }) : ''}${grp ? ` ${t('org.marketing.body.group', { tier: grp.name, n: grp.groupSize })}` : ''}`,
+        `${t('org.marketing.body.when', { date, time: `${fmtTime(e.startsAt, e.timezone)} ${zoneLabel(e.timezone, e.startsAt)}` })}\n${t('org.marketing.body.where', { venue: e.venue, city: e.city })}\n${from !== null ? t('org.marketing.body.from', { price: naira(from, e.currency) }) : ''}${grp ? ` ${t('org.marketing.body.group', { tier: grp.name, n: grp.groupSize })}` : ''}`,
         t('org.marketing.body.cta'),
         t('org.marketing.body.unsubscribe'),
       ].join('\n\n'),

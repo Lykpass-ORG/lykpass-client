@@ -122,7 +122,11 @@ export interface ApiEventStream { source: 'lykluk' | 'external'; join_opens_minu
 export interface ApiEventFaq { question: string; answer: string }
 /** `time` is the clock time at the venue, "HH:MM". */
 export interface ApiEventAgendaItem { time: string; title: string; description: string }
-export interface ApiEventLineupItem { name: string; role: string }
+/** In a request send `photo_key` back as it was given and never `photo_url`. */
+export interface ApiEventLineupItem { name: string; role: string; photo_key?: string | null; photo_url?: string | null }
+export interface ApiEventLineupInput { name: string; role: string; photo_key?: string | null }
+/** A line-up picture once it is published (POST /organizers/me/events/lineup-photos). */
+export interface ApiLineupPhoto { key: string; url: string }
 /** Prices are integers in minor units of `currency` (800000 = ₦8,000.00). `sold` is only in the organizer's view. */
 export interface ApiEventTier {
   id: string; name: string; preset: string; group_size: number; capacity: number; remaining: number; description: string; price: number
@@ -133,12 +137,19 @@ export interface ApiEvent {
   id: string; slug: string; status: ApiEventStatus; visibility: ApiEventVisibility; published_at: string | null
   title: string; summary: string; description: string; category: ApiEventCategory; tags: string[]; format: ApiEventFormat
   country: string; currency: string; city: string; venue: string; address: string; starts_at: string; ends_at: string
+  /** Where the venue is on the map: both or neither. `place_id` is Google's. */ latitude?: number | null; longitude?: number | null; place_id?: string | null
   /** IANA name: show the times in it. */ timezone: string
   image_url: string | null; has_uploaded_cover: boolean; age_guidance: string; refund_policy: string
   parking: boolean; stream: ApiEventStream | null; sales_paused: boolean; popularity: number
   faqs: ApiEventFaq[]; agenda: ApiEventAgendaItem[]; lineup: ApiEventLineupItem[]
   organizer: { id: string; name: string; verified: boolean; events: number; logo_url: string | null }
   tiers: ApiEventTier[]
+  /**
+   * The language the organizer wrote the texts in ("en" | "fr" | "es" | "de"; null when unknown), and whether the
+   * texts here are a machine translation of them into the language asked for (`?lang=`). `GET /events/{slug}?original=true`
+   * answers the texts as written. The organizer's own view is always the original: `translated` is false there.
+   */
+  language?: string | null; translated?: boolean
   /** Only in the organizer's own view (/organizers/me/events); null or absent in the public catalogue. */
   online_url?: string | null; tickets_sold?: number | null; tickets_total?: number | null; publish_blockers?: ApiPublishBlocker[] | null
   created_at: string; updated_at: string
@@ -155,10 +166,12 @@ export interface ApiEventTierInput {
 export type ApiEventTierUpdate = Partial<ApiEventTierInput>
 /** POST /organizers/me/events: saved as a draft unless `publish` is true. */
 export interface ApiEventInput {
+  /** Where it is held (one of GET /countries). Left out: the organizer's home country. The event's currency follows it. */ country?: string
+  latitude: number | null; longitude: number | null; place_id: string | null
   title: string; summary: string; description: string; category: ApiEventCategory; tags: string[]; format: ApiEventFormat; city: string; venue: string; address: string
   starts_at: string; ends_at: string; timezone: string; visibility: ApiEventVisibility; slug?: string | null
   image_url: string | null; online_url: string | null; age_guidance: string; refund_policy: string; parking: boolean; stream: ApiEventStream | null
-  faqs: ApiEventFaq[]; agenda: ApiEventAgendaItem[]; lineup: ApiEventLineupItem[]; tiers: ApiEventTierInput[]; publish?: boolean
+  faqs: ApiEventFaq[]; agenda: ApiEventAgendaItem[]; lineup: ApiEventLineupInput[]; tiers: ApiEventTierInput[]; publish?: boolean
 }
 /** PATCH /organizers/me/events/{id}: only what is sent changes. Tiers change through their own endpoints. */
 export type ApiEventUpdate = Partial<Omit<ApiEventInput, 'tiers' | 'publish'>> & { sales_paused?: boolean }

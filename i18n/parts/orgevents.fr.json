@@ -47,7 +47,8 @@
         "title": "Enregistrer vos modifications ?",
         "body": "La page de l’événement est mise à jour immédiatement.",
         "bodyDraft": "Le brouillon est mis à jour. Rien n’est public tant que vous ne publiez pas.",
-        "bodyReschedule": "La date ou l’heure change pour les personnes qui ont déjà des billets. La page de l’événement est mise à jour immédiatement."
+        "bodyReschedule": "La date ou l’heure change pour les personnes qui ont déjà des billets. La page de l’événement est mise à jour immédiatement.",
+        "bodyCountry": "Nouveau pays de l’événement : {country}. Les prix des billets gardent leurs chiffres et sont désormais en {currency}."
       },
       "tiers": {
         "title": "Enregistrer les billets ?",
@@ -109,7 +110,20 @@
         "role": "Rôle",
         "rolePh": "ex. Tête d’affiche, Animateur",
         "add": "Ajouter une personne",
-        "one": "cette personne"
+        "one": "cette personne",
+        "photoIntro": "Ajoutez une photo de chaque personne si vous en avez une.",
+        "photoAdd": "Ajouter une photo de {name}",
+        "photoReplace": "Remplacer la photo de {name}",
+        "photoAddShort": "Ajouter une photo",
+        "photoReplaceShort": "Remplacer",
+        "photoRemove": "Retirer la photo de {name}",
+        "photoRemoveShort": "Retirer",
+        "cropTitle": "Cadrez la photo",
+        "cropSub": "Faites glisser pour déplacer et zoomez pour ajuster. Tout ce qui est dans le cercle est affiché.",
+        "cropUse": "Utiliser cette photo",
+        "cropFit": "Afficher la photo entière",
+        "cropFrame": "Cadre de la photo. Faites glisser ou utilisez les flèches pour déplacer, plus et moins pour zoomer.",
+        "cropPreview": "Son rendu sur la page de l’événement."
       },
       "agenda": {
         "title": "Programme",
@@ -170,7 +184,7 @@
         "date": "Choisissez la date de l’événement.",
         "endSame": "La fin doit être après le début.",
         "future": "L’événement doit commencer dans le futur.",
-        "venue": "Ajoutez le lieu et la ville.",
+        "venue": "Ajoutez le lieu.",
         "streamLink": "Ajoutez le lien pour regarder. Il doit commencer par https://",
         "slugChars": "Utilisez des lettres minuscules, des chiffres et des tirets simples, sans tiret au début ni à la fin.",
         "slugShort": "Le lien doit comporter au moins 3 caractères.",
@@ -179,8 +193,14 @@
         "agenda": "Indiquez ce qui se passe pour chaque étape du programme qui a une note.",
         "lineup": "Ajoutez un nom pour chaque personne de la programmation.",
         "allHidden": "Au moins un billet doit être visible sur la page de l’événement.",
-        "tooManyTiers": "Un événement peut avoir jusqu’à {max} types de billets."
-      }
+        "tooManyTiers": "Un événement peut avoir jusqu’à {max} types de billets.",
+        "country": "Choisissez le pays où a lieu l’événement.",
+        "city": "Ajoutez la ville."
+      },
+      "titleHelp": "Le nom que les gens voient et recherchent. Court, c’est mieux.",
+      "country": "Pays",
+      "countryPlaceholder": "Choisissez un pays",
+      "currencyNote": "Les billets sont en {currency} ({code}, {symbol})."
     },
     "list": {
       "intro": "Tous vos événements : brouillons, en vente, passés et annulés.",
@@ -233,14 +253,11 @@
       "missing": "Manquant",
       "hint": {
         "starts_at": "Choisissez une date et une heure de début à venir.",
-        "venue": "Ajoutez les deux dans Détails.",
+        "venue": "Ajoutez le lieu et la ville.",
         "tiers": "Ajoutez au moins un billet non masqué, avec un nom."
       }
     },
     "tier": {
-      "presetsNote": "Choisissez un billet prêt à l’emploi ou partez de zéro. Vous pouvez tout renommer et modifier.",
-      "kind": "Payant ou gratuit",
-      "paid": "Payant",
       "moveUp": "Monter {name}",
       "moveDown": "Descendre {name}",
       "sold": "{n} vendu | {n} vendus",
@@ -249,7 +266,7 @@
       "descriptionPh": "Ce que ce billet inclut",
       "perks": "Ce qui est inclus",
       "perksPh": "ex. Boisson de bienvenue",
-      "more": "Période de vente, limites et visibilité",
+      "more": "Plus d’options",
       "minPerOrder": "Minimum par commande",
       "salesStart": "Début des ventes",
       "salesStartNow": "Dès la publication",
@@ -271,7 +288,14 @@
       },
       "why": {
         "removeSold": "{n} billet est vendu : impossible de le retirer. Masquez-le pour arrêter de le vendre. | {n} billets sont vendus : impossible de le retirer. Masquez-le pour arrêter de le vendre."
-      }
+      },
+      "summary": "{n} billet · {price} | {n} billets · {price} chacun",
+      "summaryFree": "{n} billet gratuit | {n} billets gratuits",
+      "summaryGroup": "{size} personnes par billet, {people} au total",
+      "less": "Moins d’options",
+      "removeQ": "Supprimer {name} ?",
+      "removeBody": "Ce billet est retiré de l’événement.",
+      "removeBodySaved": "Il sera retiré de l’événement quand vous enregistrerez les billets."
     },
     "wizard": {
       "saveDraft": "Enregistrer le brouillon",
@@ -327,12 +351,42 @@
       "delete": {
         "title": "Supprimer cet événement",
         "text": "Le supprime définitivement. Possible uniquement tant qu’aucun billet n’est vendu."
-      }
+      },
+      "countryLocked": "Des billets sont vendus : le pays ne peut plus changer.",
+      "countryChange": "Les prix des billets sont en {from} aujourd’hui. Après l’enregistrement, ils seront en {to} : les chiffres restent les mêmes, vérifiez-les."
     },
     "venue": {
       "hint": "Commencez à écrire et choisissez un lieu pour remplir l’adresse et la ville.",
       "suggestions": "Suggestions de lieux",
-      "count": "{n} suggestion. Utilisez les flèches pour choisir. | {n} suggestions. Utilisez les flèches pour choisir."
+      "count": "{n} suggestion. Utilisez les flèches pour choisir. | {n} suggestions. Utilisez les flèches pour choisir.",
+      "pinned": "Épinglé sur la carte"
+    },
+    "hints": {
+      "category": "Aide les gens à trouver votre événement quand ils parcourent par centre d’intérêt.",
+      "format": "Sur place : dans un lieu. En ligne : on regarde une diffusion. Hybride : les deux à la fois.",
+      "summary": "Une phrase affichée sur les cartes d’événement et dans les résultats de recherche.",
+      "tags": "Des mots que les gens pourraient chercher, comme afrobeats ou networking.",
+      "age": "À qui s’adresse l’événement, par exemple 18+ ou tous âges.",
+      "refund": "Ce qui se passe si un participant ne peut pas venir. Les gens le voient avant de payer.",
+      "country": "Là où l’événement a lieu. Il fixe la devise de vos billets. Seuls les pays où Lykpass est ouvert sont proposés.",
+      "venue": "Commencez à écrire et choisissez le lieu dans la liste : nous remplissons l’adresse et la ville et l’épinglons sur la carte.",
+      "address": "Rue et numéro, pour que les gens trouvent l’entrée.",
+      "zone": "Tout le monde voit les heures dans ce fuseau, où qu’il soit.",
+      "endDate": "Nécessaire seulement si l’événement se termine un autre jour.",
+      "visibility": "Les événements publics apparaissent dans la recherche. Les non répertoriés ne s’ouvrent qu’avec le lien.",
+      "link": "L’adresse web de la page de votre événement. Courte et facile à saisir, c’est l’idéal.",
+      "stream": "Le lien où les détenteurs de billets regardent. Eux seuls le voient.",
+      "joinOpens": "Combien de temps avant le début les détenteurs de billets peuvent ouvrir la diffusion.",
+      "replay": "Pendant combien de jours les détenteurs de billets peuvent revoir l’événement.",
+      "price": "Le prix d’un billet, en {currency}. À 0, il est gratuit.",
+      "capacity": "Combien de billets de ce type vous voulez vendre. La vente s’arrête quand il n’y en a plus.",
+      "tierDescription": "Une courte ligne affichée sous le nom du billet.",
+      "perks": "Ce qui est compris dans ce billet, affiché en liste.",
+      "groupSize": "Combien de personnes un billet fait entrer : 2 pour un duo, 6 pour une table de six.",
+      "minPerOrder": "Le nombre minimum de billets à acheter en une fois.",
+      "maxPerOrder": "Le nombre maximum de billets qu’une personne peut acheter en une fois.",
+      "salesStart": "Quand les gens peuvent commencer à acheter. Laissez vide pour vendre dès la publication.",
+      "salesEnd": "Quand ce billet cesse d’être vendu. Laissez vide pour vendre jusqu’à la fin de l’événement."
     }
   }
 }

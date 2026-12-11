@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Lykpass : trouvez de vrais événements grâce à l’IA",
+    "title": "Lykpass : trouvez de vrais événements grâce à l’IA",
     "description": "Dites à Lykpass ce qui vous fait envie et obtenez de vrais événements réservables, adaptés à votre budget, vos dates et vos goûts."
   },
   "lang": {
@@ -107,7 +107,7 @@
       "code": "Saisissez le code à 6 chiffres reçu par e-mail.",
       "password": {
         "short": "Utilisez au moins 8 caractères.",
-        "weak": "Ajoutez un chiffre ou un symbole : pas uniquement des lettres ou des chiffres."
+        "weak": "Ajoutez un chiffre ou un symbole : pas uniquement des lettres ou des chiffres."
       }
     },
     "footer": {
@@ -140,9 +140,9 @@
       "title": "Bon retour",
       "sub": "Connectez-vous à votre compte Lykpass.",
       "subOrganizer": "Connectez-vous pour gérer vos événements.",
-      "forgot": "Mot de passe oublié ?",
+      "forgot": "Mot de passe oublié ?",
       "submit": "Se connecter",
-      "noAccount": "Nouveau sur Lykpass ?",
+      "noAccount": "Nouveau sur Lykpass ?",
       "toSignup": "Créer un compte"
     },
     "signup": {
@@ -151,10 +151,10 @@
       "sub": "Trouvez des événements et gardez vos billets au même endroit.",
       "subOrganizer": "Créez votre compte maintenant. La configuration organisateur prend environ une minute.",
       "submit": "Créer le compte",
-      "haveAccount": "Vous avez déjà un compte ?",
+      "haveAccount": "Vous avez déjà un compte ?",
       "toLogin": "Se connecter",
       "kind": {
-        "label": "Qu’est-ce qui vous amène sur Lykpass ?",
+        "label": "Qu’est-ce qui vous amène sur Lykpass ?",
         "organizer": "J’organise",
         "attendee": "Je participe"
       }
@@ -165,7 +165,7 @@
       "code": "Code de vérification",
       "submit": "Vérifier et continuer",
       "resendIn": "Vous pourrez demander un nouveau code dans {n} s.",
-      "noCode": "Vous ne l’avez pas reçu ?",
+      "noCode": "Vous ne l’avez pas reçu ?",
       "resend": "Envoyer un nouveau code",
       "resent": "Un nouveau code est en route.",
       "wrongEmail": "Utiliser une autre adresse e-mail",
@@ -193,7 +193,7 @@
       "progress": "Étape {n} sur {total}",
       "signedInAs": "Connecté en tant que {email}.",
       "type": {
-        "title": "Comment organisez-vous vos événements ?",
+        "title": "Comment organisez-vous vos événements ?",
         "sub": "Choisissez ce qui correspond à votre activité aujourd’hui.",
         "label": "Type d’organisateur",
         "note": "Dans les deux cas, vous pourrez publier votre premier événement dès la fin de la configuration.",
@@ -203,11 +203,11 @@
         },
         "corporate": {
           "title": "Entreprise",
-          "body": "Une structure enregistrée : société, salle, agence ou association."
+          "body": "Une structure enregistrée : société, salle, agence ou association."
         }
       },
       "details": {
-        "titleIndividual": "Comment doit-on vous appeler ?",
+        "titleIndividual": "Comment doit-on vous appeler ?",
         "titleCorporate": "Parlez-nous de votre entreprise",
         "sub": "C’est tout ce qu’il nous faut pour ouvrir votre tableau de bord.",
         "name": "Nom d’organisateur",
@@ -231,7 +231,7 @@
       }
     },
     "signOutConfirm": {
-      "title": "Se déconnecter de Lykpass ?",
+      "title": "Se déconnecter de Lykpass ?",
       "body": "Vous devrez vous reconnecter pour retrouver votre compte sur cet appareil."
     }
   },
@@ -321,7 +321,7 @@
         "sub": "Déconnectez tout appareil que vous ne reconnaissez pas.",
         "browserOn": "{browser} sur {os}",
         "unknown": "Appareil inconnu",
-        "lastActive": "Dernière activité : {date}",
+        "lastActive": "Dernière activité : {date}",
         "loadError": "Impossible de charger vos appareils."
       },
       "notif": {
@@ -403,7 +403,7 @@
       "pw": {
         "title": "Mot de passe",
         "never": "aucune ici",
-        "lastChanged": "Dernière modification : {date}.",
+        "lastChanged": "Dernière modification : {date}.",
         "current": "Mot de passe actuel",
         "new": "Nouveau mot de passe",
         "hide": "Masquer les mots de passe",
@@ -437,15 +437,15 @@
         "codeTitle": "Saisissez le code à 6 chiffres",
         "codeBody": "Depuis votre application d’authentification. Il change toutes les 30 secondes.",
         "codeLabel": "Code à 6 chiffres",
-        "protoNote": "Prototype : n’importe quels 6 chiffres fonctionnent, sauf 000000.",
+        "protoNote": "Prototype : n’importe quels 6 chiffres fonctionnent, sauf 000000.",
         "saveTitle": "Enregistrez vos codes de récupération",
         "saveBody": "Si vous perdez votre téléphone, chaque code vous permet de vous connecter une fois. Rangez-les en lieu sûr, loin de votre téléphone.",
         "saved": "J’ai enregistré ces codes.",
         "turnOn": "Activer la double authentification"
       },
       "confirm": {
-        "offTitle": "Désactiver la double authentification ?",
-        "regenTitle": "Créer de nouveaux codes de récupération ?",
+        "offTitle": "Désactiver la double authentification ?",
+        "regenTitle": "Créer de nouveaux codes de récupération ?",
         "offBody": "Votre compte sera moins sûr, et les actions d’administration seront bloquées.",
         "regenBody": "Vos anciens codes cesseront de fonctionner.",
         "enterCode": "Saisissez un code pour confirmer.",
@@ -510,16 +510,21 @@
     "askBoris": "Demander à Boris",
     "toastSaved": "Brouillon enregistré. Reprenez-le quand vous voulez depuis Créer un événement.",
     "steps": {
-      "describe": "Décrire",
-      "details": "Détails",
       "tickets": "Billets",
-      "review": "Vérifier"
+      "basics": "L’essentiel",
+      "where": "Où",
+      "when": "Quand",
+      "story": "Image et texte",
+      "extras": "Extras",
+      "publish": "Publier"
     },
     "stepper": {
-      "progress": "Progression"
+      "progress": "Progression",
+      "stepOf": "Étape {n} sur {total}",
+      "goTo": "Aller à {name}"
     },
     "resume": {
-      "saved": "Vous avez un brouillon enregistré :",
+      "saved": "Vous avez un brouillon enregistré :",
       "untitled": "Brouillon sans titre",
       "resume": "Reprendre",
       "discard": "Supprimer"
@@ -537,12 +542,10 @@
       "tooShort": "Ajoutez un peu plus de détails, une phrase suffit.",
       "drafting": "Rédaction…",
       "draft": "Rédiger avec l’IA",
-      "skip": "Passer, je l’écris moi-même"
+      "optional": "Facultatif",
+      "drafted": "Boris a rédigé un brouillon. Relisez-le et modifiez ce que vous voulez."
     },
     "details": {
-      "title": "Détails de l’événement",
-      "aiTitle": "Brouillon assisté par l’IA",
-      "aiHint": "À relire avant publication",
       "aiBody": "Boris a rédigé le titre, la description, les tags, la catégorie et l’âge conseillé à partir de votre phrase. Relisez et modifiez ce que vous voulez. Rien n’est publié tant que vous ne le faites pas vous-même."
     },
     "fields": {
@@ -586,21 +589,20 @@
       "replay": "Replay (jours, 0 = aucun)"
     },
     "errors": {
-      "noTiers": "Ajoutez au moins une catégorie de billet",
+      "noTiers": "Ajoutez au moins un billet.",
       "tierName": "Chaque catégorie de billet doit avoir un nom",
       "tierNamesUnique": "Les catégories doivent avoir des noms différents",
-      "overCap": "Vos billets font entrer {people} personnes, mais le lieu n’en accueille que {cap}. Réduisez les billets en vente ou augmentez la capacité du lieu."
-    },
-    "tickets": {
-      "title": "Billets",
-      "intro": "Proposez des billets individuels, des billets de groupe, ou les deux. Pour un billet de groupe, l’acheteur indique le nom complet et l’e-mail de chaque invité au paiement."
+      "overCap": "Vos billets font entrer {people} personnes, mais le lieu n’en accueille que {cap}. Réduisez les billets en vente ou augmentez la capacité du lieu.",
+      "chooseKind": "Indiquez si l’événement est gratuit ou payant.",
+      "paidNoPrice": "Vous avez choisi payant : donnez un prix à au moins un billet, ou passez à gratuit."
     },
     "review": {
-      "title": "Vérifier et publier",
       "ticketsTotal": "Billets · {n} personne au total | Billets · {n} personnes au total",
-      "tierMeta": "· pour {size} · {cap} en vente",
       "publishNote": "Publier, c’est votre décision et la vôtre seule. Rien n’est mis en ligne tant que vous n’appuyez pas sur Publier.",
-      "reviewedCheck": "J’ai lu et modifié le titre et la description rédigés avec l’IA, et ils sont exacts."
+      "reviewedCheck": "J’ai lu et modifié le titre et la description rédigés avec l’IA, et ils sont exacts.",
+      "toFix": "Quelques points à corriger avant de publier",
+      "payoutNote": "Les ventes de billets ({country}) sont versées en {currency}. Vous pouvez publier maintenant et configurer les versements quand vous serez prêt.",
+      "payoutLink": "Configurer les versements"
     },
     "preview": {
       "label": "Aperçu en direct",
@@ -617,27 +619,28 @@
       "aiReviewed": "Texte assisté par l’IA relu"
     },
     "footer": {
-      "stepOf": "Étape {n} sur {total} : {name}",
+      "stepOf": "Étape {n} sur {total} : {name}",
       "publishing": "Publication…",
-      "publish": "Publier l’événement"
+      "publish": "Publier l’événement",
+      "nextUp": "Ensuite : {name}",
+      "skip": "Passer pour l’instant"
     },
     "tiers": {
       "add": "Ajouter une catégorie",
-      "addCustom": "Ajouter une catégorie personnalisée",
-      "empty": "Aucune catégorie pour l’instant. Ajoutez-en au moins une pour vendre des billets.",
-      "name": "Nom de la catégorie",
-      "namePlaceholder": "ex. Bande, Table anniversaire, Backstage",
-      "nameRequired": "Donnez un nom à cette catégorie",
+      "addCustom": "Sur mesure",
+      "empty": "Aucun billet pour l’instant. Ajoutez-en un ci-dessous.",
+      "name": "Nom du billet",
+      "namePlaceholder": "ex. Entrée générale",
+      "nameRequired": "Donnez un nom à ce billet",
       "remove": "Retirer {name}",
-      "fallback": "la catégorie",
+      "fallback": "ce billet",
       "peoplePerTicket": "Personnes par billet",
-      "price": "Prix par billet ({currency})",
-      "toSell": "Billets en vente",
+      "price": "Prix",
+      "toSell": "Combien",
       "maxPerOrder": "Max. par commande",
       "free": "Billet gratuit.",
       "freeNote": "Les invités indiquent quand même leur nom et leur e-mail.",
       "perPerson": "Soit {price} par personne.",
-      "admitsTotal": "{n} personne au total. | {n} personnes au total.",
       "groupNote": "L’acheteur indique le nom et l’e-mail de chaque invité.",
       "suggest": "Suggérer un prix",
       "suggestion": "Prix suggéré",
@@ -646,8 +649,9 @@
       "perPersonShort": "{price} / personne",
       "totalTickets": "Billets",
       "totalPeople": "Personnes",
-      "totalPeopleRoom": "Personnes (lieu : {n})",
-      "ifAllSold": "Si tout est vendu"
+      "totalPeopleRoom": "Personnes (lieu : {n})",
+      "ifAllSold": "Si tout est vendu",
+      "freeAtZero": "Billet gratuit. Saisissez un prix pour le rendre payant."
     },
     "presets": {
       "hints": {
@@ -687,13 +691,80 @@
         "medium": "moyenne",
         "high": "élevée"
       },
-      "aria": "Prévision des ventes de billets : {sold} vendus à ce jour, {lo} à {hi} attendus d’ici l’événement, confiance {level}.",
+      "aria": "Prévision des ventes de billets : {sold} vendus à ce jour, {lo} à {hi} attendus d’ici l’événement, confiance {level}.",
       "capacity": "Capacité {n}",
       "today": "Aujourd’hui",
       "event": "Événement",
       "sold": "Vendus à ce jour",
       "expected": "Prévu",
       "range": "Fourchette probable"
+    },
+    "step": {
+      "basics": {
+        "title": "Commençons par l’essentiel",
+        "intro": "Un nom, le type d’événement, et s’il a lieu sur place ou en ligne."
+      },
+      "where": {
+        "title": "Où a-t-il lieu ?",
+        "intro": "Le pays fixe la devise de vos billets. Choisissez le lieu dans la liste et nous remplissons le reste."
+      },
+      "when": {
+        "title": "Quand a-t-il lieu ?",
+        "intro": "Les dates et heures sont dans le fuseau horaire de l’événement."
+      },
+      "story": {
+        "title": "Donnez envie de venir",
+        "intro": "Une image de couverture et quelques mots pour expliquer pourquoi venir."
+      },
+      "tickets": {
+        "title": "Préparez vos billets",
+        "intro": "Gratuit ou payant ? Commencez par un billet. Vous pourrez en ajouter à tout moment."
+      },
+      "extras": {
+        "title": "Quelque chose à ajouter ?",
+        "intro": "Tout ceci est facultatif. Passez cette étape et revenez-y plus tard si vous le souhaitez."
+      },
+      "publish": {
+        "title": "Vérifiez et publiez",
+        "intro": "Voici ce que les gens verront. Revenez à n’importe quelle étape pour modifier."
+      }
+    },
+    "where": {
+      "currencyChanged": "Vos prix ont été saisis en {from}. Ils sont maintenant en {to} : les chiffres n’ont pas changé, vérifiez-les.",
+      "currencyOk": "Compris"
+    },
+    "when": {
+      "zoneFromCountry": "Défini d’après le pays ({country}). Modifiez-le si l’événement a lieu dans un autre fuseau."
+    },
+    "extras": {
+      "goodToKnow": "Bon à savoir"
+    },
+    "kind": {
+      "title": "L’événement est-il gratuit ou payant ?",
+      "free": "Gratuit",
+      "freeHint": "Personne ne paie. Les invités s’inscrivent simplement.",
+      "paid": "Payant",
+      "paidHint": "Vous fixez le prix, en {currency}.",
+      "paidHintPlain": "Vous fixez le prix.",
+      "toFreeQ": "Rendre tous les billets gratuits ?",
+      "toFreeBody": "Les prix que vous avez saisis passent à 0.",
+      "toFreeYes": "Rendre gratuit"
+    },
+    "quick": {
+      "first": "Ajouter un billet",
+      "another": "Ajouter un autre billet",
+      "hint": "Partez d’un billet tout prêt et modifiez ce que vous voulez, ou créez le vôtre.",
+      "general": "Standard",
+      "generalName": "Entrée générale",
+      "generalHint": "Un billet, une personne.",
+      "vip": "VIP",
+      "vipHint": "Un billet premium avec des avantages.",
+      "early": "Prévente",
+      "earlyHint": "Un prix réduit pour les premiers acheteurs.",
+      "duo": "Duo",
+      "duoHint": "Un billet pour deux personnes.",
+      "table": "Table",
+      "tableHint": "Un billet pour un groupe à une table."
     }
   },
   "checkout": {
@@ -743,7 +814,7 @@
     "fullName": "Nom complet",
     "email": "E-mail",
     "guests": {
-      "title": "Qui d’autre vient ?",
+      "title": "Qui d’autre vient ?",
       "body": "Ajoutez le nom complet et l’e-mail de chaque invité. Chacun reçoit son propre billet et son code d’entrée par e-mail.",
       "nameLabel": "{label}, nom complet"
     },
@@ -751,7 +822,7 @@
       "title": "Paiement",
       "note": "Les données de carte et bancaires sont saisies sur la page du prestataire de paiement. Lykpass ne les voit ni ne les conserve jamais. Ce prototype simule le paiement."
     },
-    "agree": "J’ai lu la politique de remboursement de cet événement : {policy}",
+    "agree": "J’ai lu la politique de remboursement de cet événement : {policy}",
     "ageConfirm": "Cet événement est réservé aux {age} ans et plus. Toutes les personnes présentes ont {age} ans ou plus et apporteront une pièce d’identité valide. Sans elle, l’entrée et l’accès au direct sont refusés.",
     "tooYoung": "Votre profil indique que vous avez {age} ans, et cet événement est réservé aux {min} ans et plus. Vous ne pouvez pas le réserver. Si votre date de naissance est erronée, corrigez-la dans {link}.",
     "yourAccount": "votre compte",
@@ -788,7 +859,7 @@
     "settings": {
       "account": {
         "title": "Enregistrer les informations de votre compte ?",
-        "body": "Votre nom s’affichera ainsi${N}: {name}."
+        "body": "Votre nom s’affichera ainsi : {name}."
       },
       "organizer": {
         "title": "Mettre à jour votre profil d’organisateur ?",
@@ -827,7 +898,7 @@
   },
   "discover": {
     "home": {
-      "title": "Lykpass : trouvez de vrais événements en les décrivant",
+      "title": "Lykpass : trouvez de vrais événements en les décrivant",
       "hero": {
         "eyebrow": "Dites à Boris ce qui vous fait envie",
         "title": "Dites ce que vous voulez. Obtenez de vrais événements à réserver.",
@@ -847,7 +918,7 @@
       },
       "personalize": {
         "label": "Personnalisation",
-        "title": "Envie de suggestions sur mesure ?",
+        "title": "Envie de suggestions sur mesure ?",
         "body": "Facultatif. Activez la personnalisation et Boris vous explique pourquoi chaque événement apparaît. La recherche fonctionne de la même façon dans tous les cas.",
         "cta": "Choisir ce que je partage"
       },
@@ -876,7 +947,7 @@
       },
       "soon": "À venir",
       "organizer": {
-        "title": "Vous organisez un événement ?",
+        "title": "Vous organisez un événement ?",
         "body": "Décrivez-le en une phrase. Lykpass rédige la page, suggère un prix à partir d’événements comparables et affiche une prévision de ventes. Vous validez tout avant la mise en ligne.",
         "cta": "Créer un événement"
       }
@@ -884,8 +955,8 @@
     "events": {
       "pageTitle": "Découvrir des événements · Lykpass",
       "thinking": "Je lis votre demande…",
-      "understood": "Boris a compris :",
-      "aiOff": "La recherche IA est désactivée pour le moment : vous voyez les résultats classiques par mots-clés et filtres.",
+      "understood": "Boris a compris :",
+      "aiOff": "La recherche IA est désactivée pour le moment : vous voyez les résultats classiques par mots-clés et filtres.",
       "bookingNormal": "La réservation fonctionne normalement.",
       "filters": {
         "title": "Filtres",
@@ -990,6 +1061,15 @@
       "byOrganizer": "Indiqué par l’organisateur"
     },
     "unlisted": "Cet événement n’est pas répertorié. Seules les personnes disposant du lien peuvent le voir.",
+    "translation": {
+      "note": "Traduction automatique. Langue d’origine : {language}",
+      "noteAny": "Traduction automatique",
+      "original": "Texte d’origine ({language})",
+      "originalAny": "Texte d’origine, tel que rédigé par l’organisateur",
+      "showOriginal": "Voir l’original",
+      "showTranslation": "Voir la traduction",
+      "failed": "Impossible de charger l’original. Réessayez."
+    },
     "error": {
       "title": "Impossible de charger cet événement",
       "body": "Vérifiez votre connexion, puis réessayez."
@@ -1055,14 +1135,14 @@
       "placeholder": "Posez votre question sur cet événement",
       "send": "Envoyer",
       "suggest": {
-        "cost": "Combien ça coûte ?",
-        "parking": "Y a-t-il un parking ?",
-        "refund": "Quelle est la politique de remboursement ?",
-        "stream": "Comment rejoindre le direct ?",
-        "who": "C’est pour qui ?"
+        "cost": "Combien ça coûte ?",
+        "parking": "Y a-t-il un parking ?",
+        "refund": "Quelle est la politique de remboursement ?",
+        "stream": "Comment rejoindre le direct ?",
+        "who": "C’est pour qui ?"
       },
       "source": {
-        "label": "Source : {source}",
+        "label": "Source : {source}",
         "group": "Règles des billets de groupe",
         "refund": "Politique de remboursement",
         "availability": "Disponibilité des billets",
@@ -1077,7 +1157,7 @@
       "answer": {
         "group": "Pour les billets duo, trio, groupe et table, la personne qui réserve indique le nom complet et l’e-mail de chaque participant. Chacun reçoit son propre billet.",
         "soldOut": "Tous les types de billets sont complets pour le moment.",
-        "tierLine": "{name}{admits} : {price}{each}, {left}",
+        "tierLine": "{name}{admits} : {price}{each}, {left}",
         "admits": "({n} entrées)",
         "each": "(soit {price} par personne)",
         "left": "{n} restant | {n} restants",
@@ -1094,10 +1174,10 @@
       "title": "Rejoindre {title}",
       "intro": "Votre billet est valable pour un seul stream actif à la fois. Pas besoin de compte Lykluk pour l’avoir acheté.",
       "openApp": "Ouvrir dans l’app Lykluk",
-      "noApp": "Vous n’avez pas l’app ?",
+      "noApp": "Vous n’avez pas l’app ?",
       "afterInstall": "Après l’installation, vous revenez directement à cet événement.",
       "browser": "Regarder dans le navigateur",
-      "fallback": "Lykluk indisponible ? Le lien de secours de l’organisateur s’affiche ici pour les détenteurs de billets."
+      "fallback": "Lykluk indisponible ? Le lien de secours de l’organisateur s’affiche ici pour les détenteurs de billets."
     }
   },
   "join": {
@@ -1679,7 +1759,7 @@
           "IN_REVIEW": "Informations reçues. Le prestataire de paiement les vérifie.",
           "ACTION_REQUIRED": "La configuration n'est pas terminée. Reprenez-la quand vous voulez."
         },
-        "provider": "Prestataire de paiement : {provider}",
+        "provider": "Prestataire de paiement : {provider}",
         "invited": "{provider} vous a envoyé une invitation par e-mail. Ouvrez-la pour terminer la configuration de votre compte de virement.",
         "providerTermsLink": "conditions générales de {provider}",
         "notSetUp": "Non configuré",
@@ -2171,7 +2251,8 @@
         "title": "Enregistrer vos modifications ?",
         "body": "La page de l’événement est mise à jour immédiatement.",
         "bodyDraft": "Le brouillon est mis à jour. Rien n’est public tant que vous ne publiez pas.",
-        "bodyReschedule": "La date ou l’heure change pour les personnes qui ont déjà des billets. La page de l’événement est mise à jour immédiatement."
+        "bodyReschedule": "La date ou l’heure change pour les personnes qui ont déjà des billets. La page de l’événement est mise à jour immédiatement.",
+        "bodyCountry": "Nouveau pays de l’événement : {country}. Les prix des billets gardent leurs chiffres et sont désormais en {currency}."
       },
       "tiers": {
         "title": "Enregistrer les billets ?",
@@ -2233,7 +2314,20 @@
         "role": "Rôle",
         "rolePh": "ex. Tête d’affiche, Animateur",
         "add": "Ajouter une personne",
-        "one": "cette personne"
+        "one": "cette personne",
+        "photoIntro": "Ajoutez une photo de chaque personne si vous en avez une.",
+        "photoAdd": "Ajouter une photo de {name}",
+        "photoReplace": "Remplacer la photo de {name}",
+        "photoAddShort": "Ajouter une photo",
+        "photoReplaceShort": "Remplacer",
+        "photoRemove": "Retirer la photo de {name}",
+        "photoRemoveShort": "Retirer",
+        "cropTitle": "Cadrez la photo",
+        "cropSub": "Faites glisser pour déplacer et zoomez pour ajuster. Tout ce qui est dans le cercle est affiché.",
+        "cropUse": "Utiliser cette photo",
+        "cropFit": "Afficher la photo entière",
+        "cropFrame": "Cadre de la photo. Faites glisser ou utilisez les flèches pour déplacer, plus et moins pour zoomer.",
+        "cropPreview": "Son rendu sur la page de l’événement."
       },
       "agenda": {
         "title": "Programme",
@@ -2294,7 +2388,7 @@
         "date": "Choisissez la date de l’événement.",
         "endSame": "La fin doit être après le début.",
         "future": "L’événement doit commencer dans le futur.",
-        "venue": "Ajoutez le lieu et la ville.",
+        "venue": "Ajoutez le lieu.",
         "streamLink": "Ajoutez le lien pour regarder. Il doit commencer par https://",
         "slugChars": "Utilisez des lettres minuscules, des chiffres et des tirets simples, sans tiret au début ni à la fin.",
         "slugShort": "Le lien doit comporter au moins 3 caractères.",
@@ -2303,8 +2397,14 @@
         "agenda": "Indiquez ce qui se passe pour chaque étape du programme qui a une note.",
         "lineup": "Ajoutez un nom pour chaque personne de la programmation.",
         "allHidden": "Au moins un billet doit être visible sur la page de l’événement.",
-        "tooManyTiers": "Un événement peut avoir jusqu’à {max} types de billets."
-      }
+        "tooManyTiers": "Un événement peut avoir jusqu’à {max} types de billets.",
+        "country": "Choisissez le pays où a lieu l’événement.",
+        "city": "Ajoutez la ville."
+      },
+      "titleHelp": "Le nom que les gens voient et recherchent. Court, c’est mieux.",
+      "country": "Pays",
+      "countryPlaceholder": "Choisissez un pays",
+      "currencyNote": "Les billets sont en {currency} ({code}, {symbol})."
     },
     "list": {
       "intro": "Tous vos événements : brouillons, en vente, passés et annulés.",
@@ -2357,14 +2457,11 @@
       "missing": "Manquant",
       "hint": {
         "starts_at": "Choisissez une date et une heure de début à venir.",
-        "venue": "Ajoutez les deux dans Détails.",
+        "venue": "Ajoutez le lieu et la ville.",
         "tiers": "Ajoutez au moins un billet non masqué, avec un nom."
       }
     },
     "tier": {
-      "presetsNote": "Choisissez un billet prêt à l’emploi ou partez de zéro. Vous pouvez tout renommer et modifier.",
-      "kind": "Payant ou gratuit",
-      "paid": "Payant",
       "moveUp": "Monter {name}",
       "moveDown": "Descendre {name}",
       "sold": "{n} vendu | {n} vendus",
@@ -2373,7 +2470,7 @@
       "descriptionPh": "Ce que ce billet inclut",
       "perks": "Ce qui est inclus",
       "perksPh": "ex. Boisson de bienvenue",
-      "more": "Période de vente, limites et visibilité",
+      "more": "Plus d’options",
       "minPerOrder": "Minimum par commande",
       "salesStart": "Début des ventes",
       "salesStartNow": "Dès la publication",
@@ -2395,7 +2492,14 @@
       },
       "why": {
         "removeSold": "{n} billet est vendu : impossible de le retirer. Masquez-le pour arrêter de le vendre. | {n} billets sont vendus : impossible de le retirer. Masquez-le pour arrêter de le vendre."
-      }
+      },
+      "summary": "{n} billet · {price} | {n} billets · {price} chacun",
+      "summaryFree": "{n} billet gratuit | {n} billets gratuits",
+      "summaryGroup": "{size} personnes par billet, {people} au total",
+      "less": "Moins d’options",
+      "removeQ": "Supprimer {name} ?",
+      "removeBody": "Ce billet est retiré de l’événement.",
+      "removeBodySaved": "Il sera retiré de l’événement quand vous enregistrerez les billets."
     },
     "wizard": {
       "saveDraft": "Enregistrer le brouillon",
@@ -2451,12 +2555,42 @@
       "delete": {
         "title": "Supprimer cet événement",
         "text": "Le supprime définitivement. Possible uniquement tant qu’aucun billet n’est vendu."
-      }
+      },
+      "countryLocked": "Des billets sont vendus : le pays ne peut plus changer.",
+      "countryChange": "Les prix des billets sont en {from} aujourd’hui. Après l’enregistrement, ils seront en {to} : les chiffres restent les mêmes, vérifiez-les."
     },
     "venue": {
       "hint": "Commencez à écrire et choisissez un lieu pour remplir l’adresse et la ville.",
       "suggestions": "Suggestions de lieux",
-      "count": "{n} suggestion. Utilisez les flèches pour choisir. | {n} suggestions. Utilisez les flèches pour choisir."
+      "count": "{n} suggestion. Utilisez les flèches pour choisir. | {n} suggestions. Utilisez les flèches pour choisir.",
+      "pinned": "Épinglé sur la carte"
+    },
+    "hints": {
+      "category": "Aide les gens à trouver votre événement quand ils parcourent par centre d’intérêt.",
+      "format": "Sur place : dans un lieu. En ligne : on regarde une diffusion. Hybride : les deux à la fois.",
+      "summary": "Une phrase affichée sur les cartes d’événement et dans les résultats de recherche.",
+      "tags": "Des mots que les gens pourraient chercher, comme afrobeats ou networking.",
+      "age": "À qui s’adresse l’événement, par exemple 18+ ou tous âges.",
+      "refund": "Ce qui se passe si un participant ne peut pas venir. Les gens le voient avant de payer.",
+      "country": "Là où l’événement a lieu. Il fixe la devise de vos billets. Seuls les pays où Lykpass est ouvert sont proposés.",
+      "venue": "Commencez à écrire et choisissez le lieu dans la liste : nous remplissons l’adresse et la ville et l’épinglons sur la carte.",
+      "address": "Rue et numéro, pour que les gens trouvent l’entrée.",
+      "zone": "Tout le monde voit les heures dans ce fuseau, où qu’il soit.",
+      "endDate": "Nécessaire seulement si l’événement se termine un autre jour.",
+      "visibility": "Les événements publics apparaissent dans la recherche. Les non répertoriés ne s’ouvrent qu’avec le lien.",
+      "link": "L’adresse web de la page de votre événement. Courte et facile à saisir, c’est l’idéal.",
+      "stream": "Le lien où les détenteurs de billets regardent. Eux seuls le voient.",
+      "joinOpens": "Combien de temps avant le début les détenteurs de billets peuvent ouvrir la diffusion.",
+      "replay": "Pendant combien de jours les détenteurs de billets peuvent revoir l’événement.",
+      "price": "Le prix d’un billet, en {currency}. À 0, il est gratuit.",
+      "capacity": "Combien de billets de ce type vous voulez vendre. La vente s’arrête quand il n’y en a plus.",
+      "tierDescription": "Une courte ligne affichée sous le nom du billet.",
+      "perks": "Ce qui est compris dans ce billet, affiché en liste.",
+      "groupSize": "Combien de personnes un billet fait entrer : 2 pour un duo, 6 pour une table de six.",
+      "minPerOrder": "Le nombre minimum de billets à acheter en une fois.",
+      "maxPerOrder": "Le nombre maximum de billets qu’une personne peut acheter en une fois.",
+      "salesStart": "Quand les gens peuvent commencer à acheter. Laissez vide pour vendre dès la publication.",
+      "salesEnd": "Quand ce billet cesse d’être vendu. Laissez vide pour vendre jusqu’à la fin de l’événement."
     }
   },
   "privacy": {
@@ -2510,7 +2644,7 @@
       "body": "Les conversations avec Boris sont conservées brièvement pour améliorer les réponses, puis supprimées ou anonymisées. Les noms, e-mails et données de paiement ne sont jamais inclus dans les requêtes envoyées à l’IA.",
       "export": "Exporter mes données",
       "delete": "Supprimer mes données IA",
-      "confirmTitle": "Supprimer votre profil d’intérêts et vos données d’interaction avec l’IA ?",
+      "confirmTitle": "Supprimer votre profil d’intérêts et vos données d’interaction avec l’IA ?",
       "confirmBody": "Cette action est irréversible. Vos billets et commandes ne sont pas concernés.",
       "confirmYes": "Oui, supprimer"
     }
@@ -2526,16 +2660,16 @@
   },
   "seo": {
     "home": {
-      "title": "Lykpass : de vrais événements à Lagos, Abuja et ailleurs",
+      "title": "Lykpass : de vrais événements à Lagos, Abuja et ailleurs",
       "description": "Dites ce qui vous fait envie et obtenez de vrais événements réservables, adaptés à votre budget, vos dates et vos goûts. Concerts, soirées, gastronomie, humour, tech et événements en ligne."
     },
     "events": {
       "title": "Événements et billets à Lagos, Abuja et en ligne · Lykpass",
       "description": "Parcourez les prochains concerts, soirées, événements gastronomiques, spectacles d’humour, rencontres pro et événements en ligne. Prix réels, billets réservés en quelques minutes.",
-      "searchTitle": "« {q} » : événements et billets · Lykpass"
+      "searchTitle": "« {q} » : événements et billets · Lykpass"
     },
     "event": {
-      "title": "{title} : billets, {date} · Lykpass",
+      "title": "{title} : billets, {date} · Lykpass",
       "description": "{summary} {date}, {place}. {price}.",
       "from": "Billets à partir de {price}",
       "soldOut": "Complet",
@@ -2548,10 +2682,18 @@
       "events": "Événements"
     },
     "org": {
-      "description": "Lykpass est l’application événementielle native IA : trouvez de vrais événements en les décrivant, et organisez-les avec un copilote IA."
+      "description": "Lykpass est l’application événementielle native IA : trouvez de vrais événements en les décrivant, et organisez-les avec un copilote IA."
     }
   },
   "site": {
+    "error": {
+      "notFoundTitle": "Page introuvable",
+      "notFoundBody": "Cette page n’existe pas ou a été déplacée.",
+      "title": "Une erreur est survenue",
+      "body": "Impossible de charger cette page. Vérifiez votre connexion et réessayez.",
+      "retry": "Réessayer",
+      "home": "Retour à Lykpass"
+    },
     "nav": {
       "label": "Principal",
       "discover": "Découvrir",
@@ -2609,19 +2751,19 @@
   "support": {
     "title": "Aide et support",
     "hero": {
-      "title": "Comment pouvons-nous vous aider ?",
+      "title": "Comment pouvons-nous vous aider ?",
       "body": "La plupart des réponses sont ci-dessous. Sinon, discutez avec Boris pour une aide immédiate, ou avec une personne de l’équipe support."
     },
     "search": {
       "label": "Rechercher dans l’aide",
-      "placeholder": "Rechercher : remboursement, billet de groupe, rejoindre le direct…",
+      "placeholder": "Rechercher : remboursement, billet de groupe, rejoindre le direct…",
       "clear": "Effacer la recherche"
     },
     "topics": "Thèmes",
     "faqTitle": "Questions fréquentes",
     "showAll": "Tout afficher",
     "helpful": {
-      "ask": "Cette réponse vous a-t-elle aidé ?",
+      "ask": "Cette réponse vous a-t-elle aidé ?",
       "yes": "Oui",
       "no": "Non",
       "glad": "Ravi d’avoir pu aider.",
@@ -2648,7 +2790,7 @@
       "body": "Essayez d’autres mots, ou posez-nous directement la question ci-dessous."
     },
     "more": {
-      "title": "Besoin d’aide supplémentaire ?",
+      "title": "Besoin d’aide supplémentaire ?",
       "body": "Choisissez comment vous souhaitez nous parler.",
       "boris": {
         "title": "Discuter avec Boris",
@@ -2678,11 +2820,11 @@
       "eventFallback": "Événement",
       "received": "Demande {ref} reçue · {topic}. Vous êtes dans la file d’attente. Un agent vous répond ici et par e-mail.",
       "receivedNoTopic": "Demande {ref} reçue. Vous êtes dans la file d’attente. Un agent vous répond ici et par e-mail.",
-      "attached": "Votre conversation avec Boris a été jointe pour vous éviter de tout répéter : {summary}",
+      "attached": "Votre conversation avec Boris a été jointe pour vous éviter de tout répéter : {summary}",
       "intro": "Une personne de l’équipe support lit chaque demande. Si aucun agent n’est en ligne, vous recevrez la réponse par e-mail. Nous ne pouvons pas voir les commandes d’autres personnes ni recevoir de données de paiement dans le chat.",
-      "about": "De quoi s’agit-il ?",
+      "about": "De quoi s’agit-il ?",
       "topicLabel": "Sujet",
-      "which": "Quelle commande ?",
+      "which": "Quelle commande ?",
       "orderLabel": "Commande",
       "tell": "Expliquez-nous ce qui se passe",
       "placeholder": "Décrivez le problème en quelques mots. N’indiquez ni numéro de carte ni mot de passe.",
@@ -2695,18 +2837,18 @@
       "messagePlaceholder": "Ajoutez des détails pour l’agent"
     },
     "boris": {
-      "greeting": "Bonjour, je suis Boris. Je peux consulter vos commandes, expliquer les politiques de remboursement et vous aider pour les transferts et pour rejoindre les événements en ligne. De quoi avez-vous besoin ?",
+      "greeting": "Bonjour, je suis Boris. Je peux consulter vos commandes, expliquer les politiques de remboursement et vous aider pour les transferts et pour rejoindre les événements en ligne. De quoi avez-vous besoin ?",
       "suggestions": {
-        "ticket": "Où est mon billet ?",
+        "ticket": "Où est mon billet ?",
         "refund": "Je veux un remboursement",
         "stream": "Je n’arrive pas à rejoindre le direct",
-        "guest": "Comment changer un invité sur mon billet de groupe ?"
+        "guest": "Comment changer un invité sur mon billet de groupe ?"
       },
-      "handoff": "Question(s) posée(s) à Boris : {list}",
-      "refundSent": "Demande de remboursement envoyée pour la commande {tier} {id}. Statut : remboursement demandé. Un administrateur décide, et tout remboursement est versé via votre prestataire de paiement.",
+      "handoff": "Question(s) posée(s) à Boris : {list}",
+      "refundSent": "Demande de remboursement envoyée pour la commande {tier} {id}. Statut : remboursement demandé. Un administrateur décide, et tout remboursement est versé via votre prestataire de paiement.",
       "thinking": "Je consulte vos données…",
       "confirm": {
-        "title": "Confirmer la demande de remboursement ?",
+        "title": "Confirmer la demande de remboursement ?",
         "body": "Ceci envoie une demande qu’une personne examinera. Vous n’êtes pas remboursé automatiquement, et les billets restent valides jusqu’à l’approbation.",
         "yes": "Oui, envoyer la demande",
         "no": "Pas maintenant"
@@ -2740,20 +2882,20 @@
       "refund": {
         "already": "Une demande de remboursement pour {title} est déjà entre les mains de notre équipe. Elle attend la décision d’un administrateur. Une fois approuvés, les remboursements sont versés via votre prestataire de paiement.",
         "refunded": "Votre commande pour {title} est indiquée comme remboursée.",
-        "offer": "Votre commande pour {title} ({qty} × {tier}, {total}). La politique de l’événement indique : « {policy} » L’événement commence dans {n} jour. Je peux préparer une demande de remboursement que vous confirmerez, mais je ne peux pas l’approuver. C’est un administrateur qui décide. | Votre commande pour {title} ({qty} × {tier}, {total}). La politique de l’événement indique : « {policy} » L’événement commence dans {n} jours. Je peux préparer une demande de remboursement que vous confirmerez, mais je ne peux pas l’approuver. C’est un administrateur qui décide."
+        "offer": "Votre commande pour {title} ({qty} × {tier}, {total}). La politique de l’événement indique : « {policy} » L’événement commence dans {n} jour. Je peux préparer une demande de remboursement que vous confirmerez, mais je ne peux pas l’approuver. C’est un administrateur qui décide. | Votre commande pour {title} ({qty} × {tier}, {total}). La politique de l’événement indique : « {policy} » L’événement commence dans {n} jours. Je peux préparer une demande de remboursement que vous confirmerez, mais je ne peux pas l’approuver. C’est un administrateur qui décide."
       },
       "stream": {
-        "none": "Aucune de vos commandes ne concerne un événement en ligne, il n’y a donc pas de direct à rejoindre. Vouliez-vous parler d’un billet sur place ?",
-        "off": "{title} : l’accès est coupé car la commande est {status}.",
-        "cancelled": "{title} : l’événement a été annulé, il n’y a donc pas de direct.",
-        "open": "{title} : votre billet est valide et le bouton Rejoindre le direct est ouvert sur votre billet.",
-        "later": "{title} : votre billet est valide. Le bouton Rejoindre le direct ouvre {n} minutes avant le début ({when}).",
+        "none": "Aucune de vos commandes ne concerne un événement en ligne, il n’y a donc pas de direct à rejoindre. Vouliez-vous parler d’un billet sur place ?",
+        "off": "{title} : l’accès est coupé car la commande est {status}.",
+        "cancelled": "{title} : l’événement a été annulé, il n’y a donc pas de direct.",
+        "open": "{title} : votre billet est valide et le bouton Rejoindre le direct est ouvert sur votre billet.",
+        "later": "{title} : votre billet est valide. Le bouton Rejoindre le direct ouvre {n} minutes avant le début ({when}).",
         "wrap": "{lines} Si le bouton est ouvert et que cela échoue quand même, je peux transmettre les détails à une personne."
       },
       "transfer": "Dans Mes billets, chaque participant d’une commande a un lien Changer de titulaire. Saisissez le nom complet et l’e-mail de la nouvelle personne. L’ancien accès, y compris au direct, s’arrête, et elle reçoit son propre billet par e-mail. Pour les billets de groupe, vous pouvez changer un invité sans toucher aux autres.",
       "status": {
         "attendees": "{n} participant | {n} participants",
-        "line": "{title} : {qty} × {tier}, {attendees}, {total}, {status}.",
+        "line": "{title} : {qty} × {tier}, {attendees}, {total}, {status}.",
         "wrap": "Voici ce que je vois sur votre compte. {lines} Le billet de chaque participant est envoyé à l’adresse indiquée dans la commande. S’il n’est pas arrivé, vérifiez vos spams, ou je peux transmettre à une personne."
       },
       "fallback": "Je ne suis pas sûr d’avoir compris, et je préfère ne pas deviner quand il s’agit de vos billets ou de votre argent. Je peux transmettre à une personne avec un résumé de notre conversation, pour que vous n’ayez pas à vous répéter."
@@ -2767,11 +2909,11 @@
     "admin": {
       "title": "Avis des lecteurs",
       "badge": "Admins uniquement",
-      "body": "L’utilité de chaque article, d’après les réponses à « Cette réponse vous a-t-elle aidé ? ». Les articles à retravailler en priorité apparaissent en premier.",
+      "body": "L’utilité de chaque article, d’après les réponses à « Cette réponse vous a-t-elle aidé ? ». Les articles à retravailler en priorité apparaissent en premier.",
       "refresh": "Actualiser",
       "failed": "Impossible de charger les avis. Essayez d’actualiser.",
       "overall": "{rate} % des réponses disent que les articles ont aidé ({yes} oui, {no} non).",
-      "noVotesAtAll": "Personne n’a encore répondu à « Cette réponse vous a-t-elle aidé ? ».",
+      "noVotesAtAll": "Personne n’a encore répondu à « Cette réponse vous a-t-elle aidé ? ».",
       "counts": "{yes} oui · {no} non",
       "rate": "{rate} % utile",
       "noVotes": "Aucun vote",
@@ -2833,8 +2975,8 @@
       "errDup": "Cet e-mail a déjà un billet dans cette commande."
     },
     "refund": {
-      "title": "Demander un remboursement ?",
-      "policy": "Politique : {policy}",
+      "title": "Demander un remboursement ?",
+      "policy": "Politique : {policy}",
       "body": "Le remboursement porte sur toute la commande ({n} billet). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation. | Le remboursement porte sur toute la commande ({n} billets). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation.",
       "send": "Envoyer la demande"
     }
@@ -2858,6 +3000,10 @@
     "collapse": {
       "show": "Afficher",
       "hide": "Masquer"
+    },
+    "hint": {
+      "about": "En savoir plus : {label}",
+      "more": "Plus d’informations"
     }
   }
 }

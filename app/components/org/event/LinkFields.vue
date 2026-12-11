@@ -27,7 +27,7 @@ const options = computed(() => ([
 <template>
   <div class="space-y-6">
     <fieldset class="min-w-0">
-      <legend class="text-sm font-semibold">{{ t('orgEvents.form.visibility.title') }}</legend>
+      <legend class="flex items-center gap-1.5 text-sm font-medium">{{ t('orgEvents.form.visibility.title') }}<UiHint :text="t('orgEvents.hints.visibility')" :label="t('orgEvents.form.visibility.title')" /></legend>
       <div class="mt-2 grid gap-2 sm:grid-cols-2">
         <label v-for="o in options" :key="o.v" class="flex min-w-0 cursor-pointer gap-3 rounded-card border border-line p-4 has-[:checked]:border-ink has-[:checked]:bg-tint">
           <input v-model="f.visibility" type="radio" :name="`${id}-vis`" :value="o.v" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]">
@@ -36,7 +36,7 @@ const options = computed(() => ([
       </div>
     </fieldset>
     <div class="min-w-0">
-      <label :for="`${id}-slug`" class="text-sm font-medium">{{ t('orgEvents.form.link') }}</label>
+      <UiFieldLabel :for="`${id}-slug`" :label="t('orgEvents.form.link')" :hint="t('orgEvents.hints.link')" />
       <div class="mt-1.5 flex min-w-0 flex-col rounded-card border bg-paper field-draw sm:flex-row sm:items-center" :class="problem ? 'border-bad' : 'border-line'">
         <span class="min-w-0 max-w-full truncate px-4 pt-2.5 text-sm text-mute sm:shrink-0 sm:pb-2.5 sm:pr-0 sm:pt-2.5" aria-hidden="true">{{ base }}</span>
         <input :id="`${id}-slug`" :value="f.slug" type="text" inputmode="url" autocomplete="off" autocapitalize="off" :spellcheck="false" :maxlength="EVENT_LIMITS.slug" :placeholder="auto || t('orgEvents.form.linkPlaceholder')"

@@ -47,8 +47,8 @@
       "errDup": "Cet e-mail a déjà un billet dans cette commande."
     },
     "refund": {
-      "title": "Demander un remboursement ?",
-      "policy": "Politique : {policy}",
+      "title": "Demander un remboursement ?",
+      "policy": "Politique : {policy}",
       "body": "Le remboursement porte sur toute la commande ({n} billet). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation. | Le remboursement porte sur toute la commande ({n} billets). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation.",
       "send": "Envoyer la demande"
     }

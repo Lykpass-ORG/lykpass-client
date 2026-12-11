@@ -42,7 +42,7 @@
       "title": "Ticketinhaber ändern",
       "body": "Der Zugang von {name} endet, auch für „Live beitreten“. Die neue Person bekommt ihr eigenes Ticket per E-Mail.",
       "name": "Vollständiger Name der neuen Person",
-      "email": "Ihre E-Mail",
+      "email": "E-Mail der neuen Person",
       "errName": "Gib den vollständigen Namen der neuen Person und eine gültige E-Mail ein.",
       "errDup": "Diese E-Mail hat in dieser Bestellung schon ein Ticket."
     },

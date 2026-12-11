@@ -9,16 +9,21 @@
     "askBoris": "Demander à Boris",
     "toastSaved": "Brouillon enregistré. Reprenez-le quand vous voulez depuis Créer un événement.",
     "steps": {
-      "describe": "Décrire",
-      "details": "Détails",
       "tickets": "Billets",
-      "review": "Vérifier"
+      "basics": "L’essentiel",
+      "where": "Où",
+      "when": "Quand",
+      "story": "Image et texte",
+      "extras": "Extras",
+      "publish": "Publier"
     },
     "stepper": {
-      "progress": "Progression"
+      "progress": "Progression",
+      "stepOf": "Étape {n} sur {total}",
+      "goTo": "Aller à {name}"
     },
     "resume": {
-      "saved": "Vous avez un brouillon enregistré :",
+      "saved": "Vous avez un brouillon enregistré :",
       "untitled": "Brouillon sans titre",
       "resume": "Reprendre",
       "discard": "Supprimer"
@@ -36,12 +41,10 @@
       "tooShort": "Ajoutez un peu plus de détails, une phrase suffit.",
       "drafting": "Rédaction…",
       "draft": "Rédiger avec l’IA",
-      "skip": "Passer, je l’écris moi-même"
+      "optional": "Facultatif",
+      "drafted": "Boris a rédigé un brouillon. Relisez-le et modifiez ce que vous voulez."
     },
     "details": {
-      "title": "Détails de l’événement",
-      "aiTitle": "Brouillon assisté par l’IA",
-      "aiHint": "À relire avant publication",
       "aiBody": "Boris a rédigé le titre, la description, les tags, la catégorie et l’âge conseillé à partir de votre phrase. Relisez et modifiez ce que vous voulez. Rien n’est publié tant que vous ne le faites pas vous-même."
     },
     "fields": {
@@ -85,21 +88,20 @@
       "replay": "Replay (jours, 0 = aucun)"
     },
     "errors": {
-      "noTiers": "Ajoutez au moins une catégorie de billet",
+      "noTiers": "Ajoutez au moins un billet.",
       "tierName": "Chaque catégorie de billet doit avoir un nom",
       "tierNamesUnique": "Les catégories doivent avoir des noms différents",
-      "overCap": "Vos billets font entrer {people} personnes, mais le lieu n’en accueille que {cap}. Réduisez les billets en vente ou augmentez la capacité du lieu."
-    },
-    "tickets": {
-      "title": "Billets",
-      "intro": "Proposez des billets individuels, des billets de groupe, ou les deux. Pour un billet de groupe, l’acheteur indique le nom complet et l’e-mail de chaque invité au paiement."
+      "overCap": "Vos billets font entrer {people} personnes, mais le lieu n’en accueille que {cap}. Réduisez les billets en vente ou augmentez la capacité du lieu.",
+      "chooseKind": "Indiquez si l’événement est gratuit ou payant.",
+      "paidNoPrice": "Vous avez choisi payant : donnez un prix à au moins un billet, ou passez à gratuit."
     },
     "review": {
-      "title": "Vérifier et publier",
       "ticketsTotal": "Billets · {n} personne au total | Billets · {n} personnes au total",
-      "tierMeta": "· pour {size} · {cap} en vente",
       "publishNote": "Publier, c’est votre décision et la vôtre seule. Rien n’est mis en ligne tant que vous n’appuyez pas sur Publier.",
-      "reviewedCheck": "J’ai lu et modifié le titre et la description rédigés avec l’IA, et ils sont exacts."
+      "reviewedCheck": "J’ai lu et modifié le titre et la description rédigés avec l’IA, et ils sont exacts.",
+      "toFix": "Quelques points à corriger avant de publier",
+      "payoutNote": "Les ventes de billets ({country}) sont versées en {currency}. Vous pouvez publier maintenant et configurer les versements quand vous serez prêt.",
+      "payoutLink": "Configurer les versements"
     },
     "preview": {
       "label": "Aperçu en direct",
@@ -116,27 +118,28 @@
       "aiReviewed": "Texte assisté par l’IA relu"
     },
     "footer": {
-      "stepOf": "Étape {n} sur {total} : {name}",
+      "stepOf": "Étape {n} sur {total} : {name}",
       "publishing": "Publication…",
-      "publish": "Publier l’événement"
+      "publish": "Publier l’événement",
+      "nextUp": "Ensuite : {name}",
+      "skip": "Passer pour l’instant"
     },
     "tiers": {
       "add": "Ajouter une catégorie",
-      "addCustom": "Ajouter une catégorie personnalisée",
-      "empty": "Aucune catégorie pour l’instant. Ajoutez-en au moins une pour vendre des billets.",
-      "name": "Nom de la catégorie",
-      "namePlaceholder": "ex. Bande, Table anniversaire, Backstage",
-      "nameRequired": "Donnez un nom à cette catégorie",
+      "addCustom": "Sur mesure",
+      "empty": "Aucun billet pour l’instant. Ajoutez-en un ci-dessous.",
+      "name": "Nom du billet",
+      "namePlaceholder": "ex. Entrée générale",
+      "nameRequired": "Donnez un nom à ce billet",
       "remove": "Retirer {name}",
-      "fallback": "la catégorie",
+      "fallback": "ce billet",
       "peoplePerTicket": "Personnes par billet",
-      "price": "Prix par billet ({currency})",
-      "toSell": "Billets en vente",
+      "price": "Prix",
+      "toSell": "Combien",
       "maxPerOrder": "Max. par commande",
       "free": "Billet gratuit.",
       "freeNote": "Les invités indiquent quand même leur nom et leur e-mail.",
       "perPerson": "Soit {price} par personne.",
-      "admitsTotal": "{n} personne au total. | {n} personnes au total.",
       "groupNote": "L’acheteur indique le nom et l’e-mail de chaque invité.",
       "suggest": "Suggérer un prix",
       "suggestion": "Prix suggéré",
@@ -145,8 +148,9 @@
       "perPersonShort": "{price} / personne",
       "totalTickets": "Billets",
       "totalPeople": "Personnes",
-      "totalPeopleRoom": "Personnes (lieu : {n})",
-      "ifAllSold": "Si tout est vendu"
+      "totalPeopleRoom": "Personnes (lieu : {n})",
+      "ifAllSold": "Si tout est vendu",
+      "freeAtZero": "Billet gratuit. Saisissez un prix pour le rendre payant."
     },
     "presets": {
       "hints": {
@@ -186,13 +190,80 @@
         "medium": "moyenne",
         "high": "élevée"
       },
-      "aria": "Prévision des ventes de billets : {sold} vendus à ce jour, {lo} à {hi} attendus d’ici l’événement, confiance {level}.",
+      "aria": "Prévision des ventes de billets : {sold} vendus à ce jour, {lo} à {hi} attendus d’ici l’événement, confiance {level}.",
       "capacity": "Capacité {n}",
       "today": "Aujourd’hui",
       "event": "Événement",
       "sold": "Vendus à ce jour",
       "expected": "Prévu",
       "range": "Fourchette probable"
+    },
+    "step": {
+      "basics": {
+        "title": "Commençons par l’essentiel",
+        "intro": "Un nom, le type d’événement, et s’il a lieu sur place ou en ligne."
+      },
+      "where": {
+        "title": "Où a-t-il lieu ?",
+        "intro": "Le pays fixe la devise de vos billets. Choisissez le lieu dans la liste et nous remplissons le reste."
+      },
+      "when": {
+        "title": "Quand a-t-il lieu ?",
+        "intro": "Les dates et heures sont dans le fuseau horaire de l’événement."
+      },
+      "story": {
+        "title": "Donnez envie de venir",
+        "intro": "Une image de couverture et quelques mots pour expliquer pourquoi venir."
+      },
+      "tickets": {
+        "title": "Préparez vos billets",
+        "intro": "Gratuit ou payant ? Commencez par un billet. Vous pourrez en ajouter à tout moment."
+      },
+      "extras": {
+        "title": "Quelque chose à ajouter ?",
+        "intro": "Tout ceci est facultatif. Passez cette étape et revenez-y plus tard si vous le souhaitez."
+      },
+      "publish": {
+        "title": "Vérifiez et publiez",
+        "intro": "Voici ce que les gens verront. Revenez à n’importe quelle étape pour modifier."
+      }
+    },
+    "where": {
+      "currencyChanged": "Vos prix ont été saisis en {from}. Ils sont maintenant en {to} : les chiffres n’ont pas changé, vérifiez-les.",
+      "currencyOk": "Compris"
+    },
+    "when": {
+      "zoneFromCountry": "Défini d’après le pays ({country}). Modifiez-le si l’événement a lieu dans un autre fuseau."
+    },
+    "extras": {
+      "goodToKnow": "Bon à savoir"
+    },
+    "kind": {
+      "title": "L’événement est-il gratuit ou payant ?",
+      "free": "Gratuit",
+      "freeHint": "Personne ne paie. Les invités s’inscrivent simplement.",
+      "paid": "Payant",
+      "paidHint": "Vous fixez le prix, en {currency}.",
+      "paidHintPlain": "Vous fixez le prix.",
+      "toFreeQ": "Rendre tous les billets gratuits ?",
+      "toFreeBody": "Les prix que vous avez saisis passent à 0.",
+      "toFreeYes": "Rendre gratuit"
+    },
+    "quick": {
+      "first": "Ajouter un billet",
+      "another": "Ajouter un autre billet",
+      "hint": "Partez d’un billet tout prêt et modifiez ce que vous voulez, ou créez le vôtre.",
+      "general": "Standard",
+      "generalName": "Entrée générale",
+      "generalHint": "Un billet, une personne.",
+      "vip": "VIP",
+      "vipHint": "Un billet premium avec des avantages.",
+      "early": "Prévente",
+      "earlyHint": "Un prix réduit pour les premiers acheteurs.",
+      "duo": "Duo",
+      "duoHint": "Un billet pour deux personnes.",
+      "table": "Table",
+      "tableHint": "Un billet pour un groupe à une table."
     }
   }
 }

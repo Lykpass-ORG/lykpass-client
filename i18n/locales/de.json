@@ -510,13 +510,18 @@
     "askBoris": "Boris fragen",
     "toastSaved": "Entwurf gespeichert. Unter „Event erstellen“ machst du jederzeit weiter.",
     "steps": {
-      "describe": "Beschreiben",
-      "details": "Details",
       "tickets": "Tickets",
-      "review": "Prüfen"
+      "basics": "Basics",
+      "where": "Wo",
+      "when": "Wann",
+      "story": "Bild & Text",
+      "extras": "Extras",
+      "publish": "Veröffentlichen"
     },
     "stepper": {
-      "progress": "Fortschritt"
+      "progress": "Fortschritt",
+      "stepOf": "Schritt {n} von {total}",
+      "goTo": "Zu {name}"
     },
     "resume": {
       "saved": "Du hast einen gespeicherten Entwurf:",
@@ -537,12 +542,10 @@
       "tooShort": "Noch ein paar Details, ein Satz reicht.",
       "drafting": "Entwurf läuft…",
       "draft": "Mit KI entwerfen",
-      "skip": "Überspringen, ich schreibe selbst"
+      "optional": "Optional",
+      "drafted": "Boris hat einen Entwurf ausgefüllt. Lies ihn durch und ändere, was du willst."
     },
     "details": {
-      "title": "Event-Details",
-      "aiTitle": "KI-gestützter Entwurf",
-      "aiHint": "Vor Veröffentlichung prüfen",
       "aiBody": "Boris hat Titel, Beschreibung, Tags, Kategorie und Altersempfehlung aus deinem Satz entworfen. Lies alles durch und ändere, was du willst. Veröffentlicht wird erst, wenn du es selbst tust."
     },
     "fields": {
@@ -586,21 +589,20 @@
       "replay": "Replay (Tage, 0 = keins)"
     },
     "errors": {
-      "noTiers": "Füg mindestens eine Ticketkategorie hinzu",
+      "noTiers": "Füg mindestens ein Ticket hinzu.",
       "tierName": "Jede Ticketkategorie braucht einen Namen",
       "tierNamesUnique": "Die Kategorien brauchen unterschiedliche Namen",
-      "overCap": "Deine Tickets lassen {people} Personen zu, die Location fasst aber nur {cap}. Verkauf weniger Tickets oder erhöhe die Kapazität."
-    },
-    "tickets": {
-      "title": "Tickets",
-      "intro": "Biete Einzeltickets, Gruppentickets oder beides an. Bei Gruppentickets gibt der Käufer beim Bezahlen Namen und E-Mail aller Gäste an."
+      "overCap": "Deine Tickets lassen {people} Personen zu, die Location fasst aber nur {cap}. Verkauf weniger Tickets oder erhöhe die Kapazität.",
+      "chooseKind": "Wähl aus, ob das Event kostenlos oder bezahlt ist.",
+      "paidNoPrice": "Du hast „Bezahlt“ gewählt: Gib mindestens einem Ticket einen Preis oder wechsle zu „Kostenlos“."
     },
     "review": {
-      "title": "Prüfen und veröffentlichen",
       "ticketsTotal": "Tickets · {n} Person insgesamt | Tickets · {n} Personen insgesamt",
-      "tierMeta": "· für {size} · {cap} im Verkauf",
       "publishNote": "Ob veröffentlicht wird, entscheidest nur du. Nichts geht live, bis du auf „Veröffentlichen“ tippst.",
-      "reviewedCheck": "Ich habe den KI-gestützten Titel und die Beschreibung gelesen und bearbeitet, und sie stimmen."
+      "reviewedCheck": "Ich habe den KI-gestützten Titel und die Beschreibung gelesen und bearbeitet, und sie stimmen.",
+      "toFix": "Ein paar Dinge vor dem Veröffentlichen",
+      "payoutNote": "Ticketverkäufe ({country}) werden in {currency} ausgezahlt. Du kannst jetzt veröffentlichen und die Auszahlungen einrichten, wann du willst.",
+      "payoutLink": "Auszahlungen einrichten"
     },
     "preview": {
       "label": "Live-Vorschau",
@@ -619,25 +621,26 @@
     "footer": {
       "stepOf": "Schritt {n} von {total}: {name}",
       "publishing": "Wird veröffentlicht…",
-      "publish": "Veröffentlichen"
+      "publish": "Veröffentlichen",
+      "nextUp": "Als Nächstes: {name}",
+      "skip": "Erst mal überspringen"
     },
     "tiers": {
       "add": "Kategorie hinzufügen",
-      "addCustom": "Eigene Kategorie hinzufügen",
-      "empty": "Noch keine Kategorien. Füg mindestens eine hinzu, um Tickets zu verkaufen.",
-      "name": "Name der Kategorie",
-      "namePlaceholder": "z. B. Crew, Geburtstagstisch, Backstage",
-      "nameRequired": "Gib dieser Kategorie einen Namen",
+      "addCustom": "Eigenes",
+      "empty": "Noch keine Tickets. Füg unten eines hinzu.",
+      "name": "Ticketname",
+      "namePlaceholder": "z. B. Standardticket",
+      "nameRequired": "Gib diesem Ticket einen Namen",
       "remove": "{name} entfernen",
-      "fallback": "Kategorie",
+      "fallback": "dieses Ticket",
       "peoplePerTicket": "Personen pro Ticket",
-      "price": "Preis pro Ticket ({currency})",
-      "toSell": "Tickets im Verkauf",
+      "price": "Preis",
+      "toSell": "Wie viele",
       "maxPerOrder": "Max. pro Bestellung",
       "free": "Kostenloses Ticket.",
       "freeNote": "Gäste geben trotzdem Namen und E-Mail an.",
       "perPerson": "Das sind {price} pro Person.",
-      "admitsTotal": "Lässt insgesamt {n} Person zu. | Lässt insgesamt {n} Personen zu.",
       "groupNote": "Der Käufer gibt Namen und E-Mail aller Gäste an.",
       "suggest": "Preis vorschlagen",
       "suggestion": "Preisvorschlag",
@@ -647,7 +650,8 @@
       "totalTickets": "Tickets",
       "totalPeople": "Personen",
       "totalPeopleRoom": "Personen (Raum: {n})",
-      "ifAllSold": "Bei Ausverkauf"
+      "ifAllSold": "Bei Ausverkauf",
+      "freeAtZero": "Kostenloses Ticket. Gib einen Preis ein, wenn es etwas kosten soll."
     },
     "presets": {
       "hints": {
@@ -694,6 +698,73 @@
       "sold": "Bisher verkauft",
       "expected": "Erwartet",
       "range": "Wahrscheinlicher Bereich"
+    },
+    "step": {
+      "basics": {
+        "title": "Fangen wir mit den Basics an",
+        "intro": "Ein Name, die Art des Events und ob es vor Ort oder online stattfindet."
+      },
+      "where": {
+        "title": "Wo findet es statt?",
+        "intro": "Das Land legt die Währung deiner Tickets fest. Wähl die Location aus der Liste, den Rest füllen wir aus."
+      },
+      "when": {
+        "title": "Wann findet es statt?",
+        "intro": "Datum und Uhrzeit gelten in der Zeitzone des Events."
+      },
+      "story": {
+        "title": "Mach es ansprechend",
+        "intro": "Ein Titelbild und ein paar Worte, die Lust aufs Kommen machen."
+      },
+      "tickets": {
+        "title": "Richte deine Tickets ein",
+        "intro": "Kostenlos oder bezahlt? Fang mit einem Ticket an. Weitere kannst du jederzeit hinzufügen."
+      },
+      "extras": {
+        "title": "Noch etwas hinzufügen?",
+        "intro": "Alles hier ist optional. Überspring es jetzt und ergänze es später, wenn du magst."
+      },
+      "publish": {
+        "title": "Prüfen und veröffentlichen",
+        "intro": "Das sehen die Leute. Geh zu jedem Schritt zurück, um etwas zu ändern."
+      }
+    },
+    "where": {
+      "currencyChanged": "Deine Preise wurden in {from} eingegeben. Jetzt gelten sie in {to}: Die Zahlen sind gleich geblieben, prüf sie bitte.",
+      "currencyOk": "Verstanden"
+    },
+    "when": {
+      "zoneFromCountry": "Vom Land übernommen ({country}). Ändere sie, wenn das Event in einer anderen Zeitzone stattfindet."
+    },
+    "extras": {
+      "goodToKnow": "Gut zu wissen"
+    },
+    "kind": {
+      "title": "Ist das Event kostenlos oder bezahlt?",
+      "free": "Kostenlos",
+      "freeHint": "Niemand zahlt. Gäste melden sich einfach an.",
+      "paid": "Bezahlt",
+      "paidHint": "Du legst den Preis fest, in {currency}.",
+      "paidHintPlain": "Du legst den Preis fest.",
+      "toFreeQ": "Alle Tickets kostenlos machen?",
+      "toFreeBody": "Die eingegebenen Preise werden auf 0 gesetzt.",
+      "toFreeYes": "Kostenlos machen"
+    },
+    "quick": {
+      "first": "Ticket hinzufügen",
+      "another": "Weiteres Ticket hinzufügen",
+      "hint": "Starte mit einem fertigen Ticket und ändere alles, oder erstell dein eigenes.",
+      "general": "Standard",
+      "generalName": "Standardticket",
+      "generalHint": "Ein Ticket, eine Person.",
+      "vip": "VIP",
+      "vipHint": "Ein Premium-Ticket mit Extras.",
+      "early": "Early Bird",
+      "earlyHint": "Ein günstigerer Preis für die Ersten.",
+      "duo": "Duo",
+      "duoHint": "Ein Ticket für zwei Personen.",
+      "table": "Tisch",
+      "tableHint": "Ein Ticket für eine Gruppe an einem Tisch."
     }
   },
   "checkout": {
@@ -990,6 +1061,15 @@
       "byOrganizer": "Angabe des Veranstalters"
     },
     "unlisted": "Dieses Event ist nicht gelistet. Nur wer den Link hat, kann es sehen.",
+    "translation": {
+      "note": "Automatisch übersetzt. Originalsprache: {language}",
+      "noteAny": "Automatisch übersetzt",
+      "original": "Originaltext ({language})",
+      "originalAny": "Originaltext, wie vom Veranstalter verfasst",
+      "showOriginal": "Original anzeigen",
+      "showTranslation": "Übersetzung anzeigen",
+      "failed": "Das Original konnte nicht geladen werden. Versuch es noch einmal."
+    },
     "error": {
       "title": "Dieses Event konnte nicht geladen werden",
       "body": "Prüf deine Verbindung und versuch es noch einmal."
@@ -2171,7 +2251,8 @@
         "title": "Änderungen speichern?",
         "body": "Die Eventseite wird sofort aktualisiert.",
         "bodyDraft": "Der Entwurf wird aktualisiert. Nichts ist öffentlich, bis du veröffentlichst.",
-        "bodyReschedule": "Datum oder Uhrzeit ändern sich für alle, die schon Tickets haben. Die Eventseite wird sofort aktualisiert."
+        "bodyReschedule": "Datum oder Uhrzeit ändern sich für alle, die schon Tickets haben. Die Eventseite wird sofort aktualisiert.",
+        "bodyCountry": "Neues Land des Events: {country}. Die Ticketpreise behalten ihre Zahlen und gelten jetzt in {currency}."
       },
       "tiers": {
         "title": "Tickets speichern?",
@@ -2233,7 +2314,20 @@
         "role": "Rolle",
         "rolePh": "z. B. Headliner, Moderation",
         "add": "Person hinzufügen",
-        "one": "diese Person"
+        "one": "diese Person",
+        "photoIntro": "Füg von jeder Person ein Bild hinzu, wenn du eins hast.",
+        "photoAdd": "Bild von {name} hinzufügen",
+        "photoReplace": "Bild von {name} ersetzen",
+        "photoAddShort": "Bild hinzufügen",
+        "photoReplaceShort": "Ersetzen",
+        "photoRemove": "Bild von {name} entfernen",
+        "photoRemoveShort": "Entfernen",
+        "cropTitle": "Bild zuschneiden",
+        "cropSub": "Zieh zum Verschieben und zoom zum Anpassen. Alles im Kreis wird gezeigt.",
+        "cropUse": "Dieses Bild verwenden",
+        "cropFit": "Ganzes Bild einpassen",
+        "cropFrame": "Bildausschnitt. Zieh oder nutz die Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen.",
+        "cropPreview": "So sieht es auf der Eventseite aus."
       },
       "agenda": {
         "title": "Ablauf",
@@ -2294,7 +2388,7 @@
         "date": "Wähle das Datum des Events.",
         "endSame": "Das Ende muss nach dem Beginn liegen.",
         "future": "Das Event muss in der Zukunft beginnen.",
-        "venue": "Füge Veranstaltungsort und Stadt hinzu.",
+        "venue": "Füg die Location hinzu.",
         "streamLink": "Füge den Link zum Zuschauen hinzu. Er muss mit https:// beginnen.",
         "slugChars": "Nutze Kleinbuchstaben, Zahlen und einzelne Bindestriche, ohne Bindestrich am Anfang oder Ende.",
         "slugShort": "Der Link braucht mindestens 3 Zeichen.",
@@ -2303,8 +2397,14 @@
         "agenda": "Sag bei jedem Programmpunkt mit Notiz, was passiert.",
         "lineup": "Füge für alle im Line-up einen Namen hinzu.",
         "allHidden": "Mindestens ein Ticket muss auf der Eventseite sichtbar sein.",
-        "tooManyTiers": "Ein Event kann bis zu {max} Ticketarten haben."
-      }
+        "tooManyTiers": "Ein Event kann bis zu {max} Ticketarten haben.",
+        "country": "Wähl das Land, in dem das Event stattfindet.",
+        "city": "Füg die Stadt hinzu."
+      },
+      "titleHelp": "Der Name, den Leute sehen und suchen. Kurz ist am besten.",
+      "country": "Land",
+      "countryPlaceholder": "Land auswählen",
+      "currencyNote": "Tickets werden in {currency} ({code}, {symbol}) verkauft."
     },
     "list": {
       "intro": "Alle deine Events: Entwürfe, im Verkauf, vergangene und abgesagte.",
@@ -2357,14 +2457,11 @@
       "missing": "Fehlt",
       "hint": {
         "starts_at": "Wähle ein Startdatum und eine Uhrzeit, die noch nicht vorbei sind.",
-        "venue": "Füge beides unter Details hinzu.",
+        "venue": "Füg Location und Stadt hinzu.",
         "tiers": "Füge mindestens ein nicht verstecktes Ticket mit Namen hinzu."
       }
     },
     "tier": {
-      "presetsNote": "Wähle ein fertiges Ticket oder fang bei null an. Du kannst alles umbenennen und ändern.",
-      "kind": "Bezahlt oder kostenlos",
-      "paid": "Bezahlt",
       "moveUp": "{name} nach oben",
       "moveDown": "{name} nach unten",
       "sold": "{n} verkauft | {n} verkauft",
@@ -2373,7 +2470,7 @@
       "descriptionPh": "Was dieses Ticket bietet",
       "perks": "Was enthalten ist",
       "perksPh": "z. B. Begrüßungsgetränk",
-      "more": "Verkaufszeitraum, Limits und Sichtbarkeit",
+      "more": "Mehr Optionen",
       "minPerOrder": "Minimum pro Bestellung",
       "salesStart": "Verkaufsstart",
       "salesStartNow": "Sobald es veröffentlicht ist",
@@ -2395,7 +2492,14 @@
       },
       "why": {
         "removeSold": "{n} Ticket ist verkauft, deshalb lässt es sich nicht entfernen. Versteck es, um den Verkauf zu stoppen. | {n} Tickets sind verkauft, deshalb lässt es sich nicht entfernen. Versteck es, um den Verkauf zu stoppen."
-      }
+      },
+      "summary": "{n} Ticket · {price} | {n} Tickets · je {price}",
+      "summaryFree": "{n} kostenloses Ticket | {n} kostenlose Tickets",
+      "summaryGroup": "{size} Personen pro Ticket, {people} insgesamt",
+      "less": "Weniger Optionen",
+      "removeQ": "{name} entfernen?",
+      "removeBody": "Dieses Ticket wird aus dem Event entfernt.",
+      "removeBodySaved": "Es wird aus dem Event entfernt, sobald du die Tickets speicherst."
     },
     "wizard": {
       "saveDraft": "Entwurf speichern",
@@ -2451,12 +2555,42 @@
       "delete": {
         "title": "Dieses Event löschen",
         "text": "Entfernt es endgültig. Nur möglich, solange kein Ticket verkauft ist."
-      }
+      },
+      "countryLocked": "Es wurden Tickets verkauft, das Land lässt sich nicht mehr ändern.",
+      "countryChange": "Die Ticketpreise sind heute in {from}. Nach dem Speichern gelten sie in {to}: Die Zahlen bleiben gleich, prüf sie bitte."
     },
     "venue": {
       "hint": "Tippe los und wähle einen Ort, um Adresse und Stadt auszufüllen.",
       "suggestions": "Ortsvorschläge",
-      "count": "{n} Vorschlag. Wähle mit den Pfeiltasten. | {n} Vorschläge. Wähle mit den Pfeiltasten."
+      "count": "{n} Vorschlag. Wähle mit den Pfeiltasten. | {n} Vorschläge. Wähle mit den Pfeiltasten.",
+      "pinned": "Auf der Karte markiert"
+    },
+    "hints": {
+      "category": "Hilft Leuten, dein Event zu finden, wenn sie nach Interessen stöbern.",
+      "format": "Vor Ort: in einer Location. Online: Leute schauen einen Stream. Hybrid: beides zugleich.",
+      "summary": "Ein Satz, der auf Event-Karten und in Suchergebnissen steht.",
+      "tags": "Wörter, nach denen Leute suchen könnten, etwa Afrobeats oder Networking.",
+      "age": "Für wen das Event geeignet ist, etwa ab 18 oder für alle.",
+      "refund": "Was passiert, wenn jemand mit Ticket nicht kommen kann. Leute sehen das vor dem Bezahlen.",
+      "country": "Wo das Event stattfindet. Es legt die Währung deiner Tickets fest. Es stehen nur Länder zur Auswahl, in denen Lykpass verfügbar ist.",
+      "venue": "Tipp los und wähl den Ort aus der Liste: Wir füllen Adresse und Stadt aus und markieren ihn auf der Karte.",
+      "address": "Straße und Hausnummer, damit Leute den Eingang finden.",
+      "zone": "Alle sehen die Zeiten in dieser Zone, egal wo sie sind.",
+      "endDate": "Nur nötig, wenn das Event an einem späteren Tag endet.",
+      "visibility": "Öffentliche Events erscheinen in der Suche. Nicht gelistete öffnen sich nur über den Link.",
+      "link": "Die Webadresse deiner Eventseite. Kurz und leicht zu tippen ist am besten.",
+      "stream": "Der Link, über den Leute mit Ticket zuschauen. Nur sie sehen ihn.",
+      "joinOpens": "Wie lange vor Beginn Leute mit Ticket den Stream öffnen können.",
+      "replay": "Wie viele Tage Leute mit Ticket danach noch einmal schauen können.",
+      "price": "Was ein Ticket kostet, in {currency}. Mit 0 ist es kostenlos.",
+      "capacity": "Wie viele dieser Tickets du verkaufen willst. Der Verkauf endet, wenn sie weg sind.",
+      "tierDescription": "Eine kurze Zeile unter dem Ticketnamen.",
+      "perks": "Was zu diesem Ticket gehört, als Liste angezeigt.",
+      "groupSize": "Wie viele Personen mit einem Ticket reinkommen: 2 für ein Duo, 6 für einen Sechsertisch.",
+      "minPerOrder": "Wie viele Tickets man mindestens auf einmal kaufen muss.",
+      "maxPerOrder": "Wie viele Tickets eine Person höchstens auf einmal kaufen kann.",
+      "salesStart": "Ab wann Leute kaufen können. Lass es leer, um ab Veröffentlichung zu verkaufen.",
+      "salesEnd": "Wann der Verkauf dieses Tickets endet. Lass es leer, um bis zum Ende des Events zu verkaufen."
     }
   },
   "privacy": {
@@ -2552,6 +2686,14 @@
     }
   },
   "site": {
+    "error": {
+      "notFoundTitle": "Seite nicht gefunden",
+      "notFoundBody": "Diese Seite gibt es nicht, oder sie ist umgezogen.",
+      "title": "Etwas ist schiefgelaufen",
+      "body": "Die Seite konnte nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal.",
+      "retry": "Noch einmal versuchen",
+      "home": "Zurück zu Lykpass"
+    },
     "nav": {
       "label": "Hauptmenü",
       "discover": "Entdecken",
@@ -2828,7 +2970,7 @@
       "title": "Ticketinhaber ändern",
       "body": "Der Zugang von {name} endet, auch für „Live beitreten“. Die neue Person bekommt ihr eigenes Ticket per E-Mail.",
       "name": "Vollständiger Name der neuen Person",
-      "email": "Ihre E-Mail",
+      "email": "E-Mail der neuen Person",
       "errName": "Gib den vollständigen Namen der neuen Person und eine gültige E-Mail ein.",
       "errDup": "Diese E-Mail hat in dieser Bestellung schon ein Ticket."
     },
@@ -2858,6 +3000,10 @@
     "collapse": {
       "show": "Einblenden",
       "hide": "Ausblenden"
+    },
+    "hint": {
+      "about": "Mehr zu {label}",
+      "more": "Mehr Informationen"
     }
   }
 }

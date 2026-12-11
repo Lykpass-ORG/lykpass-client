@@ -5,8 +5,8 @@ import { X } from 'lucide-vue-next'
  * Backspace in the empty box removes the last. `clean` tidies the whole list after each change.
  */
 const items = defineModel<string[]>({ required: true })
-const props = withDefaults(defineProps<{ id: string; label: string; max: number; maxLength: number; placeholder?: string; help?: string; small?: boolean; disabled?: boolean; clean?: (list: string[]) => string[] }>(), {
-  placeholder: '', help: '', clean: (list: string[]) => [...new Set(list.map((x) => x.trim()).filter(Boolean))],
+const props = withDefaults(defineProps<{ id: string; label: string; max: number; maxLength: number; placeholder?: string; help?: string; /** A longer explanation behind a hint button beside the label. */ tip?: string; small?: boolean; disabled?: boolean; clean?: (list: string[]) => string[] }>(), {
+  placeholder: '', help: '', tip: '', clean: (list: string[]) => [...new Set(list.map((x) => x.trim()).filter(Boolean))],
 })
 const { t } = useI18n()
 const draft = ref('')
@@ -29,7 +29,7 @@ const onPaste = (e: ClipboardEvent) => {
 
 <template>
   <div class="min-w-0">
-    <label :for="id" :class="small ? 'text-xs font-medium text-mute' : 'text-sm font-medium'">{{ label }} <span class="font-normal text-mute">{{ t('orgEvents.form.chipsCount', { n: items.length, max }) }}</span></label>
+    <UiFieldLabel :for="id" :label="label" :small="small" :hint="tip || undefined" :note="t('orgEvents.form.chipsCount', { n: items.length, max })" />
     <div class="flex min-w-0 flex-wrap items-center gap-1.5 rounded-card border border-line bg-paper px-2.5 field-draw" :class="[small ? 'mt-1 py-1.5' : 'mt-1.5 py-2', props.disabled ? 'opacity-60' : '']">
       <span v-for="item in items" :key="item" class="inline-flex min-w-0 max-w-full items-center gap-1 rounded-tag bg-tint py-1 pl-2.5 pr-1 text-sm">
         <span class="truncate">{{ item }}</span>

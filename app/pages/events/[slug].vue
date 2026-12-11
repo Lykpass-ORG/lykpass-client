@@ -1,32 +1,87 @@
 <script setup lang="ts">
-import { ArrowLeft, BadgeCheck, Calendar, ChevronRight, Clock, EyeOff, Globe, Heart, MapPin, Minus, Plus, Radio, RefreshCw, RotateCcw, SquareParking, Users } from 'lucide-vue-next'
+import { ArrowLeft, BadgeCheck, Calendar, ChevronRight, Clock, EyeOff, Globe, Heart, Languages, MapPin, Minus, Plus, Radio, RefreshCw, RotateCcw, SquareParking, Users } from 'lucide-vue-next'
 import { getEvent, removeEvent } from '~/data/events'
 import { admitsLabel } from '~/data/tierPresets'
 import { bookingBlock, bookingBlockKind, isPublic } from '~/composables/useEventOps'
 import type { TicketTier } from '~/types'
+import type { ApiEvent } from '~/utils/api'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const slug = String(route.params.slug)
 const ev = useEvents()
-// Not in the catalogue read at start (unlisted, published a moment ago, or past its first pages): ask the API for it.
-const load = getEvent(slug) ? null : await useAsyncData(`event:${slug}`, () => ev.fetchEvent(slug))
-if (load?.data.value) ev.keep(load.data.value)
-const event = computed(() => { const e = getEvent(slug); return e && isPublic(e) ? e : undefined })
+const toast = useToast()
+/*
+ * The event, with its texts in the page's language (the API translates what the organizer wrote). It is this
+ * page's own copy, one per language, so a language switch reads it again and one visitor's language is never
+ * shown to another. The server takes it from the catalogue it read for this request when it is there; an
+ * unlisted event, a brand-new one or one past the catalogue's first pages is asked for by its link.
+ */
+const seed = useState<ApiEvent[] | null>('event-catalogue', () => null)
+const fromPayload = import.meta.client && useNuxtApp().isHydrating
+const load = await useAsyncData(`event:${slug}:${locale.value}`, async () => (import.meta.server ? seed.value?.find((a) => a.slug === slug) : undefined) ?? await ev.fetchEvent(slug), { watch: [locale] })
+
+/* "Show original": the texts as the organizer wrote them, read once when asked for. */
+const original = ref<ApiEvent | null>(null)
+const showOriginal = ref(false)
+const switching = ref(false)
+watch(locale, () => { showOriginal.value = false })
+const toggleOriginal = async () => {
+  if (showOriginal.value) { showOriginal.value = false; return }
+  if (!original.value) {
+    switching.value = true
+    try { original.value = await ev.fetchEvent(slug, true) } catch { /* said below */ } finally { switching.value = false }
+    if (!original.value) { toast.push(t('event.translation.failed'), { tone: 'bad' }); return }
+  }
+  showOriginal.value = true
+}
+
+const event = computed(() => {
+  const a = (showOriginal.value && original.value) || load.data.value
+  if (!a) return undefined
+  const e = toLykEvent(a)
+  // An organizer's moderation notes live on this device, on the catalogue's copy.
+  const local = import.meta.client ? getEvent(slug) : undefined
+  if (local?.moderation) e.moderation = local.moderation
+  return isPublic(e) ? e : undefined
+})
+/** Set when the texts on screen were translated by machine, or are the original of such a translation. */
+const translation = computed(() => {
+  const a = load.data.value
+  if (!event.value || !a?.translated) return null
+  let language = ''
+  try { language = a.language ? new Intl.DisplayNames([intlLocale()], { type: 'language' }).of(a.language) ?? '' : '' } catch { /* an unknown code: say it without the language */ }
+  const shown = showOriginal.value
+  return {
+    note: language ? t(shown ? 'event.translation.original' : 'event.translation.note', { language }) : t(shown ? 'event.translation.originalAny' : 'event.translation.noteAny'),
+    action: t(shown ? 'event.translation.showTranslation' : 'event.translation.showOriginal'),
+    /** The language of the organizer's own words, for screen readers, while they are on screen. */
+    lang: shown ? a.language ?? undefined : undefined,
+  }
+})
+// The rest of the site (checkout, tickets, support) reads the catalogue: keep its copy in step, always the translated one.
+if (import.meta.client) watch(() => load.data.value, (a) => { if (a) ev.keep(a, getEvent(slug)) }, { immediate: true })
+
 /** The API couldn't be reached: not the same as "no such event", so the page offers to try again. */
-const failed = computed(() => !event.value && !!load?.error.value)
+const failed = computed(() => !event.value && !!load.error.value)
 const retrying = ref(false)
 const retry = async () => {
   retrying.value = true
-  try { await load?.refresh(); if (load?.data.value) ev.keep(load.data.value) } finally { retrying.value = false }
+  try { await load.refresh() } finally { retrying.value = false }
 }
 // A missing event answers 404 so search engines drop the URL; an API failure answers 503 so they come back.
 if (import.meta.server && !event.value) setResponseStatus(useRequestEvent()!, failed.value ? 503 : 404)
-// The catalogue's copy may be minutes old: read the event again so prices, stock and sale dates are today's.
+// The server's copy may be from a catalogue read a little earlier: read the event again so prices, stock and sale dates are today's.
 onMounted(() => {
-  if (load) return
-  void ev.fetchEvent(slug).then((a) => { if (a) ev.keep(a, getEvent(slug)); else if (event.value) removeEvent(event.value.id) }).catch(() => { /* the copy we have stays */ })
+  if (!fromPayload) return
+  const asked = locale.value
+  void ev.fetchEvent(slug).then((a) => {
+    if (asked !== locale.value) return
+    const had = event.value
+    load.data.value = a
+    if (!a && had) removeEvent(had.id)
+  }).catch(() => { /* the copy we have stays */ })
 })
 
 const cur = computed(() => event.value?.currency ?? 'NGN')
@@ -195,11 +250,16 @@ const h2 = 'font-display text-3xl font-semibold'
           <span class="rounded-tag bg-tint px-2 py-1 text-xs font-medium text-ink-2">{{ categoryLabel(event.category) }}</span>
           <span v-if="event.format !== 'in-person'" class="inline-flex items-center gap-1 rounded-tag bg-night px-2 py-1 text-xs font-medium text-white"><Radio class="h-3 w-3" :stroke-width="1.5" aria-hidden /> {{ formatLabel(event.format) }}</span>
         </div>
-        <h1 class="font-display text-5xl font-semibold leading-[0.95] [overflow-wrap:anywhere] sm:text-7xl">{{ event.title }}</h1>
-        <p v-if="event.summary" class="mt-3 max-w-2xl text-lg text-mute [overflow-wrap:anywhere]">{{ event.summary }}</p>
+        <h1 :lang="translation?.lang" class="font-display text-5xl font-semibold leading-[0.95] [overflow-wrap:anywhere] sm:text-7xl">{{ event.title }}</h1>
+        <p v-if="event.summary" :lang="translation?.lang" class="mt-3 max-w-2xl text-lg text-mute [overflow-wrap:anywhere]">{{ event.summary }}</p>
         <i18n-t keypath="event.organizer.by" tag="p" class="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-mute" scope="global">
           <template #name><NuxtLink :to="organizerPath" class="inline-flex min-w-0 items-center gap-1.5 font-medium text-ink underline-offset-4 hover:underline"><UiOrgMark :src="event.organizer.logo" :name="event.organizer.name" class="h-6 w-6 rounded-full text-xs" /><span class="truncate">{{ event.organizer.name }}</span><BadgeCheck v-if="event.organizer.verified" class="h-4 w-4 shrink-0 text-ok" :aria-label="t('event.organizer.verified')" /></NuxtLink></template>
         </i18n-t>
+        <!-- The organizer wrote this in another language: say so, and offer their own words. -->
+        <div v-if="translation" class="mt-3 flex flex-wrap items-center gap-x-3 text-sm text-mute">
+          <p class="flex min-w-0 items-start gap-1.5" role="status"><Languages class="mt-0.5 h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> <span class="min-w-0 [overflow-wrap:anywhere]">{{ translation.note }}</span></p>
+          <button type="button" class="-mx-1 min-h-11 rounded-ctl px-1 text-left font-medium text-ink underline underline-offset-4 transition-colors duration-150 hover:text-brand-ink disabled:opacity-60" :disabled="switching" :aria-busy="switching" @click="toggleOriginal">{{ switching ? t('common.loading') : translation.action }}</button>
+        </div>
       </div>
     </header>
 
@@ -226,20 +286,20 @@ const h2 = 'font-display text-3xl font-semibold'
 
         <section v-if="event.description || event.tags.length" aria-labelledby="about-h">
           <h2 id="about-h" :class="h2">{{ t('event.about') }}</h2>
-          <p v-if="event.description" class="mt-3 max-w-prose whitespace-pre-line leading-relaxed text-ink-2 [overflow-wrap:anywhere]">{{ event.description }}</p>
+          <p v-if="event.description" :lang="translation?.lang" class="mt-3 max-w-prose whitespace-pre-line leading-relaxed text-ink-2 [overflow-wrap:anywhere]">{{ event.description }}</p>
           <ul v-if="event.tags.length" class="mt-4 flex flex-wrap gap-2" :aria-label="t('event.tags')"><li v-for="tag in event.tags" :key="tag" class="max-w-full"><NuxtLink :to="localePath({ path: '/events', query: { q: tag } })" class="block truncate rounded-tag bg-tint px-2 py-1 text-sm text-ink-2 transition-colors duration-150 hover:bg-tint-2 hover:text-ink">{{ tag }}</NuxtLink></li></ul>
         </section>
 
         <section v-if="event.lineup.length" aria-labelledby="lineup-h">
           <h2 id="lineup-h" :class="h2">{{ t('event.lineup') }}</h2>
           <ul class="mt-4 grid gap-x-8 border-t border-line sm:grid-cols-2">
-            <li v-for="(p, i) in event.lineup" :key="i" class="flex items-center gap-3 border-b border-line py-3"><UiOrgMark :name="p.name" class="h-10 w-10 rounded-full font-display text-xl" /><div class="min-w-0"><p class="font-medium [overflow-wrap:anywhere]">{{ p.name }}</p><p v-if="p.role" class="text-sm text-mute [overflow-wrap:anywhere]">{{ p.role }}</p></div></li>
+            <li v-for="(p, i) in event.lineup" :key="i" class="flex items-center gap-3 border-b border-line py-3"><UiOrgMark :src="p.photoUrl" :name="p.name" class="h-12 w-12 rounded-full font-display text-xl" /><div class="min-w-0"><p class="font-medium [overflow-wrap:anywhere]">{{ p.name }}</p><p v-if="p.role" class="text-sm text-mute [overflow-wrap:anywhere]">{{ p.role }}</p></div></li>
           </ul>
         </section>
 
         <section v-if="event.agenda.length" aria-labelledby="agenda-h">
           <h2 id="agenda-h" :class="h2">{{ t('event.agenda') }}</h2>
-          <ol class="mt-4 border-t border-line">
+          <ol :lang="translation?.lang" class="mt-4 border-t border-line">
             <li v-for="(a, i) in event.agenda" :key="i" class="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 border-b border-line py-3"><p class="meta pt-1">{{ clock(a.time) }}</p><div class="min-w-0"><p class="font-medium [overflow-wrap:anywhere]">{{ a.title }}</p><p v-if="a.description" class="whitespace-pre-line text-sm text-mute [overflow-wrap:anywhere]">{{ a.description }}</p></div></li>
           </ol>
           <p class="meta mt-2">{{ t('event.agendaZone', { zone: zoneLabel(zone, event.startsAt) }) }}</p>
@@ -252,12 +312,12 @@ const h2 = 'font-display text-3xl font-semibold'
 
         <section v-if="event.faqs.length" aria-labelledby="faq-h">
           <h2 id="faq-h" :class="h2">{{ t('event.faqs') }}</h2>
-          <EventFaqs :faqs="event.faqs" class="mt-4" />
+          <EventFaqs :faqs="event.faqs" :lang="translation?.lang" class="mt-4" />
         </section>
 
         <section v-if="event.refundPolicy" aria-labelledby="policy-h">
           <h2 id="policy-h" :class="h2">{{ t('event.refundPolicy') }}</h2>
-          <p class="mt-3 flex max-w-prose gap-3 text-ink-2"><RotateCcw class="mt-1 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /> <span class="min-w-0 whitespace-pre-line [overflow-wrap:anywhere]">{{ event.refundPolicy }}</span></p>
+          <p class="mt-3 flex max-w-prose gap-3 text-ink-2"><RotateCcw class="mt-1 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /> <span :lang="translation?.lang" class="min-w-0 whitespace-pre-line [overflow-wrap:anywhere]">{{ event.refundPolicy }}</span></p>
         </section>
 
         <EventQa :event="event" />

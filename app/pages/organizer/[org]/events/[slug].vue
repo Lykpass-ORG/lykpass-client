@@ -3,7 +3,7 @@ import { ChevronLeft, Copy, ExternalLink, EyeOff, Info, Link2, Lock, PauseCircle
 import type { DraftTier } from '~/composables/useCopilot'
 
 definePageMeta({ layout: 'organizer' })
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const orgPath = useOrgPath()
 const localePath = useLocalePath()
 const route = useRoute()
@@ -36,31 +36,53 @@ const resetForm = () => { if (ev.value) { Object.assign(f, formFromEvent(ev.valu
 const diff = computed(() => (ev.value ? changedFields(eventBody(formFromEvent(ev.value)), eventBody(f)) : {}))
 const dirty = computed(() => Object.keys(diff.value).length > 0)
 const rescheduled = computed(() => 'starts_at' in diff.value || 'ends_at' in diff.value || 'timezone' in diff.value)
+const problems = computed(() => fieldProblems(f, { strict: !isDraft.value, mustBeFuture: !isDraft.value && 'starts_at' in diff.value }))
 const errs = computed(() => {
-  const e = formProblems(f, { strict: !isDraft.value, mustBeFuture: !isDraft.value && 'starts_at' in diff.value })
+  const e = [...new Set(Object.values(problems.value))]
   if (rescheduled.value && sold.value > 0 && !ack.value) e.push(t('org.event.err.ack'))
   return e
+})
+/** What is shown next to the fields: the API's answers, and our own checks once saving was tried. */
+const errors = computed(() => {
+  const out: Record<string, string> = touched.value ? { ...problems.value } : {}
+  for (const [k, v] of Object.entries(fieldErrs.value)) if (v) out[k] = v
+  return out
+})
+/* The country can change while no ticket is sold. The currency follows it: prices keep their numbers. */
+const { countries } = useCountries()
+const movedTo = computed(() => (ev.value && f.country && f.country !== ev.value.country ? f.country : ''))
+const newCurrency = computed(() => (movedTo.value ? countries.value?.find((c) => c.code === movedTo.value)?.currency ?? '' : ''))
+const newCountryName = computed(() => {
+  if (!movedTo.value) return ''
+  try { return new Intl.DisplayNames([locale.value], { type: 'region' }).of(movedTo.value) ?? movedTo.value } catch { return movedTo.value }
 })
 const refuse = (err: unknown) => {
   if (isApiError(err)) {
     const fields = { ...err.fields }
     if (err.code === 'EVENT_SLUG_TAKEN') fields.slug = err.message
+    // A ticket was sold in the meantime (or the country closed): say so where the country is picked.
+    if ((err.code === 'EVENT_HAS_SALES' || err.code === 'COUNTRY_NOT_FOUND') && 'country' in diff.value) fields.country = err.message
     fieldErrs.value = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k.split('.')[0]!, v]))
   }
   actions.fail(err)
 }
 watch(() => f.slug, () => { if (fieldErrs.value.slug) fieldErrs.value = { ...fieldErrs.value, slug: '' } })
+watch(() => f.country, () => { if (fieldErrs.value.country) fieldErrs.value = { ...fieldErrs.value, country: '' } })
 const save = async () => {
   touched.value = true
   const e = ev.value
   if (!e || errs.value.length || busy.value || !dirty.value) return
   const notify = rescheduled.value && sold.value > 0
-  if (!(await confirm({ icon: Save, tone: 'neutral', title: t('orgEvents.confirm.save.title'), body: t(notify ? 'orgEvents.confirm.save.bodyReschedule' : isDraft.value ? 'orgEvents.confirm.save.bodyDraft' : 'orgEvents.confirm.save.body'), confirmLabel: t('org.event.saveChanges') }))) return
+  if (!(await confirm({ icon: Save, tone: 'neutral', title: t('orgEvents.confirm.save.title'), body: [t(notify ? 'orgEvents.confirm.save.bodyReschedule' : isDraft.value ? 'orgEvents.confirm.save.bodyDraft' : 'orgEvents.confirm.save.body'), ...(movedTo.value && newCurrency.value ? [t('orgEvents.confirm.save.bodyCountry', { country: newCountryName.value, currency: newCurrency.value })] : [])].join(' '), confirmLabel: t('org.event.saveChanges') }))) return
   saving.value = true
+  // A new country means a new currency: tickets that aren't being edited are read again in it.
+  const ticketsClean = !tiersDirty.value
   try {
     const res = await store.update(e.id, diff.value)
     toast.push(res.message || t('org.event.toast.saved'))
+    const reprice = res.event.currency !== e.currency && ticketsClean
     resetForm()
+    if (reprice) resetTiers()
     if (res.event.slug !== String(route.params.slug)) await navigateTo(actions.managePath(res.event), { replace: true })
   } catch (err) { refuse(err) } finally { saving.value = false }
 }
@@ -107,7 +129,11 @@ const tierErrs = computed(() => {
   return e
 })
 const addTier = () => { tiers.value.push(newTier('custom')) }
-const removeTier = (uid: string) => { tiers.value = tiers.value.filter((x) => x.uid !== uid) }
+const removeTier = async (x: DraftTier) => {
+  const name = x.name.trim() || t('builder.tiers.fallback')
+  if (!(await confirm({ icon: Trash2, tone: 'bad', title: t('orgEvents.tier.removeQ', { name }), body: t(x.id ? 'orgEvents.tier.removeBodySaved' : 'orgEvents.tier.removeBody'), confirmLabel: t('common.remove') }))) return
+  tiers.value = tiers.value.filter((y) => y.uid !== x.uid)
+}
 const moveTier = (i: number, by: number) => {
   const next = [...tiers.value]
   const [x] = next.splice(i, 1)
@@ -148,6 +174,7 @@ onBeforeRouteLeave(async () => {
   return await confirm({ icon: TriangleAlert, tone: 'bad', title: t('orgEvents.confirm.leave.title'), body: t('orgEvents.confirm.leave.body'), confirmLabel: t('orgEvents.confirm.leave.leave'), cancelLabel: t('orgEvents.confirm.leave.stay') })
 })
 const card = 'min-w-0 rounded-card bg-surface p-4 ring-1 ring-sep sm:p-6'
+const sub = 'font-display text-lg font-semibold'
 const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
 </script>
 
@@ -199,17 +226,31 @@ const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
     <section :class="card" aria-labelledby="det-h">
       <h3 id="det-h" class="font-display text-xl font-semibold">{{ t('org.event.details') }}</h3>
       <fieldset :disabled="locked || saving" class="mt-4 min-w-0 space-y-8 disabled:opacity-60">
-        <OrgEventDetailsFields :model-value="f" :errors="fieldErrs" :format-locked="sold > 0 ? t('orgEvents.manage.formatLocked') : ''">
-          <template #refund-note><p v-if="sold > 0" class="mt-1 text-xs text-mute">{{ t('org.event.refundNote') }}</p></template>
-        </OrgEventDetailsFields>
-        <OrgEventWhenFields :model-value="f" :errors="fieldErrs" />
-        <OrgEventStreamFields v-if="f.format !== 'in-person'" :model-value="f" :errors="fieldErrs" />
-        <OrgEventCoverPicker v-model:image="f.image" :uploaded="ev.hasUploadedCover ? ev.image : null" :uploading="uploading" :progress="progress" :error="coverError" :disabled="locked || busy" @pick="pickCover" @remove-upload="removeCover" />
-        <OrgEventLinkFields :model-value="f" :slug-error="fieldErrs.slug" :published="!isDraft" />
+        <OrgEventBasicsFields :model-value="f" :errors="errors" :format-locked="sold > 0 ? t('orgEvents.manage.formatLocked') : ''" />
         <div>
-          <h4 class="text-sm font-semibold">{{ t('orgEvents.extras.title') }}</h4>
+          <h4 :class="sub">{{ t('builder.steps.where') }}</h4>
+          <OrgEventWhereFields class="mt-3" :model-value="f" :errors="errors" :country-locked="sold > 0 ? t('orgEvents.manage.countryLocked') : ''">
+            <template #country-note><p v-if="movedTo && newCurrency && tiers.length" class="mt-3 flex items-start gap-2 rounded-card bg-warn-tint p-3.5 text-sm text-warn" role="status"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span class="min-w-0">{{ t('orgEvents.manage.countryChange', { from: ev.currency, to: newCurrency }) }}</span></p></template>
+          </OrgEventWhereFields>
+        </div>
+        <div>
+          <h4 :class="sub">{{ t('orgEvents.form.when') }}</h4>
+          <OrgEventWhenFields class="mt-1" :model-value="f" :errors="errors" />
+        </div>
+        <OrgEventStreamFields v-if="f.format !== 'in-person'" :model-value="f" :errors="errors" />
+        <OrgEventCoverPicker v-model:image="f.image" :uploaded="ev.hasUploadedCover ? ev.image : null" :uploading="uploading" :progress="progress" :error="coverError" :disabled="locked || busy" @pick="pickCover" @remove-upload="removeCover" />
+        <OrgEventStoryFields :model-value="f" :errors="errors" />
+        <OrgEventLinkFields :model-value="f" :slug-error="errors.slug" :published="!isDraft" />
+        <div>
+          <h4 :class="sub">{{ t('orgEvents.extras.title') }}</h4>
           <p class="mb-3 mt-0.5 text-sm text-mute">{{ t('orgEvents.extras.intro') }}</p>
-          <OrgEventExtras :model-value="f" />
+          <OrgEventExtras :model-value="f" :errors="errors" :disabled="locked || saving" />
+        </div>
+        <div>
+          <h4 :class="sub">{{ t('builder.extras.goodToKnow') }}</h4>
+          <OrgEventInfoFields class="mt-3" :model-value="f" :errors="errors">
+            <template #refund-note><p v-if="sold > 0" class="mt-1 text-xs text-mute">{{ t('org.event.refundNote') }}</p></template>
+          </OrgEventInfoFields>
         </div>
         <label v-if="rescheduled && sold > 0" class="flex items-start gap-3 rounded-card bg-warn-tint p-3.5 text-sm text-warn"><input v-model="ack" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"> {{ t('org.event.rescheduleAck', { n: fmtNumber(sold) }, sold) }}</label>
         <ul v-if="touched && errs.length" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><li v-for="e in errs" :key="e">{{ e }}</li></ul>
@@ -230,7 +271,7 @@ const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
       <ul class="mt-4 space-y-4">
         <li v-for="(x, i) in tiers" :key="x.uid">
           <OrgEventTierFields v-model="tiers[i]!" :category="ev.category" :currency="currency" :zone="zone" :others="tiers.filter((y) => y.uid !== x.uid).map((y) => y.name)" :touched="tiersTouched" :disabled="locked || savingTiers"
-            :can-up="i > 0" :can-down="i < tiers.length - 1" :remove-block="removeBlock(x)" @remove="removeTier(x.uid)" @up="moveTier(i, -1)" @down="moveTier(i, 1)" />
+            :can-up="i > 0" :can-down="i < tiers.length - 1" :remove-block="removeBlock(x)" @remove="removeTier(x)" @up="moveTier(i, -1)" @down="moveTier(i, 1)" />
         </li>
       </ul>
       <p v-if="sold > 0" class="mt-4 flex items-start gap-1.5 text-xs text-mute"><Lock class="mt-0.5 h-3 w-3 shrink-0" aria-hidden />{{ t('orgEvents.manage.soldRules') }}</p>

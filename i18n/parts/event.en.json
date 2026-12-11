@@ -29,6 +29,7 @@
       "byOrganizer": "Listed by the organizer"
     },
     "unlisted": "This event is unlisted. Only people with the link can see it.",
+    "translation": { "note": "Translated automatically from {language}", "noteAny": "Translated automatically", "original": "Original text, in {language}", "originalAny": "Original text, as the organizer wrote it", "showOriginal": "Show original", "showTranslation": "Show translation", "failed": "We couldn't load the original. Try again." },
     "error": { "title": "We couldn't load this event", "body": "Check your connection and try again." },
     "tags": "Tags",
     "lineup": "Line-up",

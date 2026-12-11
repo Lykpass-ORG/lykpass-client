@@ -29,6 +29,7 @@
       "byOrganizer": "Indiqué par l’organisateur"
     },
     "unlisted": "Cet événement n’est pas répertorié. Seules les personnes disposant du lien peuvent le voir.",
+    "translation": { "note": "Traduction automatique. Langue d’origine : {language}", "noteAny": "Traduction automatique", "original": "Texte d’origine ({language})", "originalAny": "Texte d’origine, tel que rédigé par l’organisateur", "showOriginal": "Voir l’original", "showTranslation": "Voir la traduction", "failed": "Impossible de charger l’original. Réessayez." },
     "error": { "title": "Impossible de charger cet événement", "body": "Vérifiez votre connexion, puis réessayez." },
     "tags": "Mots-clés",
     "lineup": "Programmation",
@@ -80,14 +81,14 @@
       "placeholder": "Posez votre question sur cet événement",
       "send": "Envoyer",
       "suggest": {
-        "cost": "Combien ça coûte ?",
-        "parking": "Y a-t-il un parking ?",
-        "refund": "Quelle est la politique de remboursement ?",
-        "stream": "Comment rejoindre le direct ?",
-        "who": "C’est pour qui ?"
+        "cost": "Combien ça coûte ?",
+        "parking": "Y a-t-il un parking ?",
+        "refund": "Quelle est la politique de remboursement ?",
+        "stream": "Comment rejoindre le direct ?",
+        "who": "C’est pour qui ?"
       },
       "source": {
-        "label": "Source : {source}",
+        "label": "Source : {source}",
         "group": "Règles des billets de groupe",
         "refund": "Politique de remboursement",
         "availability": "Disponibilité des billets",
@@ -102,7 +103,7 @@
       "answer": {
         "group": "Pour les billets duo, trio, groupe et table, la personne qui réserve indique le nom complet et l’e-mail de chaque participant. Chacun reçoit son propre billet.",
         "soldOut": "Tous les types de billets sont complets pour le moment.",
-        "tierLine": "{name}{admits} : {price}{each}, {left}",
+        "tierLine": "{name}{admits} : {price}{each}, {left}",
         "admits": "({n} entrées)",
         "each": "(soit {price} par personne)",
         "left": "{n} restant | {n} restants",
@@ -119,10 +120,10 @@
       "title": "Rejoindre {title}",
       "intro": "Votre billet est valable pour un seul stream actif à la fois. Pas besoin de compte Lykluk pour l’avoir acheté.",
       "openApp": "Ouvrir dans l’app Lykluk",
-      "noApp": "Vous n’avez pas l’app ?",
+      "noApp": "Vous n’avez pas l’app ?",
       "afterInstall": "Après l’installation, vous revenez directement à cet événement.",
       "browser": "Regarder dans le navigateur",
-      "fallback": "Lykluk indisponible ? Le lien de secours de l’organisateur s’affiche ici pour les détenteurs de billets."
+      "fallback": "Lykluk indisponible ? Le lien de secours de l’organisateur s’affiche ici pour les détenteurs de billets."
     }
   }
 }

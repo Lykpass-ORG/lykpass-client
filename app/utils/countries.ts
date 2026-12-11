@@ -28,6 +28,22 @@ const ZONES: Record<string, string> = {
   'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Mexico_City': 'MX', 'America/Bogota': 'CO', 'America/Argentina/Buenos_Aires': 'AR',
   'Asia/Dubai': 'AE', 'Asia/Kolkata': 'IN',
 }
+/**
+ * The time zone of countries that have one (or where nearly everyone lives in one): picking the country
+ * of an event sets its time zone. Countries with several (US, CA, AU, BR, MX…) are left out on purpose.
+ */
+const COUNTRY_ZONE: Record<string, string> = {
+  NG: 'Africa/Lagos', GH: 'Africa/Accra', KE: 'Africa/Nairobi', ZA: 'Africa/Johannesburg', UG: 'Africa/Kampala', TZ: 'Africa/Dar_es_Salaam', RW: 'Africa/Kigali',
+  CI: 'Africa/Abidjan', SN: 'Africa/Dakar', CM: 'Africa/Douala', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', ET: 'Africa/Addis_Ababa', ZM: 'Africa/Lusaka',
+  ZW: 'Africa/Harare', BW: 'Africa/Gaborone', NA: 'Africa/Windhoek', BJ: 'Africa/Porto-Novo', TG: 'Africa/Lome', SL: 'Africa/Freetown', LR: 'Africa/Monrovia', GM: 'Africa/Banjul',
+  GB: 'Europe/London', IE: 'Europe/Dublin', FR: 'Europe/Paris', DE: 'Europe/Berlin', ES: 'Europe/Madrid', PT: 'Europe/Lisbon', NL: 'Europe/Amsterdam', BE: 'Europe/Brussels',
+  CH: 'Europe/Zurich', AT: 'Europe/Vienna', IT: 'Europe/Rome', LU: 'Europe/Luxembourg', DK: 'Europe/Copenhagen', SE: 'Europe/Stockholm', NO: 'Europe/Oslo', FI: 'Europe/Helsinki',
+  PL: 'Europe/Warsaw', CZ: 'Europe/Prague', GR: 'Europe/Athens', MY: 'Asia/Kuala_Lumpur', SG: 'Asia/Singapore', AE: 'Asia/Dubai', IN: 'Asia/Kolkata', JP: 'Asia/Tokyo',
+  PH: 'Asia/Manila', TH: 'Asia/Bangkok', VN: 'Asia/Ho_Chi_Minh', CO: 'America/Bogota', PE: 'America/Lima', JM: 'America/Jamaica', TT: 'America/Port_of_Spain',
+}
+/** The time zone an event in `country` is almost certainly in, or '' when the country has several. */
+export const zoneOfCountry = (country: string) => COUNTRY_ZONE[country.toUpperCase()] ?? ''
+
 /** A best guess at the visitor's country, or '' when there is nothing to go on. Always confirmed by the user. */
 export function guessCountry(): string {
   try {

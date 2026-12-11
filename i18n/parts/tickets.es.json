@@ -42,7 +42,7 @@
       "title": "Cambiar el titular de esta entrada",
       "body": "El acceso de {name}, incluido Unirse en directo, se corta. El nuevo titular recibe su propia entrada por correo.",
       "name": "Nombre completo del nuevo titular",
-      "email": "Su correo",
+      "email": "Correo de la nueva persona",
       "errName": "Escribe el nombre completo del nuevo titular y un correo válido.",
       "errDup": "Ese correo ya tiene una entrada en este pedido."
     },

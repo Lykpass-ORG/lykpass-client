@@ -29,6 +29,7 @@
       "byOrganizer": "Angabe des Veranstalters"
     },
     "unlisted": "Dieses Event ist nicht gelistet. Nur wer den Link hat, kann es sehen.",
+    "translation": { "note": "Automatisch übersetzt. Originalsprache: {language}", "noteAny": "Automatisch übersetzt", "original": "Originaltext ({language})", "originalAny": "Originaltext, wie vom Veranstalter verfasst", "showOriginal": "Original anzeigen", "showTranslation": "Übersetzung anzeigen", "failed": "Das Original konnte nicht geladen werden. Versuch es noch einmal." },
     "error": { "title": "Dieses Event konnte nicht geladen werden", "body": "Prüf deine Verbindung und versuch es noch einmal." },
     "tags": "Schlagwörter",
     "lineup": "Line-up",

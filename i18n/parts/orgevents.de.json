@@ -47,7 +47,8 @@
         "title": "Änderungen speichern?",
         "body": "Die Eventseite wird sofort aktualisiert.",
         "bodyDraft": "Der Entwurf wird aktualisiert. Nichts ist öffentlich, bis du veröffentlichst.",
-        "bodyReschedule": "Datum oder Uhrzeit ändern sich für alle, die schon Tickets haben. Die Eventseite wird sofort aktualisiert."
+        "bodyReschedule": "Datum oder Uhrzeit ändern sich für alle, die schon Tickets haben. Die Eventseite wird sofort aktualisiert.",
+        "bodyCountry": "Neues Land des Events: {country}. Die Ticketpreise behalten ihre Zahlen und gelten jetzt in {currency}."
       },
       "tiers": {
         "title": "Tickets speichern?",
@@ -109,7 +110,20 @@
         "role": "Rolle",
         "rolePh": "z. B. Headliner, Moderation",
         "add": "Person hinzufügen",
-        "one": "diese Person"
+        "one": "diese Person",
+        "photoIntro": "Füg von jeder Person ein Bild hinzu, wenn du eins hast.",
+        "photoAdd": "Bild von {name} hinzufügen",
+        "photoReplace": "Bild von {name} ersetzen",
+        "photoAddShort": "Bild hinzufügen",
+        "photoReplaceShort": "Ersetzen",
+        "photoRemove": "Bild von {name} entfernen",
+        "photoRemoveShort": "Entfernen",
+        "cropTitle": "Bild zuschneiden",
+        "cropSub": "Zieh zum Verschieben und zoom zum Anpassen. Alles im Kreis wird gezeigt.",
+        "cropUse": "Dieses Bild verwenden",
+        "cropFit": "Ganzes Bild einpassen",
+        "cropFrame": "Bildausschnitt. Zieh oder nutz die Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen.",
+        "cropPreview": "So sieht es auf der Eventseite aus."
       },
       "agenda": {
         "title": "Ablauf",
@@ -170,7 +184,7 @@
         "date": "Wähle das Datum des Events.",
         "endSame": "Das Ende muss nach dem Beginn liegen.",
         "future": "Das Event muss in der Zukunft beginnen.",
-        "venue": "Füge Veranstaltungsort und Stadt hinzu.",
+        "venue": "Füg die Location hinzu.",
         "streamLink": "Füge den Link zum Zuschauen hinzu. Er muss mit https:// beginnen.",
         "slugChars": "Nutze Kleinbuchstaben, Zahlen und einzelne Bindestriche, ohne Bindestrich am Anfang oder Ende.",
         "slugShort": "Der Link braucht mindestens 3 Zeichen.",
@@ -179,8 +193,14 @@
         "agenda": "Sag bei jedem Programmpunkt mit Notiz, was passiert.",
         "lineup": "Füge für alle im Line-up einen Namen hinzu.",
         "allHidden": "Mindestens ein Ticket muss auf der Eventseite sichtbar sein.",
-        "tooManyTiers": "Ein Event kann bis zu {max} Ticketarten haben."
-      }
+        "tooManyTiers": "Ein Event kann bis zu {max} Ticketarten haben.",
+        "country": "Wähl das Land, in dem das Event stattfindet.",
+        "city": "Füg die Stadt hinzu."
+      },
+      "titleHelp": "Der Name, den Leute sehen und suchen. Kurz ist am besten.",
+      "country": "Land",
+      "countryPlaceholder": "Land auswählen",
+      "currencyNote": "Tickets werden in {currency} ({code}, {symbol}) verkauft."
     },
     "list": {
       "intro": "Alle deine Events: Entwürfe, im Verkauf, vergangene und abgesagte.",
@@ -233,14 +253,11 @@
       "missing": "Fehlt",
       "hint": {
         "starts_at": "Wähle ein Startdatum und eine Uhrzeit, die noch nicht vorbei sind.",
-        "venue": "Füge beides unter Details hinzu.",
+        "venue": "Füg Location und Stadt hinzu.",
         "tiers": "Füge mindestens ein nicht verstecktes Ticket mit Namen hinzu."
       }
     },
     "tier": {
-      "presetsNote": "Wähle ein fertiges Ticket oder fang bei null an. Du kannst alles umbenennen und ändern.",
-      "kind": "Bezahlt oder kostenlos",
-      "paid": "Bezahlt",
       "moveUp": "{name} nach oben",
       "moveDown": "{name} nach unten",
       "sold": "{n} verkauft | {n} verkauft",
@@ -249,7 +266,7 @@
       "descriptionPh": "Was dieses Ticket bietet",
       "perks": "Was enthalten ist",
       "perksPh": "z. B. Begrüßungsgetränk",
-      "more": "Verkaufszeitraum, Limits und Sichtbarkeit",
+      "more": "Mehr Optionen",
       "minPerOrder": "Minimum pro Bestellung",
       "salesStart": "Verkaufsstart",
       "salesStartNow": "Sobald es veröffentlicht ist",
@@ -271,7 +288,14 @@
       },
       "why": {
         "removeSold": "{n} Ticket ist verkauft, deshalb lässt es sich nicht entfernen. Versteck es, um den Verkauf zu stoppen. | {n} Tickets sind verkauft, deshalb lässt es sich nicht entfernen. Versteck es, um den Verkauf zu stoppen."
-      }
+      },
+      "summary": "{n} Ticket · {price} | {n} Tickets · je {price}",
+      "summaryFree": "{n} kostenloses Ticket | {n} kostenlose Tickets",
+      "summaryGroup": "{size} Personen pro Ticket, {people} insgesamt",
+      "less": "Weniger Optionen",
+      "removeQ": "{name} entfernen?",
+      "removeBody": "Dieses Ticket wird aus dem Event entfernt.",
+      "removeBodySaved": "Es wird aus dem Event entfernt, sobald du die Tickets speicherst."
     },
     "wizard": {
       "saveDraft": "Entwurf speichern",
@@ -327,12 +351,42 @@
       "delete": {
         "title": "Dieses Event löschen",
         "text": "Entfernt es endgültig. Nur möglich, solange kein Ticket verkauft ist."
-      }
+      },
+      "countryLocked": "Es wurden Tickets verkauft, das Land lässt sich nicht mehr ändern.",
+      "countryChange": "Die Ticketpreise sind heute in {from}. Nach dem Speichern gelten sie in {to}: Die Zahlen bleiben gleich, prüf sie bitte."
     },
     "venue": {
       "hint": "Tippe los und wähle einen Ort, um Adresse und Stadt auszufüllen.",
       "suggestions": "Ortsvorschläge",
-      "count": "{n} Vorschlag. Wähle mit den Pfeiltasten. | {n} Vorschläge. Wähle mit den Pfeiltasten."
+      "count": "{n} Vorschlag. Wähle mit den Pfeiltasten. | {n} Vorschläge. Wähle mit den Pfeiltasten.",
+      "pinned": "Auf der Karte markiert"
+    },
+    "hints": {
+      "category": "Hilft Leuten, dein Event zu finden, wenn sie nach Interessen stöbern.",
+      "format": "Vor Ort: in einer Location. Online: Leute schauen einen Stream. Hybrid: beides zugleich.",
+      "summary": "Ein Satz, der auf Event-Karten und in Suchergebnissen steht.",
+      "tags": "Wörter, nach denen Leute suchen könnten, etwa Afrobeats oder Networking.",
+      "age": "Für wen das Event geeignet ist, etwa ab 18 oder für alle.",
+      "refund": "Was passiert, wenn jemand mit Ticket nicht kommen kann. Leute sehen das vor dem Bezahlen.",
+      "country": "Wo das Event stattfindet. Es legt die Währung deiner Tickets fest. Es stehen nur Länder zur Auswahl, in denen Lykpass verfügbar ist.",
+      "venue": "Tipp los und wähl den Ort aus der Liste: Wir füllen Adresse und Stadt aus und markieren ihn auf der Karte.",
+      "address": "Straße und Hausnummer, damit Leute den Eingang finden.",
+      "zone": "Alle sehen die Zeiten in dieser Zone, egal wo sie sind.",
+      "endDate": "Nur nötig, wenn das Event an einem späteren Tag endet.",
+      "visibility": "Öffentliche Events erscheinen in der Suche. Nicht gelistete öffnen sich nur über den Link.",
+      "link": "Die Webadresse deiner Eventseite. Kurz und leicht zu tippen ist am besten.",
+      "stream": "Der Link, über den Leute mit Ticket zuschauen. Nur sie sehen ihn.",
+      "joinOpens": "Wie lange vor Beginn Leute mit Ticket den Stream öffnen können.",
+      "replay": "Wie viele Tage Leute mit Ticket danach noch einmal schauen können.",
+      "price": "Was ein Ticket kostet, in {currency}. Mit 0 ist es kostenlos.",
+      "capacity": "Wie viele dieser Tickets du verkaufen willst. Der Verkauf endet, wenn sie weg sind.",
+      "tierDescription": "Eine kurze Zeile unter dem Ticketnamen.",
+      "perks": "Was zu diesem Ticket gehört, als Liste angezeigt.",
+      "groupSize": "Wie viele Personen mit einem Ticket reinkommen: 2 für ein Duo, 6 für einen Sechsertisch.",
+      "minPerOrder": "Wie viele Tickets man mindestens auf einmal kaufen muss.",
+      "maxPerOrder": "Wie viele Tickets eine Person höchstens auf einmal kaufen kann.",
+      "salesStart": "Ab wann Leute kaufen können. Lass es leer, um ab Veröffentlichung zu verkaufen.",
+      "salesEnd": "Wann der Verkauf dieses Tickets endet. Lass es leer, um bis zum Ende des Events zu verkaufen."
     }
   }
 }

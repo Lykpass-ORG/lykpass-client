@@ -15,8 +15,11 @@ export function useEventFeed(key: string, source: () => string | null, opts: { a
     const res = await api.get<ApiEvent[]>(`${path}${path.includes('?') ? '&' : '?'}limit=${limit}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, !!opts.auth)
     return { path: path as string | null, items: res.data, next: res.meta.pagination?.next_cursor ?? null }
   }
-  const first = useAsyncData(`${key}:${source() ?? ''}`, async () => { const path = source(); return path ? read(path, null) : { path, items: [] as ApiEvent[], next: null } },
-    { watch: [source], server: !opts.clientOnly, lazy: !!opts.clientOnly })
+  // The API translates each event's texts into the page's language: a list read in one language is never shown in another.
+  const nuxt = useNuxtApp()
+  const lang = () => String(unref(nuxt.$i18n?.locale) ?? 'en')
+  const first = useAsyncData(`${key}:${lang()}:${source() ?? ''}`, async () => { const path = source(); return path ? read(path, null) : { path, items: [] as ApiEvent[], next: null } },
+    { watch: [source, lang], server: !opts.clientOnly, lazy: !!opts.clientOnly })
 
   const extra = ref<ApiEvent[]>([])
   const next = ref<string | null>(null)
@@ -26,12 +29,13 @@ export function useEventFeed(key: string, source: () => string | null, opts: { a
 
   const loadMore = async () => {
     const path = source()
+    const language = lang()
     if (!path || !next.value || loadingMore.value) return
     loadingMore.value = true
     moreFailed.value = false
     try {
       const page = await read(path, next.value)
-      if (path !== source()) return // the filters changed while this page was on its way
+      if (path !== source() || language !== lang()) return // the filters or the language changed while this page was on its way
       const seen = new Set([...(first.data.value?.items ?? []), ...extra.value].map((e) => e.id))
       extra.value = [...extra.value, ...page.items.filter((e) => !seen.has(e.id))]
       next.value = page.next

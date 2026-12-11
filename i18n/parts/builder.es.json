@@ -9,13 +9,18 @@
     "askBoris": "Pregunta a Boris",
     "toastSaved": "Borrador guardado. Retómalo cuando quieras desde Crear evento.",
     "steps": {
-      "describe": "Describir",
-      "details": "Detalles",
       "tickets": "Entradas",
-      "review": "Revisar"
+      "basics": "Lo básico",
+      "where": "Dónde",
+      "when": "Cuándo",
+      "story": "Imagen y texto",
+      "extras": "Extras",
+      "publish": "Publicar"
     },
     "stepper": {
-      "progress": "Progreso"
+      "progress": "Progreso",
+      "stepOf": "Paso {n} de {total}",
+      "goTo": "Ir a {name}"
     },
     "resume": {
       "saved": "Tienes un borrador guardado:",
@@ -36,12 +41,10 @@
       "tooShort": "Añade algo más de detalle, basta con una frase.",
       "drafting": "Redactando…",
       "draft": "Redactar con IA",
-      "skip": "Omitir, lo escribo yo"
+      "optional": "Opcional",
+      "drafted": "Boris ha rellenado un borrador. Léelo y cambia lo que quieras."
     },
     "details": {
-      "title": "Detalles del evento",
-      "aiTitle": "Borrador asistido por IA",
-      "aiHint": "Revisar antes de publicar",
       "aiBody": "Boris ha redactado el título, la descripción, las etiquetas, la categoría y la edad recomendada a partir de tu frase. Léelo y cambia lo que quieras. No se publica nada hasta que lo hagas tú."
     },
     "fields": {
@@ -85,21 +88,20 @@
       "replay": "Repetición (días, 0 = ninguna)"
     },
     "errors": {
-      "noTiers": "Añade al menos un tipo de entrada",
+      "noTiers": "Añade al menos una entrada.",
       "tierName": "Cada tipo de entrada necesita un nombre",
       "tierNamesUnique": "Los tipos de entrada deben tener nombres distintos",
-      "overCap": "Tus entradas admiten a {people} personas, pero el aforo del lugar es de {cap}. Reduce las entradas a la venta o aumenta el aforo."
-    },
-    "tickets": {
-      "title": "Entradas",
-      "intro": "Ofrece entradas individuales, de grupo o ambas. En las de grupo, quien compra indica el nombre completo y el email de cada invitado al pagar."
+      "overCap": "Tus entradas admiten a {people} personas, pero el aforo del lugar es de {cap}. Reduce las entradas a la venta o aumenta el aforo.",
+      "chooseKind": "Elige si el evento es gratis o de pago.",
+      "paidNoPrice": "Elegiste de pago: pon precio al menos a una entrada o cambia a gratis."
     },
     "review": {
-      "title": "Revisar y publicar",
       "ticketsTotal": "Entradas · {n} persona en total | Entradas · {n} personas en total",
-      "tierMeta": "· para {size} · {cap} a la venta",
       "publishNote": "Publicar es solo decisión tuya. Nada se publica hasta que pulses Publicar.",
-      "reviewedCheck": "He leído y editado el título y la descripción asistidos por IA, y son correctos."
+      "reviewedCheck": "He leído y editado el título y la descripción asistidos por IA, y son correctos.",
+      "toFix": "Algunas cosas que arreglar antes de publicar",
+      "payoutNote": "Las ventas de entradas ({country}) se pagan en {currency}. Puedes publicar ya y configurar los cobros cuando quieras.",
+      "payoutLink": "Configurar cobros"
     },
     "preview": {
       "label": "Vista previa en directo",
@@ -118,25 +120,26 @@
     "footer": {
       "stepOf": "Paso {n} de {total}: {name}",
       "publishing": "Publicando…",
-      "publish": "Publicar evento"
+      "publish": "Publicar evento",
+      "nextUp": "Siguiente: {name}",
+      "skip": "Saltar por ahora"
     },
     "tiers": {
       "add": "Añadir un tipo",
-      "addCustom": "Añadir tipo personalizado",
-      "empty": "Aún no hay tipos de entrada. Añade al menos uno para vender entradas.",
-      "name": "Nombre del tipo",
-      "namePlaceholder": "p. ej., Squad, Mesa de cumpleaños, Backstage",
-      "nameRequired": "Ponle un nombre a este tipo",
+      "addCustom": "A tu medida",
+      "empty": "Aún no hay entradas. Añade una abajo.",
+      "name": "Nombre de la entrada",
+      "namePlaceholder": "p. ej., Entrada general",
+      "nameRequired": "Ponle un nombre a esta entrada",
       "remove": "Quitar {name}",
-      "fallback": "el tipo",
+      "fallback": "esta entrada",
       "peoplePerTicket": "Personas por entrada",
-      "price": "Precio por entrada ({currency})",
-      "toSell": "Entradas a la venta",
+      "price": "Precio",
+      "toSell": "Cuántas",
       "maxPerOrder": "Máx. por pedido",
       "free": "Entrada gratuita.",
       "freeNote": "Los invitados igualmente indican nombre y email.",
       "perPerson": "Son {price} por persona.",
-      "admitsTotal": "Admite a {n} persona en total. | Admite a {n} personas en total.",
       "groupNote": "Quien compra añade el nombre y el email de cada invitado.",
       "suggest": "Sugerir un precio",
       "suggestion": "Precio sugerido",
@@ -146,7 +149,8 @@
       "totalTickets": "Entradas",
       "totalPeople": "Personas",
       "totalPeopleRoom": "Personas (aforo: {n})",
-      "ifAllSold": "Si se vende todo"
+      "ifAllSold": "Si se vende todo",
+      "freeAtZero": "Entrada gratuita. Escribe un precio para cobrarla."
     },
     "presets": {
       "hints": {
@@ -193,6 +197,73 @@
       "sold": "Vendidas hasta ahora",
       "expected": "Previsto",
       "range": "Rango probable"
+    },
+    "step": {
+      "basics": {
+        "title": "Empecemos por lo básico",
+        "intro": "Un nombre, el tipo de evento y si es presencial o en línea."
+      },
+      "where": {
+        "title": "¿Dónde se celebra?",
+        "intro": "El país fija la moneda de tus entradas. Elige el lugar en la lista y rellenamos el resto."
+      },
+      "when": {
+        "title": "¿Cuándo es?",
+        "intro": "Las fechas y horas van en la zona horaria del evento."
+      },
+      "story": {
+        "title": "Haz que entre por los ojos",
+        "intro": "Una imagen de portada y unas palabras que den ganas de ir."
+      },
+      "tickets": {
+        "title": "Prepara tus entradas",
+        "intro": "¿Gratis o de pago? Empieza con una entrada. Puedes añadir más cuando quieras."
+      },
+      "extras": {
+        "title": "¿Algo que añadir?",
+        "intro": "Todo esto es opcional. Sáltalo ahora y añádelo más tarde si quieres."
+      },
+      "publish": {
+        "title": "Revisa y publica",
+        "intro": "Esto es lo que verá la gente. Vuelve a cualquier paso para cambiarlo."
+      }
+    },
+    "where": {
+      "currencyChanged": "Escribiste tus precios en {from}. Ahora están en {to}: las cifras no han cambiado, así que revísalas.",
+      "currencyOk": "Entendido"
+    },
+    "when": {
+      "zoneFromCountry": "Tomada del país ({country}). Cámbiala si el evento es en otra zona horaria."
+    },
+    "extras": {
+      "goodToKnow": "Conviene saber"
+    },
+    "kind": {
+      "title": "¿El evento es gratis o de pago?",
+      "free": "Gratis",
+      "freeHint": "Nadie paga. Los invitados solo se registran.",
+      "paid": "De pago",
+      "paidHint": "Tú pones el precio, en {currency}.",
+      "paidHintPlain": "Tú pones el precio.",
+      "toFreeQ": "¿Hacer gratis todas las entradas?",
+      "toFreeBody": "Los precios que escribiste pasan a 0.",
+      "toFreeYes": "Hacerlo gratis"
+    },
+    "quick": {
+      "first": "Añadir una entrada",
+      "another": "Añadir otra entrada",
+      "hint": "Parte de una entrada ya hecha y cambia lo que quieras, o crea la tuya.",
+      "general": "General",
+      "generalName": "Entrada general",
+      "generalHint": "Una entrada, una persona.",
+      "vip": "VIP",
+      "vipHint": "Una entrada prémium con extras.",
+      "early": "Venta anticipada",
+      "earlyHint": "Un precio más bajo para los primeros.",
+      "duo": "Dúo",
+      "duoHint": "Una entrada para dos personas.",
+      "table": "Mesa",
+      "tableHint": "Una entrada para un grupo en una mesa."
     }
   }
 }

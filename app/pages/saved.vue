@@ -4,7 +4,7 @@ import { getEvent } from '~/data/events'
 import { isOver, isPublic } from '~/composables/useEventOps'
 import type { LykEvent } from '~/types'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 useHead(() => ({ title: t('discover.saved.pageTitle') }))
@@ -25,14 +25,14 @@ const feed = useEventFeed('saved', () => (signedIn.value ? '/events/saved' : nul
 const local = ref<LykEvent[]>([])
 const gone = ref<string[]>([])
 const localState = ref<'loading' | 'ready' | 'error'>('loading')
-const readDevice = async () => {
+const readDevice = async (fresh = false) => {
   localState.value = 'loading'
   try {
     const found = await Promise.all(device.value.map(async (slug) => {
-      const have = getEvent(slug)
+      const have = fresh ? undefined : getEvent(slug)
       if (have) return { slug, event: isPublic(have) ? have : null }
       const a = await ev.fetchEvent(slug)
-      return { slug, event: a ? ev.keep(a) : null }
+      return { slug, event: a ? ev.keep(a, getEvent(slug)) : null }
     }))
     local.value = found.flatMap((f) => (f.event ? [f.event] : []))
     gone.value = found.filter((f) => !f.event).map((f) => f.slug)
@@ -47,6 +47,8 @@ onMounted(async () => {
   ready.value = true
 })
 watch(() => ready.value && !auth.signedIn.value, (yes) => { if (yes) void readDevice() })
+// The events' texts come in the page's language: read them again when it changes (the signed-in list does so itself).
+watch(locale, () => { if (ready.value && !auth.signedIn.value) void readDevice(true) })
 
 const list = computed(() => (signedIn.value ? feed.items.value : local.value))
 const pending = computed(() => !ready.value || (signedIn.value ? feed.pending.value : localState.value === 'loading'))

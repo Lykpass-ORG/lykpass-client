@@ -18,6 +18,10 @@
     "collapse": {
       "show": "Einblenden",
       "hide": "Ausblenden"
+    },
+    "hint": {
+      "about": "Mehr zu {label}",
+      "more": "Mehr Informationen"
     }
   }
 }

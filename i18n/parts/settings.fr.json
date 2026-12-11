@@ -74,7 +74,7 @@
       "pw": {
         "title": "Mot de passe",
         "never": "aucune ici",
-        "lastChanged": "Dernière modification : {date}.",
+        "lastChanged": "Dernière modification : {date}.",
         "current": "Mot de passe actuel",
         "new": "Nouveau mot de passe",
         "hide": "Masquer les mots de passe",
@@ -108,15 +108,15 @@
         "codeTitle": "Saisissez le code à 6 chiffres",
         "codeBody": "Depuis votre application d’authentification. Il change toutes les 30 secondes.",
         "codeLabel": "Code à 6 chiffres",
-        "protoNote": "Prototype : n’importe quels 6 chiffres fonctionnent, sauf 000000.",
+        "protoNote": "Prototype : n’importe quels 6 chiffres fonctionnent, sauf 000000.",
         "saveTitle": "Enregistrez vos codes de récupération",
         "saveBody": "Si vous perdez votre téléphone, chaque code vous permet de vous connecter une fois. Rangez-les en lieu sûr, loin de votre téléphone.",
         "saved": "J’ai enregistré ces codes.",
         "turnOn": "Activer la double authentification"
       },
       "confirm": {
-        "offTitle": "Désactiver la double authentification ?",
-        "regenTitle": "Créer de nouveaux codes de récupération ?",
+        "offTitle": "Désactiver la double authentification ?",
+        "regenTitle": "Créer de nouveaux codes de récupération ?",
         "offBody": "Votre compte sera moins sûr, et les actions d’administration seront bloquées.",
         "regenBody": "Vos anciens codes cesseront de fonctionner.",
         "enterCode": "Saisissez un code pour confirmer.",

@@ -28,7 +28,7 @@
         "sub": "Déconnectez tout appareil que vous ne reconnaissez pas.",
         "browserOn": "{browser} sur {os}",
         "unknown": "Appareil inconnu",
-        "lastActive": "Dernière activité : {date}",
+        "lastActive": "Dernière activité : {date}",
         "loadError": "Impossible de charger vos appareils."
       },
       "notif": {

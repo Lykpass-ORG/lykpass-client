@@ -32,6 +32,14 @@ const presetKeys: Record<TierPreset, string> = {
 
 /** Display label for an event category (the stored value stays English). */
 export const categoryLabel = (c: Category) => tr(`enums.category.${categoryKeys[c]}`)
+/** A saved interest as it is shown. Interests are stored in English (they match event text); one that is a category reads in the active language. */
+export const interestLabel = (interest: string) => {
+  const c = (Object.keys(categoryKeys) as Category[]).find((x) => x.toLowerCase() === interest)
+  if (!c) return interest
+  const label = categoryLabel(c)
+  // Mid-sentence and on chips it is lowercase, except in German, where nouns keep their capital.
+  return String(unref(tryUseNuxtApp()?.$i18n?.locale)) === 'de' ? label : label.toLowerCase()
+}
 export const formatLabel = (f: EventFormat) => tr(`enums.format.${formatKeys[f]}`)
 export const statusLabel = (s: EventStatus) => tr(`enums.status.${statusKeys[s]}`)
 export const presetLabel = (p: TierPreset) => tr(`enums.preset.${presetKeys[p]}`)

@@ -2,19 +2,19 @@
   "support": {
     "title": "Aide et support",
     "hero": {
-      "title": "Comment pouvons-nous vous aider ?",
+      "title": "Comment pouvons-nous vous aider ?",
       "body": "La plupart des réponses sont ci-dessous. Sinon, discutez avec Boris pour une aide immédiate, ou avec une personne de l’équipe support."
     },
     "search": {
       "label": "Rechercher dans l’aide",
-      "placeholder": "Rechercher : remboursement, billet de groupe, rejoindre le direct…",
+      "placeholder": "Rechercher : remboursement, billet de groupe, rejoindre le direct…",
       "clear": "Effacer la recherche"
     },
     "topics": "Thèmes",
     "faqTitle": "Questions fréquentes",
     "showAll": "Tout afficher",
     "helpful": {
-      "ask": "Cette réponse vous a-t-elle aidé ?",
+      "ask": "Cette réponse vous a-t-elle aidé ?",
       "yes": "Oui",
       "no": "Non",
       "glad": "Ravi d’avoir pu aider.",
@@ -41,7 +41,7 @@
       "body": "Essayez d’autres mots, ou posez-nous directement la question ci-dessous."
     },
     "more": {
-      "title": "Besoin d’aide supplémentaire ?",
+      "title": "Besoin d’aide supplémentaire ?",
       "body": "Choisissez comment vous souhaitez nous parler.",
       "boris": {
         "title": "Discuter avec Boris",
@@ -71,11 +71,11 @@
       "eventFallback": "Événement",
       "received": "Demande {ref} reçue · {topic}. Vous êtes dans la file d’attente. Un agent vous répond ici et par e-mail.",
       "receivedNoTopic": "Demande {ref} reçue. Vous êtes dans la file d’attente. Un agent vous répond ici et par e-mail.",
-      "attached": "Votre conversation avec Boris a été jointe pour vous éviter de tout répéter : {summary}",
+      "attached": "Votre conversation avec Boris a été jointe pour vous éviter de tout répéter : {summary}",
       "intro": "Une personne de l’équipe support lit chaque demande. Si aucun agent n’est en ligne, vous recevrez la réponse par e-mail. Nous ne pouvons pas voir les commandes d’autres personnes ni recevoir de données de paiement dans le chat.",
-      "about": "De quoi s’agit-il ?",
+      "about": "De quoi s’agit-il ?",
       "topicLabel": "Sujet",
-      "which": "Quelle commande ?",
+      "which": "Quelle commande ?",
       "orderLabel": "Commande",
       "tell": "Expliquez-nous ce qui se passe",
       "placeholder": "Décrivez le problème en quelques mots. N’indiquez ni numéro de carte ni mot de passe.",
@@ -88,18 +88,18 @@
       "messagePlaceholder": "Ajoutez des détails pour l’agent"
     },
     "boris": {
-      "greeting": "Bonjour, je suis Boris. Je peux consulter vos commandes, expliquer les politiques de remboursement et vous aider pour les transferts et pour rejoindre les événements en ligne. De quoi avez-vous besoin ?",
+      "greeting": "Bonjour, je suis Boris. Je peux consulter vos commandes, expliquer les politiques de remboursement et vous aider pour les transferts et pour rejoindre les événements en ligne. De quoi avez-vous besoin ?",
       "suggestions": {
-        "ticket": "Où est mon billet ?",
+        "ticket": "Où est mon billet ?",
         "refund": "Je veux un remboursement",
         "stream": "Je n’arrive pas à rejoindre le direct",
-        "guest": "Comment changer un invité sur mon billet de groupe ?"
+        "guest": "Comment changer un invité sur mon billet de groupe ?"
       },
-      "handoff": "Question(s) posée(s) à Boris : {list}",
-      "refundSent": "Demande de remboursement envoyée pour la commande {tier} {id}. Statut : remboursement demandé. Un administrateur décide, et tout remboursement est versé via votre prestataire de paiement.",
+      "handoff": "Question(s) posée(s) à Boris : {list}",
+      "refundSent": "Demande de remboursement envoyée pour la commande {tier} {id}. Statut : remboursement demandé. Un administrateur décide, et tout remboursement est versé via votre prestataire de paiement.",
       "thinking": "Je consulte vos données…",
       "confirm": {
-        "title": "Confirmer la demande de remboursement ?",
+        "title": "Confirmer la demande de remboursement ?",
         "body": "Ceci envoie une demande qu’une personne examinera. Vous n’êtes pas remboursé automatiquement, et les billets restent valides jusqu’à l’approbation.",
         "yes": "Oui, envoyer la demande",
         "no": "Pas maintenant"
@@ -133,20 +133,20 @@
       "refund": {
         "already": "Une demande de remboursement pour {title} est déjà entre les mains de notre équipe. Elle attend la décision d’un administrateur. Une fois approuvés, les remboursements sont versés via votre prestataire de paiement.",
         "refunded": "Votre commande pour {title} est indiquée comme remboursée.",
-        "offer": "Votre commande pour {title} ({qty} × {tier}, {total}). La politique de l’événement indique : « {policy} » L’événement commence dans {n} jour. Je peux préparer une demande de remboursement que vous confirmerez, mais je ne peux pas l’approuver. C’est un administrateur qui décide. | Votre commande pour {title} ({qty} × {tier}, {total}). La politique de l’événement indique : « {policy} » L’événement commence dans {n} jours. Je peux préparer une demande de remboursement que vous confirmerez, mais je ne peux pas l’approuver. C’est un administrateur qui décide."
+        "offer": "Votre commande pour {title} ({qty} × {tier}, {total}). La politique de l’événement indique : « {policy} » L’événement commence dans {n} jour. Je peux préparer une demande de remboursement que vous confirmerez, mais je ne peux pas l’approuver. C’est un administrateur qui décide. | Votre commande pour {title} ({qty} × {tier}, {total}). La politique de l’événement indique : « {policy} » L’événement commence dans {n} jours. Je peux préparer une demande de remboursement que vous confirmerez, mais je ne peux pas l’approuver. C’est un administrateur qui décide."
       },
       "stream": {
-        "none": "Aucune de vos commandes ne concerne un événement en ligne, il n’y a donc pas de direct à rejoindre. Vouliez-vous parler d’un billet sur place ?",
-        "off": "{title} : l’accès est coupé car la commande est {status}.",
-        "cancelled": "{title} : l’événement a été annulé, il n’y a donc pas de direct.",
-        "open": "{title} : votre billet est valide et le bouton Rejoindre le direct est ouvert sur votre billet.",
-        "later": "{title} : votre billet est valide. Le bouton Rejoindre le direct ouvre {n} minutes avant le début ({when}).",
+        "none": "Aucune de vos commandes ne concerne un événement en ligne, il n’y a donc pas de direct à rejoindre. Vouliez-vous parler d’un billet sur place ?",
+        "off": "{title} : l’accès est coupé car la commande est {status}.",
+        "cancelled": "{title} : l’événement a été annulé, il n’y a donc pas de direct.",
+        "open": "{title} : votre billet est valide et le bouton Rejoindre le direct est ouvert sur votre billet.",
+        "later": "{title} : votre billet est valide. Le bouton Rejoindre le direct ouvre {n} minutes avant le début ({when}).",
         "wrap": "{lines} Si le bouton est ouvert et que cela échoue quand même, je peux transmettre les détails à une personne."
       },
       "transfer": "Dans Mes billets, chaque participant d’une commande a un lien Changer de titulaire. Saisissez le nom complet et l’e-mail de la nouvelle personne. L’ancien accès, y compris au direct, s’arrête, et elle reçoit son propre billet par e-mail. Pour les billets de groupe, vous pouvez changer un invité sans toucher aux autres.",
       "status": {
         "attendees": "{n} participant | {n} participants",
-        "line": "{title} : {qty} × {tier}, {attendees}, {total}, {status}.",
+        "line": "{title} : {qty} × {tier}, {attendees}, {total}, {status}.",
         "wrap": "Voici ce que je vois sur votre compte. {lines} Le billet de chaque participant est envoyé à l’adresse indiquée dans la commande. S’il n’est pas arrivé, vérifiez vos spams, ou je peux transmettre à une personne."
       },
       "fallback": "Je ne suis pas sûr d’avoir compris, et je préfère ne pas deviner quand il s’agit de vos billets ou de votre argent. Je peux transmettre à une personne avec un résumé de notre conversation, pour que vous n’ayez pas à vous répéter."
@@ -160,11 +160,11 @@
     "admin": {
       "title": "Avis des lecteurs",
       "badge": "Admins uniquement",
-      "body": "L’utilité de chaque article, d’après les réponses à « Cette réponse vous a-t-elle aidé ? ». Les articles à retravailler en priorité apparaissent en premier.",
+      "body": "L’utilité de chaque article, d’après les réponses à « Cette réponse vous a-t-elle aidé ? ». Les articles à retravailler en priorité apparaissent en premier.",
       "refresh": "Actualiser",
       "failed": "Impossible de charger les avis. Essayez d’actualiser.",
       "overall": "{rate} % des réponses disent que les articles ont aidé ({yes} oui, {no} non).",
-      "noVotesAtAll": "Personne n’a encore répondu à « Cette réponse vous a-t-elle aidé ? ».",
+      "noVotesAtAll": "Personne n’a encore répondu à « Cette réponse vous a-t-elle aidé ? ».",
       "counts": "{yes} oui · {no} non",
       "rate": "{rate} % utile",
       "noVotes": "Aucun vote",

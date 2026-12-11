@@ -17,7 +17,7 @@
     "settings": {
       "account": {
         "title": "Enregistrer les informations de votre compte ?",
-        "body": "Votre nom s’affichera ainsi${N}: {name}."
+        "body": "Votre nom s’affichera ainsi : {name}."
       },
       "organizer": {
         "title": "Mettre à jour votre profil d’organisateur ?",

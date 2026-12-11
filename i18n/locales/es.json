@@ -510,13 +510,18 @@
     "askBoris": "Pregunta a Boris",
     "toastSaved": "Borrador guardado. Retómalo cuando quieras desde Crear evento.",
     "steps": {
-      "describe": "Describir",
-      "details": "Detalles",
       "tickets": "Entradas",
-      "review": "Revisar"
+      "basics": "Lo básico",
+      "where": "Dónde",
+      "when": "Cuándo",
+      "story": "Imagen y texto",
+      "extras": "Extras",
+      "publish": "Publicar"
     },
     "stepper": {
-      "progress": "Progreso"
+      "progress": "Progreso",
+      "stepOf": "Paso {n} de {total}",
+      "goTo": "Ir a {name}"
     },
     "resume": {
       "saved": "Tienes un borrador guardado:",
@@ -537,12 +542,10 @@
       "tooShort": "Añade algo más de detalle, basta con una frase.",
       "drafting": "Redactando…",
       "draft": "Redactar con IA",
-      "skip": "Omitir, lo escribo yo"
+      "optional": "Opcional",
+      "drafted": "Boris ha rellenado un borrador. Léelo y cambia lo que quieras."
     },
     "details": {
-      "title": "Detalles del evento",
-      "aiTitle": "Borrador asistido por IA",
-      "aiHint": "Revisar antes de publicar",
       "aiBody": "Boris ha redactado el título, la descripción, las etiquetas, la categoría y la edad recomendada a partir de tu frase. Léelo y cambia lo que quieras. No se publica nada hasta que lo hagas tú."
     },
     "fields": {
@@ -586,21 +589,20 @@
       "replay": "Repetición (días, 0 = ninguna)"
     },
     "errors": {
-      "noTiers": "Añade al menos un tipo de entrada",
+      "noTiers": "Añade al menos una entrada.",
       "tierName": "Cada tipo de entrada necesita un nombre",
       "tierNamesUnique": "Los tipos de entrada deben tener nombres distintos",
-      "overCap": "Tus entradas admiten a {people} personas, pero el aforo del lugar es de {cap}. Reduce las entradas a la venta o aumenta el aforo."
-    },
-    "tickets": {
-      "title": "Entradas",
-      "intro": "Ofrece entradas individuales, de grupo o ambas. En las de grupo, quien compra indica el nombre completo y el email de cada invitado al pagar."
+      "overCap": "Tus entradas admiten a {people} personas, pero el aforo del lugar es de {cap}. Reduce las entradas a la venta o aumenta el aforo.",
+      "chooseKind": "Elige si el evento es gratis o de pago.",
+      "paidNoPrice": "Elegiste de pago: pon precio al menos a una entrada o cambia a gratis."
     },
     "review": {
-      "title": "Revisar y publicar",
       "ticketsTotal": "Entradas · {n} persona en total | Entradas · {n} personas en total",
-      "tierMeta": "· para {size} · {cap} a la venta",
       "publishNote": "Publicar es solo decisión tuya. Nada se publica hasta que pulses Publicar.",
-      "reviewedCheck": "He leído y editado el título y la descripción asistidos por IA, y son correctos."
+      "reviewedCheck": "He leído y editado el título y la descripción asistidos por IA, y son correctos.",
+      "toFix": "Algunas cosas que arreglar antes de publicar",
+      "payoutNote": "Las ventas de entradas ({country}) se pagan en {currency}. Puedes publicar ya y configurar los cobros cuando quieras.",
+      "payoutLink": "Configurar cobros"
     },
     "preview": {
       "label": "Vista previa en directo",
@@ -619,25 +621,26 @@
     "footer": {
       "stepOf": "Paso {n} de {total}: {name}",
       "publishing": "Publicando…",
-      "publish": "Publicar evento"
+      "publish": "Publicar evento",
+      "nextUp": "Siguiente: {name}",
+      "skip": "Saltar por ahora"
     },
     "tiers": {
       "add": "Añadir un tipo",
-      "addCustom": "Añadir tipo personalizado",
-      "empty": "Aún no hay tipos de entrada. Añade al menos uno para vender entradas.",
-      "name": "Nombre del tipo",
-      "namePlaceholder": "p. ej., Squad, Mesa de cumpleaños, Backstage",
-      "nameRequired": "Ponle un nombre a este tipo",
+      "addCustom": "A tu medida",
+      "empty": "Aún no hay entradas. Añade una abajo.",
+      "name": "Nombre de la entrada",
+      "namePlaceholder": "p. ej., Entrada general",
+      "nameRequired": "Ponle un nombre a esta entrada",
       "remove": "Quitar {name}",
-      "fallback": "el tipo",
+      "fallback": "esta entrada",
       "peoplePerTicket": "Personas por entrada",
-      "price": "Precio por entrada ({currency})",
-      "toSell": "Entradas a la venta",
+      "price": "Precio",
+      "toSell": "Cuántas",
       "maxPerOrder": "Máx. por pedido",
       "free": "Entrada gratuita.",
       "freeNote": "Los invitados igualmente indican nombre y email.",
       "perPerson": "Son {price} por persona.",
-      "admitsTotal": "Admite a {n} persona en total. | Admite a {n} personas en total.",
       "groupNote": "Quien compra añade el nombre y el email de cada invitado.",
       "suggest": "Sugerir un precio",
       "suggestion": "Precio sugerido",
@@ -647,7 +650,8 @@
       "totalTickets": "Entradas",
       "totalPeople": "Personas",
       "totalPeopleRoom": "Personas (aforo: {n})",
-      "ifAllSold": "Si se vende todo"
+      "ifAllSold": "Si se vende todo",
+      "freeAtZero": "Entrada gratuita. Escribe un precio para cobrarla."
     },
     "presets": {
       "hints": {
@@ -694,6 +698,73 @@
       "sold": "Vendidas hasta ahora",
       "expected": "Previsto",
       "range": "Rango probable"
+    },
+    "step": {
+      "basics": {
+        "title": "Empecemos por lo básico",
+        "intro": "Un nombre, el tipo de evento y si es presencial o en línea."
+      },
+      "where": {
+        "title": "¿Dónde se celebra?",
+        "intro": "El país fija la moneda de tus entradas. Elige el lugar en la lista y rellenamos el resto."
+      },
+      "when": {
+        "title": "¿Cuándo es?",
+        "intro": "Las fechas y horas van en la zona horaria del evento."
+      },
+      "story": {
+        "title": "Haz que entre por los ojos",
+        "intro": "Una imagen de portada y unas palabras que den ganas de ir."
+      },
+      "tickets": {
+        "title": "Prepara tus entradas",
+        "intro": "¿Gratis o de pago? Empieza con una entrada. Puedes añadir más cuando quieras."
+      },
+      "extras": {
+        "title": "¿Algo que añadir?",
+        "intro": "Todo esto es opcional. Sáltalo ahora y añádelo más tarde si quieres."
+      },
+      "publish": {
+        "title": "Revisa y publica",
+        "intro": "Esto es lo que verá la gente. Vuelve a cualquier paso para cambiarlo."
+      }
+    },
+    "where": {
+      "currencyChanged": "Escribiste tus precios en {from}. Ahora están en {to}: las cifras no han cambiado, así que revísalas.",
+      "currencyOk": "Entendido"
+    },
+    "when": {
+      "zoneFromCountry": "Tomada del país ({country}). Cámbiala si el evento es en otra zona horaria."
+    },
+    "extras": {
+      "goodToKnow": "Conviene saber"
+    },
+    "kind": {
+      "title": "¿El evento es gratis o de pago?",
+      "free": "Gratis",
+      "freeHint": "Nadie paga. Los invitados solo se registran.",
+      "paid": "De pago",
+      "paidHint": "Tú pones el precio, en {currency}.",
+      "paidHintPlain": "Tú pones el precio.",
+      "toFreeQ": "¿Hacer gratis todas las entradas?",
+      "toFreeBody": "Los precios que escribiste pasan a 0.",
+      "toFreeYes": "Hacerlo gratis"
+    },
+    "quick": {
+      "first": "Añadir una entrada",
+      "another": "Añadir otra entrada",
+      "hint": "Parte de una entrada ya hecha y cambia lo que quieras, o crea la tuya.",
+      "general": "General",
+      "generalName": "Entrada general",
+      "generalHint": "Una entrada, una persona.",
+      "vip": "VIP",
+      "vipHint": "Una entrada prémium con extras.",
+      "early": "Venta anticipada",
+      "earlyHint": "Un precio más bajo para los primeros.",
+      "duo": "Dúo",
+      "duoHint": "Una entrada para dos personas.",
+      "table": "Mesa",
+      "tableHint": "Una entrada para un grupo en una mesa."
     }
   },
   "checkout": {
@@ -990,6 +1061,15 @@
       "byOrganizer": "Indicado por el organizador"
     },
     "unlisted": "Este evento no aparece en los listados. Solo quien tenga el enlace puede verlo.",
+    "translation": {
+      "note": "Traducido automáticamente del {language}",
+      "noteAny": "Traducido automáticamente",
+      "original": "Texto original ({language})",
+      "originalAny": "Texto original, tal como lo escribió el organizador",
+      "showOriginal": "Ver original",
+      "showTranslation": "Ver traducción",
+      "failed": "No se pudo cargar el original. Inténtalo de nuevo."
+    },
     "error": {
       "title": "No se ha podido cargar este evento",
       "body": "Comprueba tu conexión e inténtalo de nuevo."
@@ -1511,13 +1591,13 @@
       "addedNotify": "{n} persona añadida a la lista de invitados. Recibe su propia entrada por email (simulado en este prototipo). | {n} personas añadidas a la lista de invitados. Cada una recibe su propia entrada por email (simulado en este prototipo).",
       "err": {
         "name": "Escribe nombre y apellido",
-        "email": "Escribe un email válido",
+        "email": "Escribe un correo válido",
         "exists": "Ya está en este evento",
         "twice": "Aparece dos veces"
       },
       "csv": {
         "name": "Nombre",
-        "email": "Email",
+        "email": "Correo electrónico",
         "tier": "Tipo de entrada",
         "party": "Grupo",
         "source": "Origen",
@@ -1567,7 +1647,7 @@
       "oneByOne": "Uno a uno",
       "paste": "Pegar una lista",
       "fullName": "Nombre completo",
-      "email": "Email",
+      "email": "Correo electrónico",
       "note": "Nota",
       "notePlaceholder": "Nota, p. ej. prensa, patrocinador, acompañante de artista",
       "removeRow": "Quitar este invitado",
@@ -2171,7 +2251,8 @@
         "title": "¿Guardar los cambios?",
         "body": "La página del evento se actualiza al instante.",
         "bodyDraft": "El borrador se actualiza. Nada es público hasta que publiques.",
-        "bodyReschedule": "La fecha o la hora cambian para quienes ya tienen entradas. La página del evento se actualiza al instante."
+        "bodyReschedule": "La fecha o la hora cambian para quienes ya tienen entradas. La página del evento se actualiza al instante.",
+        "bodyCountry": "Nuevo país del evento: {country}. Los precios conservan sus cifras y ahora están en {currency}."
       },
       "tiers": {
         "title": "¿Guardar las entradas?",
@@ -2233,7 +2314,20 @@
         "role": "Papel",
         "rolePh": "p. ej., Cabeza de cartel, Presentador",
         "add": "Añadir persona",
-        "one": "esta persona"
+        "one": "esta persona",
+        "photoIntro": "Añade una foto de cada persona si la tienes.",
+        "photoAdd": "Añadir una foto de {name}",
+        "photoReplace": "Cambiar la foto de {name}",
+        "photoAddShort": "Añadir foto",
+        "photoReplaceShort": "Cambiar",
+        "photoRemove": "Quitar la foto de {name}",
+        "photoRemoveShort": "Quitar",
+        "cropTitle": "Encuadra la foto",
+        "cropSub": "Arrastra para mover y haz zoom para ajustar. Se muestra todo lo que queda dentro del círculo.",
+        "cropUse": "Usar esta foto",
+        "cropFit": "Ajustar la foto entera",
+        "cropFrame": "Marco de la foto. Arrastra o usa las flechas para mover, más y menos para el zoom.",
+        "cropPreview": "Así se ve en la página del evento."
       },
       "agenda": {
         "title": "Programa",
@@ -2294,7 +2388,7 @@
         "date": "Elige la fecha del evento.",
         "endSame": "El final tiene que ser después del inicio.",
         "future": "El evento tiene que empezar en el futuro.",
-        "venue": "Añade el lugar y la ciudad.",
+        "venue": "Añade el lugar.",
         "streamLink": "Añade el enlace para verlo. Tiene que empezar por https://",
         "slugChars": "Usa letras minúsculas, números y guiones sueltos, sin guion al principio ni al final.",
         "slugShort": "El enlace necesita al menos 3 caracteres.",
@@ -2303,8 +2397,14 @@
         "agenda": "Indica qué pasa en cada punto del programa que tenga una nota.",
         "lineup": "Añade un nombre para cada persona del cartel.",
         "allHidden": "Al menos una entrada tiene que verse en la página del evento.",
-        "tooManyTiers": "Un evento puede tener hasta {max} tipos de entrada."
-      }
+        "tooManyTiers": "Un evento puede tener hasta {max} tipos de entrada.",
+        "country": "Elige el país donde se celebra el evento.",
+        "city": "Añade la ciudad."
+      },
+      "titleHelp": "El nombre que la gente ve y busca. Mejor corto.",
+      "country": "País",
+      "countryPlaceholder": "Elige un país",
+      "currencyNote": "Las entradas se venden en {currency} ({code}, {symbol})."
     },
     "list": {
       "intro": "Todos tus eventos: borradores, a la venta, pasados y cancelados.",
@@ -2357,14 +2457,11 @@
       "missing": "Falta",
       "hint": {
         "starts_at": "Elige una fecha y una hora de inicio que no hayan pasado.",
-        "venue": "Añade ambos en Detalles.",
+        "venue": "Añade el lugar y la ciudad.",
         "tiers": "Añade al menos una entrada con nombre que no esté oculta."
       }
     },
     "tier": {
-      "presetsNote": "Elige una entrada ya preparada o empieza de cero. Puedes renombrarlo y cambiarlo todo.",
-      "kind": "De pago o gratis",
-      "paid": "De pago",
       "moveUp": "Subir {name}",
       "moveDown": "Bajar {name}",
       "sold": "{n} vendida | {n} vendidas",
@@ -2373,7 +2470,7 @@
       "descriptionPh": "Qué incluye esta entrada",
       "perks": "Qué incluye",
       "perksPh": "p. ej., Bebida de bienvenida",
-      "more": "Periodo de venta, límites y visibilidad",
+      "more": "Más opciones",
       "minPerOrder": "Mínimo por pedido",
       "salesStart": "Inicio de ventas",
       "salesStartNow": "En cuanto se publique",
@@ -2395,7 +2492,14 @@
       },
       "why": {
         "removeSold": "Hay {n} entrada vendida, así que no se puede quitar. Ocúltala para dejar de venderla. | Hay {n} entradas vendidas, así que no se puede quitar. Ocúltala para dejar de venderla."
-      }
+      },
+      "summary": "{n} entrada · {price} | {n} entradas · {price} cada una",
+      "summaryFree": "{n} entrada gratuita | {n} entradas gratuitas",
+      "summaryGroup": "{size} personas por entrada, {people} en total",
+      "less": "Menos opciones",
+      "removeQ": "¿Quitar {name}?",
+      "removeBody": "Esta entrada se quita del evento.",
+      "removeBodySaved": "Se quitará del evento cuando guardes las entradas."
     },
     "wizard": {
       "saveDraft": "Guardar borrador",
@@ -2451,12 +2555,42 @@
       "delete": {
         "title": "Eliminar este evento",
         "text": "Lo elimina para siempre. Solo es posible mientras no se haya vendido ninguna entrada."
-      }
+      },
+      "countryLocked": "Ya hay entradas vendidas, así que el país no puede cambiar.",
+      "countryChange": "Hoy los precios están en {from}. Al guardar pasarán a {to}: las cifras siguen igual, así que revísalas."
     },
     "venue": {
       "hint": "Empieza a escribir y elige un lugar para rellenar la dirección y la ciudad.",
       "suggestions": "Sugerencias de lugares",
-      "count": "{n} sugerencia. Usa las flechas para elegir. | {n} sugerencias. Usa las flechas para elegir."
+      "count": "{n} sugerencia. Usa las flechas para elegir. | {n} sugerencias. Usa las flechas para elegir.",
+      "pinned": "Marcado en el mapa"
+    },
+    "hints": {
+      "category": "Ayuda a que encuentren tu evento al explorar por intereses.",
+      "format": "Presencial: en un lugar. En línea: se ve por streaming. Híbrido: las dos cosas a la vez.",
+      "summary": "Una frase que aparece en las tarjetas del evento y en los resultados de búsqueda.",
+      "tags": "Palabras que la gente podría buscar, como afrobeats o networking.",
+      "age": "Para quién es el evento, por ejemplo +18 o todas las edades.",
+      "refund": "Qué pasa si alguien con entrada no puede ir. La gente lo ve antes de pagar.",
+      "country": "Dónde se celebra el evento. Fija la moneda de tus entradas. Solo aparecen los países donde Lykpass está disponible.",
+      "venue": "Empieza a escribir y elige el lugar en la lista: rellenamos la dirección y la ciudad y lo marcamos en el mapa.",
+      "address": "Calle y número, para que la gente encuentre la puerta.",
+      "zone": "Todo el mundo ve las horas en esta zona, esté donde esté.",
+      "endDate": "Solo hace falta si el evento termina otro día.",
+      "visibility": "Los eventos públicos salen en la búsqueda. Los no listados solo se abren con el enlace.",
+      "link": "La dirección web de la página de tu evento. Mejor corta y fácil de escribir.",
+      "stream": "El enlace donde miran quienes tienen entrada. Solo ellos lo ven.",
+      "joinOpens": "Cuánto antes del inicio pueden abrir la emisión quienes tienen entrada.",
+      "replay": "Cuántos días pueden volver a verlo después quienes tienen entrada.",
+      "price": "Lo que cuesta una entrada, en {currency}. Con 0 es gratis.",
+      "capacity": "Cuántas entradas de este tipo quieres vender. La venta se detiene cuando se acaban.",
+      "tierDescription": "Una línea corta bajo el nombre de la entrada.",
+      "perks": "Lo que incluye esta entrada, en forma de lista.",
+      "groupSize": "Cuántas personas entran con una entrada: 2 para un dúo, 6 para una mesa de seis.",
+      "minPerOrder": "El mínimo de entradas que hay que comprar de una vez.",
+      "maxPerOrder": "El máximo de entradas que una persona puede comprar de una vez.",
+      "salesStart": "Cuándo se puede empezar a comprar. Déjalo vacío para vender en cuanto se publique.",
+      "salesEnd": "Cuándo deja de venderse esta entrada. Déjalo vacío para vender hasta que termine el evento."
     }
   },
   "privacy": {
@@ -2552,6 +2686,14 @@
     }
   },
   "site": {
+    "error": {
+      "notFoundTitle": "Página no encontrada",
+      "notFoundBody": "Esta página no existe o se ha movido.",
+      "title": "Algo ha salido mal",
+      "body": "No se pudo cargar esta página. Comprueba tu conexión e inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "home": "Volver a Lykpass"
+    },
     "nav": {
       "label": "Principal",
       "discover": "Descubrir",
@@ -2828,7 +2970,7 @@
       "title": "Cambiar el titular de esta entrada",
       "body": "El acceso de {name}, incluido Unirse en directo, se corta. El nuevo titular recibe su propia entrada por correo.",
       "name": "Nombre completo del nuevo titular",
-      "email": "Su correo",
+      "email": "Correo de la nueva persona",
       "errName": "Escribe el nombre completo del nuevo titular y un correo válido.",
       "errDup": "Ese correo ya tiene una entrada en este pedido."
     },
@@ -2858,6 +3000,10 @@
     "collapse": {
       "show": "Mostrar",
       "hide": "Ocultar"
+    },
+    "hint": {
+      "about": "Más sobre {label}",
+      "more": "Más información"
     }
   }
 }

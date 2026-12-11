@@ -7,6 +7,8 @@ export interface PlaceResult {
   displayName?: string | null
   formattedAddress?: string | null
   addressComponents?: { longText: string | null; types: string[] }[]
+  /** A LatLng: where the place is on the map. */
+  location?: { lat(): number; lng(): number } | null
   fetchFields(o: { fields: string[] }): Promise<unknown>
 }
 export interface PlacePrediction {
@@ -19,9 +21,12 @@ export interface PlacePrediction {
 export interface PlacesLib {
   AutocompleteSessionToken: new () => object
   AutocompleteSuggestion: {
-    fetchAutocompleteSuggestions(o: { input: string; sessionToken?: object; language?: string }): Promise<{ suggestions: { placePrediction: PlacePrediction | null }[] }>
+    fetchAutocompleteSuggestions(o: { input: string; sessionToken?: object; language?: string; /** Two-letter country codes: only places there are suggested. */ includedRegionCodes?: string[] }): Promise<{ suggestions: { placePrediction: PlacePrediction | null }[] }>
   }
 }
+
+/** What picking a suggestion hands back. The pin and `placeId` are empty when Google gave no location. */
+export interface PickedPlace { venue: string; address: string; city: string; latitude: number | null; longitude: number | null; placeId: string }
 
 let loading: Promise<PlacesLib> | null = null
 
