@@ -11,7 +11,8 @@ const route = useRoute()
 const org = useOrganizer()
 const orders = useOrders()
 const toast = useToast()
-const ev = computed(() => events.find((e) => e.slug === String(route.params.slug) && e.organizer.name === ORG_NAME))
+const orgId = useCurrentOrganizerId()
+const ev = computed(() => events.find((e) => e.slug === String(route.params.slug) && e.organizer.id === orgId.value))
 useHead(() => ({ title: `${ev.value?.title ?? t('org.event.fallbackTitle')} · ${t('org.event.manage')} · Lykpass` }))
 
 const lagos = (iso: string) => ({
@@ -48,41 +49,61 @@ const errs = computed(() => {
   if (rescheduled.value && sold.value > 0 && !ack.value) e.push(t('org.event.err.ack'))
   return e
 })
-const save = () => {
+/** The API refused or couldn't be reached: say why, in the user's language. */
+const fail = (err: unknown) => toast.push(isApiError(err) && err.message ? err.message : t('auth.err.network'), { tone: 'bad' })
+const busy = ref(false)
+const save = async () => {
   touched.value = true
   const e = ev.value
-  if (!e || errs.value.length) return
+  if (!e || errs.value.length || busy.value) return
+  busy.value = true
   const patch = { title: f.title.trim(), summary: f.summary.trim() || f.title.trim(), description: f.description.trim(), category: f.category, ageGuidance: f.ageGuidance, refundPolicy: f.refundPolicy, image: f.image, venue: e.format === 'online' ? e.venue : f.venue.trim(), address: e.format === 'online' ? e.address : f.address.trim(), city: e.format === 'online' ? e.city : f.city.trim(), startsAt: startAt.value!.toISOString(), endsAt: endAt.value!.toISOString() }
   const wasReview = e.moderation && e.moderation.state !== 'clear'
-  patchEvent(e.slug, patch)
-  if (wasReview) {
-    const m = moderationCheck(e)
-    patchEvent(e.slug, { moderation: m.state === 'clear' ? { ...m, decidedAt: new Date().toISOString(), note: 'Cleared automatically after edits' } : m })
-    toast.push(m.state === 'clear' ? t('org.event.toast.live') : t('org.event.toast.review'))
-  } else toast.push(rescheduled.value && sold.value > 0 ? t('org.event.toast.rescheduled') : t('org.event.toast.saved'))
-  touched.value = false; ack.value = false
+  const toastKey = rescheduled.value && sold.value > 0 ? 'org.event.toast.rescheduled' : 'org.event.toast.saved'
+  try {
+    await patchEvent(e.slug, patch)
+    const now = ev.value
+    if (wasReview && now) {
+      const m = moderationCheck(now)
+      await patchEvent(now.slug, { moderation: m.state === 'clear' ? { ...m, decidedAt: new Date().toISOString(), note: 'Cleared automatically after edits' } : m })
+      toast.push(m.state === 'clear' ? t('org.event.toast.live') : t('org.event.toast.review'))
+    } else toast.push(t(toastKey))
+    touched.value = false; ack.value = false
+  } catch (err) { fail(err) } finally { busy.value = false }
 }
 
 /* Tiers: price can change (new sales only), capacity can only grow, structure is locked once tickets sell. */
 const edits = reactive<Record<string, { price: number; add: number }>>({})
 watch(ev, (e) => { if (e) for (const t of e.tiers) edits[t.id] ??= { price: t.price, add: 0 } }, { immediate: true })
 const tierDirty = computed(() => !!ev.value?.tiers.some((t) => edits[t.id] && (edits[t.id]!.price !== t.price || edits[t.id]!.add > 0)))
-const saveTiers = () => {
+const saveTiers = async () => {
   const e = ev.value
-  if (!e) return
+  if (!e || busy.value) return
   const ed: Record<string, { price?: number; capacityAdd?: number }> = {}
   for (const t of e.tiers) { const x = edits[t.id]; if (!x) continue; if (x.price !== t.price || x.add > 0) ed[t.id] = { price: x.price, capacityAdd: x.add || undefined } }
-  patchEvent(e.slug, {}, ed)
-  for (const t of e.tiers) edits[t.id] = { price: t.price, add: 0 }
-  toast.push(t('org.event.toast.tiers'))
+  busy.value = true
+  try {
+    await patchEvent(e.slug, {}, ed)
+    for (const t of ev.value?.tiers ?? []) edits[t.id] = { price: t.price, add: 0 }
+    toast.push(t('org.event.toast.tiers'))
+  } catch (err) { fail(err) } finally { busy.value = false }
 }
 
 /* Pause, cancel, duplicate */
 const dlg = ref<'pause' | 'cancel' | null>(null)
 const typed = ref('')
 const paid = computed(() => orders.value.filter((o) => o.eventSlug === ev.value?.slug && o.status === 'paid').length)
-const togglePause = () => { if (!ev.value) return; const p = !ev.value.salesPaused; patchEvent(ev.value.slug, { salesPaused: p }); dlg.value = null; toast.push(p ? t('org.event.toast.paused') : t('org.event.toast.resumed')) }
-const doCancel = () => { if (!ev.value || typed.value.trim().toLocaleUpperCase() !== t('org.event.cancel.confirmWord')) return; const n = cancelEvent(ev.value.slug, orders.value); dlg.value = null; typed.value = ''; toast.push(t('org.event.toast.cancelled', { n }, n), { tone: 'warn' }) }
+const togglePause = async () => {
+  if (!ev.value || busy.value) return
+  const p = !ev.value.salesPaused
+  busy.value = true
+  try { await patchEvent(ev.value.slug, { salesPaused: p }); dlg.value = null; toast.push(p ? t('org.event.toast.paused') : t('org.event.toast.resumed')) } catch (err) { fail(err) } finally { busy.value = false }
+}
+const doCancel = async () => {
+  if (!ev.value || busy.value || typed.value.trim().toLocaleUpperCase() !== t('org.event.cancel.confirmWord')) return
+  busy.value = true
+  try { const n = await cancelEvent(ev.value.slug, orders.value); dlg.value = null; typed.value = ''; toast.push(t('org.event.toast.cancelled', { n }, n), { tone: 'warn' }) } catch (err) { fail(err) } finally { busy.value = false }
+}
 const duplicate = () => {
   const e = ev.value
   if (!e) return
@@ -124,7 +145,7 @@ const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputEl
         <div><label for="m-r" class="text-sm font-medium">{{ t('org.event.f.refund') }}</label><input id="m-r" v-model="f.refundPolicy" :class="inputCls" /><p v-if="sold > 0" class="mt-1 text-xs text-mute">{{ t('org.event.refundNote') }}</p></div>
         <label v-if="rescheduled && sold > 0" class="flex items-start gap-3 rounded-card bg-warn-tint p-3.5 text-sm text-warn"><input v-model="ack" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> {{ t('org.event.rescheduleAck', { n: fmtNumber(sold) }, sold) }}</label>
         <ul v-if="touched && errs.length" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><li v-for="e in errs" :key="e">{{ e }}</li></ul>
-        <UiAppButton size="lg" @click="save">{{ t('org.event.saveChanges') }}</UiAppButton>
+        <UiAppButton size="lg" :disabled="busy" @click="save">{{ t('org.event.saveChanges') }}</UiAppButton>
       </fieldset>
     </section>
 
@@ -136,12 +157,12 @@ const num = (e: Event) => Math.max(0, Math.floor(Number((e.target as HTMLInputEl
           <div class="flex flex-wrap items-center justify-between gap-2"><p class="font-semibold">{{ x.name }}<span v-if="x.groupSize > 1" class="font-normal text-mute"> · {{ t('org.event.admits', { n: x.groupSize }) }}</span></p><p class="tabular text-sm text-mute">{{ t('org.event.tierSold', { sold: fmtNumber(x.capacity - x.remaining), total: fmtNumber(x.capacity) }) }}</p></div>
           <p v-if="x.capacity - x.remaining > 0" class="mt-1 flex items-center gap-1.5 text-xs text-mute"><Lock class="h-3 w-3 shrink-0" aria-hidden /> {{ t('org.event.locked') }}</p>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            <div><label :for="`p-${x.id}`" class="text-xs font-medium text-mute">{{ t('org.event.price') }}</label><input :id="`p-${x.id}`" type="number" min="0" step="500" :value="edits[x.id]?.price" :class="inputCls" :disabled="over" @input="edits[x.id]!.price = num($event)" /></div>
+            <div><label :for="`p-${x.id}`" class="text-xs font-medium text-mute">{{ t('org.event.price', { currency: currencySymbol(ev.currency) }) }}</label><input :id="`p-${x.id}`" type="number" min="0" step="500" :value="edits[x.id]?.price" :class="inputCls" :disabled="over" @input="edits[x.id]!.price = num($event)" /></div>
             <div><label :for="`a-${x.id}`" class="text-xs font-medium text-mute">{{ t('org.event.addCapacity') }}</label><input :id="`a-${x.id}`" type="number" min="0" :value="edits[x.id]?.add" :class="inputCls" :disabled="over" @input="edits[x.id]!.add = num($event)" /></div>
           </div>
         </li>
       </ul>
-      <UiAppButton class="mt-4" :disabled="!tierDirty || over" @click="saveTiers">{{ t('org.event.saveTickets') }}</UiAppButton>
+      <UiAppButton class="mt-4" :disabled="!tierDirty || over || busy" @click="saveTiers">{{ t('org.event.saveTickets') }}</UiAppButton>
     </section>
 
     <section class="rounded-card bg-surface ring-1 ring-sep p-4 sm:p-6" aria-labelledby="act-h">

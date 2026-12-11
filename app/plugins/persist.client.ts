@@ -1,5 +1,3 @@
-import { events } from '~/data/events'
-
 /** Prototype persistence: keep the cart for the tab and orders on this device so a refresh doesn't lose them. */
 export default defineNuxtPlugin(() => {
   const cart = useCart()
@@ -21,16 +19,10 @@ export default defineNuxtPlugin(() => {
   const og = load<typeof org.value>(localStorage, 'lyk-org')
   if (og) {
     const base = org.value
-    org.value = { ...base, lyklukLinked: !!og.lyklukLinked, published: og.published ?? [], streams: og.streams ?? {}, guests: og.guests ?? [],
+    // Events, their edits and tiers now live in the API; older copies kept here are dropped.
+    org.value = { ...base, lyklukLinked: !!og.lyklukLinked, published: [], streams: og.streams ?? {}, guests: og.guests ?? [],
       checkins: Object.fromEntries(Object.entries(og.checkins ?? {}).map(([k, v]) => [k, typeof v === 'number' ? v : Date.now()])),
-      patches: og.patches ?? {}, tierEdits: og.tierEdits ?? {}, team: og.team?.length ? og.team : base.team, role: og.role ?? 'owner', payouts: og.payouts ?? {}, payoutAccount: og.payoutAccount ?? 'none' }
-    for (const ev of org.value.published) if (!events.some((x) => x.slug === ev.slug)) events.push(ev)
-    for (const [slug, patch] of Object.entries(org.value.patches)) { const e = events.find((x) => x.slug === slug); if (e) Object.assign(e, patch) }
-    for (const [slug, eds] of Object.entries(org.value.tierEdits)) {
-      const e = events.find((x) => x.slug === slug)
-      if (!e) continue
-      for (const [id, ed] of Object.entries(eds)) { const t = e.tiers.find((x) => x.id === id); if (!t) continue; if (ed.price !== undefined) t.price = ed.price; if (ed.capacityAdd) { t.capacity += ed.capacityAdd; t.remaining += ed.capacityAdd } }
-    }
+      patches: {}, tierEdits: {}, team: og.team?.length ? og.team : base.team, role: og.role ?? 'owner', payouts: og.payouts ?? {}, payoutAccount: og.payoutAccount ?? 'none' }
   }
   applyInventory(orders.value)
   for (const sc of ['org', 'attendee'] as const) {

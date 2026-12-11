@@ -152,7 +152,7 @@
       "remove": "Quitar {name}",
       "fallback": "el tipo",
       "peoplePerTicket": "Personas por entrada",
-      "price": "Precio por entrada (₦)",
+      "price": "Precio por entrada ({currency})",
       "toSell": "Entradas a la venta",
       "maxPerOrder": "Máx. por pedido",
       "free": "Entrada gratuita.",

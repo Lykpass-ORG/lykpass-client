@@ -107,6 +107,25 @@ export interface InvitationPreview { organizer_name: string; role: TeamRole; inv
  * A signed form for sending a file straight to storage (POST /…/uploads). Post every `fields` entry, then the
  * file last as `file`, to `url`; then confirm `upload_id` with the API. Valid until `expires_at`.
  */
+export type ApiEventCategory = 'MUSIC' | 'NIGHTLIFE' | 'FOOD_DRINK' | 'ARTS_CULTURE' | 'BUSINESS' | 'TECH' | 'WELLNESS' | 'COMEDY'
+export type ApiEventFormat = 'IN_PERSON' | 'ONLINE' | 'HYBRID'
+export interface ApiEventStream { source: 'lykluk' | 'external'; join_opens_minutes_before: number; replay_days: number | null }
+/** Prices are integers in minor units of `currency` (800000 = ₦8,000.00). */
+export interface ApiEventTier { id: string; name: string; preset: string; group_size: number; capacity: number; remaining: number; description: string; price: number; max_per_order: number; perks: string[] }
+export interface ApiEvent {
+  id: string; slug: string; status: 'PUBLISHED' | 'CANCELLED'; title: string; summary: string; description: string; category: ApiEventCategory; tags: string[]; format: ApiEventFormat
+  country: string; currency: string; city: string; venue: string; address: string; starts_at: string; ends_at: string; image_url: string | null; age_guidance: string; refund_policy: string
+  parking: boolean; stream: ApiEventStream | null; sales_paused: boolean; popularity: number
+  organizer: { id: string; name: string; verified: boolean; events: number; logo_url: string | null }
+  tiers: ApiEventTier[]; created_at: string; updated_at: string
+}
+export interface ApiEventTierInput { name: string; preset: string; group_size: number; capacity: number; description: string; price: number; max_per_order: number; perks: string[] }
+export interface ApiEventInput {
+  title: string; summary: string; description: string; category: ApiEventCategory; tags: string[]; format: ApiEventFormat; city: string; venue: string; address: string
+  starts_at: string; ends_at: string; image_url: string | null; age_guidance: string; refund_policy: string; parking: boolean; stream: ApiEventStream | null; tiers: ApiEventTierInput[]
+}
+export type ApiEventUpdate = Partial<Omit<ApiEventInput, 'tiers' | 'format'>> & { sales_paused?: boolean }
+
 export interface ApiUploadTicket { upload_id: string; method: 'POST'; url: string; fields: Record<string, string>; max_bytes: number; expires_at: string }
 /** A device signed in to the account. */
 export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean }

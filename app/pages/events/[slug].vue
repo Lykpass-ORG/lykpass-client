@@ -7,7 +7,15 @@ import { bookingBlock, bookingBlockKind, isPublic } from '~/composables/useEvent
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
+const slug = String(route.params.slug)
+// Not in the catalogue read at start (published a moment ago, or past its first pages): ask the API for it.
+if (!getEvent(slug)) {
+  const ev = useEvents()
+  const { data } = await useAsyncData(`event:${slug}`, () => ev.fetchEvent(slug))
+  if (data.value) ev.keep(data.value)
+}
 const event = computed(() => getEvent(String(route.params.slug)))
+const cur = computed(() => event.value?.currency ?? 'NGN')
 // A missing or unlisted event answers 404 so search engines drop the URL.
 if (import.meta.server && (!event.value || !isPublic(event.value))) setResponseStatus(useRequestEvent()!, 404)
 const abs = useAbsoluteUrl()
@@ -18,8 +26,8 @@ usePageSeo(() => {
   const date = fmtDate(e.startsAt, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
   const place = e.format === 'online' ? t('seo.event.online') : `${e.venue}, ${e.city}`
   const from = priceFrom(e.tiers)
-  const price = from === null ? t('seo.event.soldOut') : from === 0 ? t('common.free') : t('seo.event.from', { price: fmtNaira(from) })
-  const physical = { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', streetAddress: e.address, addressLocality: e.city, addressCountry: 'NG' } }
+  const price = from === null ? t('seo.event.soldOut') : from === 0 ? t('common.free') : t('seo.event.from', { price: fmtNaira(from, e.currency) })
+  const physical = { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', streetAddress: e.address, addressLocality: e.city, addressCountry: e.country } }
   const virtual = { '@type': 'VirtualLocation', url }
   return {
     title: t('seo.event.title', { title: e.title, date }),
@@ -116,7 +124,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
       <p v-if="blockKind" class="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] -rotate-3 rounded-tag border-2 border-current bg-paper px-3 py-1.5 font-display text-3xl font-semibold leading-none shadow-[0_0_0_2px_var(--paper),0_0_0_3px_currentColor] [overflow-wrap:anywhere] sm:text-4xl" :class="blockKind === 'cancelled' ? 'text-bad' : 'text-ink'">{{ t(`event.closed.stamp.${blockKind}`) }}</p>
       <p v-else class="absolute bottom-4 left-4 rounded-tag bg-paper px-3 py-2 text-ink">
         <span class="meta block">{{ from === null ? t('event.tickets.title') : t('event.bar.onSale') }}</span>
-        <span class="tabular block font-display text-2xl font-semibold leading-none">{{ from === null ? t('site.card.soldOut') : from === 0 ? t('common.free') : `${t('site.card.from')} ${naira(from)}` }}</span>
+        <span class="tabular block font-display text-2xl font-semibold leading-none">{{ from === null ? t('site.card.soldOut') : from === 0 ? t('common.free') : `${t('site.card.from')} ${naira(from, cur)}` }}</span>
       </p>
       <button v-if="event" type="button" class="absolute right-4 top-4 inline-flex min-h-11 items-center gap-2 rounded-ctl bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-transform duration-150 ease-expo active:scale-[0.98]" :aria-pressed="isSaved" @click="toggleSaved(event.slug)"><Heart class="h-[1.125rem] w-[1.125rem]" :stroke-width="1.5" :class="isSaved ? 'fill-brand text-brand' : ''" aria-hidden /> {{ isSaved ? t('event.saved') : t('common.save') }}</button>
     </div>
@@ -186,7 +194,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
             <p class="meta px-5 pb-2">{{ t('event.closed.prices') }}</p>
             <ul>
               <li v-for="t in event.tiers" :key="t.id" class="flex items-baseline justify-between gap-4 border-t border-line px-5 py-3 text-sm text-mute">
-                <span class="min-w-0 [overflow-wrap:anywhere]">{{ t.name }}</span><span class="tabular shrink-0" :class="blockKind === 'paused' ? '' : 'line-through decoration-ink/30'">{{ naira(t.price) }}</span>
+                <span class="min-w-0 [overflow-wrap:anywhere]">{{ t.name }}</span><span class="tabular shrink-0" :class="blockKind === 'paused' ? '' : 'line-through decoration-ink/30'">{{ naira(t.price, cur) }}</span>
               </li>
             </ul>
           </template>
@@ -209,8 +217,8 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
                   <p v-if="t.remaining > 0 && t.remaining <= 20" class="mt-1 text-xs font-medium text-warn">{{ $t('event.tickets.onlyLeft', t.remaining) }}</p>
                 </div>
                 <div class="shrink-0 text-right">
-                  <p class="tabular font-display text-2xl font-semibold leading-none">{{ naira(t.price) }}</p>
-                  <p v-if="t.groupSize > 1 && t.price > 0" class="tabular mt-1 text-xs text-mute">{{ $t('event.tickets.each', { price: naira(Math.round(t.price / t.groupSize)) }) }}</p>
+                  <p class="tabular font-display text-2xl font-semibold leading-none">{{ naira(t.price, cur) }}</p>
+                  <p v-if="t.groupSize > 1 && t.price > 0" class="tabular mt-1 text-xs text-mute">{{ $t('event.tickets.each', { price: naira(Math.round(t.price / t.groupSize), cur) }) }}</p>
                 </div>
               </div>
               <div class="mt-3 flex items-end justify-between gap-3">
@@ -227,7 +235,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
           <template v-if="event">
             <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
             <div class="p-5">
-              <div class="flex items-baseline justify-between gap-3"><span class="text-sm text-mute">{{ t('event.tickets.count', count) }}, {{ t('event.tickets.people', people) }}</span><span class="tabular font-display text-4xl font-semibold leading-none">{{ count ? naira(total) : fmtNaira(0) }}</span></div>
+              <div class="flex items-baseline justify-between gap-3"><span class="text-sm text-mute">{{ t('event.tickets.count', count) }}, {{ t('event.tickets.people', people) }}</span><span class="tabular font-display text-4xl font-semibold leading-none">{{ count ? naira(total, cur) : fmtNaira(0, cur) }}</span></div>
               <p v-if="people > 1" class="mt-3 flex items-start gap-2 text-xs text-mute"><Users class="mt-0.5 h-3.5 w-3.5 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('event.tickets.groupNote') }}</p>
               <UiAppButton size="lg" block class="mt-4" :disabled="count === 0" @click="checkout">{{ count ? t('event.tickets.checkout') : t('event.tickets.select') }}</UiAppButton>
               <p class="mt-3 flex items-center justify-center gap-1.5 text-xs text-mute"><Clock class="h-3.5 w-3.5" :stroke-width="1.5" aria-hidden /> {{ t('event.tickets.confirmed') }}</p>
@@ -251,7 +259,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
       <div v-else class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p class="shrink-0">
           <span class="meta block">{{ count ? t('event.tickets.count', count) : from === null ? t('event.tickets.title') : t('event.bar.onSale') }}</span>
-          <span class="tabular block font-display text-2xl font-semibold leading-none">{{ count ? naira(total) : from === null ? t('site.card.soldOut') : from === 0 ? t('common.free') : `${t('site.card.from')} ${naira(from)}` }}</span>
+          <span class="tabular block font-display text-2xl font-semibold leading-none">{{ count ? naira(total, cur) : from === null ? t('site.card.soldOut') : from === 0 ? t('common.free') : `${t('site.card.from')} ${naira(from, cur)}` }}</span>
         </p>
         <UiAppButton v-if="count" class="grow sm:grow-0" @click="checkout">{{ t('event.tickets.checkout') }}</UiAppButton>
         <UiAppButton v-else-if="from !== null" class="grow sm:grow-0" @click="toPanel">{{ t('event.bar.get') }}</UiAppButton>

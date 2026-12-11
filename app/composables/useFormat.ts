@@ -40,11 +40,14 @@ const dateFmt = (opts: Intl.DateTimeFormatOptions) => {
 /** A plain number in the active language, e.g. 1,250 or 1.250. */
 export const fmtNumber = (n: number) => numberFmt({}).format(n)
 
-/** A naira amount without the "Free" wording, e.g. ₦8,000 or 8.000 ₦. */
-export const fmtNaira = (n: number) => numberFmt({ style: 'currency', currency: 'NGN', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(n)
+/** An amount without the "Free" wording, e.g. ₦8,000, 8.000 ₦ or £12.50. Naira unless the event's currency is given. */
+export const fmtNaira = (n: number, currency = 'NGN') => numberFmt({ style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n)
 
-/** A ticket price: "Free" (translated) for 0, otherwise the naira amount. */
-export const naira = (n: number) => (n === 0 ? (tryUseNuxtApp()?.$i18n?.t('common.free') ?? 'Free') : fmtNaira(n))
+/** The short symbol of a currency in the active language: ₦, £, €. */
+export const currencySymbol = (currency = 'NGN') => numberFmt({ style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? currency
+
+/** A ticket price: "Free" (translated) for 0, otherwise the amount (naira unless a currency is given). */
+export const naira = (n: number, currency?: string) => (n === 0 ? (tryUseNuxtApp()?.$i18n?.t('common.free') ?? 'Free') : fmtNaira(n, currency))
 
 /** A date in Lagos time; pass Intl options to change the shape. Accepts an ISO string, a Date or a timestamp. */
 export const fmtDate = (d: string | number | Date, opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' }) =>

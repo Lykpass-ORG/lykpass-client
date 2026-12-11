@@ -6,7 +6,7 @@ import type { DraftTier, Comparable } from '~/composables/useCopilot'
 
 const tiers = defineModel<DraftTier[]>({ required: true })
 const mode = defineModel<'standard' | 'custom'>('mode', { default: 'standard' })
-const props = defineProps<{ category: Category; touched?: boolean; limit?: number }>()
+const props = defineProps<{ category: Category; touched?: boolean; limit?: number; /** ISO 4217; prices are typed in its major units. */ currency?: string }>()
 const { t } = useI18n()
 
 const used = computed(() => new Set(tiers.value.map((t) => t.preset)))
@@ -74,7 +74,7 @@ const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.cap
         <div class="mt-3 grid grid-cols-2 items-end gap-3 lg:grid-cols-4">
           <div><label :for="`g-${t.uid}`" class="flex items-center gap-1 text-xs font-medium text-mute"><Users class="h-3 w-3" aria-hidden /> {{ $t('builder.tiers.peoplePerTicket') }}</label>
             <input :id="`g-${t.uid}`" type="number" min="1" max="50" :value="t.groupSize" :disabled="t.preset !== 'custom' && t.preset !== 'table'" :class="[inputCls, 'disabled:bg-tint disabled:text-mute']" @input="t.groupSize = Math.max(1, Math.min(50, num($event)))" /></div>
-          <div><label :for="`p-${t.uid}`" class="text-xs font-medium text-mute">{{ $t('builder.tiers.price') }}</label>
+          <div><label :for="`p-${t.uid}`" class="text-xs font-medium text-mute">{{ $t('builder.tiers.price', { currency: currencySymbol(currency) }) }}</label>
             <input :id="`p-${t.uid}`" type="number" min="0" step="500" :value="t.price" :class="inputCls" @input="t.price = num($event)" /></div>
           <div><label :for="`c-${t.uid}`" class="text-xs font-medium text-mute">{{ $t('builder.tiers.toSell') }}</label>
             <input :id="`c-${t.uid}`" type="number" min="1" :value="t.capacity" :class="inputCls" @input="t.capacity = Math.max(1, num($event))" /></div>
@@ -82,14 +82,14 @@ const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.cap
             <input :id="`m-${t.uid}`" type="number" min="1" max="20" :value="t.maxPerOrder" :class="inputCls" @input="t.maxPerOrder = Math.max(1, Math.min(20, num($event)))" /></div>
         </div>
         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <p class="text-mute"><template v-if="t.price === 0"><span class="font-semibold text-ok">{{ $t('builder.tiers.free') }}</span> {{ $t('builder.tiers.freeNote') }}{{ ' ' }}</template><template v-if="t.groupSize > 1 && t.price > 0">{{ $t('builder.tiers.perPerson', { price: naira(Math.round(t.price / t.groupSize)) }) }}{{ ' ' }}</template>{{ $t('builder.tiers.admitsTotal', t.capacity * t.groupSize) }} <template v-if="t.groupSize > 1">{{ $t('builder.tiers.groupNote') }}</template></p>
+          <p class="text-mute"><template v-if="t.price === 0"><span class="font-semibold text-ok">{{ $t('builder.tiers.free') }}</span> {{ $t('builder.tiers.freeNote') }}{{ ' ' }}</template><template v-if="t.groupSize > 1 && t.price > 0">{{ $t('builder.tiers.perPerson', { price: naira(Math.round(t.price / t.groupSize), currency) }) }}{{ ' ' }}</template>{{ $t('builder.tiers.admitsTotal', t.capacity * t.groupSize) }} <template v-if="t.groupSize > 1">{{ $t('builder.tiers.groupNote') }}</template></p>
           <button type="button" class="inline-flex items-center gap-1.5 font-medium text-brand-ink underline-offset-4 hover:underline" @click="suggest(t)"><Lightbulb class="h-4 w-4" aria-hidden /> {{ $t('builder.tiers.suggest') }}</button>
         </div>
-        <UiCollapse v-if="sugg[t.uid]" id="price-suggestion" class="mt-3" :title="$t('builder.tiers.suggestion')" ai :hint="sugg[t.uid]!.price ? naira(sugg[t.uid]!.price!) : $t('builder.tiers.noSuggestion')">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-sm"><p class="flex items-center gap-2 font-semibold"><UiAiLabel /> {{ sugg[t.uid]!.price ? naira(sugg[t.uid]!.price!) : $t('builder.tiers.noSuggestion') }}</p><UiAppButton v-if="sugg[t.uid]!.price" variant="night" @click="useSuggestion(t)">{{ $t('builder.tiers.useSuggestion') }}</UiAppButton></div>
+        <UiCollapse v-if="sugg[t.uid]" id="price-suggestion" class="mt-3" :title="$t('builder.tiers.suggestion')" ai :hint="sugg[t.uid]!.price ? naira(sugg[t.uid]!.price!, currency) : $t('builder.tiers.noSuggestion')">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm"><p class="flex items-center gap-2 font-semibold"><UiAiLabel /> {{ sugg[t.uid]!.price ? naira(sugg[t.uid]!.price!, currency) : $t('builder.tiers.noSuggestion') }}</p><UiAppButton v-if="sugg[t.uid]!.price" variant="night" @click="useSuggestion(t)">{{ $t('builder.tiers.useSuggestion') }}</UiAppButton></div>
           <p class="mt-1 text-sm text-mute">{{ sugg[t.uid]!.note }}</p>
           <ul v-if="sugg[t.uid]!.comparables.length" class="mt-2 divide-y divide-line text-sm">
-            <li v-for="c in sugg[t.uid]!.comparables" :key="c.event + c.tier" class="flex justify-between gap-3 py-1.5"><span class="min-w-0 truncate">{{ c.event }} · {{ c.tier }}</span><span class="tabular shrink-0">{{ $t('builder.tiers.perPersonShort', { price: naira(c.perPerson) }) }}</span></li>
+            <li v-for="c in sugg[t.uid]!.comparables" :key="c.event + c.tier" class="flex justify-between gap-3 py-1.5"><span class="min-w-0 truncate">{{ c.event }} · {{ c.tier }}</span><span class="tabular shrink-0">{{ $t('builder.tiers.perPersonShort', { price: naira(c.perPerson, currency) }) }}</span></li>
           </ul>
         </UiCollapse>
       </li>
@@ -98,7 +98,7 @@ const totals = computed(() => ({ tickets: tiers.value.reduce((s, t) => s + t.cap
     <dl v-if="tiers.length" class="mt-5 grid grid-cols-3 gap-3 rounded-panel p-4 text-center" :class="limit && totals.people > limit ? 'bg-bad-tint' : 'bg-grp'">
       <div><dt class="text-xs text-mute">{{ $t('builder.tiers.totalTickets') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ totals.tickets }}</dd></div>
       <div><dt class="text-xs text-mute">{{ limit ? $t('builder.tiers.totalPeopleRoom', { n: limit }) : $t('builder.tiers.totalPeople') }}</dt><dd class="tabular font-display text-xl font-semibold" :class="limit && totals.people > limit ? 'text-bad' : ''">{{ totals.people }}</dd></div>
-      <div><dt class="text-xs text-mute">{{ $t('builder.tiers.ifAllSold') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ naira(totals.max) }}</dd></div>
+      <div><dt class="text-xs text-mute">{{ $t('builder.tiers.ifAllSold') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ naira(totals.max, currency) }}</dd></div>
     </dl>
   </div>
 </template>

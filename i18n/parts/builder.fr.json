@@ -152,7 +152,7 @@
       "remove": "Retirer {name}",
       "fallback": "la catégorie",
       "peoplePerTicket": "Personnes par billet",
-      "price": "Prix par billet (₦)",
+      "price": "Prix par billet ({currency})",
       "toSell": "Billets en vente",
       "maxPerOrder": "Max. par commande",
       "free": "Billet gratuit.",

@@ -82,7 +82,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
           <dl class="mt-5 grid grid-cols-3 gap-4 border-t border-line pt-4 text-sm">
             <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.ticket') }}</dt><dd class="mt-1 font-medium">{{ o.qty }} × {{ o.tierName }}</dd></div>
             <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.bookedBy') }}</dt><dd class="mt-1 truncate font-medium">{{ o.buyer.name }}</dd></div>
-            <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.paid') }}</dt><dd class="tabular mt-1 font-display text-2xl font-semibold leading-none">{{ naira(o.total) }}</dd></div>
+            <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.paid') }}</dt><dd class="tabular mt-1 font-display text-2xl font-semibold leading-none">{{ naira(o.total, e.currency) }}</dd></div>
           </dl>
 
           <div class="mt-5 border-t border-line pt-4">

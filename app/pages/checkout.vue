@@ -10,6 +10,7 @@ useHead(() => ({ title: `${t('checkout.title')} · Lykpass` }))
 const cart = useCart()
 const orders = useOrders()
 const event = computed(() => (cart.value.slug ? getEvent(cart.value.slug) : undefined))
+const cur = computed(() => event.value?.currency ?? 'NGN')
 const lines = computed(() => event.value ? cart.value.lines.map((l) => ({ tier: event.value!.tiers.find((t) => t.id === l.tierId)!, qty: l.qty })).filter((l) => l.tier) : [])
 const total = computed(() => lines.value.reduce((s, l) => s + l.tier.price * l.qty, 0))
 const count = computed(() => lines.value.reduce((s, l) => s + l.qty, 0))
@@ -165,7 +166,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
           <p v-if="tooYoung" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert"><i18n-t keypath="checkout.tooYoung" scope="global"><template #age>{{ myAge }}</template><template #min>{{ minAge }}</template><template #link><NuxtLink :to="localePath('/account')" class="font-semibold underline">{{ t('checkout.yourAccount') }}</NuxtLink></template></i18n-t></p>
           <p v-if="touched && errors.any" class="rounded-card bg-bad-tint p-3 text-sm text-bad" role="alert">{{ t('checkout.fixErrors') }}</p>
           <div v-if="stockError" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><p class="font-semibold">{{ t('checkout.stock.title') }}</p><p class="mt-0.5">{{ stockError }}</p><NuxtLink :to="localePath(`/events/${event.slug}`)" class="mt-2 inline-block font-semibold underline">{{ t('checkout.stock.back') }}</NuxtLink></div>
-          <UiAppButton type="submit" size="lg" block :disabled="paying">{{ paying ? t('checkout.paying') : t('checkout.pay', { amount: naira(total) }) }}</UiAppButton>
+          <UiAppButton type="submit" size="lg" block :disabled="paying">{{ paying ? t('checkout.paying') : t('checkout.pay', { amount: naira(total, cur) }) }}</UiAppButton>
         </form>
 
         <aside class="lg:sticky lg:top-24 lg:self-start" aria-labelledby="sum-h">
@@ -176,13 +177,13 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
             <p class="font-display text-3xl font-semibold leading-none">{{ event.title }}</p>
             <p class="meta mt-2">{{ fmtDate(event.startsAt) }} {{ fmtTime(event.startsAt) }}</p>
             <ul class="mt-5 space-y-2 border-t border-line pt-4 text-sm">
-              <li v-for="l in lines" :key="l.tier.id" class="flex justify-between gap-3"><span>{{ l.qty }} × {{ l.tier.name }}<span v-if="l.tier.groupSize > 1" class="text-mute"> {{ t('checkout.summary.admits', l.tier.groupSize) }}</span></span><span class="tabular">{{ naira(l.tier.price * l.qty) }}</span></li>
+              <li v-for="l in lines" :key="l.tier.id" class="flex justify-between gap-3"><span>{{ l.qty }} × {{ l.tier.name }}<span v-if="l.tier.groupSize > 1" class="text-mute"> {{ t('checkout.summary.admits', l.tier.groupSize) }}</span></span><span class="tabular">{{ naira(l.tier.price * l.qty, cur) }}</span></li>
             </ul>
             <p class="mt-3 text-sm text-mute">{{ t('checkout.summary.people', slots.length) }}</p>
             </div>
             <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
             <div class="p-5">
-            <div class="flex items-baseline justify-between gap-3"><span class="text-sm font-medium">{{ t('checkout.summary.total', { n: count }) }}</span><span class="tabular font-display text-4xl font-semibold leading-none">{{ naira(total) }}</span></div>
+            <div class="flex items-baseline justify-between gap-3"><span class="text-sm font-medium">{{ t('checkout.summary.total', { n: count }) }}</span><span class="tabular font-display text-4xl font-semibold leading-none">{{ naira(total, cur) }}</span></div>
             <p class="mt-4 flex items-start gap-2 text-xs text-mute"><ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-ok" :stroke-width="1.5" aria-hidden /> {{ t('checkout.summary.recheck') }}</p>
             </div>
           </div>

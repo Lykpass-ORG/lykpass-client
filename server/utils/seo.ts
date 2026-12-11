@@ -1,5 +1,3 @@
-import { events } from '~/data/events'
-
 export const seoLocales = ['en', 'fr', 'de', 'es'] as const
 
 /** The public origin for absolute URLs (canonical, sitemap). NUXT_PUBLIC_I18N_BASE_URL overrides it per environment. */
@@ -8,5 +6,19 @@ export const siteOrigin = () => {
   return (base || 'https://app.lykpass.com').replace(/\/$/, '')
 }
 
-/** Events that may appear in search: listed (moderation clear) and not cancelled. */
-export const indexableEvents = () => events.filter((e) => (!e.moderation || e.moderation.state === 'clear') && e.status !== 'cancelled')
+interface SitemapEvent { slug: string; status: string; starts_at: string; image_url: string | null }
+interface Page { data: SitemapEvent[]; meta: { pagination?: { next_cursor: string | null } | null } }
+
+/** Events that may appear in search: every event the API lists that isn't cancelled (up to 1,000). */
+export const indexableEvents = async (): Promise<SitemapEvent[]> => {
+  const base = String(useRuntimeConfig().public.apiBase).replace(/\/$/, '')
+  const out: SitemapEvent[] = []
+  let cursor: string | null = null
+  for (let i = 0; i < 10; i++) {
+    const page: Page = await $fetch<Page>(`${base}/events`, { query: { limit: 100, ...(cursor ? { cursor } : {}) } })
+    out.push(...page.data)
+    cursor = page.meta.pagination?.next_cursor ?? null
+    if (!cursor) break
+  }
+  return out.filter((e) => e.status !== 'CANCELLED')
+}

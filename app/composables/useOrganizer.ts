@@ -1,7 +1,6 @@
 import { events } from '~/data/events'
 import type { LykEvent } from '~/types'
 
-export const ORG_NAME = 'Blue Hour Collective'
 export interface StreamSettings { source: 'lykluk' | 'external'; fallbackLink: string; replayDays: number; sessionLimit: number; joinOpens: number; scheduled: boolean }
 export interface GuestEntry { id: string; slug: string; name: string; email: string; note: string; code: string; addedAt: string }
 export interface TeamMember { id: string; name: string; email: string; role: 'owner' | 'manager' | 'door'; status: 'active' | 'invited' }
@@ -21,8 +20,16 @@ export interface OrganizerState {
   payoutAccount: 'none' | 'verified'
 }
 export const useOrganizer = () => useState<OrganizerState>('organizer', () => ({ lyklukLinked: false, published: [], streams: {}, guests: [], checkins: {}, patches: {}, tierEdits: {}, team: [{ id: 'm1', name: 'You', email: 'owner@blue-hour.example', role: 'owner', status: 'active' }], role: 'owner', payouts: {}, payoutAccount: 'none' }))
-/** Events this (sample) organizer account owns. Reactive, so a newly published event appears at once. */
-export const useOrgEvents = () => computed(() => events.filter((e) => e.organizer.name === ORG_NAME))
+/** The id of the organizer being worked in: the chosen team, else the person's own organizer. */
+export const useCurrentOrganizerId = () => {
+  const auth = useAuth()
+  return computed(() => auth.activeWorkspace.value?.organizer_id ?? auth.state.value.organizer?.id ?? null)
+}
+/** Events of the organizer being worked in. Reactive, so a newly published event appears at once. */
+export const useOrgEvents = () => {
+  const id = useCurrentOrganizerId()
+  return computed(() => events.filter((e) => e.organizer.id === id.value))
+}
 
 export const soldOf = (e: LykEvent) => e.tiers.reduce((s, t) => s + (t.capacity - t.remaining), 0)
 export const capacityOf = (e: LykEvent) => e.tiers.reduce((s, t) => s + t.capacity, 0)

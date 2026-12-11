@@ -24,8 +24,8 @@ export function answerEventQuestion(e: LykEvent, question: string): { text: stri
     const line = (t: LykEvent['tiers'][number]) => tr('event.qa.answer.tierLine', {
       name: t.name,
       admits: t.groupSize > 1 ? ` ${tr('event.qa.answer.admits', { n: t.groupSize })}` : '',
-      price: naira(t.price),
-      each: t.groupSize > 1 && t.price ? ` ${tr('event.qa.answer.each', { price: naira(Math.round(t.price / t.groupSize)) })}` : '',
+      price: naira(t.price, e.currency),
+      each: t.groupSize > 1 && t.price ? ` ${tr('event.qa.answer.each', { price: naira(Math.round(t.price / t.groupSize), e.currency) })}` : '',
       left: trn('event.qa.answer.left', t.remaining),
     })
     return { text: open.map(line).join('. ') + '.', source: tr('event.qa.source.tiers'), known: true }

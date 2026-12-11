@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { events, categories } from '~/data/events'
-import { moderationCheck } from '~/composables/useEventOps'
+import { categories } from '~/data/events'
 import { Check, Circle, Info, Wand2, X } from 'lucide-vue-next'
-import type { Category, EventFormat, LykEvent } from '~/types'
+import type { Category, EventFormat } from '~/types'
 import type { DraftTier } from '~/composables/useCopilot'
 
 definePageMeta({ layout: false })
@@ -132,29 +131,34 @@ const checklist = computed(() => [
   ...(aiDrafted.value ? [{ ok: reviewed.value, label: t('builder.checklist.aiReviewed') }] : []),
 ])
 
+/** Prices are typed in the currency of the organizer's country. */
+const { countries, load: loadCountries } = useCountries()
+onMounted(() => { void loadCountries() })
+const currency = computed(() => {
+  const code = auth.activeWorkspace.value?.country ?? auth.state.value.organizer?.country
+  return countries.value?.find((c) => c.code === code)?.currency ?? 'NGN'
+})
+const eventsApi = useEvents()
 const publish = async () => {
-  if (!canPublish.value) return
+  if (!canPublish.value || publishing.value) return
   publishing.value = true
-  await new Promise((r) => setTimeout(r, 700))
-  const base = d.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'event'
-  let slug = base, n = 2
-  while (events.some((x) => x.slug === slug)) slug = `${base}-${n++}`
-  const ev: LykEvent = {
-    id: `evt_${Date.now()}`, slug, title: d.title.trim(), summary: d.summary.trim() || d.title.trim(), description: d.description.trim(), category: d.category,
-    tags: d.tags.split(',').map((x) => x.trim()).filter(Boolean), format: d.format, status: 'scheduled', city: d.format === 'online' ? 'Online' : d.city.trim(),
-    venue: d.format === 'online' ? 'Lykluk Live' : d.venue.trim(), address: d.format === 'online' ? 'Join from your ticket' : d.address.trim(), startsAt: when.value!.toISOString(), endsAt: whenEnd.value!.toISOString(),
-    image: d.image, organizer: { name: ORG_NAME, verified: true, events: 13, logo: auth.state.value.organizer?.logo_url ?? null }, ageGuidance: d.ageGuidance, refundPolicy: d.refund, parking: false, popularity: 40,
-    stream: online.value ? { source: d.streamSource, joinOpensMinutesBefore: d.joinOpens, replayDays: d.replayDays || undefined } : undefined,
-    tiers: tiers.value.map((x, i) => ({ id: `t${i + 1}`, name: x.name.trim(), preset: x.preset, groupSize: x.groupSize, capacity: x.capacity, description: x.description || t(x.groupSize > 1 ? 'builder.defaults.groupTicket' : 'builder.defaults.oneEntry'), price: x.price, remaining: x.capacity, maxPerOrder: x.maxPerOrder,
-      perks: x.groupSize > 1 ? [t('builder.presets.perks.entries', { n: x.groupSize })] : [t('builder.presets.perks.entry')] })),
-  }
-  ev.moderation = moderationCheck(ev)
-  events.push(ev)
-  org.value.published.push(ev)
-  published.value = true
-  clearTimeout(saveT)
-  try { localStorage.removeItem(DRAFT_KEY) } catch { /* ignore */ }
-  await navigateTo({ path: orgPath('/organizer'), query: { published: slug } })
+  try {
+    const ev = await eventsApi.create({
+      title: d.title.trim(), summary: d.summary.trim() || d.title.trim(), description: d.description.trim(), category: d.category,
+      tags: d.tags.split(',').map((x) => x.trim()).filter(Boolean), format: d.format, city: d.format === 'online' ? 'Online' : d.city.trim(),
+      venue: d.format === 'online' ? 'Lykluk Live' : d.venue.trim(), address: d.format === 'online' ? 'Join from your ticket' : d.address.trim(),
+      starts_at: when.value!.toISOString(), ends_at: whenEnd.value!.toISOString(), image_url: d.image || null, age_guidance: d.ageGuidance, refund_policy: d.refund, parking: false,
+      stream: online.value ? { source: d.streamSource, join_opens_minutes_before: d.joinOpens, replay_days: d.replayDays || null } : null,
+      tiers: tiers.value.map((x) => ({ name: x.name.trim(), preset: x.preset, groupSize: x.groupSize, capacity: x.capacity, description: x.description || t(x.groupSize > 1 ? 'builder.defaults.groupTicket' : 'builder.defaults.oneEntry'), price: x.price, maxPerOrder: x.maxPerOrder,
+        perks: x.groupSize > 1 ? [t('builder.presets.perks.entries', { n: x.groupSize })] : [t('builder.presets.perks.entry')] })),
+    }, currency.value)
+    published.value = true
+    clearTimeout(saveT)
+    try { localStorage.removeItem(DRAFT_KEY) } catch { /* ignore */ }
+    await navigateTo({ path: orgPath('/organizer'), query: { published: ev.slug } })
+  } catch (err) {
+    toast.push(isApiError(err) && err.message ? err.message : t('auth.err.network'), { tone: 'bad' })
+  } finally { publishing.value = false }
 }
 const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none'
 
@@ -237,7 +241,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
     <section v-else-if="step === 2" key="s2" class="mt-8" aria-labelledby="s2">
       <h2 id="s2" class="font-display text-2xl font-semibold">{{ t('builder.tickets.title') }}</h2>
       <p class="mb-5 mt-1 text-mute">{{ t('builder.tickets.intro') }}</p>
-      <TierBuilder v-model="tiers" v-model:mode="mode" :category="d.category" :touched="touched" :limit="venueCap ?? undefined" />
+      <TierBuilder v-model="tiers" v-model:mode="mode" :category="d.category" :currency="currency" :touched="touched" :limit="venueCap ?? undefined" />
       <ul v-if="touched && tierErrs.length" class="mt-4 rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><li v-for="e in tierErrs" :key="e">{{ e }}</li></ul>
     </section>
 
@@ -255,7 +259,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
       <div class="rounded-panel bg-tint p-5">
         <h3 class="font-display text-lg font-semibold">{{ t('builder.review.ticketsTotal', people) }}</h3>
         <ul class="mt-2 divide-y divide-line text-sm">
-          <li v-for="x in tiers" :key="x.uid" class="flex items-center justify-between gap-3 py-2"><span><span class="font-semibold">{{ x.name }}</span> <span class="text-mute">{{ t('builder.review.tierMeta', { size: x.groupSize, cap: x.capacity }) }}</span></span><span class="tabular">{{ naira(x.price) }}</span></li>
+          <li v-for="x in tiers" :key="x.uid" class="flex items-center justify-between gap-3 py-2"><span><span class="font-semibold">{{ x.name }}</span> <span class="text-mute">{{ t('builder.review.tierMeta', { size: x.groupSize, cap: x.capacity }) }}</span></span><span class="tabular">{{ naira(x.price, currency) }}</span></li>
         </ul>
       </div>
       <div class="flex items-start gap-3 rounded-card bg-warn-tint p-4 text-sm text-warn"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('builder.review.publishNote') }}</div>
@@ -277,7 +281,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
                 <h3 class="mt-1.5 font-display text-xl font-semibold leading-tight">{{ d.title || t('builder.preview.titlePlaceholder') }}</h3>
                 <p class="mt-1 text-sm text-mute">{{ d.format === 'online' ? formatLabel('online') : (d.venue || t('builder.fields.venue')) + (d.city ? ', ' + d.city : '') }}</p>
                 <ul v-if="tiers.length" class="mt-3 flex flex-wrap gap-1.5"><li v-for="x in tiers" :key="x.uid" class="rounded-tag bg-surface px-2.5 py-1 text-xs font-medium ring-1 ring-line">{{ x.name || t('builder.preview.tier') }}<span v-if="x.groupSize > 1" class="text-mute"> · {{ x.groupSize }}</span></li></ul>
-                <p class="mt-4 font-display text-lg font-semibold"><span class="text-xs font-medium text-mute">{{ t('builder.preview.from') }} </span>{{ fromPrice === null ? '—' : naira(fromPrice) }}</p>
+                <p class="mt-4 font-display text-lg font-semibold"><span class="text-xs font-medium text-mute">{{ t('builder.preview.from') }} </span>{{ fromPrice === null ? '—' : naira(fromPrice, currency) }}</p>
               </div>
             </div>
             <div class="rounded-card bg-surface ring-1 ring-sep p-5">

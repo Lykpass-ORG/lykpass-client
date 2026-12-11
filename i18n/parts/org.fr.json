@@ -441,7 +441,7 @@
       "admits": "pour {n}",
       "tierSold": "{sold} vendus sur {total}",
       "locked": "Le nom et le nombre de personnes par billet sont verrouillés car des billets ont été vendus.",
-      "price": "Prix par billet (₦)",
+      "price": "Prix par billet ({currency})",
       "addCapacity": "Capacité à ajouter (billets)",
       "saveTickets": "Enregistrer les billets",
       "actions": "Actions",

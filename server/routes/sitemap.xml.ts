@@ -1,10 +1,12 @@
 // One <url> per page and language, each listing every language version (hreflang) plus x-default.
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const origin = siteOrigin()
+  // The API being down must not break the sitemap: list the fixed pages and let crawlers come back.
+  const listed = await indexableEvents().catch(() => [])
   const pages: { path: string; lastmod?: string; priority: string; changefreq: string; image?: string }[] = [
     { path: '', priority: '1.0', changefreq: 'daily' },
     { path: '/events', priority: '0.9', changefreq: 'hourly' },
-    ...indexableEvents().map((e) => ({ path: `/events/${e.slug}`, lastmod: e.startsAt.slice(0, 10), priority: '0.8', changefreq: 'daily', image: e.image })),
+    ...listed.map((e) => ({ path: `/events/${e.slug}`, lastmod: e.starts_at.slice(0, 10), priority: '0.8', changefreq: 'daily', image: e.image_url ?? undefined })),
   ]
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   const urls = pages.flatMap((p) => seoLocales.map((l) => {
@@ -17,7 +19,7 @@ export default defineEventHandler((event) => {
       p.lastmod ? `    <lastmod>${p.lastmod}</lastmod>` : '',
       `    <changefreq>${p.changefreq}</changefreq>`,
       `    <priority>${p.priority}</priority>`,
-      p.image ? `    <image:image><image:loc>${esc(origin + p.image)}</image:loc></image:image>` : '',
+      p.image ? `    <image:image><image:loc>${esc(p.image.startsWith('https://') ? p.image : origin + p.image)}</image:loc></image:image>` : '',
       '  </url>',
     ].filter(Boolean).join('\n')
   }))

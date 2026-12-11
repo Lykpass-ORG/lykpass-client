@@ -20,13 +20,13 @@ const from = computed(() => priceFrom(props.event.tiers))
       <p class="mt-1.5 truncate text-sm text-mute">{{ event.venue }}, {{ event.city }}</p>
       <p class="tabular mt-1.5 font-display text-lg font-semibold leading-none sm:hidden">
         <span v-if="from === null" class="text-bad">{{ t('site.card.soldOut') }}</span>
-        <template v-else>{{ naira(from) }}</template>
+        <template v-else>{{ naira(from, event.currency) }}</template>
       </p>
     </div>
     <p class="meta hidden sm:block">{{ fmtDate(event.startsAt, { weekday: 'short' }) }} {{ fmtTime(event.startsAt) }}</p>
     <p class="tabular hidden text-right font-display text-xl font-semibold leading-none sm:block">
       <span v-if="from === null" class="text-bad">{{ t('site.card.soldOut') }}</span>
-      <template v-else>{{ naira(from) }}</template>
+      <template v-else>{{ naira(from, event.currency) }}</template>
     </p>
   </NuxtLink>
 </template>

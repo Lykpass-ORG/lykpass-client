@@ -40,7 +40,7 @@ const isSaved = computed(() => savedList.value.includes(props.event.slug))
         <div class="mt-auto flex items-baseline justify-between gap-3 pt-4">
           <p class="tabular font-display text-2xl font-semibold leading-none">
             <template v-if="soldOut"><span class="text-bad">{{ t('site.card.soldOut') }}</span></template>
-            <template v-else><span class="mr-1.5 font-sans text-xs font-normal text-mute">{{ t('site.card.from') }}</span>{{ naira(from!) }}</template>
+            <template v-else><span class="mr-1.5 font-sans text-xs font-normal text-mute">{{ t('site.card.from') }}</span>{{ naira(from!, event.currency) }}</template>
           </p>
           <span class="meta">{{ fmtTime(event.startsAt) }}</span>
         </div>

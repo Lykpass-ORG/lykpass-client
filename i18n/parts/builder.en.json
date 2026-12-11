@@ -152,7 +152,7 @@
       "remove": "Remove {name}",
       "fallback": "tier",
       "peoplePerTicket": "People per ticket",
-      "price": "Price per ticket (₦)",
+      "price": "Price per ticket ({currency})",
       "toSell": "Tickets to sell",
       "maxPerOrder": "Max per order",
       "free": "Free ticket.",

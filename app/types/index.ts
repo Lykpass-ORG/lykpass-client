@@ -35,8 +35,12 @@ export interface LykEvent {
   startsAt: string // ISO
   endsAt: string
   image: string
-  /** `logo` is the organizer's logo URL (from the API's `logo_url`); without one their initial is shown. */
-  organizer: { name: string; verified: boolean; events: number; logo?: string | null }
+  /** ISO 3166-1 alpha-2: where it is sold, the organizer's country. */
+  country: string
+  /** ISO 4217. Tier prices are in its major units (8000 = ₦8,000). */
+  currency: string
+  /** `logo` is the organizer's logo URL (the API's `logo_url`); without one their initial is shown. */
+  organizer: { id: string; name: string; verified: boolean; events: number; logo?: string | null }
   tiers: TicketTier[]
   ageGuidance: string
   refundPolicy: string
