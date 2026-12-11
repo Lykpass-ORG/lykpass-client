@@ -1,0 +1,165 @@
+{
+  "coupons": {
+    "title": "Cupones",
+    "intro": "Crea un código, compártelo y mira lo que aporta.",
+    "new": "Nuevo cupón",
+    "edit": "Editar",
+    "all": "Todos",
+    "filter": "Filtrar cupones",
+    "search": "Busca por código o nota",
+    "notAllowed": "De los cupones se encargan propietarios y gestores",
+    "noMatch": "Ningún cupón coincide.",
+    "loadFailed": "No se ha podido cargar.",
+    "empty": {
+      "title": "Llena más plazas con un código",
+      "body": "Da un 20 % a quien reserva pronto, una entrada gratis a un grupo o un código propio a un socio. Solo lleva un minuto."
+    },
+    "state": {
+      "LIVE": "Activo",
+      "SCHEDULED": "Programado",
+      "PAUSED": "En pausa",
+      "USED_UP": "Agotado",
+      "ENDED": "Terminado"
+    },
+    "used": "pedido | pedidos",
+    "usedOf": "de {max} pedidos",
+    "earned": "{sales} en ventas, {discount} de descuento",
+    "discount": "Descuento",
+    "pause": {
+      "action": "Pausar",
+      "title": "¿Pausar {code}?",
+      "body": "Nadie podrá usarlo hasta que lo reactives. Los pedidos ya hechos conservan su descuento."
+    },
+    "resume": {
+      "action": "Reactivar",
+      "title": "¿Reactivar {code}?",
+      "body": "Podrá usarse de nuevo al momento, dentro de sus fechas y límites."
+    },
+    "delete": {
+      "action": "Eliminar cupón",
+      "title": "¿Eliminar {code}?",
+      "body": "El código deja de funcionar al momento y no se puede recuperar. Los pedidos y recibos que lo usaron no cambian."
+    },
+    "terms": {
+      "allEvents": "Todos tus eventos",
+      "minTickets": "Desde {n} entradas",
+      "minAmount": "Desde {amount}",
+      "from": "Desde el {date}",
+      "until": "Hasta el {date}",
+      "perBuyer": "Una vez por persona | {n} veces por persona"
+    },
+    "form": {
+      "newTitle": "Nuevo cupón",
+      "newSub": "Tres pasos y listo para compartir.",
+      "editTitle": "Editar cupón",
+      "create": "Crear cupón",
+      "save": "Guardar",
+      "locked": "Ya se ha usado, así que el código y lo que da siguen como se prometió. Aún puedes cambiar sus fechas, límites y nota.",
+      "gives": "Qué ofrece",
+      "kind": {
+        "PERCENT": "Porcentaje",
+        "AMOUNT": "Importe fijo",
+        "FREE_TICKETS": "Entradas gratis"
+      },
+      "percent": "Porcentaje de descuento",
+      "amount": "Importe del descuento",
+      "per": {
+        "ORDER": "por pedido",
+        "TICKET": "por entrada"
+      },
+      "buy": "Compran",
+      "get": "Se llevan gratis",
+      "freeHint": "Las entradas más baratas del pedido son las gratuitas.",
+      "code": "Código",
+      "codeHint": "Lo que se escribe al pagar. Mejor corto y fácil de decir.",
+      "suggest": "Sugerir",
+      "where": "Dónde vale",
+      "scope": {
+        "event": "Un evento",
+        "all": "Todos mis eventos"
+      },
+      "allHint": "Todos los eventos que vendas, ahora y después.",
+      "chooseEvent": "Elige un evento",
+      "tickets": "¿Para qué entradas?",
+      "allTickets": "Todas las entradas",
+      "currency": "Moneda",
+      "currencyHint": "Valdrá para tus eventos vendidos en esta moneda.",
+      "more": "Fechas y límites",
+      "moreHint": "Opcional. Una vez por persona si no lo cambias.",
+      "from": "Primer día",
+      "fromAny": "Desde ya",
+      "until": "Último día",
+      "untilAny": "Sin fecha final",
+      "clearDate": "Quitar",
+      "maxUses": "Pedidos en total",
+      "perBuyer": "Pedidos por persona",
+      "minTickets": "Mínimo de entradas",
+      "minAmount": "Compra mínima ({currency})",
+      "maxDiscount": "Descuento máximo ({currency})",
+      "noLimit": "Sin límite",
+      "none": "Ninguno",
+      "note": "Nota para tu equipo",
+      "noteHint": "p. ej. radio colaboradora, mayo",
+      "preview": "Vista previa",
+      "upTo": "Como máximo {amount} de descuento",
+      "example": "Una entrada {name} pasa de {before} a {after}, sin los gastos de gestión.",
+      "whoPays": "El descuento lo das tú: se resta de lo que cobras. La comisión de LykPass se calcula sobre el precio rebajado.",
+      "deal": {
+        "PERCENT": "{n} % de descuento",
+        "ORDER": "{amount} de descuento",
+        "TICKET": "{amount} de descuento por entrada",
+        "FREE_TICKETS": "Compra {buy} y llévate {get} gratis"
+      },
+      "err": {
+        "number": "Escribe un número positivo o déjalo vacío",
+        "code": "Usa de 3 a 24 letras, números, - o _",
+        "percent": "Escribe un número del 1 al 100",
+        "amount": "Indica cuánto se descuenta",
+        "quantities": "Escribe dos números del 1 al 50",
+        "event": "Elige el evento para el que vale",
+        "dates": "El último día es anterior al primero"
+      }
+    },
+    "share": {
+      "action": "Compartir",
+      "title": "Comparte tu cupón",
+      "sub": "Envía el enlace y nadie tendrá que escribir nada.",
+      "native": "Compartir…",
+      "link": "Copiar el enlace",
+      "linkHint": "Abre tu página con el código listo para pagar",
+      "code": "Copiar el código",
+      "codeHint": "Para carteles, historias y anuncios",
+      "message": "Copiar un mensaje",
+      "text": "{deal} con el código {code}. {terms}. {url}",
+      "copied": "Copiado",
+      "off": {
+        "SCHEDULED": "Aún no está activo: valdrá desde su primer día.",
+        "PAUSED": "Está en pausa, así que ahora nadie puede usarlo.",
+        "USED_UP": "Está agotado. Sube su límite para que más gente pueda usarlo.",
+        "ENDED": "Ha terminado. Cambia su último día para volver a usarlo."
+      }
+    },
+    "uses": {
+      "action": "Quién lo usó",
+      "title": "Quién lo ha usado",
+      "empty": "Nadie ha pagado con él todavía.",
+      "tickets": "Entradas",
+      "given": "Descuento",
+      "sales": "Tus ventas",
+      "count": "{n} entrada | {n} entradas",
+      "more": "Ver más"
+    },
+    "link": {
+      "kept": "{code} está guardado. Se añadirá solo al pagar."
+    },
+    "checkout": {
+      "have": "¿Tienes un cupón?",
+      "label": "Cupón",
+      "apply": "Aplicar",
+      "checking": "Comprobando…",
+      "empty": "Escribe primero tu código",
+      "remove": "Quitar {code}",
+      "removed": "No se ha podido usar el cupón, así que el total es ahora el precio completo. No se ha cobrado nada. Revísalo y paga cuando quieras."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "booking": {
+    "id": "Buchungsnummer",
+    "title": "Buchung öffnen",
+    "body": "Gib deine Buchungsnummer ein, um Tickets, Beleg und Eventdetails zu sehen.",
+    "email": "E-Mail der Buchung",
+    "open": "Buchung öffnen",
+    "opening": "Wird geöffnet …",
+    "where": "Sechs Buchstaben und Ziffern, auf Ticket und Beleg und in deiner E-Mail.",
+    "notYours": "Diese Buchung ist nicht in deinem Konto. Gib die E-Mail ein, mit der sie gemacht wurde.",
+    "copy": "Buchungsnummer kopieren",
+    "copied": "Buchungsnummer kopiert",
+    "err": {
+      "id": "Gib die sechs Zeichen deiner Buchungsnummer ein",
+      "failed": "Das hat nicht geklappt. Bitte versuch es noch einmal."
+    }
+  }
+}

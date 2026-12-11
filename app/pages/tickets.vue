@@ -99,7 +99,9 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
   <div class="mx-auto max-w-[70rem] px-5 pb-16 pt-10 sm:px-8">
     <h1 class="border-b-2 border-ink pb-4 font-display text-4xl font-semibold [overflow-wrap:anywhere] min-[380px]:text-5xl sm:text-6xl">{{ t('tickets.title') }}</h1>
 
-    <TicketsFind v-if="ready && !auth.signedIn.value" class="mt-10" />
+    <BookingFind v-if="ready" class="mt-8" />
+
+    <TicketsFind v-if="ready && !auth.signedIn.value" class="mt-6" />
 
     <div v-else-if="!ready || loading" class="mt-8 space-y-6" aria-busy="true" :aria-label="t('tickets.loading')"><div class="skel h-72 rounded-card" /><div class="skel h-72 rounded-card" /></div>
 
@@ -129,7 +131,7 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
               <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
               <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
               <span v-if="o.event.status === 'CANCELLED'" class="rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
-              <span class="font-mono text-xs text-mute">{{ o.reference }}</span>
+              <span class="text-xs text-mute">{{ t('booking.id') }} <span class="font-mono text-sm font-semibold text-ink">{{ o.reference }}</span></span>
             </div>
             <NuxtLink :to="localePath(`/events/${o.event.slug}`)" class="mt-3 block font-display text-3xl font-semibold leading-none underline-offset-4 [overflow-wrap:anywhere] hover:underline sm:text-4xl">{{ o.event.title }}</NuxtLink>
             <p class="mt-2 text-mute">{{ when(o) }}</p>

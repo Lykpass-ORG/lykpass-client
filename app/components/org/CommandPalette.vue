@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarDays, CalendarPlus, CornerDownLeft, ListPlus, Megaphone, Radio, Search, Users, LayoutDashboard } from 'lucide-vue-next'
+import { CalendarDays, CalendarPlus, CornerDownLeft, ListPlus, Megaphone, Radio, Search, Users, LayoutDashboard, TicketPercent } from 'lucide-vue-next'
 import type { Component } from 'vue'
 const open = defineModel<boolean>({ required: true })
 const props = defineProps<{ role?: OrgRole }>()
@@ -20,6 +20,7 @@ const base: Item[] = [
   { id: 'p-dash', label: 'org.nav.dashboard', icon: LayoutDashboard, group: 'org.palette.pages', run: go('/organizer') },
   { id: 'p-evs', label: 'org.nav.myEvents', icon: CalendarDays, group: 'org.palette.pages', run: go('/organizer/events') },
   { id: 'p-att', label: 'org.nav.attendees', icon: Users, group: 'org.palette.pages', run: go('/organizer/attendees') },
+  { id: 'p-cpn', label: 'coupons.title', icon: TicketPercent, group: 'org.palette.pages', run: go('/organizer/coupons') },
   { id: 'p-mkt', label: 'org.nav.marketing', icon: Megaphone, group: 'org.palette.pages', run: go('/organizer/marketing') },
   { id: 'p-str', label: 'org.nav.stream', icon: Radio, group: 'org.palette.pages', run: go('/organizer/stream') },
   { id: 'a-new', label: 'org.palette.createEvent', hint: 'org.palette.createEventHint', icon: CalendarPlus, group: 'org.palette.actions', run: go('/organizer/new') },

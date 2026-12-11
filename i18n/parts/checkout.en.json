@@ -47,7 +47,7 @@
     "email": "Email",
     "payment": {
       "title": "Payment",
-      "note": "You'll pay on our payment partner's secure page (card, bank or mobile money, depending on your country). LykPass never sees your card details.",
+      "note": "You'll pay on our payment partner's secure page: card, Apple Pay, Google Pay, PayPal, bank or mobile money, depending on your country and device. LykPass never sees your card details.",
       "unavailable": "Paid tickets can't be bought in this country yet. Free tickets still work."
     },
     "legal": {

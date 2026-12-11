@@ -1,0 +1,18 @@
+{
+  "booking": {
+    "id": "N.º de reserva",
+    "title": "Abre una reserva",
+    "body": "Escribe tu número de reserva para ver tus entradas, el recibo y los datos del evento.",
+    "email": "Correo de la reserva",
+    "open": "Abrir reserva",
+    "opening": "Abriendo…",
+    "where": "Seis letras y números, en tu entrada, tu recibo y tu correo.",
+    "notYours": "Esta reserva no está en tu cuenta. Escribe el correo con el que se hizo para abrirla.",
+    "copy": "Copiar el número de reserva",
+    "copied": "Número de reserva copiado",
+    "err": {
+      "id": "Escribe los seis caracteres de tu número de reserva",
+      "failed": "No hemos podido buscarla. Inténtalo de nuevo."
+    }
+  }
+}

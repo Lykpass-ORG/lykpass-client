@@ -132,7 +132,8 @@
       "profile": "Veranstalterprofil",
       "account": "Konten",
       "security": "Anmeldungen & Sicherheit",
-      "platform": "LykPass-Einstellungen"
+      "platform": "LykPass-Einstellungen",
+      "coupons": "Gutscheincodes"
     },
     "today": "Heute",
     "yesterday": "Gestern",
@@ -516,6 +517,22 @@
       "open": "Öffnen"
     }
   },
+  "booking": {
+    "id": "Buchungsnummer",
+    "title": "Buchung öffnen",
+    "body": "Gib deine Buchungsnummer ein, um Tickets, Beleg und Eventdetails zu sehen.",
+    "email": "E-Mail der Buchung",
+    "open": "Buchung öffnen",
+    "opening": "Wird geöffnet …",
+    "where": "Sechs Buchstaben und Ziffern, auf Ticket und Beleg und in deiner E-Mail.",
+    "notYours": "Diese Buchung ist nicht in deinem Konto. Gib die E-Mail ein, mit der sie gemacht wurde.",
+    "copy": "Buchungsnummer kopieren",
+    "copied": "Buchungsnummer kopiert",
+    "err": {
+      "id": "Gib die sechs Zeichen deiner Buchungsnummer ein",
+      "failed": "Das hat nicht geklappt. Bitte versuch es noch einmal."
+    }
+  },
   "builder": {
     "pageTitle": "Event erstellen · Lykpass",
     "skipToForm": "Zum Formular springen",
@@ -831,7 +848,7 @@
     "email": "E-Mail",
     "payment": {
       "title": "Bezahlung",
-      "note": "Du bezahlst auf der sicheren Seite unseres Zahlungspartners (Karte, Überweisung oder Mobile Money, je nach Land). LykPass sieht deine Kartendaten nie.",
+      "note": "Du bezahlst auf der sicheren Seite unseres Zahlungspartners: Karte, Apple Pay, Google Pay, PayPal, Überweisung oder Mobile Money, je nach Land und Gerät. LykPass sieht deine Kartendaten nie.",
       "unavailable": "Kostenpflichtige Tickets können in diesem Land noch nicht gekauft werden. Kostenlose Tickets funktionieren."
     },
     "legal": {
@@ -911,6 +928,169 @@
       "body": "Du trittst dem Team als {role} bei.",
       "switchTitle": "Abmelden, um ein anderes Konto zu verwenden?",
       "switchBody": "Du wirst auf diesem Gerät von {email} abgemeldet."
+    }
+  },
+  "coupons": {
+    "title": "Gutscheincodes",
+    "intro": "Erstelle einen Code, teile ihn und sieh, was er bringt.",
+    "new": "Neuer Code",
+    "edit": "Bearbeiten",
+    "all": "Alle",
+    "filter": "Codes filtern",
+    "search": "Nach Code oder Notiz suchen",
+    "notAllowed": "Um Gutscheincodes kümmern sich Inhaber und Manager",
+    "noMatch": "Kein passender Code.",
+    "loadFailed": "Das konnte nicht geladen werden.",
+    "empty": {
+      "title": "Mit einem Code mehr Plätze füllen",
+      "body": "Gib Frühbuchern 20 % Rabatt, einer Gruppe ein Gratisticket oder einem Partner einen eigenen Code. Das dauert eine Minute."
+    },
+    "state": {
+      "LIVE": "Aktiv",
+      "SCHEDULED": "Geplant",
+      "PAUSED": "Pausiert",
+      "USED_UP": "Aufgebraucht",
+      "ENDED": "Beendet"
+    },
+    "used": "Bestellung | Bestellungen",
+    "usedOf": "von {max} Bestellungen",
+    "earned": "{sales} Umsatz, {discount} Rabatt",
+    "discount": "Rabatt",
+    "pause": {
+      "action": "Pausieren",
+      "title": "{code} pausieren?",
+      "body": "Niemand kann ihn nutzen, bis du ihn fortsetzt. Bereits aufgegebene Bestellungen behalten ihren Rabatt."
+    },
+    "resume": {
+      "action": "Fortsetzen",
+      "title": "{code} fortsetzen?",
+      "body": "Er kann sofort wieder genutzt werden, im Rahmen seiner Daten und Limits."
+    },
+    "delete": {
+      "action": "Code löschen",
+      "title": "{code} löschen?",
+      "body": "Der Code funktioniert sofort nicht mehr und lässt sich nicht wiederherstellen. Bestellungen und Belege damit bleiben unverändert."
+    },
+    "terms": {
+      "allEvents": "Alle deine Events",
+      "minTickets": "Ab {n} Tickets",
+      "minAmount": "Ab {amount}",
+      "from": "Ab {date}",
+      "until": "Bis {date}",
+      "perBuyer": "Einmal pro Person | {n}-mal pro Person"
+    },
+    "form": {
+      "newTitle": "Neuer Gutscheincode",
+      "newSub": "Drei Angaben, dann kannst du ihn teilen.",
+      "editTitle": "Code bearbeiten",
+      "create": "Code erstellen",
+      "save": "Speichern",
+      "locked": "Dieser Code wurde schon genutzt, deshalb bleiben Code und Rabatt wie versprochen. Daten, Limits und Notiz kannst du weiter ändern.",
+      "gives": "Art des Rabatts",
+      "kind": {
+        "PERCENT": "Prozent",
+        "AMOUNT": "Fester Betrag",
+        "FREE_TICKETS": "Gratis­tickets"
+      },
+      "percent": "Rabatt in Prozent",
+      "amount": "Rabattbetrag",
+      "per": {
+        "ORDER": "pro Bestellung",
+        "TICKET": "pro Ticket"
+      },
+      "buy": "Gekauft",
+      "get": "Gratis dazu",
+      "freeHint": "Gratis sind die günstigsten Tickets der Bestellung.",
+      "code": "Code",
+      "codeHint": "Das wird an der Kasse eingegeben. Am besten kurz und leicht zu sagen.",
+      "suggest": "Vorschlagen",
+      "where": "Wo er gilt",
+      "scope": {
+        "event": "Ein Event",
+        "all": "Alle meine Events"
+      },
+      "allHint": "Jedes Event, das du verkaufst, jetzt und später.",
+      "chooseEvent": "Event wählen",
+      "tickets": "Für welche Tickets?",
+      "allTickets": "Alle Tickets",
+      "currency": "Währung",
+      "currencyHint": "Er gilt dann für deine Events in dieser Währung.",
+      "more": "Daten und Limits",
+      "moreHint": "Optional. Einmal pro Person, wenn du nichts änderst.",
+      "from": "Erster Tag",
+      "fromAny": "Ab sofort",
+      "until": "Letzter Tag",
+      "untilAny": "Kein Enddatum",
+      "clearDate": "Löschen",
+      "maxUses": "Bestellungen insgesamt",
+      "perBuyer": "Bestellungen pro Person",
+      "minTickets": "Mindestens Tickets",
+      "minAmount": "Mindestbetrag ({currency})",
+      "maxDiscount": "Höchstrabatt ({currency})",
+      "noLimit": "Kein Limit",
+      "none": "Keins",
+      "note": "Notiz für dein Team",
+      "noteHint": "z. B. Radiopartner, Mai",
+      "preview": "Vorschau",
+      "upTo": "Höchstens {amount} Rabatt",
+      "example": "Ein Ticket „{name}“ kostet dann {after} statt {before}, ohne Servicegebühr.",
+      "whoPays": "Den Rabatt gibst du: Er geht von deiner Auszahlung ab. Die LykPass-Gebühr wird auf den niedrigeren Preis berechnet.",
+      "deal": {
+        "PERCENT": "{n} % Rabatt",
+        "ORDER": "{amount} Rabatt",
+        "TICKET": "{amount} Rabatt pro Ticket",
+        "FREE_TICKETS": "{buy} kaufen, {get} gratis dazu"
+      },
+      "err": {
+        "number": "Gib eine positive Zahl ein oder lass das Feld leer",
+        "code": "3 bis 24 Buchstaben, Zahlen, - oder _",
+        "percent": "Gib eine Zahl von 1 bis 100 ein",
+        "amount": "Gib an, wie viel abgezogen wird",
+        "quantities": "Gib zwei Zahlen von 1 bis 50 ein",
+        "event": "Wähle das Event, für das er gilt",
+        "dates": "Der letzte Tag liegt vor dem ersten"
+      }
+    },
+    "share": {
+      "action": "Teilen",
+      "title": "Teile deinen Code",
+      "sub": "Schick den Link, dann muss niemand etwas eintippen.",
+      "native": "Teilen …",
+      "link": "Link kopieren",
+      "linkHint": "Öffnet deine Seite, der Code ist an der Kasse schon da",
+      "code": "Code kopieren",
+      "codeHint": "Für Plakate, Storys und Ansagen",
+      "message": "Nachricht kopieren",
+      "text": "{deal} mit dem Code {code}. {terms}. {url}",
+      "copied": "Kopiert",
+      "off": {
+        "SCHEDULED": "Er ist noch nicht aktiv: Er gilt ab seinem ersten Tag.",
+        "PAUSED": "Er ist pausiert und kann gerade nicht genutzt werden.",
+        "USED_UP": "Er ist aufgebraucht. Erhöhe das Limit, damit mehr Leute ihn nutzen können.",
+        "ENDED": "Er ist beendet. Verschiebe den letzten Tag, um ihn wieder zu nutzen."
+      }
+    },
+    "uses": {
+      "action": "Wer ihn genutzt hat",
+      "title": "Wer ihn genutzt hat",
+      "empty": "Damit hat noch niemand bezahlt.",
+      "tickets": "Tickets",
+      "given": "Rabatt",
+      "sales": "Dein Umsatz",
+      "count": "{n} Ticket | {n} Tickets",
+      "more": "Mehr anzeigen"
+    },
+    "link": {
+      "kept": "{code} ist gespeichert und wird an der Kasse automatisch eingetragen."
+    },
+    "checkout": {
+      "have": "Hast du einen Gutscheincode?",
+      "label": "Gutscheincode",
+      "apply": "Einlösen",
+      "checking": "Wird geprüft …",
+      "empty": "Gib zuerst deinen Code ein",
+      "remove": "{code} entfernen",
+      "removed": "Der Gutscheincode konnte nicht genutzt werden, die Summe ist jetzt der volle Preis. Es wurde nichts abgebucht. Prüf sie und bezahl, wenn du so weit bist."
     }
   },
   "discover": {

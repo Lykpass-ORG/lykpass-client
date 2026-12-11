@@ -47,7 +47,7 @@
     "email": "Correo electrónico",
     "payment": {
       "title": "Pago",
-      "note": "Pagarás en la página segura de nuestro socio de pagos (tarjeta, transferencia o dinero móvil, según tu país). LykPass nunca ve los datos de tu tarjeta.",
+      "note": "Pagarás en la página segura de nuestro socio de pagos: tarjeta, Apple Pay, Google Pay, PayPal, transferencia o dinero móvil, según tu país y tu dispositivo. LykPass nunca ve los datos de tu tarjeta.",
       "unavailable": "Aún no se pueden comprar entradas de pago en este país. Las entradas gratuitas sí funcionan."
     },
     "legal": {

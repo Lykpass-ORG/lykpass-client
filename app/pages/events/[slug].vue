@@ -387,7 +387,8 @@ const h2 = 'font-display text-3xl font-semibold'
             <UiAppButton variant="outline" block :class="off ? '' : 'mt-4'" :to="localePath('/events')">{{ t('event.closed.next') }}</UiAppButton>
           </div>
         </div>
-        <div v-else class="relative rounded-card bg-surface shadow-soft ring-1 ring-line">
+        <CouponNotice v-if="!blockKind" :organizer-id="event.organizer.id" class="mb-3" />
+        <div v-if="!blockKind" class="relative rounded-card bg-surface shadow-soft ring-1 ring-line">
           <h2 id="tix-h" class="px-5 pt-5 font-display text-3xl font-semibold">{{ t('event.tickets.title') }}</h2>
           <ul class="mt-3">
             <li v-for="r in rows" :key="r.tier.id" class="border-t border-line px-5 py-4 transition-[background-color,box-shadow] duration-150" :class="(qty[r.tier.id] ?? 0) > 0 ? 'bg-tint shadow-[inset_3px_0_0_var(--brand)]' : ''">

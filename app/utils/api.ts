@@ -253,7 +253,7 @@ export interface ApiHelpArticleStats {
 export interface ApiHelpFeedback { article: string; question: string | null; helpful: boolean; reason: HelpReason | null; comment: string | null; locale: string; signed_in: boolean; created_at: string; updated_at: string }
 
 /** The audit trail (GET /organizers/me/audit-logs): who changed what in an organizer, and when. Owners only. */
-export type AuditCategory = 'events' | 'orders' | 'team' | 'payouts' | 'verification' | 'profile' | 'account' | 'security' | 'platform'
+export type AuditCategory = 'events' | 'orders' | 'coupons' | 'team' | 'payouts' | 'verification' | 'profile' | 'account' | 'security' | 'platform'
 /** INFO everyday work; NOTICE worth a look; CRITICAL money, access, and what can't be undone. */
 export type AuditSeverity = 'INFO' | 'NOTICE' | 'CRITICAL'
 /** How a changed value is shown. `money` is in minor units of `currency`; `long_text` changed, its content not kept. */
@@ -279,15 +279,18 @@ export type ApiRefundReason = 'EVENT_CANCELLED' | 'ORGANIZER' | 'LATE_PAYMENT'
 export interface ApiOrderItemInput { tier_id: string; quantity: number }
 /** POST /orders: `accept_terms` must be true; `buyer_name` left out is the account's name. */
 /** Signed out (no account), `buyer_name` and `buyer_email` are required; signed in, the account's email is used. */
-export interface ApiOrderInput { event_id: string; items: ApiOrderItemInput[]; buyer_name?: string; buyer_email?: string; accept_terms: boolean }
+export interface ApiOrderInput { event_id: string; items: ApiOrderItemInput[]; buyer_name?: string; buyer_email?: string; accept_terms: boolean; /** An organizer's coupon code, as the quote accepted it. */ coupon?: string }
 /** GET /orders/{id}/receipt: the PDF, good until `expires_at` (a few minutes). */
 export interface ApiReceiptLink { url: string; filename: string; expires_at: string }
-/** One line of an order: `amount` = (unit_price + unit_fee) × quantity. */
-export interface ApiOrderLine { tier_id: string | null; name: string; group_size: number; quantity: number; unit_price: number; unit_fee: number; amount: number }
+/** One line of an order: `unit_price` is the full price, `discount` what a coupon takes off the line, `fee` the line's service fee. */
+export interface ApiOrderLine { tier_id: string | null; name: string; group_size: number; quantity: number; unit_price: number; unit_fee: number; discount: number; fee: number; amount: number }
+/** The code sent with a quote. Not `applied`: `message` says why, in the reader's language. */
+export interface ApiQuoteCoupon { code: string; applied: boolean; deal: string | null; reason: string | null; message: string | null; ends_at: string | null }
 /** POST /orders/quote: what an order would cost now. The fee is LykPass's service fee, VAT (`fee_tax`) included. */
 export interface ApiQuote {
   event_id: string; currency: string; lines: ApiOrderLine[]; quantity: number; admits: number
-  subtotal: number; fee: number; fee_tax: number; tax_percent: number; total: number
+  /** The tickets, after the coupon's `discount`. */ subtotal: number; fee: number; fee_tax: number; tax_percent: number; total: number
+  coupon: ApiQuoteCoupon | null; discount: number
   /** False when everything is free: no payment step. */ payment_required: boolean
   /** False where we can't take payments yet: paid tickets can't be bought. */ payments_available: boolean
   hold_minutes: number
@@ -304,6 +307,7 @@ export interface ApiOrder {
   id: string; reference: string; status: ApiOrderStatus; event: ApiOrderEvent; lines: ApiOrderLine[]; currency: string
   quantity: number; admits: number; subtotal: number; fee: number; fee_tax: number; tax_percent: number; total: number
   buyer_name: string; buyer_email: string
+  /** The coupon used, and what it took off: the tickets at full price cost `subtotal + discount`. */ coupon_code: string | null; discount: number
   /** Only while PENDING: the provider's page and until when the tickets are held. */
   payment: { provider: string; url: string | null; expires_at: string | null } | null
   /** Once paid: the number printed on the receipt (LP-2026-000123). */ receipt_number: string | null
@@ -326,5 +330,35 @@ export interface ApiCheckIn { attendee: ApiAttendee; sales: ApiEventSales }
 export interface ApiOrganizerOrder {
   id: string; reference: string; status: ApiOrderStatus; buyer_name: string; buyer_email: string; currency: string
   quantity: number; admits: number; subtotal: number; fee: number; total: number; lines: ApiOrderLine[]
+  coupon_code: string | null; discount: number
   refund_reason: ApiRefundReason | null; created_at: string; paid_at: string | null; refunded_at: string | null
+}
+
+/* ── Coupons (lykpass-api app/modules/coupons). Money is in minor units of `currency`. ── */
+export type ApiCouponKind = 'PERCENT' | 'AMOUNT' | 'FREE_TICKETS'
+export type ApiCouponState = 'LIVE' | 'SCHEDULED' | 'PAUSED' | 'USED_UP' | 'ENDED'
+/** POST /organizers/me/coupons. A PATCH takes any of these; only the fields sent change. */
+export interface ApiCouponInput {
+  code: string; note: string; kind: ApiCouponKind
+  percent_off: number | null; max_discount: number | null
+  amount_off: number | null; amount_per: 'ORDER' | 'TICKET'
+  buy_quantity: number | null; get_quantity: number | null
+  /** Needed when an amount is named and the coupon is for every event. */ currency: string | null
+  /** Null: every event of the organizer. */ event_id: string | null; /** Empty: every ticket type. */ tier_ids: string[]
+  min_tickets: number; min_amount: number | null; starts_at: string | null; ends_at: string | null
+  /** Null: no limit. */ max_uses: number | null; max_per_buyer: number | null
+}
+export interface ApiCoupon extends Omit<ApiCouponInput, 'event_id' | 'tier_ids' | 'amount_per'> {
+  id: string; /** What it gives, in the reader's language: "20% off". */ deal: string; state: ApiCouponState
+  amount_per: 'ORDER' | 'TICKET' | null
+  event: { id: string; slug: string; title: string; currency: string; timezone: string } | null
+  tiers: { id: string; name: string }[]
+  uses: number; active: boolean; /** Someone has used it: its code and what it gives can't change. */ locked: boolean
+  /** Paid orders that used it, per currency: what was given away and what the organizer still made. */
+  totals: { currency: string; orders: number; tickets: number; discount: number; sales: number }[]
+  created_at: string
+}
+export interface ApiCouponUse {
+  order_id: string; reference: string; status: ApiOrderStatus; event_id: string; event_title: string; buyer_name: string; buyer_email: string
+  quantity: number; currency: string; discount: number; subtotal: number; created_at: string
 }

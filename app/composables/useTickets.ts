@@ -23,7 +23,9 @@ export function useTicketsApi() {
   }
   return {
     /* The buyer */
-    quote: async (eventId: string, items: ApiOrderItemInput[]) => (await api.post<ApiQuote>('/orders/quote', { event_id: eventId, items }, 'optional')).data,
+    /** With `coupon`, the answer's `coupon` says whether it applies; when it doesn't, the prices are the full ones. */
+    quote: async (eventId: string, items: ApiOrderItemInput[], coupon = '') =>
+      (await api.post<ApiQuote>('/orders/quote', { event_id: eventId, items, ...(coupon ? { coupon } : {}) }, 'optional')).data,
     /** Signed out, `buyer_name` and `buyer_email` are required; the answer's `access_key` is kept on this device. */
     place: async (body: ApiOrderInput) => {
       const order = (await api.post<ApiOrder>('/orders', body, 'optional')).data
@@ -36,6 +38,15 @@ export function useTicketsApi() {
     cancel: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/cancel`, undefined, 'optional', orderKeyHeaders(id))).data,
     /** A short-lived link to the order's PDF receipt, in the language it was bought in. Fetch one per download. */
     receipt: async (id: string) => (await api.get<ApiReceiptLink>(`/orders/${id}/receipt`, 'optional', orderKeyHeaders(id))).data,
+    /**
+     * One booking by its ID (the six characters on the receipt and the ticket). Your own opens at once; any other
+     * needs the email it was made with (`BOOKING_EMAIL_REQUIRED`), and its key is then kept on this device.
+     */
+    find: async (reference: string, email = '') => {
+      const order = (await api.post<ApiOrder>('/orders/find', { reference, ...(email ? { email } : {}) }, 'optional')).data
+      if (order.access_key) rememberOrderKey(order.id, order.access_key, order.event.id)
+      return order
+    },
     /** "Find my tickets": the API emails the links to the orders bought with this email, to that email only. */
     lookup: async (email: string) => { await api.post<null>('/orders/lookup', { email }) },
     /** The buyer's orders. `when`: `UPCOMING` (the event has not ended, soonest first) or `PAST` (latest first). */

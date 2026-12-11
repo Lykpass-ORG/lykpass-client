@@ -35,7 +35,8 @@
       "profile": "Organizer profile",
       "account": "Accounts",
       "security": "Sign-ins & security",
-      "platform": "LykPass settings"
+      "platform": "LykPass settings",
+      "coupons": "Coupons"
     },
     "today": "Today",
     "yesterday": "Yesterday",

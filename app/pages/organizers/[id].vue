@@ -79,6 +79,8 @@ usePageSeo(() => {
       </div>
     </header>
 
+    <CouponNotice :organizer-id="org.id" class="mt-6" />
+
     <div class="mt-10 flex gap-7 border-b-2 border-ink" role="tablist" :aria-label="t('organizerPage.tabs.label')" @keydown="onTabKey">
       <button v-for="k in tabs" :id="`org-tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="org-events" :tabindex="tab === k ? 0 : -1"
         class="-mb-0.5 min-h-11 border-b-[3px] pb-3 font-display text-2xl font-semibold transition-colors duration-150 sm:text-3xl" :class="tab === k ? 'border-brand text-ink' : 'border-transparent text-mute hover:text-ink'" @click="pick(k)">{{ t(`organizerPage.tabs.${k}`) }}</button>

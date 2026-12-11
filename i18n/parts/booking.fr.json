@@ -1,0 +1,18 @@
+{
+  "booking": {
+    "id": "N° de réservation",
+    "title": "Ouvrir une réservation",
+    "body": "Saisissez votre numéro de réservation pour voir vos billets, votre reçu et les détails de l’événement.",
+    "email": "E-mail de la réservation",
+    "open": "Ouvrir la réservation",
+    "opening": "Ouverture…",
+    "where": "Six lettres et chiffres, sur votre billet, votre reçu et dans votre e-mail.",
+    "notYours": "Cette réservation n’est pas dans votre compte. Saisissez l’e-mail utilisé pour l’ouvrir.",
+    "copy": "Copier le numéro de réservation",
+    "copied": "Numéro de réservation copié",
+    "err": {
+      "id": "Saisissez les six caractères de votre numéro de réservation",
+      "failed": "La recherche a échoué. Veuillez réessayer."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ban, CircleCheck, Download, Keyboard, RotateCcw, ScanLine, Search, ShieldX, TriangleAlert, Undo2, X } from 'lucide-vue-next'
+import { Ban, CircleCheck, Download, Keyboard, RotateCcw, ScanLine, Search, ShieldX, TicketPercent, TriangleAlert, Undo2, X } from 'lucide-vue-next'
 import type { ApiAttendee, ApiEventSales, ApiOrganizerOrder } from '~/utils/api'
 
 /*
@@ -262,7 +262,7 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
         <ul v-else class="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-sep">
           <li v-for="o in orders" :key="o.id" class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
             <div class="min-w-0 flex-1">
-              <p class="flex flex-wrap items-center gap-2"><span class="font-mono text-sm font-semibold">{{ o.reference }}</span><span class="rounded-tag px-2 py-0.5 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span></p>
+              <p class="flex flex-wrap items-center gap-2"><span class="font-mono text-sm font-semibold">{{ o.reference }}</span><span class="rounded-tag px-2 py-0.5 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span><span v-if="o.coupon_code" class="inline-flex items-center gap-1 rounded-tag bg-tint px-2 py-0.5 text-xs font-semibold"><TicketPercent class="h-3.5 w-3.5" aria-hidden /> <span class="font-mono">{{ o.coupon_code }}</span> −{{ money(o.discount, o.currency) }}</span></p>
               <p class="truncate text-sm">{{ o.buyer_name }} <span class="text-mute">· {{ o.buyer_email }}</span></p>
               <p class="truncate text-xs text-mute">{{ o.lines.map((l) => `${l.quantity} × ${l.name}`).join(', ') }} · {{ fmtDate(o.created_at, { day: 'numeric', month: 'short' }) }} {{ fmtTime(o.created_at) }}</p>
             </div>

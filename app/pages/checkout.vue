@@ -10,6 +10,9 @@ import type { ApiEvent, ApiQuote } from '~/utils/api'
  * No account needed. Signed out, the buyer gives a name and an email (typed twice: it is where the tickets
  * and the receipt go); the order's key is kept on this device (useOrderKeys) and in the emailed links.
  * Signing in instead is offered, never required.
+ *
+ * A coupon (typed here, or brought by a link: useCouponLink) is priced by the API like everything else. One that
+ * can't be used says why and the order stays at full price; only an applied one is sent with the order.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -19,6 +22,7 @@ const auth = useAuth()
 const cart = useCart()
 const tickets = useTicketsApi()
 const events = useEvents()
+const couponLink = useCouponLink()
 
 const ready = ref(false)
 const event = ref<ApiEvent | null>(null)
@@ -37,7 +41,7 @@ const load = async () => {
     if (!slug || !items.value.length) return
     event.value = await events.fetchEvent(slug)
     if (!event.value) { problem.value = t('checkout.stock.unavailable'); return }
-    quote.value = await tickets.quote(event.value.id, items.value)
+    quote.value = await tickets.quote(event.value.id, items.value, couponLink.codeFor(event.value.organizer.id))
   } catch (e) {
     quote.value = null
     problem.value = isApiError(e) && e.message ? e.message : t('checkout.err.load')
@@ -49,6 +53,24 @@ onMounted(async () => {
   form.name = auth.state.value.user?.full_name ?? ''
   await load()
 })
+
+/* The coupon: every change is a new quote, and the last one asked for is the one shown. */
+const pricing = ref(false)
+const couponProblem = ref('')
+const coupon = computed(() => (quote.value?.coupon?.applied ? quote.value.coupon.code : ''))
+const applyCoupon = async (code: string) => {
+  if (!event.value || pricing.value || placing.value) return
+  pricing.value = true
+  couponProblem.value = ''
+  try {
+    const next = await tickets.quote(event.value.id, items.value, code)
+    quote.value = next
+    if (next.coupon?.applied) couponLink.keep(next.coupon.code, event.value.organizer.id)
+    else if (!code) couponLink.forget()
+  } catch (e) {
+    couponProblem.value = isApiError(e) ? e.fields.coupon || e.message || t('checkout.err.load') : t('checkout.err.load')
+  } finally { pricing.value = false }
+}
 
 const cur = computed(() => quote.value?.currency ?? event.value?.currency ?? 'EUR')
 const m = (minor: number) => money(minor, cur.value)
@@ -71,7 +93,7 @@ const placing = ref(false)
 const leaving = ref(false)
 const submit = async () => {
   touched.value = true
-  if (invalid.value || !event.value || !quote.value || blocked.value || placing.value) {
+  if (invalid.value || !event.value || !quote.value || blocked.value || placing.value || pricing.value) {
     if (invalid.value) nextTick(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
     return
   }
@@ -83,9 +105,11 @@ const submit = async () => {
     if (guest.value) await releaseOpenCheckouts(event.value.id)
     const order = await tickets.place({
       event_id: event.value.id, items: items.value, buyer_name: form.name.trim(), accept_terms: form.terms,
+      ...(coupon.value ? { coupon: coupon.value } : {}),
       ...(guest.value ? { buyer_email: form.email.trim().toLowerCase() } : {}),
     })
     cart.value = { slug: null, lines: [] }
+    couponLink.forget()
     if (order.status === 'PENDING' && order.payment?.url) {
       leaving.value = true
       window.location.assign(order.payment.url) // the payment company's own page
@@ -94,9 +118,17 @@ const submit = async () => {
     await navigateTo(localePath(`/orders/${order.id}`))
   } catch (e) {
     problem.value = isApiError(e) && e.message ? e.message : t('checkout.err.place')
+    // Refused between the quote and the order (used up meanwhile, or this email has used it already): back to
+    // the full price, with the reason under the code. Nobody pays a price they haven't seen.
+    if (isApiError(e) && e.code === 'COUPON_NOT_USABLE') {
+      couponLink.forget()
+      couponProblem.value = e.message
+      problem.value = t('coupons.checkout.removed')
+      try { quote.value = await tickets.quote(event.value.id, items.value) } catch { quote.value = null }
+    }
     // Prices or stock may have moved: show what is true now.
     if (isApiError(e) && ['TICKETS_UNAVAILABLE', 'TICKET_TIER_NOT_ON_SALE', 'EVENT_NOT_ON_SALE', 'TICKET_TIER_QUANTITY'].includes(e.code)) {
-      try { quote.value = await tickets.quote(event.value.id, items.value) } catch { quote.value = null }
+      try { quote.value = await tickets.quote(event.value.id, items.value, coupon.value) } catch { quote.value = null }
     }
   } finally { placing.value = false }
 }
@@ -168,12 +200,17 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
                   <span class="min-w-0 [overflow-wrap:anywhere]">{{ l.quantity }} × {{ l.name }}<span v-if="l.group_size > 1" class="text-mute"> {{ t('checkout.summary.admits', l.group_size) }}</span></span>
                   <span class="tabular shrink-0">{{ l.unit_price ? m(l.unit_price * l.quantity) : t('common.free') }}</span>
                 </li>
+                <li v-if="quote.discount" class="flex justify-between gap-3 font-medium text-ok">
+                  <span class="min-w-0 [overflow-wrap:anywhere]">{{ t('coupons.discount') }}</span>
+                  <span class="tabular shrink-0">−{{ m(quote.discount) }}</span>
+                </li>
                 <li v-if="quote.fee" class="flex justify-between gap-3 text-mute">
                   <span class="min-w-0">{{ t('checkout.summary.fee') }}<span class="block text-xs">{{ t('checkout.summary.feeVat', { vat: m(quote.fee_tax), rate: fmtNumber(quote.tax_percent) }) }}</span></span>
                   <span class="tabular shrink-0">{{ m(quote.fee) }}</span>
                 </li>
               </ul>
               <p class="mt-3 text-sm text-mute">{{ t('checkout.summary.people', quote.admits) }}</p>
+              <CheckoutCoupon v-if="quote.payment_required || quote.coupon?.applied || couponProblem" class="mt-4 border-t border-line pt-4" :coupon="quote.coupon" :busy="pricing" :problem="couponProblem" @apply="applyCoupon" />
             </div>
             <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
             <div class="p-5">
@@ -251,7 +288,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
           <p v-if="touched && invalid" class="rounded-card bg-bad-tint p-3 text-sm text-bad" role="alert">{{ t('checkout.fixErrors') }}</p>
           <p v-if="problem" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert">{{ problem }}</p>
           <div>
-            <UiAppButton type="submit" size="lg" block class="!whitespace-normal" :disabled="placing || leaving || blocked">{{ leaving ? t('checkout.redirecting') : placing ? t('checkout.placing') : payLabel }}</UiAppButton>
+            <UiAppButton type="submit" size="lg" block class="!whitespace-normal" :disabled="placing || leaving || blocked || pricing">{{ leaving ? t('checkout.redirecting') : placing ? t('checkout.placing') : payLabel }}</UiAppButton>
             <p class="mt-2 text-center text-xs text-mute">{{ quote.payment_required ? t('checkout.payHint') : t('checkout.freeHint') }}</p>
           </div>
         </form>

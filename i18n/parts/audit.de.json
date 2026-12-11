@@ -35,7 +35,8 @@
       "profile": "Veranstalterprofil",
       "account": "Konten",
       "security": "Anmeldungen & Sicherheit",
-      "platform": "LykPass-Einstellungen"
+      "platform": "LykPass-Einstellungen",
+      "coupons": "Gutscheincodes"
     },
     "today": "Heute",
     "yesterday": "Gestern",

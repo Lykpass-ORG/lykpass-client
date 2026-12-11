@@ -47,7 +47,7 @@
     "email": "E-Mail",
     "payment": {
       "title": "Bezahlung",
-      "note": "Du bezahlst auf der sicheren Seite unseres Zahlungspartners (Karte, Überweisung oder Mobile Money, je nach Land). LykPass sieht deine Kartendaten nie.",
+      "note": "Du bezahlst auf der sicheren Seite unseres Zahlungspartners: Karte, Apple Pay, Google Pay, PayPal, Überweisung oder Mobile Money, je nach Land und Gerät. LykPass sieht deine Kartendaten nie.",
       "unavailable": "Kostenpflichtige Tickets können in diesem Land noch nicht gekauft werden. Kostenlose Tickets funktionieren."
     },
     "legal": {

@@ -47,7 +47,7 @@
     "email": "E-mail",
     "payment": {
       "title": "Paiement",
-      "note": "Vous payez sur la page sécurisée de notre partenaire de paiement (carte, virement ou mobile money selon votre pays). LykPass ne voit jamais vos données de carte.",
+      "note": "Vous payez sur la page sécurisée de notre partenaire de paiement : carte, Apple Pay, Google Pay, PayPal, virement ou mobile money, selon votre pays et votre appareil. LykPass ne voit jamais vos données de carte.",
       "unavailable": "Les billets payants ne peuvent pas encore être achetés dans ce pays. Les billets gratuits fonctionnent."
     },
     "legal": {

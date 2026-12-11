@@ -1,0 +1,165 @@
+{
+  "coupons": {
+    "title": "Coupons",
+    "intro": "Make a code, share it, and see what it brings in.",
+    "new": "New coupon",
+    "edit": "Edit",
+    "all": "All",
+    "filter": "Filter coupons",
+    "search": "Search by code or note",
+    "notAllowed": "Owners and managers look after coupons",
+    "noMatch": "No coupon matches.",
+    "loadFailed": "We couldn't load this.",
+    "empty": {
+      "title": "Fill more seats with a code",
+      "body": "Give early birds 20% off, a group a free ticket, or a partner their own code. It takes a minute."
+    },
+    "state": {
+      "LIVE": "Live",
+      "SCHEDULED": "Scheduled",
+      "PAUSED": "Paused",
+      "USED_UP": "Used up",
+      "ENDED": "Ended"
+    },
+    "used": "order | orders",
+    "usedOf": "of {max} orders",
+    "earned": "{sales} in sales, {discount} given",
+    "discount": "Discount",
+    "pause": {
+      "action": "Pause",
+      "title": "Pause {code}?",
+      "body": "Nobody can use it until you resume it. Orders already placed keep their discount."
+    },
+    "resume": {
+      "action": "Resume",
+      "title": "Resume {code}?",
+      "body": "It can be used again at once, within its dates and limits."
+    },
+    "delete": {
+      "action": "Delete coupon",
+      "title": "Delete {code}?",
+      "body": "The code stops working at once and can't be brought back. Orders and receipts that used it stay as they are."
+    },
+    "terms": {
+      "allEvents": "All your events",
+      "minTickets": "From {n} tickets",
+      "minAmount": "From {amount}",
+      "from": "From {date}",
+      "until": "Until {date}",
+      "perBuyer": "Once per person | {n} times per person"
+    },
+    "form": {
+      "newTitle": "New coupon",
+      "newSub": "Three choices and it's ready to share.",
+      "editTitle": "Edit coupon",
+      "create": "Create coupon",
+      "save": "Save",
+      "locked": "People have used this coupon, so its code and what it gives stay as promised. You can still change its dates, limits and note.",
+      "gives": "What it gives",
+      "kind": {
+        "PERCENT": "Percent off",
+        "AMOUNT": "Money off",
+        "FREE_TICKETS": "Free tickets"
+      },
+      "percent": "Percent off",
+      "amount": "Amount off",
+      "per": {
+        "ORDER": "per order",
+        "TICKET": "per ticket"
+      },
+      "buy": "They buy",
+      "get": "They get free",
+      "freeHint": "The cheapest tickets in the order are the free ones.",
+      "code": "Code",
+      "codeHint": "What people type at checkout. Short and easy to say works best.",
+      "suggest": "Suggest",
+      "where": "Where it works",
+      "scope": {
+        "event": "One event",
+        "all": "All my events"
+      },
+      "allHint": "Every event you sell, now and later.",
+      "chooseEvent": "Choose an event",
+      "tickets": "For which tickets?",
+      "allTickets": "All tickets",
+      "currency": "Currency",
+      "currencyHint": "It then works for your events sold in this currency.",
+      "more": "Dates and limits",
+      "moreHint": "Optional. Once per person unless you change it.",
+      "from": "First day",
+      "fromAny": "Right away",
+      "until": "Last day",
+      "untilAny": "No end date",
+      "clearDate": "Clear",
+      "maxUses": "Orders in total",
+      "perBuyer": "Orders per person",
+      "minTickets": "Minimum tickets",
+      "minAmount": "Minimum spend ({currency})",
+      "maxDiscount": "Most it can take off ({currency})",
+      "noLimit": "No limit",
+      "none": "None",
+      "note": "Note for your team",
+      "noteHint": "e.g. Radio partner, May",
+      "preview": "Preview",
+      "upTo": "At most {amount} off",
+      "example": "One {name} ticket goes from {before} to {after}, before the service fee.",
+      "whoPays": "You give this discount: it comes off what you're paid. LykPass's fee is worked out on the lower price.",
+      "deal": {
+        "PERCENT": "{n}% off",
+        "ORDER": "{amount} off",
+        "TICKET": "{amount} off each ticket",
+        "FREE_TICKETS": "Buy {buy}, get {get} free"
+      },
+      "err": {
+        "number": "Enter a positive number or leave it empty",
+        "code": "Use 3 to 24 letters, numbers, - or _",
+        "percent": "Enter a number from 1 to 100",
+        "amount": "Enter how much comes off",
+        "quantities": "Enter two numbers from 1 to 50",
+        "event": "Choose the event it is for",
+        "dates": "The last day is before the first"
+      }
+    },
+    "share": {
+      "action": "Share",
+      "title": "Share your coupon",
+      "sub": "Send the link and nobody has to type anything.",
+      "native": "Share…",
+      "link": "Copy the link",
+      "linkHint": "Opens your page with the code ready for checkout",
+      "code": "Copy the code",
+      "codeHint": "For posters, stories and talks",
+      "message": "Copy a message",
+      "text": "{deal} with the code {code}. {terms}. {url}",
+      "copied": "Copied",
+      "off": {
+        "SCHEDULED": "It isn't live yet: it works from its first day.",
+        "PAUSED": "It is paused, so nobody can use it right now.",
+        "USED_UP": "It is used up. Raise its limit to let more people use it.",
+        "ENDED": "It has ended. Move its last day to use it again."
+      }
+    },
+    "uses": {
+      "action": "Who used it",
+      "title": "Who used it",
+      "empty": "Nobody has paid with it yet.",
+      "tickets": "Tickets",
+      "given": "Given",
+      "sales": "Your sales",
+      "count": "{n} ticket | {n} tickets",
+      "more": "Show more"
+    },
+    "link": {
+      "kept": "{code} is saved. It's added for you at checkout."
+    },
+    "checkout": {
+      "have": "Have a coupon code?",
+      "label": "Coupon code",
+      "apply": "Apply",
+      "checking": "Checking…",
+      "empty": "Enter your code first",
+      "remove": "Remove {code}",
+      "removed": "The coupon couldn't be used, so the total is now the full price. Nothing was charged. Check it and pay when you're ready."
+    }
+  }
+}

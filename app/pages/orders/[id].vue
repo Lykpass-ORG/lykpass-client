@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarPlus, CalendarX2, CircleCheck, CircleX, Clock, CreditCard, Download, Loader2, LogIn, MapPin, ReceiptText, RotateCcw, Search, Sun, Ticket, UserPlus, XCircle } from 'lucide-vue-next'
+import { CalendarPlus, CalendarX2, CircleCheck, CircleX, Clock, Copy, CreditCard, Download, Loader2, LogIn, MapPin, ReceiptText, RotateCcw, Search, Sun, Ticket, UserPlus, XCircle } from 'lucide-vue-next'
 import type { ApiOrder } from '~/utils/api'
 
 /*
@@ -111,6 +111,10 @@ const directions = computed(() => {
   return e && e.format !== 'ONLINE' && (e.venue || e.address || e.city) ? mapsUrl({ venue: e.venue, address: e.address, city: e.city, latitude: null, longitude: null, placeId: null }) : ''
 })
 
+const copyReference = async () => {
+  if (!order.value) return
+  try { await navigator.clipboard.writeText(order.value.reference); toast.push(t('booking.copied')) } catch { /* no clipboard: it is on screen */ }
+}
 const m = (minor: number) => money(minor, order.value?.currency ?? 'EUR')
 const holdUntil = computed(() => (order.value?.payment?.expires_at ? fmtTime(order.value.payment.expires_at) : ''))
 const refundNote = useRefundNote()
@@ -212,7 +216,7 @@ const when = computed(() => {
           </div>
         </div>
         <dl class="grid grid-cols-2 gap-4 border-t border-line px-5 py-4 text-sm sm:px-6">
-          <div class="min-w-0"><dt class="text-mute">{{ t('order.reference') }}</dt><dd class="mt-0.5 font-mono font-medium">{{ order.reference }}</dd></div>
+          <div class="min-w-0"><dt class="text-mute">{{ t('booking.id') }}</dt><dd class="mt-0.5 flex flex-wrap items-center gap-x-2"><span class="font-mono text-lg font-semibold tracking-wide">{{ order.reference }}</span><button type="button" class="-my-1 grid h-10 w-10 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink" :aria-label="t('booking.copy')" @click="copyReference"><Copy class="h-4 w-4" aria-hidden /></button></dd></div>
           <div v-if="order.receipt_number" class="min-w-0"><dt class="text-mute">{{ t('guest.order.receiptNumber') }}</dt><dd class="mt-0.5 font-mono font-medium">{{ order.receipt_number }}</dd></div>
           <div class="min-w-0"><dt class="text-mute">{{ t('order.seller') }}</dt><dd class="mt-0.5 font-medium [overflow-wrap:anywhere]">{{ order.event.organizer_name }}</dd></div>
           <div class="min-w-0"><dt class="text-mute">{{ t('order.placed') }}</dt><dd class="mt-0.5">{{ fmtDate(order.created_at, { day: 'numeric', month: 'short', year: 'numeric' }) }}, {{ fmtTime(order.created_at) }}</dd></div>
@@ -220,6 +224,7 @@ const when = computed(() => {
         </dl>
         <ul class="space-y-2 border-t border-line px-5 py-4 text-sm sm:px-6">
           <li v-for="l in order.lines" :key="l.tier_id ?? l.name" class="flex justify-between gap-3"><span class="min-w-0 [overflow-wrap:anywhere]">{{ l.quantity }} × {{ l.name }}</span><span class="tabular shrink-0">{{ l.unit_price ? m(l.unit_price * l.quantity) : t('common.free') }}</span></li>
+          <li v-if="order.discount" class="flex justify-between gap-3 font-medium text-ok"><span class="min-w-0 [overflow-wrap:anywhere]">{{ t('coupons.discount') }}<span v-if="order.coupon_code" class="ml-1.5 font-mono text-xs">{{ order.coupon_code }}</span></span><span class="tabular shrink-0">−{{ m(order.discount) }}</span></li>
           <li v-if="order.fee" class="flex justify-between gap-3 text-mute"><span class="min-w-0">{{ t('checkout.summary.fee') }}<span class="block text-xs">{{ t('checkout.summary.feeVat', { vat: m(order.fee_tax), rate: fmtNumber(order.tax_percent) }) }}</span></span><span class="tabular shrink-0">{{ m(order.fee) }}</span></li>
           <li class="flex items-baseline justify-between gap-3 border-t border-line pt-3"><span class="font-medium">{{ t('order.total') }}</span><span class="tabular font-display text-2xl font-semibold">{{ order.total ? m(order.total) : t('common.free') }}</span></li>
         </ul>
