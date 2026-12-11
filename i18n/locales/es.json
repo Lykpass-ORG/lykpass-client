@@ -1686,6 +1686,8 @@
           "support": "Contactar con soporte"
         },
         "agree": "Acepto las {terms} y el {agreement}, y he leído la {privacy}.",
+        "tickBox": "Marca la casilla de arriba para continuar.",
+        "tickBoth": "Marca las dos casillas de arriba para continuar.",
         "termsLink": "condiciones de pago de Lykpass",
         "agreementLink": "acuerdo de cuenta conectada de {provider}",
         "privacyLink": "política de privacidad de {provider}",

@@ -92,11 +92,23 @@ watch([bankCode, number, method], ([code, digits, m]) => {
 })
 onBeforeUnmount(() => clearTimeout(timer))
 
-const ready = computed(() => (!needsTerms.value || agree.value) && (!needsStatement.value || established.value)
-  && (!bankForm.value || holder.value.state === 'ok' || holder.value.state === 'unknown'))
+const bankReady = computed(() => !bankForm.value || holder.value.state === 'ok' || holder.value.state === 'unknown')
+const boxesTicked = computed(() => (!needsTerms.value || agree.value) && (!needsStatement.value || established.value))
+const ready = computed(() => bankReady.value && boxesTicked.value)
+// Save turns on as soon as the bank has answered. Pressed with a box still unticked (on a phone the last one
+// is often below the fold), it scrolls to that box and marks it, instead of sitting there greyed out.
+const nudge = ref(false)
+const statementBox = ref<HTMLInputElement | null>(null)
+const termsBox = ref<HTMLInputElement | null>(null)
+const showUnticked = () => {
+  nudge.value = true
+  const box = needsStatement.value && !established.value ? statementBox.value : termsBox.value
+  box?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  box?.focus({ preventScroll: true })
+}
 
 const open = () => {
-  agree.value = false; established.value = false; number.value = ''; holder.value = { state: 'idle' }
+  agree.value = false; established.value = false; nudge.value = false; number.value = ''; holder.value = { state: 'idle' }
   if (bankForm.value) {
     // Changing an account starts on the kind they have; a new one on a bank account.
     const has = s.value.bank_account?.method
@@ -149,7 +161,10 @@ const saveBank = async () => {
     else failToast(e)
   } finally { busy.value = false }
 }
-const submit = () => (bankForm.value ? saveBank() : go())
+const submit = () => {
+  if (!boxesTicked.value) return showUnticked()
+  return bankForm.value ? saveBank() : go()
+}
 // Escape closes an open bank list first (it listens on the document, after this sheet), then the sheet.
 const listOpen = () => !!document.querySelector('[role=combobox][aria-expanded=true]')
 const check = async () => { busy.value = true; try { await payouts.refresh(s.value.country) } catch (e) { failToast(e) } finally { busy.value = false } }
@@ -332,24 +347,25 @@ const numberId = useId()
                 </div>
               </div>
 
-              <label v-if="needsStatement" class="mt-5 flex items-start gap-3 rounded-ctl p-1 text-sm">
-                <input v-model="established" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" />
+              <label v-if="needsStatement" class="mt-5 flex items-start gap-3 rounded-ctl p-1 text-sm transition-colors" :class="nudge && !established ? 'bg-bad-tint ring-1 ring-inset ring-bad/40' : ''">
+                <input ref="statementBox" v-model="established" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" :aria-invalid="nudge && !established ? 'true' : undefined" />
                 <span class="min-w-0 [overflow-wrap:anywhere]">{{ t('org.payouts.countries.statement', { country: countryName }) }}</span>
               </label>
-              <label v-if="needsTerms" class="mt-4 flex items-start gap-3 rounded-ctl p-1 text-sm">
-                <input v-model="agree" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" />
+              <label v-if="needsTerms" class="mt-4 flex items-start gap-3 rounded-ctl p-1 text-sm transition-colors" :class="nudge && !agree ? 'bg-bad-tint ring-1 ring-inset ring-bad/40' : ''">
+                <input ref="termsBox" v-model="agree" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" :aria-invalid="nudge && !agree ? 'true' : undefined" />
                 <i18n-t keypath="org.payouts.setup.agree" tag="span" scope="global" class="min-w-0 [overflow-wrap:anywhere]">
                   <template #terms><a :href="s.terms.platform_terms_url" target="_blank" rel="noopener" class="font-medium underline underline-offset-2">{{ t('org.payouts.setup.termsLink') }}</a></template>
                   <template #agreement><a :href="s.terms.provider_agreement_url ?? undefined" target="_blank" rel="noopener" class="font-medium underline underline-offset-2">{{ t(agreementKey, { provider }) }}</a></template>
                   <template #privacy><a :href="s.terms.provider_privacy_url ?? undefined" target="_blank" rel="noopener" class="font-medium underline underline-offset-2">{{ t('org.payouts.setup.privacyLink', { provider }) }}</a></template>
                 </i18n-t>
               </label>
+              <p v-if="nudge && !boxesTicked" class="mt-2 flex items-start gap-2 text-sm font-medium text-bad" role="alert"><CircleAlert class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t(needsTerms && !agree && needsStatement && !established ? 'org.payouts.setup.tickBoth' : 'org.payouts.setup.tickBox') }}</p>
               <p v-if="!s.home" class="mt-4 text-[0.82rem] text-mute">{{ t('org.payouts.countries.currencyNote', { country: countryName }) }}</p>
             </div>
 
             <footer class="flex shrink-0 flex-col-reverse gap-2 border-t border-sep px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:flex-row sm:gap-3 sm:px-6 sm:pb-6 sm:pt-4">
               <UiAppButton type="button" variant="soft" block :disabled="busy" @click="shut">{{ t('common.cancel') }}</UiAppButton>
-              <UiAppButton type="submit" block :disabled="!ready || busy"><Loader2 v-if="busy" class="h-4 w-4 animate-spin" aria-hidden /> {{ bankForm ? m('save') : t('org.payouts.continue') }}</UiAppButton>
+              <UiAppButton type="submit" block :disabled="!bankReady || busy"><Loader2 v-if="busy" class="h-4 w-4 animate-spin" aria-hidden /> {{ bankForm ? m('save') : t('org.payouts.continue') }}</UiAppButton>
             </footer>
           </form>
         </div>

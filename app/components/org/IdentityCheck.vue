@@ -128,7 +128,9 @@ const mark = (s: ApiVerification | null) => (s?.verified ? BadgeCheck : s?.statu
 
     <template v-else>
       <div class="flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:p-5">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-ctl ring-1 ring-inset" :class="tones[look.tone]"><component :is="mark(v)" class="h-5 w-5" aria-hidden /></span>
+        <!-- On a phone the mark sits beside the title (as on "Your countries"), not alone on a row above it -->
+        <div class="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl ring-1 ring-inset sm:h-11 sm:w-11" :class="tones[look.tone]"><component :is="mark(v)" class="h-5 w-5" aria-hidden /></span>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold uppercase tracking-wide text-mute">{{ v.verified ? t('org.verify.stepDone') : t('org.verify.step') }}</p>
           <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -150,6 +152,7 @@ const mark = (s: ApiVerification | null) => (s?.verified ? BadgeCheck : s?.statu
             </ul>
           </template>
         </div>
+        </div>
         <div v-if="action" class="sm:shrink-0">
           <UiAppButton :variant="action === 'check' || action === 'remind' ? 'outline' : 'brand'" class="w-full sm:w-auto" :disabled="busy" @click="onAction">
             <Loader2 v-if="busy" class="h-4 w-4 animate-spin" aria-hidden /><component :is="actionIcon" v-else-if="actionIcon" class="h-4 w-4" aria-hidden /> {{ actionLabel }}
@@ -158,8 +161,8 @@ const mark = (s: ApiVerification | null) => (s?.verified ? BadgeCheck : s?.statu
       </div>
 
       <!-- What it takes, before they start -->
-      <ol v-if="!v.verified && !waiting && v.available && (v.status === 'NOT_STARTED' || v.status === 'EXPIRED')" class="grid gap-px border-t border-sep bg-sep sm:grid-cols-3">
-        <li v-for="(s, i) in steps" :key="s.key" class="flex gap-3 bg-surface p-4 sm:flex-col sm:gap-2 sm:p-5">
+      <ol v-if="!v.verified && !waiting && v.available && (v.status === 'NOT_STARTED' || v.status === 'EXPIRED')" class="space-y-3.5 border-t border-sep p-4 sm:grid sm:grid-cols-3 sm:gap-px sm:space-y-0 sm:bg-sep sm:p-0">
+        <li v-for="(s, i) in steps" :key="s.key" class="flex items-start gap-3 bg-surface sm:flex-col sm:gap-2 sm:p-5">
           <span class="relative grid h-9 w-9 shrink-0 place-items-center rounded-ctl bg-tint text-ink-2"><component :is="s.icon" class="h-[1.125rem] w-[1.125rem]" aria-hidden /><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-ink text-[0.65rem] font-bold text-surface" aria-hidden="true">{{ i + 1 }}</span></span>
           <p class="min-w-0 text-sm text-mute"><span class="block font-semibold text-ink">{{ k(`steps.${s.key}.title`) }}</span>{{ k(`steps.${s.key}.text`) }}</p>
         </li>

@@ -520,6 +520,8 @@
           "support": "Support kontaktieren"
         },
         "agree": "Ich stimme den {terms} und der {agreement} zu und habe die {privacy} gelesen.",
+        "tickBox": "Setze das Häkchen oben, um fortzufahren.",
+        "tickBoth": "Setze beide Häkchen oben, um fortzufahren.",
         "termsLink": "Lykpass-Auszahlungsbedingungen",
         "agreementLink": "{provider}-Vereinbarung für verbundene Konten",
         "privacyLink": "Datenschutzerklärung von {provider}",

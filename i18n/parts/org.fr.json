@@ -520,6 +520,8 @@
           "support": "Contacter l'assistance"
         },
         "agree": "J'accepte les {terms} et le {agreement}, et j'ai lu la {privacy}.",
+        "tickBox": "Cochez la case ci-dessus pour continuer.",
+        "tickBoth": "Cochez les deux cases ci-dessus pour continuer.",
         "termsLink": "conditions de virement Lykpass",
         "agreementLink": "contrat de compte connecté {provider}",
         "privacyLink": "politique de confidentialité de {provider}",

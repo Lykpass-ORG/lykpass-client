@@ -1686,6 +1686,8 @@
           "support": "Contact support"
         },
         "agree": "I agree to the {terms} and the {agreement}, and I've read the {privacy}.",
+        "tickBox": "Tick the box above to continue.",
+        "tickBoth": "Tick both boxes above to continue.",
         "termsLink": "Lykpass payout terms",
         "agreementLink": "{provider} Connected Account Agreement",
         "privacyLink": "{provider} privacy policy",
