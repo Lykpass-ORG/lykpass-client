@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Banknote, ChevronRight, Loader2, Plus, RefreshCw, Search, X } from 'lucide-vue-next'
+import { Banknote, ChevronRight, Loader2, Lock, Plus, RefreshCw, Search, X } from 'lucide-vue-next'
 import type { ApiPayoutSetup } from '~/utils/api'
 
 // The organizer's payout accounts: one per country it sells tickets in, each at that country's payment
@@ -15,6 +15,9 @@ const { setups } = payouts
 const countries = useCountries()
 
 const allowed = computed(() => can('payouts.manage'))
+// Step 2: nothing new is set up until the identity check (step 1, <OrgIdentityCheck>) is approved.
+const identity = useVerification()
+const locked = computed(() => !identity.verified.value)
 const loadFailed = ref(false)
 const restart = ref('') // the country whose provider link had expired: its row asks again at once
 const adding = ref<ApiPayoutSetup | null>(null) // a country being added: shown until its account is opened
@@ -85,7 +88,7 @@ const rows = computed(() => {
   const extra = adding.value
   return extra && !list.some((s) => s.country === extra.country) ? [...list, extra] : list
 })
-const canAdd = computed(() => allowed.value && !!setups.value && !adding.value)
+const canAdd = computed(() => allowed.value && !locked.value && !!setups.value && !adding.value)
 </script>
 
 <template>
@@ -96,6 +99,7 @@ const canAdd = computed(() => allowed.value && !!setups.value && !adding.value)
         <div class="min-w-0">
           <h3 id="acc-h" class="font-semibold">{{ t('org.payouts.countries.listTitle') }}</h3>
           <p class="text-sm text-mute">{{ allowed ? t('org.payouts.countries.intro') : t('org.payouts.setup.ownerOnly') }}</p>
+          <p v-if="allowed && locked && identity.check.value" class="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-ink-2"><Lock class="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {{ t('org.verify.lockedHint') }}</p>
         </div>
       </div>
       <UiAppButton v-if="canAdd" variant="outline" class="w-full sm:w-auto" @click="openPicker"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.payouts.countries.add') }}</UiAppButton>
@@ -108,7 +112,7 @@ const canAdd = computed(() => allowed.value && !!setups.value && !adding.value)
       </div>
       <ul v-else-if="setups">
         <li v-for="(s, i) in rows" :key="s.country" :class="i ? 'border-t border-sep' : ''">
-          <OrgPayoutCountry :setup="s" :auto-start="restart === s.country || adding?.country === s.country" @opened="onOpened" />
+          <OrgPayoutCountry :setup="s" :locked="locked" :auto-start="restart === s.country || adding?.country === s.country" @opened="onOpened" />
         </li>
       </ul>
       <div v-else class="space-y-2 p-5"><span class="block h-4 w-56 max-w-full animate-pulse rounded bg-line" /><span class="block h-4 w-40 max-w-full animate-pulse rounded bg-line" /></div>

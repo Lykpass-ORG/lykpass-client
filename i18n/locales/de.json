@@ -251,6 +251,9 @@
         "switchNote": "Wenn du als Privatperson speicherst, werden dein eingetragener Firmenname und deine Registernummer entfernt.",
         "save": "Veranstalterprofil speichern",
         "saved": "Veranstalterprofil gespeichert.",
+        "recheckNote": "Ausgezahlt wird an die geprüfte Person oder Firma. Wenn du speicherst, ist eine neue Identitäts- oder Unternehmensprüfung nötig, bevor du Auszahlungskonten einrichten oder ändern kannst.",
+        "phoneVerified": "Bei deiner Identitätsprüfung bestätigt.",
+        "phoneUnverify": "Eine neue Nummer wird nicht als bestätigt markiert.",
         "countryLocked": "Dein Land bestimmt Währung, Steuern und Auszahlungen, deshalb kann es hier nicht geändert werden.",
         "countryEmail": "Schreib an {email}, um es zu ändern",
         "countryFinal": "Wähle sorgfältig: Später kann nur der LykPass-Support es ändern.",
@@ -1988,6 +1991,133 @@
         "saved": "Leute, die dieses Event gespeichert haben",
         "interest": "{category}-Fans, die personalisierten Nachrichten zugestimmt haben",
         "groups": "Bisherige Käufer von Gruppentickets"
+      }
+    },
+    "verify": {
+      "step": "Schritt 1 von 2 · Vor den Auszahlungen",
+      "stepDone": "Schritt 1 von 2 · Erledigt",
+      "loadError": "Deine Identitätsprüfung konnte nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
+      "unavailable": "Identitätsprüfungen sind noch nicht verfügbar. Sobald sie es sind, kannst du Auszahlungskonten einrichten. Im Moment musst du nichts tun.",
+      "waiting": "{name} ist Inhaber:in dieses Veranstalterkontos und muss deshalb die eigene Identität bestätigen, bevor jemand Auszahlungen einrichten kann. Nur diese Person kann das tun.",
+      "lockedHint": "Schließ zuerst die Identitätsprüfung oben ab, um ein Auszahlungskonto einzurichten oder zu ändern.",
+      "restart": {
+        "ACCOUNT_TYPE_CHANGED": "Die Kontoart dieses Veranstalters hat sich geändert, daher gilt die frühere Prüfung nicht mehr. Eine neue {kind} ist nötig.",
+        "BUSINESS_DETAILS_CHANGED": "Firmenname oder Registernummer haben sich seit der letzten Prüfung geändert. Eine neue {kind} ist nötig."
+      },
+      "declined": {
+        "underage": "Du musst mindestens 18 Jahre alt sein, um über Lykpass Auszahlungen zu erhalten. Wenn du das für einen Fehler hältst, wende dich an den Support."
+      },
+      "badge": {
+        "required": "Erforderlich",
+        "unfinished": "Nicht abgeschlossen",
+        "inReview": "Wird geprüft",
+        "verified": "Verifiziert",
+        "declined": "Nicht bestätigt",
+        "expired": "Abgelaufen"
+      },
+      "a": {
+        "remind": "{name} erinnern",
+        "continue": "Weitermachen, wo du warst",
+        "check": "Auf Neuigkeiten prüfen"
+      },
+      "back": {
+        "APPROVED": "Du bist verifiziert. Jetzt kannst du dein Auszahlungskonto einrichten.",
+        "IN_REVIEW": "Danke! Deine Prüfung wird gerade angesehen. Das dauert meist weniger als einen Tag, und wir geben dir Bescheid.",
+        "PENDING": "Deine Prüfung ist noch nicht abgeschlossen. Mach weiter, wann immer du bereit bist.",
+        "DECLINED": "Deine Prüfung wurde nicht bestätigt. Unten siehst du, was du tun kannst.",
+        "EXPIRED": "Dein Prüfungslink ist abgelaufen. Starte einen neuen, wenn du bereit bist.",
+        "NOT_STARTED": "Deine Prüfung hat noch nicht begonnen."
+      },
+      "phoneLabel": "Telefon",
+      "phoneVerified": "Bestätigt",
+      "onLabel": "Verifiziert am",
+      "securedBy": "Identitätsprüfung durch {provider}",
+      "securedByShort": "Geprüft von",
+      "tip": "Halte deinen Ausweis bereit, sorg für gutes Licht und nimm dein Handy, falls dein Computer keine Kamera hat. Per QR-Code kannst du aufs Handy wechseln.",
+      "privacyLink": "Datenschutzhinweis",
+      "termsLink": "Nutzungsbedingungen",
+      "continue": "Weiter zu Didit",
+      "person": {
+        "noun": "Identitätsprüfung",
+        "title": "Bestätige deine Identität",
+        "doneTitle": "Deine Identität ist bestätigt",
+        "nameLabel": "Bestätigter Name",
+        "declined": "Wir konnten deine Identität diesmal nicht bestätigen. Oft liegt es an einem unscharfen Foto oder einem abgelaufenen Ausweis. Du kannst es noch einmal versuchen.",
+        "s": {
+          "NOT_STARTED": "Das Gesetz verlangt, dass wir wissen, wen wir bezahlen. Es dauert etwa 3 Minuten und du machst es nur einmal, für alle deine Veranstalterkonten.",
+          "PENDING": "Du hast deine Prüfung begonnen, aber nicht abgeschlossen. Mach dort weiter, wo du aufgehört hast.",
+          "IN_REVIEW": "Danke! Ein Mensch sieht sich deine Prüfung an. Das dauert meist weniger als einen Tag, und wir geben dir Bescheid.",
+          "APPROVED": "Deine Identität ist bestätigt.",
+          "EXPIRED": "Dein Prüfungslink ist abgelaufen, bevor du fertig warst. Starte einen neuen, es dauert nur etwa 3 Minuten."
+        },
+        "a": {
+          "start": "Identität bestätigen",
+          "retry": "Noch einmal versuchen"
+        },
+        "tips": {
+          "1": "Nimm einen gültigen Ausweis, etwa Reisepass, Personalausweis oder Führerschein.",
+          "2": "Mach die Fotos bei gutem Licht, sodass alle vier Ecken des Ausweises zu sehen sind.",
+          "3": "Verwende deinen eigenen Namen: Er muss zum Namen in deinem Lykpass-Konto passen."
+        },
+        "steps": {
+          "document": {
+            "title": "Foto deines Ausweises",
+            "text": "Reisepass, Personalausweis oder Führerschein."
+          },
+          "selfie": {
+            "title": "Ein kurzes Selfie",
+            "text": "Damit klar ist, dass wirklich du den Ausweis hältst."
+          },
+          "phone": {
+            "title": "Deine Telefonnummer",
+            "text": "Per Code bestätigt. Wir speichern sie in deinem Veranstalterprofil."
+          }
+        },
+        "privacy": "Didit führt die Prüfung auf eigenen, sicheren Seiten durch. Lykpass sieht weder deinen Ausweis noch dein Selfie: Wir erhalten nur deinen Namen, das Ergebnis der Altersprüfung und deine Telefonnummer.",
+        "dlgTitle": "Bestätige deine Identität",
+        "dlgText": "Wir leiten dich zu Didit weiter, unserem Partner für die Prüfung. Danach kommst du hierher zurück.",
+        "agree": "Ich bin einverstanden, dass Didit meine Identität für Lykpass prüft und meinen Ausweis, mein Selfie und meine Telefonnummer wie im {privacy} und in den {terms} beschrieben verarbeitet."
+      },
+      "business": {
+        "noun": "Unternehmensprüfung",
+        "title": "Bestätige dein Unternehmen",
+        "doneTitle": "Dein Unternehmen ist bestätigt",
+        "nameLabel": "Eingetragener Name",
+        "declined": "Wir konnten dein Unternehmen diesmal nicht bestätigen. Oft passen Name oder Nummer nicht zum offiziellen Register. Prüf deine Angaben in den Einstellungen und versuch es noch einmal.",
+        "s": {
+          "NOT_STARTED": "Da dieser Veranstalter ein eingetragenes Unternehmen ist, müssen wir laut Gesetz das Unternehmen und die Personen dahinter prüfen. Das dauert etwa 5 bis 10 Minuten.",
+          "PENDING": "Du hast die Unternehmensprüfung begonnen, aber nicht abgeschlossen. Mach dort weiter, wo du aufgehört hast.",
+          "IN_REVIEW": "Danke! Dein Unternehmen wird geprüft. Das kann 1 bis 2 Werktage dauern, und wir geben dir Bescheid.",
+          "APPROVED": "Dein Unternehmen ist bestätigt.",
+          "EXPIRED": "Der Link zur Unternehmensprüfung ist abgelaufen, bevor du fertig warst. Starte einen neuen, wenn du bereit bist."
+        },
+        "a": {
+          "start": "Unternehmen bestätigen",
+          "retry": "Noch einmal versuchen"
+        },
+        "tips": {
+          "1": "Verwende den genauen eingetragenen Namen und die Registernummer des Unternehmens (in den Einstellungen).",
+          "2": "Halte einen aktuellen Registerauszug bereit, etwa einen Handelsregisterauszug.",
+          "3": "Stell sicher, dass alle angegebenen Geschäftsführer:innen und Inhaber:innen eine kurze Ausweisprüfung machen können."
+        },
+        "steps": {
+          "registry": {
+            "title": "Unternehmensdaten",
+            "text": "Name und Registernummer, abgeglichen mit dem offiziellen Register."
+          },
+          "docs": {
+            "title": "Unternehmensunterlagen",
+            "text": "Zum Beispiel ein Registerauszug, falls er verlangt wird."
+          },
+          "people": {
+            "title": "Geschäftsführung und Inhaber",
+            "text": "Jede Person kann um eine eigene kurze Ausweisprüfung gebeten werden."
+          }
+        },
+        "privacy": "Didit führt die Prüfung auf eigenen, sicheren Seiten durch. Lykpass erhält nur das Ergebnis sowie den eingetragenen Namen und die Nummer.",
+        "dlgTitle": "Bestätige dein Unternehmen",
+        "dlgText": "Wir leiten dich zu Didit weiter, unserem Partner für die Prüfung. Danach kommst du hierher zurück.",
+        "agree": "Ich bestätige, dass ich für dieses Unternehmen handeln darf, und bin einverstanden, dass Didit es und die Personen dahinter für Lykpass wie im {privacy} und in den {terms} beschrieben prüft."
       }
     },
     "workspace": {

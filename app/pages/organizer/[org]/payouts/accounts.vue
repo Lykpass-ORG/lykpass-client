@@ -20,7 +20,11 @@ const how = [
       <p class="mt-1 text-mute">{{ t('org.payouts.accounts.intro') }}</p>
     </header>
 
-    <OrgPayoutAccountCard />
+    <!-- Step 1 is proving who gets paid (Didit); step 2, the accounts, opens once that is approved. -->
+    <div class="space-y-4">
+      <OrgIdentityCheck />
+      <OrgPayoutAccountCard />
+    </div>
 
     <section aria-labelledby="how-h">
       <h3 id="how-h" class="mb-3 px-0.5 font-display text-xl font-semibold">{{ t('org.payouts.accounts.how.title') }}</h3>

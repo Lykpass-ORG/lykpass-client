@@ -41,6 +41,19 @@ const types = computed(() => [
 ])
 /** Going back to Individual drops the registered-business details on save, so say so before it happens. */
 const losesBusiness = computed(() => !corporate.value && profile.value?.account_type === 'CORPORATE')
+/** Payouts are paid to who was verified: a new account type, or new registered-business details, mean checking again. */
+const same = (a?: string | null, b?: string | null) => (a ?? '').trim().replace(/\s+/g, ' ').toLowerCase() === (b ?? '').trim().replace(/\s+/g, ' ').toLowerCase()
+const rechecks = computed(() => {
+  const p = profile.value
+  if (!p) return false
+  if (f.value.type !== p.account_type) return true
+  return corporate.value && (!same(f.value.legal, p.legal_name) || !same(f.value.reg, p.registration_number))
+})
+/** The phone came from the identity check; typing another one drops that mark. */
+const phoneHint = computed(() => {
+  if (!profile.value?.phone_verified) return ''
+  return f.value.phone.trim() === (profile.value.phone ?? '') ? t('settings.org.organizer.phoneVerified') : t('settings.org.organizer.phoneUnverify')
+})
 /**
  * The country is chosen once: it sets the currency, tax and payout provider. Only LykPass can change
  * it, so the field is read-only and offers a ready-to-send email instead.
@@ -58,7 +71,7 @@ const saveOrganizer = async () => {
   if (corporate.value && f.value.legal.trim().length < 2) fields.value.legal_name = t('auth.onboarding.err.legal')
   if (!f.value.country) fields.value.country = t('auth.onboarding.err.country')
   if (Object.keys(fields.value).length) return
-  if (!(await confirm({ icon: Save, tone: 'neutral', title: t('confirm.settings.organizer.title'), body: losesBusiness.value ? t('settings.org.organizer.switchNote') : t('confirm.settings.organizer.body'), confirmLabel: t('common.save') }))) return
+  if (!(await confirm({ icon: Save, tone: 'neutral', title: t('confirm.settings.organizer.title'), body: [losesBusiness.value ? t('settings.org.organizer.switchNote') : t('confirm.settings.organizer.body'), rechecks.value ? t('settings.org.organizer.recheckNote') : ''].filter(Boolean).join(' '), confirmLabel: t('common.save') }))) return
   busy.value = true
   try {
     await auth.saveOrganizer({
@@ -103,6 +116,7 @@ const saveOrganizer = async () => {
             <button v-for="o in types" :key="o.id" type="button" role="radio" :aria-checked="f.type === o.id" class="inline-flex items-center gap-2 rounded-ctl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="f.type === o.id ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="f.type = o.id"><component :is="o.icon" class="h-4 w-4" aria-hidden /> {{ o.title }}</button>
           </div>
           <p v-if="losesBusiness" class="mt-2 rounded-card bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('settings.org.organizer.switchNote') }}</p>
+          <p v-if="rechecks" class="mt-2 rounded-card bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('settings.org.organizer.recheckNote') }}</p>
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
           <UiAppField v-model="f.name" :label="corporate ? t('auth.onboarding.details.brand') : t('auth.onboarding.details.name')" :hint="t('auth.onboarding.details.nameHint')" autocomplete="organization" :maxlength="80" :error="fields.display_name" />
@@ -118,7 +132,10 @@ const saveOrganizer = async () => {
             <p id="org-country-h" class="mt-1.5 text-[0.85rem] text-mute">{{ t('settings.org.organizer.countryLocked') }} <a :href="countryMail" class="mt-0.5 block w-fit max-w-full font-semibold text-ink underline underline-offset-2 [overflow-wrap:anywhere] hover:no-underline">{{ t('settings.org.organizer.countryEmail', { email: supportEmail }) }}</a></p>
             <p v-if="fields.country" class="mt-1.5 text-sm text-bad" role="alert">{{ fields.country }}</p>
           </div>
-          <UiAppField v-model="f.phone" :label="t('auth.onboarding.details.phone')" type="tel" inputmode="tel" autocomplete="tel" placeholder="+234 801 234 5678" optional :error="fields.phone" />
+          <div>
+            <UiAppField v-model="f.phone" :label="t('auth.onboarding.details.phone')" type="tel" inputmode="tel" autocomplete="tel" placeholder="+234 801 234 5678" optional :hint="phoneHint" :error="fields.phone" />
+            <span v-if="profile.phone_verified && f.phone.trim() === (profile.phone ?? '')" class="mt-1.5 inline-flex items-center gap-1 rounded-tag bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok"><BadgeCheck class="h-3.5 w-3.5" aria-hidden /> {{ t('settings.org.account.verified') }}</span>
+          </div>
           <UiAppField v-if="corporate" v-model="f.reg" :label="t('auth.onboarding.details.reg')" :maxlength="60" optional :error="fields.registration_number" />
           <UiAppField v-model="f.site" :label="t('auth.onboarding.details.website')" type="url" inputmode="url" autocomplete="url" placeholder="https://" optional :error="fields.website" />
         </div>

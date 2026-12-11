@@ -30,7 +30,24 @@ export interface OrganizerProfileInput {
   phone?: string | null; legal_name?: string | null; registration_number?: string | null; website?: string | null
 }
 export interface OrganizerNotifications { sales: boolean; refunds: boolean; low_stock: boolean; stream: boolean; marketing: boolean }
-export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; notifications: OrganizerNotifications; created_at: string; updated_at: string }
+export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; /** True when the identity check proved `phone` with a code (an edit drops it). */ phone_verified?: boolean; notifications: OrganizerNotifications; created_at: string; updated_at: string }
+/** Which identity check applies: PERSON (KYC of an individual organizer's owner) or BUSINESS (KYB of a registered business). */
+export type VerificationKind = 'PERSON' | 'BUSINESS'
+export type VerificationState = 'NOT_STARTED' | 'PENDING' | 'IN_REVIEW' | 'APPROVED' | 'DECLINED' | 'EXPIRED'
+/**
+ * The identity check (Didit) that must pass before payout setup (GET /organizers/me/verification).
+ * `waiting_for: ACCOUNT_OWNER`: an individual organizer is paid in its owner's name, so only the owner can verify it.
+ */
+export interface ApiVerification {
+  kind: VerificationKind; status: VerificationState; verified: boolean; available: boolean; can_start: boolean
+  waiting_for: 'ACCOUNT_OWNER' | null; account_owner_name: string | null
+  /** Why an earlier approval no longer counts: the business's registered details or the account type changed. */
+  restart_reason: 'BUSINESS_DETAILS_CHANGED' | 'ACCOUNT_TYPE_CHANGED' | null
+  verified_name: string | null; verified_at: string | null; phone: string | null; decline_reason: string | null
+  consent: { version: string; provider: string; provider_privacy_url: string; provider_terms_url: string }
+}
+/** Didit's page: redirect to it at once. `resumed`: the check they had started, picked up where they left it. */
+export interface ApiVerificationLink { url: string; resumed: boolean }
 /** NOT_STARTED → offer setup; ACTION_REQUIRED → the provider needs details; IN_REVIEW → nothing to do; ACTIVE → can be paid. */
 export type PayoutSetupStatus = 'NOT_STARTED' | 'ACTION_REQUIRED' | 'IN_REVIEW' | 'ACTIVE' | 'REJECTED'
 /** What the organizer agrees to before a payout account is opened. Send `version` back when they tick the box. */

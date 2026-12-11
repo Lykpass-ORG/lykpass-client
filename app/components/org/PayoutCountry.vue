@@ -8,7 +8,8 @@ import type { ApiBank, ApiPayoutSetup, PayoutMethod, PayoutSetupStatus } from '~
 // asked whose account it is and the name shows under the field (only ever the organizer's own); the number
 // is never stored by Lykpass.
 // Outside the organizer's own country, nothing is opened before the owner states they are established there.
-const props = defineProps<{ setup: ApiPayoutSetup; autoStart?: boolean }>()
+// Until the identity check above is approved (`locked`), nothing new can be set up or changed here.
+const props = defineProps<{ setup: ApiPayoutSetup; autoStart?: boolean; locked?: boolean }>()
 const emit = defineEmits<{ opened: [country: string] }>()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -17,7 +18,12 @@ const payouts = usePayouts()
 const s = computed(() => props.setup)
 
 const busy = ref(false)
-const failToast = (e: unknown) => toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' })
+const identity = useVerification()
+const failToast = (e: unknown) => {
+  // The check was reset meanwhile (e.g. the business details changed): show where it stands now.
+  if (isApiError(e) && e.code === 'IDENTITY_VERIFICATION_REQUIRED') { dlg.value = false; void identity.load().catch(() => {}) }
+  toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' })
+}
 const countryName = computed(() => new Intl.DisplayNames([locale.value], { type: 'region' }).of(s.value.country) ?? s.value.country)
 const provider = computed(() => ({ STRIPE: 'Stripe', XENDIT: 'Xendit', PAYSTACK: 'Paystack', STARTBUTTON: 'StartButton' })[s.value.provider ?? 'STRIPE'])
 
@@ -149,7 +155,7 @@ const listOpen = () => !!document.querySelector('[role=combobox][aria-expanded=t
 const check = async () => { busy.value = true; try { await payouts.refresh(s.value.country) } catch (e) { failToast(e) } finally { busy.value = false } }
 
 // Landed back with an expired provider link: fetch a new one straight away.
-onMounted(() => { if (props.autoStart) open() })
+onMounted(() => { if (props.autoStart && !props.locked) open() })
 
 /* ---- what to show ---- */
 // Every status has its own colour, the same on the dot, the badge and the button: green is paid, blue is
@@ -237,6 +243,7 @@ const numberId = useId()
     <div v-if="'action' in view && view.action" class="pl-[3.25rem] sm:shrink-0 sm:pl-0">
       <UiAppButton v-if="view.action === 'support'" variant="outline" class="w-full sm:w-auto" :to="localePath('/support')">{{ actionLabel(view.action) }}</UiAppButton>
       <UiAppButton v-else-if="view.action === 'check'" variant="outline" class="w-full sm:w-auto" :disabled="busy" @click="check"><RefreshCw class="h-4 w-4" :class="busy ? 'animate-spin' : ''" aria-hidden /> {{ actionLabel(view.action) }}</UiAppButton>
+      <UiAppButton v-else-if="locked" variant="soft" class="w-full sm:w-auto" disabled :title="t('org.verify.lockedHint')"><Lock class="h-4 w-4" aria-hidden /> {{ actionLabel(view.action) }}</UiAppButton>
       <UiAppButton v-else :variant="['update', 'changeBank'].includes(view.action) ? 'outline' : 'brand'" class="w-full sm:w-auto" :disabled="busy" @click="open">{{ actionLabel(view.action) }}</UiAppButton>
     </div>
 

@@ -1,0 +1,140 @@
+{
+  "org": {
+    "verify": {
+      "step": "Step 1 of 2 · Before payouts",
+      "stepDone": "Step 1 of 2 · Done",
+      "loadError": "We couldn't load your identity check. Check your connection and try again.",
+      "unavailable": "Identity checks aren't open yet. Payout accounts can be set up as soon as they are. Nothing to do for now.",
+      "waiting": "{name} owns this organizer account, so they need to verify their identity before anyone can set up payouts. Only they can do it.",
+      "lockedHint": "Finish the identity check above to set up or change a payout account.",
+      "restart": {
+        "ACCOUNT_TYPE_CHANGED": "This organizer changed its account type, so the earlier check no longer applies. A new {kind} is needed.",
+        "BUSINESS_DETAILS_CHANGED": "The business name or registration number changed since the last check, so a new {kind} is needed."
+      },
+      "declined": {
+        "underage": "You need to be at least 18 to be paid through Lykpass. If you think this is wrong, contact support."
+      },
+      "badge": {
+        "required": "Required",
+        "unfinished": "Not finished",
+        "inReview": "Being reviewed",
+        "verified": "Verified",
+        "declined": "Not approved",
+        "expired": "Expired"
+      },
+      "a": {
+        "remind": "Remind {name}",
+        "continue": "Continue where you left off",
+        "check": "Check for an update"
+      },
+      "back": {
+        "APPROVED": "You're verified. You can now set up your payout account.",
+        "IN_REVIEW": "Thanks! Your check is being reviewed. This usually takes less than a day, and we'll let you know.",
+        "PENDING": "Your check isn't finished yet. Continue whenever you're ready.",
+        "DECLINED": "Your check wasn't approved. See what to do below.",
+        "EXPIRED": "Your check link expired. Start a new one when you're ready.",
+        "NOT_STARTED": "Your check hasn't started yet."
+      },
+      "phoneLabel": "Phone",
+      "phoneVerified": "Confirmed",
+      "onLabel": "Verified on",
+      "securedBy": "Identity checks by {provider}",
+      "securedByShort": "Checks by",
+      "tip": "Have your ID at hand, find good light, and use your phone if your computer has no camera. You can switch to your phone with a QR code.",
+      "privacyLink": "privacy notice",
+      "termsLink": "terms",
+      "continue": "Continue to Didit",
+      "person": {
+        "noun": "identity check",
+        "title": "Verify your identity",
+        "doneTitle": "Your identity is verified",
+        "nameLabel": "Verified name",
+        "declined": "We couldn't confirm your identity this time. This is often a blurry photo or an expired ID. You can try again.",
+        "s": {
+          "NOT_STARTED": "The law requires us to know who we pay. It takes about 3 minutes and you only do it once, for all your organizer accounts.",
+          "PENDING": "You started your check but didn't finish it. Pick up where you left off.",
+          "IN_REVIEW": "Thanks! A person is reviewing your check. This usually takes less than a day, and we'll let you know.",
+          "APPROVED": "Your identity is verified.",
+          "EXPIRED": "Your check link expired before it was finished. Start a new one, it only takes about 3 minutes."
+        },
+        "a": {
+          "start": "Verify my identity",
+          "retry": "Try again"
+        },
+        "tips": {
+          "1": "Use an ID that hasn't expired, like a passport, national ID card or driver's license.",
+          "2": "Take the photos in good light, with all four corners of the ID visible.",
+          "3": "Use your own name: it must match the name on your Lykpass account."
+        },
+        "steps": {
+          "document": {
+            "title": "Photo of your ID",
+            "text": "Passport, national ID card or driver's license."
+          },
+          "selfie": {
+            "title": "A quick selfie",
+            "text": "To show it's really you holding the ID."
+          },
+          "phone": {
+            "title": "Your phone number",
+            "text": "Confirmed with a code. We save it to your organizer profile."
+          }
+        },
+        "privacy": "Didit runs the check on its own secure pages. Lykpass never sees your ID or selfie: we only get your name, age check result and phone number.",
+        "dlgTitle": "Verify your identity",
+        "dlgText": "We'll send you to Didit, our verification partner. You'll be back here when you're done.",
+        "agree": "I agree that Didit checks my identity for Lykpass and processes my ID, selfie and phone number as described in its {privacy} and {terms}."
+      },
+      "business": {
+        "noun": "business check",
+        "title": "Verify your business",
+        "doneTitle": "Your business is verified",
+        "nameLabel": "Registered name",
+        "declined": "We couldn't confirm your business this time. This is often a name or number that doesn't match the official register. Check your details in Settings and try again.",
+        "s": {
+          "NOT_STARTED": "Because this organizer is a registered business, the law requires us to check the business and the people behind it. It takes about 5 to 10 minutes.",
+          "PENDING": "You started the business check but didn't finish it. Pick up where you left off.",
+          "IN_REVIEW": "Thanks! Your business is being reviewed. This can take 1 to 2 business days, and we'll let you know.",
+          "APPROVED": "Your business is verified.",
+          "EXPIRED": "The business check link expired before it was finished. Start a new one when you're ready."
+        },
+        "a": {
+          "start": "Verify my business",
+          "retry": "Try again"
+        },
+        "tips": {
+          "1": "Use the business's exact registered name and registration number (in Settings).",
+          "2": "Have a recent registration document at hand, like a certificate of incorporation.",
+          "3": "Make sure the directors and owners you list can each do a short ID check."
+        },
+        "steps": {
+          "registry": {
+            "title": "Business details",
+            "text": "Name and registration number, checked against the official register."
+          },
+          "docs": {
+            "title": "Company documents",
+            "text": "For example a certificate of incorporation, if it's asked for."
+          },
+          "people": {
+            "title": "Directors and owners",
+            "text": "Each may be asked for a quick ID check of their own."
+          }
+        },
+        "privacy": "Didit runs the check on its own secure pages. Lykpass only gets the result and the registered name and number.",
+        "dlgTitle": "Verify your business",
+        "dlgText": "We'll send you to Didit, our verification partner. You'll be back here when you're done.",
+        "agree": "I confirm I'm allowed to act for this business, and I agree that Didit checks it and its people for Lykpass as described in its {privacy} and {terms}."
+      }
+    }
+  },
+  "settings": {
+    "org": {
+      "organizer": {
+        "recheckNote": "Payouts go to who was verified. Saving this means a new identity or business check before payout accounts can be set up or changed.",
+        "phoneVerified": "Confirmed during your identity check.",
+        "phoneUnverify": "A new number won't be marked as confirmed."
+      }
+    }
+  }
+}

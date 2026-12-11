@@ -1,0 +1,140 @@
+{
+  "org": {
+    "verify": {
+      "step": "Paso 1 de 2 · Antes de los pagos",
+      "stepDone": "Paso 1 de 2 · Listo",
+      "loadError": "No pudimos cargar tu verificación de identidad. Revisa tu conexión e inténtalo de nuevo.",
+      "unavailable": "Las verificaciones de identidad aún no están disponibles. Podrás configurar tus cuentas de pago en cuanto lo estén. Por ahora no tienes que hacer nada.",
+      "waiting": "{name} es quien posee esta cuenta de organizador, así que debe verificar su identidad antes de que alguien pueda configurar los pagos. Solo esa persona puede hacerlo.",
+      "lockedHint": "Termina la verificación de identidad de arriba para configurar o cambiar una cuenta de pago.",
+      "restart": {
+        "ACCOUNT_TYPE_CHANGED": "El tipo de cuenta de este organizador cambió, así que la verificación anterior ya no sirve. Hace falta una nueva {kind}.",
+        "BUSINESS_DETAILS_CHANGED": "El nombre o el número de registro de la empresa cambió desde la última verificación. Hace falta una nueva {kind}."
+      },
+      "declined": {
+        "underage": "Debes tener al menos 18 años para recibir pagos a través de Lykpass. Si crees que es un error, contacta con soporte."
+      },
+      "badge": {
+        "required": "Obligatoria",
+        "unfinished": "Sin terminar",
+        "inReview": "En revisión",
+        "verified": "Verificada",
+        "declined": "No aprobada",
+        "expired": "Caducada"
+      },
+      "a": {
+        "remind": "Recordárselo a {name}",
+        "continue": "Seguir donde lo dejaste",
+        "check": "Comprobar si hay novedades"
+      },
+      "back": {
+        "APPROVED": "Ya estás verificado. Ahora puedes configurar tu cuenta de pago.",
+        "IN_REVIEW": "¡Gracias! Estamos revisando tu verificación. Suele tardar menos de un día y te avisaremos.",
+        "PENDING": "Tu verificación aún no está terminada. Continúa cuando quieras.",
+        "DECLINED": "Tu verificación no fue aprobada. Abajo verás qué puedes hacer.",
+        "EXPIRED": "Tu enlace de verificación caducó. Empieza uno nuevo cuando quieras.",
+        "NOT_STARTED": "Tu verificación aún no ha empezado."
+      },
+      "phoneLabel": "Teléfono",
+      "phoneVerified": "Confirmado",
+      "onLabel": "Verificada el",
+      "securedBy": "Verificación de identidad por {provider}",
+      "securedByShort": "Verificado por",
+      "tip": "Ten tu documento a mano, busca buena luz y usa tu móvil si tu ordenador no tiene cámara. Puedes pasar al móvil con un código QR.",
+      "privacyLink": "aviso de privacidad",
+      "termsLink": "condiciones",
+      "continue": "Continuar a Didit",
+      "person": {
+        "noun": "verificación de identidad",
+        "title": "Verifica tu identidad",
+        "doneTitle": "Tu identidad está verificada",
+        "nameLabel": "Nombre verificado",
+        "declined": "Esta vez no pudimos confirmar tu identidad. Suele deberse a una foto borrosa o a un documento caducado. Puedes intentarlo de nuevo.",
+        "s": {
+          "NOT_STARTED": "La ley nos exige saber a quién pagamos. Tarda unos 3 minutos y solo lo haces una vez, para todas tus cuentas de organizador.",
+          "PENDING": "Empezaste tu verificación pero no la terminaste. Sigue donde lo dejaste.",
+          "IN_REVIEW": "¡Gracias! Una persona está revisando tu verificación. Suele tardar menos de un día y te avisaremos.",
+          "APPROVED": "Tu identidad está verificada.",
+          "EXPIRED": "Tu enlace de verificación caducó antes de terminar. Empieza uno nuevo, solo tarda unos 3 minutos."
+        },
+        "a": {
+          "start": "Verificar mi identidad",
+          "retry": "Intentarlo de nuevo"
+        },
+        "tips": {
+          "1": "Usa un documento vigente, como pasaporte, documento nacional de identidad o permiso de conducir.",
+          "2": "Haz las fotos con buena luz y con las cuatro esquinas del documento a la vista.",
+          "3": "Usa tu propio nombre: debe coincidir con el de tu cuenta de Lykpass."
+        },
+        "steps": {
+          "document": {
+            "title": "Foto de tu documento",
+            "text": "Pasaporte, documento nacional de identidad o permiso de conducir."
+          },
+          "selfie": {
+            "title": "Un selfie rápido",
+            "text": "Para mostrar que de verdad eres tú quien sostiene el documento."
+          },
+          "phone": {
+            "title": "Tu número de teléfono",
+            "text": "Confirmado con un código. Lo guardamos en tu perfil de organizador."
+          }
+        },
+        "privacy": "Didit hace la verificación en sus propias páginas seguras. Lykpass nunca ve tu documento ni tu selfie: solo recibimos tu nombre, el resultado de la comprobación de edad y tu número de teléfono.",
+        "dlgTitle": "Verifica tu identidad",
+        "dlgText": "Te llevaremos a Didit, nuestro socio de verificación. Volverás aquí cuando termines.",
+        "agree": "Acepto que Didit verifique mi identidad para Lykpass y trate mi documento, mi selfie y mi número de teléfono como se describe en su {privacy} y sus {terms}."
+      },
+      "business": {
+        "noun": "verificación de empresa",
+        "title": "Verifica tu empresa",
+        "doneTitle": "Tu empresa está verificada",
+        "nameLabel": "Nombre registrado",
+        "declined": "Esta vez no pudimos confirmar tu empresa. Suele deberse a un nombre o número que no coincide con el registro oficial. Revisa tus datos en Ajustes e inténtalo de nuevo.",
+        "s": {
+          "NOT_STARTED": "Como este organizador es una empresa registrada, la ley nos exige verificar la empresa y a las personas que hay detrás. Tarda unos 5 a 10 minutos.",
+          "PENDING": "Empezaste la verificación de la empresa pero no la terminaste. Sigue donde lo dejaste.",
+          "IN_REVIEW": "¡Gracias! Estamos revisando tu empresa. Puede tardar de 1 a 2 días hábiles y te avisaremos.",
+          "APPROVED": "Tu empresa está verificada.",
+          "EXPIRED": "El enlace de verificación de la empresa caducó antes de terminar. Empieza uno nuevo cuando quieras."
+        },
+        "a": {
+          "start": "Verificar mi empresa",
+          "retry": "Intentarlo de nuevo"
+        },
+        "tips": {
+          "1": "Usa el nombre registrado exacto y el número de registro de la empresa (en Ajustes).",
+          "2": "Ten a mano un documento de registro reciente, como el certificado de constitución.",
+          "3": "Asegúrate de que cada directivo y propietario que indiques pueda hacer una breve verificación de identidad."
+        },
+        "steps": {
+          "registry": {
+            "title": "Datos de la empresa",
+            "text": "Nombre y número de registro, comparados con el registro oficial."
+          },
+          "docs": {
+            "title": "Documentos de la empresa",
+            "text": "Por ejemplo, el certificado de constitución, si se pide."
+          },
+          "people": {
+            "title": "Directivos y propietarios",
+            "text": "A cada uno se le puede pedir su propia verificación rápida de identidad."
+          }
+        },
+        "privacy": "Didit hace la verificación en sus propias páginas seguras. Lykpass solo recibe el resultado y el nombre y número registrados.",
+        "dlgTitle": "Verifica tu empresa",
+        "dlgText": "Te llevaremos a Didit, nuestro socio de verificación. Volverás aquí cuando termines.",
+        "agree": "Confirmo que puedo actuar en nombre de esta empresa y acepto que Didit la verifique, junto con sus personas clave, para Lykpass como se describe en su {privacy} y sus {terms}."
+      }
+    }
+  },
+  "settings": {
+    "org": {
+      "organizer": {
+        "recheckNote": "Los pagos van a quien se verificó. Si guardas, hará falta una nueva verificación de identidad o de empresa antes de configurar o cambiar una cuenta de pago.",
+        "phoneVerified": "Confirmado en tu verificación de identidad.",
+        "phoneUnverify": "Un número nuevo no se marcará como confirmado."
+      }
+    }
+  }
+}
