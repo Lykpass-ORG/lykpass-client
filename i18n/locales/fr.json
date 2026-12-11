@@ -1099,7 +1099,7 @@
         },
         "account": {
           "title": "Votre compte de virement",
-          "body": "Votre compte de virement est ouvert auprès de notre prestataire de paiement, au nom de votre compte organisateur. Vous saisissez votre identité et vos coordonnées bancaires sur les pages du prestataire. Lykpass ne les voit ni ne les conserve jamais. Nous conservons la référence du compte et son statut. Vous devez fournir des informations exactes et les tenir à jour. Le prestataire peut demander des informations supplémentaires à tout moment et suspendre les virements tant qu'il ne les a pas reçues."
+          "body": "Votre compte de virement est ouvert auprès de notre prestataire de paiement, au nom de votre compte organisateur. Vous saisissez votre identité et vos coordonnées bancaires sur les pages du prestataire. Lorsqu'il n'en a pas, comme Paystack, vous saisissez votre numéro de compte bancaire ou mobile money sur Lykpass et nous le transmettons directement au prestataire sans le conserver. Hormis le nom de la banque et les quatre derniers chiffres du compte, Lykpass ne conserve jamais ces informations. Nous conservons la référence du compte et son statut. Vous devez fournir des informations exactes et les tenir à jour. Le prestataire peut demander des informations supplémentaires à tout moment et suspendre les virements tant qu'il ne les a pas reçues."
         },
         "timing": {
           "title": "Quand vous êtes payé",
@@ -1135,7 +1135,9 @@
         }
       },
       "xenditTerms": "Conditions générales de Xendit",
-      "xenditPrivacy": "Politique de confidentialité de Xendit"
+      "xenditPrivacy": "Politique de confidentialité de Xendit",
+      "paystackTerms": "Conditions d'utilisation de Paystack",
+      "paystackPrivacy": "Politique de confidentialité de Paystack"
     }
   },
   "notifications": {

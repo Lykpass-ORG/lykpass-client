@@ -1099,7 +1099,7 @@
         },
         "account": {
           "title": "Your payout account",
-          "body": "Your payout account is opened with our payment provider in the name of your organizer account. You enter your identity and bank details on the provider's own pages. Lykpass never sees or stores them. We keep the account's reference and its status. You must give accurate information and keep it up to date. The provider may ask for more details at any time and can pause payouts until it has them."
+          "body": "Your payout account is opened with our payment provider in the name of your organizer account. You enter your identity and bank details on the provider's own pages. Where the provider has none, as with Paystack, you enter your bank or mobile money account number on Lykpass and we pass it straight to the provider without storing it. Apart from the bank's name and the last four digits of the account, Lykpass never keeps these details. We keep the account's reference and its status. You must give accurate information and keep it up to date. The provider may ask for more details at any time and can pause payouts until it has them."
         },
         "timing": {
           "title": "When you are paid",
@@ -1135,7 +1135,9 @@
         }
       },
       "xenditTerms": "Xendit terms and conditions",
-      "xenditPrivacy": "Xendit privacy policy"
+      "xenditPrivacy": "Xendit privacy policy",
+      "paystackTerms": "Paystack terms of service",
+      "paystackPrivacy": "Paystack privacy policy"
     }
   },
   "notifications": {

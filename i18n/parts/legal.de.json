@@ -16,7 +16,7 @@
         },
         "account": {
           "title": "Dein Auszahlungskonto",
-          "body": "Dein Auszahlungskonto wird bei unserem Zahlungsanbieter auf den Namen deines Veranstalterkontos eröffnet. Deine Identitäts- und Bankdaten gibst du auf den Seiten des Anbieters ein. Lykpass sieht oder speichert sie nie. Wir speichern die Kennung des Kontos und seinen Status. Du musst richtige Angaben machen und sie aktuell halten. Der Anbieter kann jederzeit weitere Angaben verlangen und Auszahlungen pausieren, bis sie vorliegen."
+          "body": "Dein Auszahlungskonto wird bei unserem Zahlungsanbieter auf den Namen deines Veranstalterkontos eröffnet. Deine Identitäts- und Bankdaten gibst du auf den Seiten des Anbieters ein. Hat er keine eigenen Seiten, wie Paystack, gibst du deine Bank- oder Mobile-Money-Kontonummer bei Lykpass ein, und wir leiten sie direkt an den Anbieter weiter, ohne sie zu speichern. Außer dem Namen der Bank und den letzten vier Ziffern des Kontos speichert Lykpass diese Daten nie. Wir speichern die Kennung des Kontos und seinen Status. Du musst richtige Angaben machen und sie aktuell halten. Der Anbieter kann jederzeit weitere Angaben verlangen und Auszahlungen pausieren, bis sie vorliegen."
         },
         "timing": {
           "title": "Wann du bezahlt wirst",
@@ -52,7 +52,9 @@
         }
       },
       "xenditTerms": "Geschäftsbedingungen von Xendit",
-      "xenditPrivacy": "Datenschutzerklärung von Xendit"
+      "xenditPrivacy": "Datenschutzerklärung von Xendit",
+      "paystackTerms": "Nutzungsbedingungen von Paystack",
+      "paystackPrivacy": "Datenschutzerklärung von Paystack"
     }
   }
 }

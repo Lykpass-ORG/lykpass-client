@@ -1099,7 +1099,7 @@
         },
         "account": {
           "title": "Tu cuenta para pagos",
-          "body": "Tu cuenta para pagos se abre con nuestro proveedor de pagos a nombre de tu cuenta de organizador. Introduces tus datos de identidad y bancarios en las páginas del proveedor. Lykpass nunca los ve ni los guarda. Guardamos la referencia de la cuenta y su estado. Debes dar información correcta y mantenerla al día. El proveedor puede pedir más datos en cualquier momento y pausar los pagos hasta tenerlos."
+          "body": "Tu cuenta para pagos se abre con nuestro proveedor de pagos a nombre de tu cuenta de organizador. Introduces tus datos de identidad y bancarios en las páginas del proveedor. Cuando no tiene páginas propias, como Paystack, introduces tu número de cuenta bancaria o de dinero móvil en Lykpass y lo enviamos directamente al proveedor sin guardarlo. Aparte del nombre del banco y los cuatro últimos dígitos de la cuenta, Lykpass nunca guarda estos datos. Guardamos la referencia de la cuenta y su estado. Debes dar información correcta y mantenerla al día. El proveedor puede pedir más datos en cualquier momento y pausar los pagos hasta tenerlos."
         },
         "timing": {
           "title": "Cuándo cobras",
@@ -1135,7 +1135,9 @@
         }
       },
       "xenditTerms": "Términos y condiciones de Xendit",
-      "xenditPrivacy": "Política de privacidad de Xendit"
+      "xenditPrivacy": "Política de privacidad de Xendit",
+      "paystackTerms": "Términos de servicio de Paystack",
+      "paystackPrivacy": "Política de privacidad de Paystack"
     }
   },
   "notifications": {

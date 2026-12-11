@@ -2,13 +2,15 @@
 // What an organizer agrees to before a payout account is opened. The API links here from the consent
 // dialog and stores the version each organizer accepted, so VERSION must match `CURRENT_VERSION` in
 // lykpass-api (app/modules/payouts/terms.py). Change the wording → bump both.
-const VERSION = '2026-12-09'
+const VERSION = '2026-12-11'
 const sections = ['scope', 'account', 'timing', 'deductions', 'refunds', 'holds', 'taxes', 'consent', 'changes', 'contact'] as const
 const providerDocs = [
   { key: 'agreement', href: 'https://stripe.com/connect-account/legal/full' },
   { key: 'privacy', href: 'https://stripe.com/privacy' },
   { key: 'xenditTerms', href: 'https://www.xendit.co/en/terms-and-conditions/' },
   { key: 'xenditPrivacy', href: 'https://www.xendit.co/en/privacy-policy/' },
+  { key: 'paystackTerms', href: 'https://paystack.com/terms' },
+  { key: 'paystackPrivacy', href: 'https://paystack.com/terms#privacy' },
 ]
 const { t } = useI18n()
 const localePath = useLocalePath()
