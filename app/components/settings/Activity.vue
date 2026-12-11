@@ -34,7 +34,7 @@ const trail = useAuditTrail({
   enabled: () => signedIn.value,
   watchKey: () => [category.value, period.value, important.value, auth.state.value.user?.id],
 })
-const { entries, days, failed, next, loadingMore, open, sentinel } = trail
+const { entries, days, failed, page, pages, last, turning, open } = trail
 const chip = 'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ring-1 transition-colors'
 </script>
 
@@ -52,11 +52,11 @@ const chip = 'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2
 
     <template v-else>
       <div class="space-y-3" role="group" :aria-label="t('audit.filters.label')">
-        <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="radiogroup" :aria-label="t('audit.filters.kind')">
+        <UiScrollRow class="-mx-1 flex gap-2 px-1 py-0.5" role="radiogroup" :aria-label="t('audit.filters.kind')">
           <button v-for="k in kinds" :key="k.key" type="button" role="radio" :aria-checked="category === k.key" :class="[chip, category === k.key ? 'bg-pick text-on-pick ring-pick' : 'bg-surface ring-sep hover:bg-tint']" @click="category = k.key">
             <component :is="k.icon" v-if="k.icon" class="h-4 w-4" aria-hidden /> {{ k.key ? t(`audit.categories.${k.key}`) : t('audit.filters.all') }}
           </button>
-        </div>
+        </UiScrollRow>
         <div class="grid gap-2 sm:grid-cols-[1fr_auto]">
           <UiAppSelect v-model="period" :options="periodOpts" :label="t('audit.filters.period')" size="sm" :icon="CalendarDays" />
           <button type="button" role="switch" :aria-checked="important" class="inline-flex items-center justify-center gap-2 rounded-card px-3.5 py-2 text-sm font-semibold ring-1 transition-colors" :class="important ? 'bg-bad-tint text-bad ring-bad/30' : 'bg-surface ring-line hover:bg-tint'" @click="important = !important">
@@ -66,9 +66,9 @@ const chip = 'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2
       </div>
 
       <AuditTrail
-        v-model:sentinel="sentinel" :entries="entries" :days="days" :failed="failed" :next="next" :loading-more="loadingMore" :open="open" :filtered="filtered" personal
+        :entries="entries" :days="days" :failed="failed" :page="page" :pages="pages" :last="last" :turning="turning" :open="open" :filtered="filtered" personal
         :empty-title="t('audit.personal.emptyTitle')" :empty-body="t('audit.personal.emptyBody')" :end="t('audit.personal.end')"
-        @toggle="trail.toggle" @more="trail.more" @retry="trail.load" @clear="clear"
+        @toggle="trail.toggle" @go="trail.go" @retry="trail.load" @clear="clear"
       />
     </template>
   </section>

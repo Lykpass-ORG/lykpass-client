@@ -26,6 +26,7 @@
     "pager": {
       "label": "Seiten",
       "showing": "{from}–{to} von {total}",
+      "range": "{from}–{to}",
       "prev": "Vorherige Seite",
       "next": "Nächste Seite",
       "page": "Seite {n}",

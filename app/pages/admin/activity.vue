@@ -22,7 +22,7 @@ onMounted(async () => {
 const allowed = computed(() => ready.value && auth.isAdmin.value)
 
 const trail = useAuditTrail({ read: audit.platform, query: q.toQuery, enabled: () => allowed.value, watchKey: q.key })
-const { entries, days, failed, next, loadingMore, open, exporting, sentinel } = trail
+const { entries, days, failed, page, pages, last, turning, open, exporting } = trail
 const exportCsv = () => trail.exportCsv('lykpass-platform-activity', [{ head: t('adminAudit.organizer'), cell: (e) => e.organizer_name ?? '' }])
 </script>
 
@@ -51,9 +51,9 @@ const exportCsv = () => trail.exportCsv('lykpass-platform-activity', [{ head: t(
     <template v-else>
       <AuditFilters :categories="categories" />
       <AuditTrail
-        v-model:sentinel="sentinel" :entries="entries" :days="days" :failed="failed" :next="next" :loading-more="loadingMore" :open="open" :filtered="q.filtered.value" staff
+        :entries="entries" :days="days" :failed="failed" :page="page" :pages="pages" :last="last" :turning="turning" :open="open" :filtered="q.filtered.value" staff
         :empty-title="t('adminAudit.emptyTitle')" :empty-body="t('adminAudit.emptyBody')" :end="t('adminAudit.end')"
-        @toggle="trail.toggle" @more="trail.more" @retry="trail.load" @clear="q.clear"
+        @toggle="trail.toggle" @go="trail.go" @retry="trail.load" @clear="q.clear"
         @person="(id, name) => q.set({ person: id, person_name: name })"
         @organizer="(id, name) => q.set({ organizer: id, organizer_name: name })"
         @subject="(type, id, name) => q.set({ subject_type: type, subject: id, name })"

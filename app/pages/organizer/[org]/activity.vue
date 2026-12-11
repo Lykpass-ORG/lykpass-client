@@ -18,11 +18,11 @@ const trail = useAuditTrail({
   enabled: () => allowed.value,
   watchKey: () => [workspace.value?.organizer_id, q.key()],
 })
-const { entries, days, failed, next, loadingMore, open, exporting, sentinel } = trail
+const { entries, seen, days, failed, page, pages, last, turning, open, exporting } = trail
 
 // Everyone seen in the log so far, for the "Who" filter: people who have left the team included.
 const people = ref(new Map<string, string>())
-watch(entries, (list) => {
+watch(seen, (list) => {
   const seen = new Map(people.value)
   for (const e of list ?? []) if (e.actor.type === 'USER' && e.actor.id && !seen.has(e.actor.id)) seen.set(e.actor.id, e.actor.is_you ? `${e.actor.name} (${t('audit.you')})` : e.actor.name)
   if (seen.size !== people.value.size) people.value = seen
@@ -53,9 +53,9 @@ const personOpts = computed(() => [...people.value].map(([value, label]) => ({ v
     <template v-else>
       <AuditFilters :categories="categories" :people="personOpts" />
       <AuditTrail
-        v-model:sentinel="sentinel" :entries="entries" :days="days" :failed="failed" :next="next" :loading-more="loadingMore" :open="open" :filtered="q.filtered.value"
+        :entries="entries" :days="days" :failed="failed" :page="page" :pages="pages" :last="last" :turning="turning" :open="open" :filtered="q.filtered.value"
         :empty-title="t('audit.emptyTitle')" :empty-body="t('audit.emptyBody')" :end="t('audit.end')"
-        @toggle="trail.toggle" @more="trail.more" @retry="trail.load" @clear="q.clear"
+        @toggle="trail.toggle" @go="trail.go" @retry="trail.load" @clear="q.clear"
         @subject="(type, id, name) => q.set({ subject_type: type, subject: id, name })"
       />
     </template>

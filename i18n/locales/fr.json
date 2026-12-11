@@ -3277,6 +3277,7 @@
     "pager": {
       "label": "Pages",
       "showing": "{from} à {to} sur {total}",
+      "range": "{from} à {to}",
       "prev": "Page précédente",
       "next": "Page suivante",
       "page": "Page {n}",

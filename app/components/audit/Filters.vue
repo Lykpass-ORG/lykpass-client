@@ -27,12 +27,12 @@ const chipBase = 'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 
 
 <template>
   <section class="space-y-3" :aria-label="t('audit.filters.label')">
-    <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="radiogroup" :aria-label="t('audit.filters.kind')">
+    <UiScrollRow class="-mx-1 flex gap-2 px-1 py-0.5" role="radiogroup" :aria-label="t('audit.filters.kind')">
       <button type="button" role="radio" :aria-checked="!q.category.value" :class="[chipBase, !q.category.value ? 'bg-pick text-on-pick ring-pick' : 'bg-surface ring-sep hover:bg-tint']" @click="q.set({ category: null })">{{ t('audit.filters.all') }}</button>
       <button v-for="c in categories" :key="c" type="button" role="radio" :aria-checked="q.category.value === c" :class="[chipBase, q.category.value === c ? 'bg-pick text-on-pick ring-pick' : 'bg-surface ring-sep hover:bg-tint']" @click="q.set({ category: c })">
         <component :is="icons[c]" class="h-4 w-4" aria-hidden /> {{ t(`audit.categories.${c}`) }}
       </button>
-    </div>
+    </UiScrollRow>
     <div class="grid gap-2" :class="people ? 'sm:grid-cols-[1fr_1fr_auto]' : 'sm:grid-cols-[1fr_auto]'">
       <UiAppSelect v-if="people" :model-value="q.person.value" :options="personOpts" :label="t('audit.filters.person')" size="sm" :icon="UserRound" @update:model-value="(v: string) => q.set({ person: v || null })" />
       <UiAppSelect :model-value="q.period.value" :options="periodOpts" :label="t('audit.filters.period')" size="sm" :icon="CalendarDays" @update:model-value="(v: string) => q.set({ period: v })" />

@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { History, RefreshCw } from 'lucide-vue-next'
+import { AUDIT_PER_PAGE } from '~/composables/useAuditTrail'
 import type { ApiAuditEntry } from '~/utils/api'
 
-/** An audit trail's body: loading, failure, empty, or the entries grouped by day with older ones below. */
-defineProps<{
+/** An audit trail's body: loading, failure, empty, or one page of entries grouped by day, with the pages under it. */
+const props = defineProps<{
   entries: ApiAuditEntry[] | null
   days: { key: string; title: string; items: ApiAuditEntry[] }[]
   failed: boolean
-  next: string | null
-  loadingMore: boolean
+  page: number
+  pages: number
+  last: boolean
+  turning: boolean
   open: Set<string>
   filtered: boolean
   staff?: boolean
@@ -19,17 +22,24 @@ defineProps<{
 }>()
 const emit = defineEmits<{
   toggle: [id: string]
-  more: []
+  go: [page: number]
   retry: []
   clear: []
   person: [id: string, name: string]
   organizer: [id: string, name: string]
   subject: [type: string, id: string, label: string]
 }>()
-const sentinel = defineModel<HTMLElement | null>('sentinel', { default: null })
 const { t } = useI18n()
-const el = ref<HTMLElement | null>(null)
-watch(el, (v) => (sentinel.value = v))
+const top = `trail-${useId()}`
+// After the reader turns a page (once it has arrived), bring the top of the list back into view.
+let turned = false
+const turn = (n: number) => { turned = true; emit('go', n) }
+watch(() => props.page, () => {
+  if (!turned) return
+  turned = false
+  nextTick(() => document.getElementById(top)?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
+})
+watch(() => props.turning, (busy) => { if (!busy) nextTick(() => { turned = false }) }) // that page never came
 </script>
 
 <template>
@@ -53,7 +63,7 @@ watch(el, (v) => (sentinel.value = v))
     <UiAppButton v-if="filtered" class="mt-4" variant="soft" @click="emit('clear')">{{ t('audit.filters.clear') }}</UiAppButton>
   </section>
 
-  <div v-else class="space-y-6">
+  <div v-else :id="top" class="scroll-mt-24 space-y-6 transition-opacity duration-200" :class="turning ? 'opacity-60' : ''" :aria-busy="turning || undefined">
     <section v-for="d in days" :key="d.key" :aria-labelledby="`day-${d.key}`">
       <h3 :id="`day-${d.key}`" class="sticky top-0 z-[1] -mx-1 mb-2 bg-paper/90 px-1 py-1.5 text-sm font-semibold text-mute backdrop-blur">{{ d.title }}</h3>
       <ol class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
@@ -63,9 +73,7 @@ watch(el, (v) => (sentinel.value = v))
       </ol>
     </section>
 
-    <div ref="el" class="text-center">
-      <UiAppButton v-if="next" variant="soft" :disabled="loadingMore" @click="emit('more')">{{ loadingMore ? t('audit.loadingMore') : t('audit.more') }}</UiAppButton>
-      <p v-else class="text-sm text-mute">{{ end }}</p>
-    </div>
+    <UiPager :model-value="page" :pages="pages" :per-page="AUDIT_PER_PAGE" :count="entries.length" :busy="turning" @update:model-value="turn" />
+    <p v-if="last" class="text-center text-sm text-mute">{{ end }}</p>
   </div>
 </template>
