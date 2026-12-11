@@ -62,7 +62,11 @@ export function titleFor(secs: NavSection[], path: string, fallback = 'org.nav.d
   const hit = flat(secs).filter((l) => linkActive(l, path)).sort((a, b) => b.href.length - a.href.length)[0]
   return tr(hit?.name ?? fallback)
 }
-export function orgTitleFor(path: string): string { return orgRel(path).startsWith('/organizer/events/') ? tr('org.nav.manageEvent') : titleFor(orgSections, path) }
+export function orgTitleFor(path: string): string {
+  const rel = orgRel(path)
+  if (rel === '/organizer/notifications') return tr('notifications.title')
+  return rel.startsWith('/organizer/events/') ? tr('org.nav.manageEvent') : titleFor(orgSections, path)
+}
 export const roleAllows = (l: { roles?: string[] }, role: string) => !l.roles || l.roles.includes(role)
 export function routeAllowed(path: string, role: OrgRole): boolean {
   if (role === 'owner') return true

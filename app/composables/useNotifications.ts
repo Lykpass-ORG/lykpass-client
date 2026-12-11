@@ -132,12 +132,25 @@ export function useNotifications() {
     if (open) { const { [open]: _, ...rest } = state.value.byOrganizer; state.value.byOrganizer = rest } else state.value.byOrganizer = {}
   }
 
-  /** Shown straight away; if the API refuses, the truth is read back. */
-  const markRead = async (id: string) => {
+  /**
+   * Shown straight away; if the API refuses, the truth is read back. `known` is the notification as
+   * another list holds it (the All notifications page reaches past what the bell has loaded).
+   */
+  const markRead = async (id: string, known?: OrgNotification) => {
     const item = state.value.items.find((n) => n.id === id)
-    if (!item || item.is_read) return
-    applyRead(id)
-    try { await api.post(`/notifications/${id}/read`, undefined, true) } catch { void sync().catch(() => {}) }
+    if (item ? item.is_read : !known || known.is_read) return
+    if (item) applyRead(id)
+    try {
+      await api.post(`/notifications/${id}/read`, undefined, true)
+      // Not in the bell: the socket's echo counts it; without a socket, ask.
+      if (!item && !state.value.live) { void count().catch(() => {}); recount() }
+    } catch { void sync().catch(() => {}) }
+  }
+  /** One page of the whole list, as the All notifications page reads it (`unread`: only those). */
+  const readPage = async (cursor: string | null, opts: { unread?: boolean; limit?: number } = {}) => {
+    const res = await api.get<OrgNotification[]>(`/notifications?limit=${opts.limit ?? PAGE}&lang=${lang()}${scoped('&')}${opts.unread ? '&unread=true' : ''}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
+    const meta = res.meta.pagination
+    return { items: res.data, next: meta?.has_more ? meta.next_cursor : null }
   }
   const markAllRead = async () => {
     if (!state.value.unread && state.value.items.every((n) => n.is_read)) return
@@ -268,5 +281,5 @@ export function useNotifications() {
     void sync().catch(() => {})
   }
 
-  return { state, sync, loadMore, markRead, markAllRead, start, stop, relocalize, rescope }
+  return { state, sync, loadMore, markRead, markAllRead, readPage, start, stop, relocalize, rescope }
 }

@@ -241,16 +241,18 @@ const numberId = useId()
           <OrgProviderBadge v-if="s.provider" :provider="s.provider" />
           <span v-if="'badge' in view && view.badge" class="inline-flex items-center gap-1.5 rounded-tag px-2 py-0.5 text-xs font-semibold ring-1 ring-inset" :class="tones[view.tone]"><span class="h-1.5 w-1.5 rounded-full" :class="[dots[view.tone], view.tone === 'info' ? 'animate-pulse motion-reduce:animate-none' : '']" aria-hidden="true" />{{ view.badge }}</span>
         </div>
-        <!-- Paystack: the bank account being paid, as a small card -->
-        <div v-if="bankForm && s.bank_account" class="mt-2 flex max-w-sm items-center gap-3 rounded-ctl bg-tint px-3 py-2">
+        <!-- Paystack: the card says it all. Stripe: its status, then the card. -->
+        <p v-if="!(bankForm && s.bank_account)" class="mt-1 text-sm text-mute [overflow-wrap:anywhere]">{{ view.text }}</p>
+        <!-- The bank account being paid, as a small card: the one we relayed (Paystack), or the one the
+             organizer entered on the provider's pages (Stripe), as the provider reports it. -->
+        <div v-if="s.bank_account" class="mt-2 flex max-w-sm items-center gap-3 rounded-ctl bg-tint px-3 py-2">
           <OrgBankLogo :name="s.bank_account.bank_name" :country="s.country" size="md" />
           <div class="min-w-0">
             <p class="truncate text-sm font-medium">{{ s.bank_account.bank_name }}</p>
             <p class="text-xs tabular-nums tracking-wider text-mute" aria-hidden="true">•••• {{ s.bank_account.last4 }}</p>
           </div>
-          <span class="sr-only">{{ view.text }}</span>
+          <span class="sr-only">{{ bankForm ? view.text : t('org.payouts.bank.paidInto', { bank: s.bank_account.bank_name, last4: s.bank_account.last4 }) }}</span>
         </div>
-        <p v-else class="mt-1 text-sm text-mute [overflow-wrap:anywhere]">{{ view.text }}</p>
         <p v-if="deadline" class="mt-1 text-sm font-medium text-warn">{{ t('org.payouts.setup.deadline', { date: deadline }) }}</p>
       </div>
     </div>

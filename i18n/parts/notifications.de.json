@@ -6,6 +6,20 @@
     "markAll": "Alle als gelesen markieren",
     "empty": "Du bist auf dem neuesten Stand.",
     "more": "Ältere anzeigen",
-    "now": "Gerade eben"
+    "now": "Gerade eben",
+    "seeAll": "Alle Benachrichtigungen ansehen",
+    "all": {
+      "show": "Anzeigen",
+      "everything": "Alle",
+      "unread": "Ungelesen",
+      "intro": "Alles, was wir dir mitgeteilt haben, das Neueste zuerst.",
+      "introOrg": "Alles zu deinem Konto und diesem Veranstalter, das Neueste zuerst.",
+      "emptyTitle": "Noch keine Benachrichtigungen",
+      "emptyBody": "Wenn etwas passiert, etwa ein Verkauf, eine neue Anmeldung oder eine Auszahlung, findest du es hier.",
+      "emptyUnreadBody": "Nichts wartet auf dich. Ältere Benachrichtigungen findest du unter Alle.",
+      "loadError": "Deine Benachrichtigungen konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "end": "Das ist alles."
+    }
   }
 }

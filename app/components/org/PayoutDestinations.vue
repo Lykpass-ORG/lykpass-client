@@ -39,7 +39,7 @@ const looks: Record<Exclude<PayoutSetupStatus, 'NOT_STARTED'>, { tone: Tone; lab
 const look = (s: ApiPayoutSetup) => looks[s.status as keyof typeof looks]
 const tones: Record<Tone, string> = { ok: 'bg-ok-tint text-ok ring-ok/25', info: 'bg-info-tint text-info ring-info/25', warn: 'bg-warn-tint text-warn ring-warn/25', bad: 'bg-bad-tint text-bad ring-bad/25' }
 const dots: Record<Tone, string> = { ok: 'bg-ok', info: 'bg-info', warn: 'bg-warn', bad: 'bg-bad' }
-/** "GTBank ••6047", or the provider where the account lives on its own pages. */
+/** "GTBank ••6047": the bank account paid, when the provider has told us (Paystack, Stripe). */
 const detail = (s: ApiPayoutSetup) => (s.bank_account ? `${s.bank_account.bank_name} ••${s.bank_account.last4}` : '')
 </script>
 
@@ -73,8 +73,11 @@ const detail = (s: ApiPayoutSetup) => (s.bank_account ? `${s.bank_account.bank_n
           <UiFlag :country="s.country" class="!h-6 !w-8 shrink-0 !rounded-[0.3rem]" />
           <span class="min-w-0 flex-1">
             <span class="block truncate font-medium">{{ names.of(s.country) ?? s.country }}</span>
-            <span v-if="detail(s)" class="block truncate text-sm text-mute">{{ detail(s) }}</span>
-            <OrgProviderBadge v-else-if="s.provider" :provider="s.provider" class="mt-0.5" />
+            <!-- Who pays it out, then where to: "Stripe  Deutsche Bank ••4242". -->
+            <span v-if="s.provider || detail(s)" class="mt-0.5 flex min-w-0 items-center gap-2">
+              <OrgProviderBadge v-if="s.provider" :provider="s.provider" class="shrink-0" />
+              <span v-if="detail(s)" class="min-w-0 truncate text-sm text-mute">{{ detail(s) }}</span>
+            </span>
           </span>
           <span class="inline-flex shrink-0 items-center gap-1.5 rounded-tag px-2 py-0.5 text-xs font-semibold ring-1 ring-inset" :class="tones[look(s).tone]"><span class="h-1.5 w-1.5 rounded-full" :class="dots[look(s).tone]" aria-hidden="true" />{{ t(look(s).label) }}</span>
         </li>

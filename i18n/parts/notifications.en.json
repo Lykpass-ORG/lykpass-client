@@ -6,6 +6,20 @@
     "markAll": "Mark all read",
     "empty": "You're all caught up.",
     "more": "Show older",
-    "now": "Just now"
+    "now": "Just now",
+    "seeAll": "See all notifications",
+    "all": {
+      "show": "Show",
+      "everything": "All",
+      "unread": "Unread",
+      "intro": "Everything we’ve told you, newest first.",
+      "introOrg": "Everything about your account and this organizer, newest first.",
+      "emptyTitle": "No notifications yet",
+      "emptyBody": "When something happens, like a sale, a new sign-in or a payout, you’ll find it here.",
+      "emptyUnreadBody": "Nothing waiting for you. Older notifications are under All.",
+      "loadError": "We couldn’t load your notifications.",
+      "retry": "Try again",
+      "end": "That’s everything."
+    }
   }
 }

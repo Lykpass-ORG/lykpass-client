@@ -30,5 +30,5 @@ const reminders = computed<BellExtra[]>(() => {
 </script>
 
 <template>
-  <NotificationBell :extras="reminders" @read-all="mark(reminders.map((r) => r.id))" />
+  <NotificationBell :extras="reminders" :all="orgPath('/organizer/notifications')" @read-all="mark(reminders.map((r) => r.id))" />
 </template>

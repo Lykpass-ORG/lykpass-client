@@ -54,7 +54,7 @@ onBeforeUnmount(() => { removeEventListener('keydown', onKey); wide?.removeEvent
         <LanguageSwitcher class="max-md:hidden" />
         <ThemeToggle class="max-md:hidden" />
         <NuxtLink :to="localePath('/organizer')" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint md:inline-flex">{{ t('site.nav.createEvent') }}</NuxtLink>
-        <NotificationBell v-if="me" button-class="h-11 w-11" />
+        <NotificationBell v-if="me" button-class="h-11 w-11" :all="localePath('/notifications')" />
         <!-- On phones the bar keeps only the language flag and the bell; tickets, the account, theme and Create event live in the menu or on wider screens. -->
         <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="shrink-0 rounded-full max-md:hidden ring-2 ring-transparent transition-shadow hover:ring-ink/25"><UiAvatar :avatar="me.avatar" :name="me.full_name || me.email" class="h-10 w-10 text-sm" /></NuxtLink>
         <NuxtLink v-else :to="account.to" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint lg:inline-flex">{{ account.label }}</NuxtLink>

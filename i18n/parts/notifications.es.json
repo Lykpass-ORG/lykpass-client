@@ -6,6 +6,20 @@
     "markAll": "Marcar todo como leído",
     "empty": "Estás al día.",
     "more": "Ver anteriores",
-    "now": "Ahora mismo"
+    "now": "Ahora mismo",
+    "seeAll": "Ver todas las notificaciones",
+    "all": {
+      "show": "Mostrar",
+      "everything": "Todas",
+      "unread": "Sin leer",
+      "intro": "Todo lo que te hemos avisado, primero lo más reciente.",
+      "introOrg": "Todo sobre tu cuenta y este organizador, primero lo más reciente.",
+      "emptyTitle": "Aún no tienes notificaciones",
+      "emptyBody": "Cuando pase algo, como una venta, un nuevo inicio de sesión o un pago, lo encontrarás aquí.",
+      "emptyUnreadBody": "No tienes nada pendiente. Las notificaciones anteriores están en Todas.",
+      "loadError": "No pudimos cargar tus notificaciones.",
+      "retry": "Reintentar",
+      "end": "Eso es todo."
+    }
   }
 }

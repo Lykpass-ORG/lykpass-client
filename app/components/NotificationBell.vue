@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { Bell, CheckCheck, PartyPopper, ShieldAlert, ShieldCheck, Ticket, UserCog, Users, X } from 'lucide-vue-next'
+import { Bell, CheckCheck, ChevronRight, X } from 'lucide-vue-next'
 import type { Component } from 'vue'
-import type { ApiNotification } from '~/utils/api'
 import type { OrgNotification } from '~/composables/useNotifications'
 
 /**
@@ -9,58 +8,26 @@ import type { OrgNotification } from '~/composables/useNotifications'
  * A page may add reminders of its own below them through `extras` (the organizer dashboard does).
  */
 export interface BellExtra { id: string; icon: Component; tone: string; title: string; text: string; read: boolean; open: () => void }
-const props = withDefaults(defineProps<{ extras?: BellExtra[]; /** Size and colour of the button, to match the bar it sits in. */ buttonClass?: string }>(), { extras: () => [], buttonClass: 'h-9 w-9' })
+const props = withDefaults(defineProps<{
+  extras?: BellExtra[]
+  /** Size and colour of the button, to match the bar it sits in. */
+  buttonClass?: string
+  /** Where "See all notifications" goes (an address already made for this part of the site). */
+  all?: string
+}>(), { extras: () => [], buttonClass: 'h-9 w-9', all: undefined })
 const emit = defineEmits<{ readAll: [] }>()
 
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ minWidth: 380, estHeight: 420 })
 const { t } = useI18n()
-const orgPath = useOrgPath()
-const auth = useAuth()
-const { state, loadMore, markRead, markAllRead } = useNotifications()
-
-const look: Record<string, { icon: Component; tone: string }> = {
-  security: { icon: ShieldAlert, tone: 'bg-warn text-white' },
-  team: { icon: Users, tone: 'bg-brand text-on-brand' },
-  organizer: { icon: PartyPopper, tone: 'bg-ok text-white' },
-  account: { icon: UserCog, tone: 'bg-ok text-white' },
-  verification: { icon: ShieldCheck, tone: 'bg-ok text-white' },
-  orders: { icon: Ticket, tone: 'bg-brand text-on-brand' },
-}
-const lookOf = (n: ApiNotification) => look[n.category] ?? { icon: Bell, tone: 'bg-grp text-ink' }
-
-/** Where a notification leads, when there is somewhere useful to go. */
-const target = (n: ApiNotification): { path: string; query?: Record<string, string> } | null => {
-  if (n.category === 'security') return { path: auth.hasWorkspace.value ? '/organizer/settings' : '/account', query: { tab: 'security' } }
-  if (n.type === 'team.invitation_accepted' || n.type === 'team.member_left') return { path: '/organizer/team' }
-  if (n.type === 'team.role_changed' || n.type === 'organizer.profile_created') return { path: '/organizer' }
-  if (n.type.startsWith('payouts.') || n.type.startsWith('verification.')) return { path: '/organizer/payouts/accounts' } // all about the account
-  if (n.type === 'organizer.country_changed') return { path: '/organizer/settings' }
-  if (n.type === 'orders.sold') return { path: '/organizer/attendees', query: { tab: 'orders' } }
-  if (n.type.startsWith('orders.')) return { path: '/tickets' } // the buyer's own tickets
-  return null
-}
-const openItem = (n: OrgNotification) => {
-  void markRead(n.id)
-  const to = target(n)
-  if (!to) return
-  close()
-  // News about one organizer opens in that organizer, whichever one is open now.
-  const org = n.organizer_id && auth.state.value.workspaces.some((w) => w.organizer_id === n.organizer_id) ? n.organizer_id : null
-  void navigateTo(orgPath(to, org))
-}
+const { state, loadMore, markAllRead } = useNotifications()
+const view = useNotificationView()
+const lookOf = view.lookOf
+const openItem = (n: OrgNotification) => { if (view.openItem(n)) close() }
 
 // Recomputed each time the panel opens, so "5 minutes ago" is true when it is read.
 const now = ref(Date.now())
 watch(open, (v) => { if (v) now.value = Date.now() })
-const ago = (iso: string) => {
-  const seconds = Math.max(0, (now.value - new Date(iso).getTime()) / 1000)
-  if (seconds < 45) return t('notifications.now')
-  const rtf = new Intl.RelativeTimeFormat(intlLocale(), { numeric: 'auto' })
-  if (seconds < 3600) return rtf.format(-Math.max(1, Math.round(seconds / 60)), 'minute')
-  if (seconds < 86_400) return rtf.format(-Math.round(seconds / 3600), 'hour')
-  if (seconds < 7 * 86_400) return rtf.format(-Math.round(seconds / 86_400), 'day')
-  return fmtDate(iso, { day: 'numeric', month: 'short' })
-}
+const ago = (iso: string) => view.ago(iso, now.value)
 
 const unread = computed(() => state.value.unread + props.extras.filter((x) => !x.read).length)
 const badge = computed(() => (state.value.capped || unread.value > 99 ? '99+' : String(unread.value)))
@@ -101,6 +68,7 @@ const readAll = () => { void markAllRead(); emit('readAll') }
               </button></li>
             </ul>
             <p v-else class="px-4 pb-8 pt-4 text-center text-sm text-mute">{{ t('notifications.empty') }}</p>
+            <NuxtLink v-if="all" :to="all" class="flex shrink-0 items-center justify-center gap-1 border-t border-sep px-4 py-3 text-sm font-semibold text-brand-ink hover:bg-tint/60 active:bg-tint/60 max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]" @click="close()">{{ t('notifications.seeAll') }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink>
           </div>
         </div>
       </Transition>

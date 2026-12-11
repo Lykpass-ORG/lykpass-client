@@ -84,7 +84,7 @@ export function useAuditFormat() {
     return d.toISOString()
   }
 
-  return { zone, byDay, time, fullTime, device, isMobile, blank, longText, show, downloadCsv, since }
+  return { zone, dayKey, dayTitle, byDay, time, fullTime, device, isMobile, blank, longText, show, downloadCsv, since }
 }
 
 export type AuditPeriod = 'any' | 'today' | 'd7' | 'd30' | 'd90' | 'y1'

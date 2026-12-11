@@ -6,6 +6,20 @@
     "markAll": "Tout marquer comme lu",
     "empty": "Vous êtes à jour.",
     "more": "Afficher les plus anciennes",
-    "now": "À l’instant"
+    "now": "À l’instant",
+    "seeAll": "Voir toutes les notifications",
+    "all": {
+      "show": "Afficher",
+      "everything": "Toutes",
+      "unread": "Non lues",
+      "intro": "Tout ce que nous vous avons signalé, du plus récent au plus ancien.",
+      "introOrg": "Tout ce qui concerne votre compte et cet organisateur, du plus récent au plus ancien.",
+      "emptyTitle": "Aucune notification pour l’instant",
+      "emptyBody": "Quand il se passe quelque chose, comme une vente, une nouvelle connexion ou un versement, vous le trouverez ici.",
+      "emptyUnreadBody": "Rien ne vous attend. Les notifications plus anciennes sont sous Toutes.",
+      "loadError": "Impossible de charger vos notifications.",
+      "retry": "Réessayer",
+      "end": "C’est tout."
+    }
   }
 }

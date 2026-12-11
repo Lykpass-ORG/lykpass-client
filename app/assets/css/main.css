@@ -129,8 +129,29 @@ html {
   background: var(--paper);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent;
   overflow-x: clip;
+}
+
+/* Scrollbars, everywhere: a slim rounded thumb in the theme's own ink (so it reads on light and dark
+   alike) on no track, turning brand orange under the pointer. Chrome, Edge and Safari draw them from
+   the ::-webkit-scrollbar rules, which they ignore once an element sets scrollbar-width or
+   scrollbar-color, so those two are only given to browsers without the pseudo-elements (Firefox).
+   `.hide-scrollbar` (a class) still wins over these. */
+@layer base {
+  :root {
+    --scroll-size: 6px;
+    --scroll-thumb: color-mix(in srgb, var(--ink) 24%, transparent);
+    --scroll-thumb-hover: color-mix(in srgb, var(--brand) 85%, transparent);
+  }
+  ::-webkit-scrollbar { width: var(--scroll-size); height: var(--scroll-size); background: transparent; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+  ::-webkit-scrollbar-thumb:active { background: var(--brand); }
+  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+  }
 }
 
 html.lenis,
