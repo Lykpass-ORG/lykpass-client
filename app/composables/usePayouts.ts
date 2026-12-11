@@ -1,4 +1,4 @@
-import type { ApiBank, ApiPayoutLink, ApiPayoutSetup, PayoutMethod } from '~/utils/api'
+import type { ApiBank, ApiPayoutLink, ApiPayoutSession, ApiPayoutSetup, PayoutMethod } from '~/utils/api'
 
 /**
  * Where the organizer's money goes: one payout account per country it sells in, each at that country's
@@ -36,6 +36,14 @@ export function usePayouts() {
      */
     link: async (country: string, acceptedTermsVersion?: string, confirms = false) =>
       (await api.post<ApiPayoutLink>(`${base}/onboarding-link`, {
+        country, ...(acceptedTermsVersion ? { accepted_terms_version: acceptedTermsVersion } : {}), ...(confirms ? { confirms_establishment: true } : {}),
+      }, true)).data,
+    /**
+     * The provider's form shown inside Lykpass, in the page's language (Stripe only). Same rules as `link`;
+     * every call is a new single-use secret. PAYOUT_EMBEDDED_SETUP_UNAVAILABLE: use `link` instead.
+     */
+    session: async (country: string, acceptedTermsVersion?: string, confirms = false) =>
+      (await api.post<ApiPayoutSession>(`${base}/onboarding-session`, {
         country, ...(acceptedTermsVersion ? { accepted_terms_version: acceptedTermsVersion } : {}), ...(confirms ? { confirms_establishment: true } : {}),
       }, true)).data,
     /** The banks of a country where the account number is typed here, or its mobile money networks. */

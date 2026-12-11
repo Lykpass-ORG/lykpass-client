@@ -81,6 +81,8 @@ export interface ApiBank { code: string; name: string }
  * emailed the organizer an invitation to finish on its own site.
  */
 export interface ApiPayoutLink { url: string | null; expires_at: string | null; by_email: boolean }
+/** A single-use session for the provider's onboarding form shown inside Lykpass (Stripe embedded onboarding). */
+export interface ApiPayoutSession { provider: string; client_secret: string; publishable_key: string; expires_at: string | null }
 /** A team role, as the API names it. */
 export type TeamRole = 'OWNER' | 'MANAGER' | 'DOOR'
 /** ACTIVE = joined; INVITED = waiting for them to accept; EXPIRED = the emailed link ran out. */

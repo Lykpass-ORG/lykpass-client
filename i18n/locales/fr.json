@@ -1796,6 +1796,13 @@
         "setupText": "Ajoutez un compte de versement pour pouvoir demander vos recettes de billetterie. Cela ne prend que quelques minutes.",
         "setup": "Configurer un compte de versement",
         "more": "{n} autre pays | {n} autres pays"
+      },
+      "embed": {
+        "title": "Configurer les versements avec Stripe",
+        "note": "Ces informations vont directement à Stripe. Lykpass ne les voit jamais.",
+        "loading": "Chargement du formulaire sécurisé de Stripe…",
+        "failed": "Le formulaire de Stripe ne s’est pas chargé ici.",
+        "onStripe": "Continuer sur le site de Stripe"
       }
     },
     "stream": {

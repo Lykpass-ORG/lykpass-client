@@ -1796,6 +1796,13 @@
         "setupText": "Añade una cuenta de cobro para poder solicitar los ingresos de tus entradas. Solo tarda unos minutos.",
         "setup": "Configurar cuenta de cobro",
         "more": "{n} país más | {n} países más"
+      },
+      "embed": {
+        "title": "Configura los pagos con Stripe",
+        "note": "Estos datos van directamente a Stripe. Lykpass nunca los ve.",
+        "loading": "Cargando el formulario seguro de Stripe…",
+        "failed": "El formulario de Stripe no se ha cargado aquí.",
+        "onStripe": "Continuar en el sitio de Stripe"
       }
     },
     "stream": {

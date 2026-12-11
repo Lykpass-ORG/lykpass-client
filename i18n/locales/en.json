@@ -1796,6 +1796,13 @@
         "setupText": "Add a payout account so you can request your ticket revenue. It only takes a few minutes.",
         "setup": "Set up payout account",
         "more": "{n} more country | {n} more countries"
+      },
+      "embed": {
+        "title": "Set up payouts with Stripe",
+        "note": "These details go straight to Stripe. Lykpass never sees them.",
+        "loading": "Loading Stripe’s secure form…",
+        "failed": "Stripe’s form didn’t load here.",
+        "onStripe": "Continue on Stripe’s site"
       }
     },
     "stream": {

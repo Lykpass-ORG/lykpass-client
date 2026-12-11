@@ -1,0 +1,13 @@
+{
+  "org": {
+    "payouts": {
+      "embed": {
+        "title": "Configurer les versements avec Stripe",
+        "note": "Ces informations vont directement à Stripe. Lykpass ne les voit jamais.",
+        "loading": "Chargement du formulaire sécurisé de Stripe…",
+        "failed": "Le formulaire de Stripe ne s’est pas chargé ici.",
+        "onStripe": "Continuer sur le site de Stripe"
+      }
+    }
+  }
+}
