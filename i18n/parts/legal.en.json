@@ -1,60 +1,76 @@
 {
   "legal": {
-    "payoutTerms": {
-      "title": "Payout terms",
-      "description": "How and when Lykpass pays ticket revenue to organizers, what is deducted, and when a payout can be held.",
-      "intro": "These terms explain how Lykpass pays your ticket revenue to you. You accept them before a payout account is opened.",
+    "hub": {
+      "title": "Legal",
+      "description": "Lykpass's terms of service, privacy policy and payout terms, in plain language, with every earlier version and what changed.",
+      "intro": "The terms, policies and agreements that apply when you use Lykpass. Each one shows the version in force, every earlier version, and what changed between them.",
+      "versions": "{n} version | {n} versions",
+      "upcoming": "Changes on {date}"
+    },
+    "doc": {
+      "breadcrumb": "Breadcrumb",
       "version": "Version {version}",
-      "providerDocs": "The payment provider's own documents:",
-      "agreement": "Stripe Connected Account Agreement",
-      "privacy": "Stripe privacy policy",
-      "help": "Contact support",
-      "s": {
-        "scope": {
-          "title": "What these terms cover",
-          "body": "These terms apply to every organizer who receives ticket revenue through Lykpass. They apply together with the agreement of the payment provider that holds your payout account. Only an owner of the organizer account can accept them and manage the payout account."
-        },
-        "account": {
-          "title": "Your payout account",
-          "body": "Your payout account is opened with our payment provider in the name of your organizer account. You enter your identity and bank details on the provider's own pages. Where the provider has none, as with Paystack, you enter your bank or mobile money account number on Lykpass and we pass it straight to the provider without storing it. Apart from the bank's name and the last four digits of the account, Lykpass never keeps these details. We keep the account's reference and its status. You must give accurate information and keep it up to date. The provider may ask for more details at any time and can pause payouts until it has them."
-        },
-        "timing": {
-          "title": "When you are paid",
-          "body": "Ticket revenue for an event can be paid out once the event has ended. You request the payout, and a person at Lykpass reviews every request before it is approved. After approval the payment provider sends the money to your bank account on its normal schedule. How long your bank takes is outside our control."
-        },
-        "deductions": {
-          "title": "What is deducted",
-          "body": "Before a payout we deduct the Lykpass platform fee that applies in your country, payment provider fees, any tax we are required to collect, and any refunds and disputed payments for the event. Each deduction is shown on the payout statement."
-        },
-        "refunds": {
-          "title": "Refunds, cancellations and disputes",
-          "body": "If an event is cancelled, its ticket revenue goes back to the buyers as refunds. Open refund requests are decided before the event is paid out. If a buyer disputes a payment with their bank after you have been paid, the disputed amount and any dispute fee may be deducted from your later payouts, or we may ask you to pay it back."
-        },
-        "holds": {
-          "title": "When a payout can be held",
-          "body": "We may hold a payout while an event listing is under review, while refund requests are open, when we suspect fraud or a breach of our rules, or when the payment provider or the law requires it. We tell you the reason unless the law stops us from doing so."
-        },
-        "taxes": {
-          "title": "Taxes",
-          "body": "You are responsible for your own taxes on what you earn through Lykpass, and for giving us and the payment provider correct tax information."
-        },
-        "consent": {
-          "title": "Record of your acceptance",
-          "body": "When you accept these terms we record the version, the date and time, your account, your IP address and your browser. We keep this as proof that you agreed."
-        },
-        "changes": {
-          "title": "Changes to these terms",
-          "body": "When these terms change we publish a new version here and ask you to accept it the next time you open payout setup. The version in force is shown at the top of this page."
-        },
-        "contact": {
-          "title": "Questions",
-          "body": "If anything here is unclear, or you disagree with a deduction or a hold, contact Lykpass support and a person will look at it."
-        }
-      },
-      "xenditTerms": "Xendit terms and conditions",
-      "xenditPrivacy": "Xendit privacy policy",
-      "paystackTerms": "Paystack terms of service",
-      "paystackPrivacy": "Paystack privacy policy"
+      "inForce": "In force since {date}",
+      "takesEffect": "Takes effect on {date}",
+      "applied": "Applied from {from} to {to}",
+      "minutes": "{n} min read | {n} min read",
+      "pickVersion": "Version",
+      "allVersions": "Version history ({n})",
+      "print": "Print or save as PDF",
+      "toc": "On this page",
+      "copyLink": "Copy a link to “{title}”",
+      "copied": "Link copied. It opens this section.",
+      "translation": "This is a translation. If it differs from the English text, the English text applies.",
+      "readEnglish": "Read it in English"
+    },
+    "status": {
+      "CURRENT": "In force",
+      "UPCOMING": "Upcoming",
+      "ARCHIVED": "Earlier version"
+    },
+    "change": {
+      "ADDED": "New in this version",
+      "CHANGED": "Changed in this version"
+    },
+    "banner": {
+      "archived": "You're reading an earlier version. It no longer applies, but it stays here so you can see what applied before.",
+      "upcoming": "This version is announced and takes effect on {date}. Until then, the version in force applies.",
+      "announced": "An updated version takes effect on {date}.",
+      "preview": "See what changes",
+      "readCurrent": "Read the version in force",
+      "fallback": "This version isn't available in {language} yet, so it's shown in English."
+    },
+    "changes": {
+      "title": "What changed",
+      "against": "Compared with version {version}",
+      "updated": "{n} section changed | {n} sections changed",
+      "added": "{n} new section | {n} new sections",
+      "removed": "{n} section removed | {n} sections removed",
+      "removedList": "Removed: {list}",
+      "onlyChanged": "Show only what changed",
+      "showAll": "Show the whole document"
+    },
+    "history": {
+      "title": "Version history",
+      "intro": "Every version stays available, so you can always see what applied and when.",
+      "from": "From {date}",
+      "read": "Read this version",
+      "reading": "You're reading this version"
+    },
+    "help": {
+      "title": "Questions about our terms?",
+      "body": "Write to us and a person on our team will answer.",
+      "cta": "Contact support"
+    },
+    "notFound": {
+      "title": "Document not found",
+      "body": "This document or version doesn't exist. It may have been renamed.",
+      "back": "See all legal documents"
+    },
+    "failed": {
+      "title": "We couldn't load this",
+      "body": "Check your connection and try again in a moment.",
+      "retry": "Try again"
     }
   }
 }

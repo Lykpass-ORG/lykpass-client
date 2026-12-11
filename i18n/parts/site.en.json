@@ -26,8 +26,12 @@
         "create": "Create an event",
         "pricing": "Pricing and forecasts",
         "online": "Online events",
-        "payoutTerms": "Payout terms"
-      }
+        "payoutTerms": "Payout terms",
+        "terms": "Terms of service",
+        "privacyPolicy": "Privacy policy",
+        "legalHub": "All legal documents"
+      },
+      "legal": "Legal"
     },
     "ask": {
       "label": "Describe what you feel like doing",

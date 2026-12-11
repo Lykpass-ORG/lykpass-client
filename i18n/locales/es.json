@@ -1083,61 +1083,77 @@
     }
   },
   "legal": {
-    "payoutTerms": {
-      "title": "Condiciones de pago",
-      "description": "Cómo y cuándo Lykpass paga los ingresos por entradas a los organizadores, qué se descuenta y cuándo puede retenerse un pago.",
-      "intro": "Estas condiciones explican cómo Lykpass te paga tus ingresos por entradas. Las aceptas antes de que se abra una cuenta para pagos.",
+    "hub": {
+      "title": "Información legal",
+      "description": "Términos del servicio, política de privacidad y condiciones de pago de Lykpass, en lenguaje claro, con cada versión anterior.",
+      "intro": "Los términos, políticas y acuerdos que se aplican cuando usas Lykpass. Cada uno muestra la versión en vigor, todas las versiones anteriores y qué cambió entre ellas.",
+      "versions": "{n} versión | {n} versiones",
+      "upcoming": "Cambios el {date}"
+    },
+    "doc": {
+      "breadcrumb": "Ruta de navegación",
       "version": "Versión {version}",
-      "providerDocs": "Los documentos del proveedor de pagos:",
-      "agreement": "Acuerdo de cuenta conectada de Stripe",
-      "privacy": "Política de privacidad de Stripe",
-      "help": "Contactar con soporte",
-      "s": {
-        "scope": {
-          "title": "Qué cubren estas condiciones",
-          "body": "Estas condiciones se aplican a todo organizador que recibe ingresos por entradas a través de Lykpass. Se suman al acuerdo del proveedor de pagos que mantiene tu cuenta para pagos. Solo un propietario de la cuenta de organizador puede aceptarlas y gestionar la cuenta para pagos."
-        },
-        "account": {
-          "title": "Tu cuenta para pagos",
-          "body": "Tu cuenta para pagos se abre con nuestro proveedor de pagos a nombre de tu cuenta de organizador. Introduces tus datos de identidad y bancarios en las páginas del proveedor. Cuando no tiene páginas propias, como Paystack, introduces tu número de cuenta bancaria o de dinero móvil en Lykpass y lo enviamos directamente al proveedor sin guardarlo. Aparte del nombre del banco y los cuatro últimos dígitos de la cuenta, Lykpass nunca guarda estos datos. Guardamos la referencia de la cuenta y su estado. Debes dar información correcta y mantenerla al día. El proveedor puede pedir más datos en cualquier momento y pausar los pagos hasta tenerlos."
-        },
-        "timing": {
-          "title": "Cuándo cobras",
-          "body": "Los ingresos de un evento pueden pagarse una vez que el evento ha terminado. Tú solicitas el pago y una persona de Lykpass revisa cada solicitud antes de aprobarla. Tras la aprobación, el proveedor de pagos envía el dinero a tu cuenta bancaria según su calendario habitual. Lo que tarde tu banco no depende de nosotros."
-        },
-        "deductions": {
-          "title": "Qué se descuenta",
-          "body": "Antes de un pago descontamos la comisión de plataforma de Lykpass que se aplica en tu país, las comisiones del proveedor de pagos, los impuestos que estamos obligados a recaudar y los reembolsos y pagos disputados del evento. Cada descuento aparece en el extracto del pago."
-        },
-        "refunds": {
-          "title": "Reembolsos, cancelaciones y disputas",
-          "body": "Si un evento se cancela, sus ingresos vuelven a los compradores como reembolsos. Las solicitudes de reembolso abiertas se resuelven antes de pagar el evento. Si un comprador disputa un pago con su banco después de que hayas cobrado, el importe disputado y cualquier comisión por la disputa pueden descontarse de tus pagos posteriores, o podemos pedirte que lo devuelvas."
-        },
-        "holds": {
-          "title": "Cuándo puede retenerse un pago",
-          "body": "Podemos retener un pago mientras se revisa un evento, mientras haya solicitudes de reembolso abiertas, cuando sospechemos fraude o un incumplimiento de nuestras normas, o cuando el proveedor de pagos o la ley lo exijan. Te decimos el motivo salvo que la ley nos lo impida."
-        },
-        "taxes": {
-          "title": "Impuestos",
-          "body": "Eres responsable de tus propios impuestos sobre lo que ganas a través de Lykpass, y de darnos a nosotros y al proveedor de pagos información fiscal correcta."
-        },
-        "consent": {
-          "title": "Registro de tu aceptación",
-          "body": "Cuando aceptas estas condiciones registramos la versión, la fecha y la hora, tu cuenta, tu dirección IP y tu navegador. Lo guardamos como prueba de que aceptaste."
-        },
-        "changes": {
-          "title": "Cambios en estas condiciones",
-          "body": "Cuando estas condiciones cambien, publicaremos aquí una nueva versión y te pediremos que la aceptes la próxima vez que abras la configuración de pagos. La versión vigente aparece al principio de esta página."
-        },
-        "contact": {
-          "title": "Preguntas",
-          "body": "Si algo no queda claro, o no estás de acuerdo con un descuento o una retención, contacta con el soporte de Lykpass y una persona lo revisará."
-        }
-      },
-      "xenditTerms": "Términos y condiciones de Xendit",
-      "xenditPrivacy": "Política de privacidad de Xendit",
-      "paystackTerms": "Términos de servicio de Paystack",
-      "paystackPrivacy": "Política de privacidad de Paystack"
+      "inForce": "En vigor desde el {date}",
+      "takesEffect": "Entra en vigor el {date}",
+      "applied": "Se aplicó del {from} al {to}",
+      "minutes": "{n} min de lectura | {n} min de lectura",
+      "pickVersion": "Versión",
+      "allVersions": "Historial de versiones ({n})",
+      "print": "Imprimir o guardar como PDF",
+      "toc": "En esta página",
+      "copyLink": "Copiar un enlace a «{title}»",
+      "copied": "Enlace copiado. Abre esta sección.",
+      "translation": "Esto es una traducción. Si difiere del texto en inglés, prevalece el texto en inglés.",
+      "readEnglish": "Leer en inglés"
+    },
+    "status": {
+      "CURRENT": "En vigor",
+      "UPCOMING": "Próxima",
+      "ARCHIVED": "Versión anterior"
+    },
+    "change": {
+      "ADDED": "Nuevo en esta versión",
+      "CHANGED": "Cambiado en esta versión"
+    },
+    "banner": {
+      "archived": "Estás leyendo una versión anterior. Ya no se aplica, pero sigue aquí para que puedas ver qué se aplicaba antes.",
+      "upcoming": "Esta versión está anunciada y entra en vigor el {date}. Hasta entonces, se aplica la versión en vigor.",
+      "announced": "Una versión actualizada entra en vigor el {date}.",
+      "preview": "Ver qué cambia",
+      "readCurrent": "Leer la versión en vigor",
+      "fallback": "Esta versión aún no está disponible en {language}, así que se muestra en inglés."
+    },
+    "changes": {
+      "title": "Qué ha cambiado",
+      "against": "En comparación con la versión {version}",
+      "updated": "{n} sección cambiada | {n} secciones cambiadas",
+      "added": "{n} sección nueva | {n} secciones nuevas",
+      "removed": "{n} sección eliminada | {n} secciones eliminadas",
+      "removedList": "Eliminado: {list}",
+      "onlyChanged": "Mostrar solo lo que cambió",
+      "showAll": "Mostrar todo el documento"
+    },
+    "history": {
+      "title": "Historial de versiones",
+      "intro": "Todas las versiones siguen disponibles, para que siempre puedas ver qué se aplicaba y cuándo.",
+      "from": "Desde el {date}",
+      "read": "Leer esta versión",
+      "reading": "Estás leyendo esta versión"
+    },
+    "help": {
+      "title": "¿Preguntas sobre nuestros términos?",
+      "body": "Escríbenos y una persona de nuestro equipo te responderá.",
+      "cta": "Contactar con soporte"
+    },
+    "notFound": {
+      "title": "Documento no encontrado",
+      "body": "Este documento o versión no existe. Puede que haya cambiado de nombre.",
+      "back": "Ver todos los documentos legales"
+    },
+    "failed": {
+      "title": "No hemos podido cargarlo",
+      "body": "Comprueba tu conexión y vuelve a intentarlo en un momento.",
+      "retry": "Reintentar"
     }
   },
   "notifications": {
@@ -2247,8 +2263,12 @@
         "create": "Crear un evento",
         "pricing": "Precios y previsiones",
         "online": "Eventos online",
-        "payoutTerms": "Condiciones de pago"
-      }
+        "payoutTerms": "Condiciones de pago",
+        "terms": "Términos del servicio",
+        "privacyPolicy": "Política de privacidad",
+        "legalHub": "Todos los documentos legales"
+      },
+      "legal": "Legal"
     },
     "ask": {
       "label": "Describe lo que te apetece hacer",

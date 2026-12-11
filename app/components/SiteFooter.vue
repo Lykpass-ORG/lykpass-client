@@ -5,6 +5,7 @@ const cols = computed(() => [
   { id: 'attendees', title: t('site.footer.attendees'), links: [['discover', '/events'], ['saved', '/saved'], ['tickets', '/tickets'], ['account', '/account'], ['help', '/support'], ['privacy', '/privacy']] },
   { id: 'organizers', title: t('site.footer.organizers'), links: [['create', '/organizer'], ['pricing', '/organizer'], ['online', '/organizer'], ['payoutTerms', '/legal/payout-terms']] },
 ].map((c) => ({ ...c, links: c.links.map(([id, to]) => ({ id: id!, label: t(`site.footer.links.${id}`), to: localePath(to!) })) })))
+const legal = computed(() => [['terms', '/legal/terms'], ['privacyPolicy', '/legal/privacy-policy'], ['legalHub', '/legal']].map(([id, to]) => ({ id: id!, label: t(`site.footer.links.${id}`), to: localePath(to!) })))
 </script>
 
 <template>
@@ -22,7 +23,14 @@ const cols = computed(() => [
       </nav>
     </div>
     <div class="mx-auto flex max-w-[78rem] flex-col gap-2 border-t border-line px-5 py-5 sm:flex-row sm:justify-between sm:px-8">
-      <p class="meta">© 2026 Lykpass</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <p class="meta">© 2026 Lykpass</p>
+        <nav :aria-label="t('site.footer.legal')">
+          <ul class="flex flex-wrap gap-x-4 gap-y-1">
+            <li v-for="l in legal" :key="l.id"><NuxtLink :to="l.to" class="text-[0.82rem] text-mute transition-colors duration-150 hover:text-ink">{{ l.label }}</NuxtLink></li>
+          </ul>
+        </nav>
+      </div>
       <p class="text-[0.82rem] text-mute">{{ t('site.footer.prototype') }}</p>
     </div>
   </footer>

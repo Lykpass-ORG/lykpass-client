@@ -1,60 +1,76 @@
 {
   "legal": {
-    "payoutTerms": {
-      "title": "Auszahlungs\u00adbedingungen",
-      "description": "Wie und wann Lykpass Ticketumsätze an Veranstalter auszahlt, was abgezogen wird und wann eine Auszahlung zurückgehalten werden kann.",
-      "intro": "Diese Bedingungen erklären, wie Lykpass dir deine Ticketumsätze auszahlt. Du stimmst ihnen zu, bevor ein Auszahlungskonto eröffnet wird.",
+    "hub": {
+      "title": "Rechtliches",
+      "description": "Nutzungsbedingungen, Datenschutzerklärung und Auszahlungsbedingungen von Lykpass, verständlich formuliert, mit jeder früheren Version.",
+      "intro": "Die Bedingungen, Richtlinien und Vereinbarungen, die gelten, wenn du Lykpass nutzt. Zu jedem siehst du die geltende Version, alle früheren Versionen und was sich dazwischen geändert hat.",
+      "versions": "{n} Version | {n} Versionen",
+      "upcoming": "Änderungen am {date}"
+    },
+    "doc": {
+      "breadcrumb": "Brotkrumennavigation",
       "version": "Version {version}",
-      "providerDocs": "Die Dokumente des Zahlungsanbieters:",
-      "agreement": "Stripe-Vereinbarung für verbundene Konten",
-      "privacy": "Datenschutzerklärung von Stripe",
-      "help": "Support kontaktieren",
-      "s": {
-        "scope": {
-          "title": "Wofür diese Bedingungen gelten",
-          "body": "Diese Bedingungen gelten für alle Veranstalter, die über Lykpass Ticketumsätze erhalten. Sie gelten zusätzlich zur Vereinbarung des Zahlungsanbieters, der dein Auszahlungskonto führt. Nur Inhaber des Veranstalterkontos können ihnen zustimmen und das Auszahlungskonto verwalten."
-        },
-        "account": {
-          "title": "Dein Auszahlungskonto",
-          "body": "Dein Auszahlungskonto wird bei unserem Zahlungsanbieter auf den Namen deines Veranstalterkontos eröffnet. Deine Identitäts- und Bankdaten gibst du auf den Seiten des Anbieters ein. Hat er keine eigenen Seiten, wie Paystack, gibst du deine Bank- oder Mobile-Money-Kontonummer bei Lykpass ein, und wir leiten sie direkt an den Anbieter weiter, ohne sie zu speichern. Außer dem Namen der Bank und den letzten vier Ziffern des Kontos speichert Lykpass diese Daten nie. Wir speichern die Kennung des Kontos und seinen Status. Du musst richtige Angaben machen und sie aktuell halten. Der Anbieter kann jederzeit weitere Angaben verlangen und Auszahlungen pausieren, bis sie vorliegen."
-        },
-        "timing": {
-          "title": "Wann du bezahlt wirst",
-          "body": "Ticketumsätze eines Events können ausgezahlt werden, sobald das Event beendet ist. Du beantragst die Auszahlung, und ein Mensch bei Lykpass prüft jeden Antrag, bevor er freigegeben wird. Nach der Freigabe überweist der Zahlungsanbieter das Geld nach seinem üblichen Zeitplan auf dein Bankkonto. Wie lange deine Bank braucht, liegt nicht in unserer Hand."
-        },
-        "deductions": {
-          "title": "Was abgezogen wird",
-          "body": "Vor einer Auszahlung ziehen wir die in deinem Land geltende Lykpass-Plattformgebühr, die Gebühren des Zahlungsanbieters, Steuern, die wir einziehen müssen, sowie Erstattungen und angefochtene Zahlungen für das Event ab. Jeder Abzug steht auf der Auszahlungsabrechnung."
-        },
-        "refunds": {
-          "title": "Erstattungen, Absagen und Streitfälle",
-          "body": "Wird ein Event abgesagt, gehen seine Ticketumsätze als Erstattung an die Käufer zurück. Offene Erstattungsanträge werden entschieden, bevor das Event ausgezahlt wird. Ficht ein Käufer eine Zahlung nach deiner Auszahlung bei seiner Bank an, können der strittige Betrag und anfallende Gebühren von deinen späteren Auszahlungen abgezogen werden, oder wir bitten dich, sie zurückzuzahlen."
-        },
-        "holds": {
-          "title": "Wann eine Auszahlung zurückgehalten werden kann",
-          "body": "Wir können eine Auszahlung zurückhalten, solange ein Event geprüft wird, solange Erstattungsanträge offen sind, wenn wir Betrug oder einen Verstoß gegen unsere Regeln vermuten oder wenn der Zahlungsanbieter oder das Gesetz es verlangt. Wir nennen dir den Grund, sofern das Gesetz es uns nicht verbietet."
-        },
-        "taxes": {
-          "title": "Steuern",
-          "body": "Für deine eigenen Steuern auf das, was du über Lykpass einnimmst, bist du selbst verantwortlich. Das gilt auch für richtige Steuerangaben gegenüber uns und dem Zahlungsanbieter."
-        },
-        "consent": {
-          "title": "Nachweis deiner Zustimmung",
-          "body": "Wenn du diesen Bedingungen zustimmst, speichern wir die Version, Datum und Uhrzeit, dein Konto, deine IP-Adresse und deinen Browser. Das dient als Nachweis deiner Zustimmung."
-        },
-        "changes": {
-          "title": "Änderungen dieser Bedingungen",
-          "body": "Ändern sich diese Bedingungen, veröffentlichen wir hier eine neue Version und bitten dich um Zustimmung, wenn du die Auszahlungseinrichtung das nächste Mal öffnest. Die gültige Version steht oben auf dieser Seite."
-        },
-        "contact": {
-          "title": "Fragen",
-          "body": "Wenn etwas unklar ist oder du mit einem Abzug oder einer zurückgehaltenen Auszahlung nicht einverstanden bist, melde dich beim Lykpass-Support. Ein Mensch sieht sich das an."
-        }
-      },
-      "xenditTerms": "Geschäftsbedingungen von Xendit",
-      "xenditPrivacy": "Datenschutzerklärung von Xendit",
-      "paystackTerms": "Nutzungsbedingungen von Paystack",
-      "paystackPrivacy": "Datenschutzerklärung von Paystack"
+      "inForce": "In Kraft seit {date}",
+      "takesEffect": "Tritt am {date} in Kraft",
+      "applied": "Galt vom {from} bis {to}",
+      "minutes": "{n} Min. Lesezeit | {n} Min. Lesezeit",
+      "pickVersion": "Version",
+      "allVersions": "Versionsverlauf ({n})",
+      "print": "Drucken oder als PDF speichern",
+      "toc": "Auf dieser Seite",
+      "copyLink": "Link zu „{title}“ kopieren",
+      "copied": "Link kopiert. Er öffnet diesen Abschnitt.",
+      "translation": "Dies ist eine Übersetzung. Weicht sie vom englischen Text ab, gilt der englische Text.",
+      "readEnglish": "Auf Englisch lesen"
+    },
+    "status": {
+      "CURRENT": "In Kraft",
+      "UPCOMING": "Angekündigt",
+      "ARCHIVED": "Frühere Version"
+    },
+    "change": {
+      "ADDED": "Neu in dieser Version",
+      "CHANGED": "In dieser Version geändert"
+    },
+    "banner": {
+      "archived": "Du liest eine frühere Version. Sie gilt nicht mehr, bleibt aber hier, damit du sehen kannst, was vorher galt.",
+      "upcoming": "Diese Version ist angekündigt und tritt am {date} in Kraft. Bis dahin gilt die aktuelle Version.",
+      "announced": "Am {date} tritt eine aktualisierte Version in Kraft.",
+      "preview": "Sehen, was sich ändert",
+      "readCurrent": "Geltende Version lesen",
+      "fallback": "Diese Version gibt es noch nicht auf {language}, deshalb wird sie auf Englisch angezeigt."
+    },
+    "changes": {
+      "title": "Was sich geändert hat",
+      "against": "Im Vergleich zu Version {version}",
+      "updated": "{n} Abschnitt geändert | {n} Abschnitte geändert",
+      "added": "{n} neuer Abschnitt | {n} neue Abschnitte",
+      "removed": "{n} Abschnitt entfernt | {n} Abschnitte entfernt",
+      "removedList": "Entfernt: {list}",
+      "onlyChanged": "Nur Änderungen zeigen",
+      "showAll": "Ganzes Dokument zeigen"
+    },
+    "history": {
+      "title": "Versionsverlauf",
+      "intro": "Jede Version bleibt abrufbar, damit du immer sehen kannst, was wann galt.",
+      "from": "Ab {date}",
+      "read": "Diese Version lesen",
+      "reading": "Du liest diese Version"
+    },
+    "help": {
+      "title": "Fragen zu unseren Bedingungen?",
+      "body": "Schreib uns, und eine Person aus unserem Team antwortet dir.",
+      "cta": "Support kontaktieren"
+    },
+    "notFound": {
+      "title": "Dokument nicht gefunden",
+      "body": "Dieses Dokument oder diese Version gibt es nicht. Vielleicht wurde es umbenannt.",
+      "back": "Alle rechtlichen Dokumente"
+    },
+    "failed": {
+      "title": "Konnte nicht geladen werden",
+      "body": "Prüfe deine Verbindung und versuch es gleich noch einmal.",
+      "retry": "Erneut versuchen"
     }
   }
 }

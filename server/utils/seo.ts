@@ -22,3 +22,12 @@ export const indexableEvents = async (): Promise<SitemapEvent[]> => {
   }
   return out.filter((e) => e.status !== 'CANCELLED')
 }
+
+interface SitemapLegal { key: string; current: { effective_at: string } | null }
+
+/** Legal documents with a version in force (the hub and each document are listed; earlier versions are noindex). */
+export const legalDocuments = async (): Promise<SitemapLegal[]> => {
+  const base = String(useRuntimeConfig().public.apiBase).replace(/\/$/, '')
+  const res = await $fetch<{ data: SitemapLegal[] }>(`${base}/legal`)
+  return res.data.filter((d) => d.current)
+}

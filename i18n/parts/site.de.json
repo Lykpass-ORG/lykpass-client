@@ -26,8 +26,12 @@
         "create": "Event erstellen",
         "pricing": "Preise und Prognosen",
         "online": "Online-Events",
-        "payoutTerms": "Auszahlungs\u00adbedingungen"
-      }
+        "payoutTerms": "Auszahlungs­bedingungen",
+        "terms": "Nutzungsbedingungen",
+        "privacyPolicy": "Datenschutzerklärung",
+        "legalHub": "Alle rechtlichen Dokumente"
+      },
+      "legal": "Rechtliches"
     },
     "ask": {
       "label": "Beschreib, worauf du Lust hast",

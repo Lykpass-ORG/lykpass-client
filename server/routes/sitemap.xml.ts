@@ -2,10 +2,13 @@
 export default defineEventHandler(async (event) => {
   const origin = siteOrigin()
   // The API being down must not break the sitemap: list the fixed pages and let crawlers come back.
-  const listed = await indexableEvents().catch(() => [])
+  const [listed, legal] = await Promise.all([indexableEvents().catch(() => []), legalDocuments().catch((e) => { console.error('sitemap: legal documents', e); return [] })])
+  const legalUpdated = legal.map((d) => d.current!.effective_at.slice(0, 10)).sort().at(-1)
   const pages: { path: string; lastmod?: string; priority: string; changefreq: string; image?: string }[] = [
     { path: '', priority: '1.0', changefreq: 'daily' },
     { path: '/events', priority: '0.9', changefreq: 'hourly' },
+    { path: '/legal', lastmod: legalUpdated, priority: '0.4', changefreq: 'monthly' },
+    ...legal.map((d) => ({ path: `/legal/${d.key}`, lastmod: d.current!.effective_at.slice(0, 10), priority: '0.4', changefreq: 'monthly' })),
     ...listed.map((e) => ({ path: `/events/${e.slug}`, lastmod: e.starts_at.slice(0, 10), priority: '0.8', changefreq: 'daily', image: e.image_url ?? undefined })),
   ]
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

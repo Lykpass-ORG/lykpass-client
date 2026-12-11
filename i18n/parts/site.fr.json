@@ -26,8 +26,12 @@
         "create": "Créer un événement",
         "pricing": "Prix et prévisions",
         "online": "Événements en ligne",
-        "payoutTerms": "Conditions de virement"
-      }
+        "payoutTerms": "Conditions de virement",
+        "terms": "Conditions d’utilisation",
+        "privacyPolicy": "Politique de confidentialité",
+        "legalHub": "Tous les documents juridiques"
+      },
+      "legal": "Mentions juridiques"
     },
     "ask": {
       "label": "Décrivez ce qui vous fait envie",

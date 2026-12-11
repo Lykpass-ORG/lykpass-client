@@ -1083,61 +1083,77 @@
     }
   },
   "legal": {
-    "payoutTerms": {
-      "title": "Conditions de virement",
-      "description": "Comment et quand Lykpass verse les recettes de billetterie aux organisateurs, ce qui est déduit et quand un virement peut être suspendu.",
-      "intro": "Ces conditions expliquent comment Lykpass vous verse vos recettes de billetterie. Vous les acceptez avant l'ouverture d'un compte de virement.",
+    "hub": {
+      "title": "Mentions juridiques",
+      "description": "Conditions d’utilisation, politique de confidentialité et conditions de versement de Lykpass, en langage clair, avec chaque version précédente.",
+      "intro": "Les conditions, politiques et accords qui s’appliquent lorsque vous utilisez Lykpass. Chacun indique la version en vigueur, toutes les versions précédentes et ce qui a changé entre elles.",
+      "versions": "{n} version | {n} versions",
+      "upcoming": "Modifications le {date}"
+    },
+    "doc": {
+      "breadcrumb": "Fil d’Ariane",
       "version": "Version {version}",
-      "providerDocs": "Les documents du prestataire de paiement :",
-      "agreement": "Contrat de compte connecté Stripe",
-      "privacy": "Politique de confidentialité de Stripe",
-      "help": "Contacter l'assistance",
-      "s": {
-        "scope": {
-          "title": "Ce que couvrent ces conditions",
-          "body": "Ces conditions s'appliquent à tout organisateur qui reçoit des recettes de billetterie via Lykpass. Elles s'ajoutent au contrat du prestataire de paiement qui détient votre compte de virement. Seul un propriétaire du compte organisateur peut les accepter et gérer le compte de virement."
-        },
-        "account": {
-          "title": "Votre compte de virement",
-          "body": "Votre compte de virement est ouvert auprès de notre prestataire de paiement, au nom de votre compte organisateur. Vous saisissez votre identité et vos coordonnées bancaires sur les pages du prestataire. Lorsqu'il n'en a pas, comme Paystack, vous saisissez votre numéro de compte bancaire ou mobile money sur Lykpass et nous le transmettons directement au prestataire sans le conserver. Hormis le nom de la banque et les quatre derniers chiffres du compte, Lykpass ne conserve jamais ces informations. Nous conservons la référence du compte et son statut. Vous devez fournir des informations exactes et les tenir à jour. Le prestataire peut demander des informations supplémentaires à tout moment et suspendre les virements tant qu'il ne les a pas reçues."
-        },
-        "timing": {
-          "title": "Quand vous êtes payé",
-          "body": "Les recettes d'un événement peuvent être versées une fois l'événement terminé. Vous demandez le virement, et une personne chez Lykpass examine chaque demande avant de la valider. Après validation, le prestataire de paiement envoie l'argent sur votre compte bancaire selon son calendrier habituel. Le délai de votre banque ne dépend pas de nous."
-        },
-        "deductions": {
-          "title": "Ce qui est déduit",
-          "body": "Avant un virement, nous déduisons les frais de plateforme Lykpass applicables dans votre pays, les frais du prestataire de paiement, les taxes que nous sommes tenus de collecter, ainsi que les remboursements et les paiements contestés liés à l'événement. Chaque déduction figure sur le relevé de virement."
-        },
-        "refunds": {
-          "title": "Remboursements, annulations et litiges",
-          "body": "Si un événement est annulé, ses recettes sont remboursées aux acheteurs. Les demandes de remboursement en cours sont traitées avant le versement de l'événement. Si un acheteur conteste un paiement auprès de sa banque après votre virement, le montant contesté et les éventuels frais de litige peuvent être déduits de vos virements suivants, ou nous pouvons vous demander de les rembourser."
-        },
-        "holds": {
-          "title": "Quand un virement peut être suspendu",
-          "body": "Nous pouvons suspendre un virement pendant l'examen d'une annonce, tant que des demandes de remboursement sont en cours, en cas de soupçon de fraude ou de non-respect de nos règles, ou lorsque le prestataire de paiement ou la loi l'exige. Nous vous en indiquons la raison, sauf si la loi nous l'interdit."
-        },
-        "taxes": {
-          "title": "Impôts et taxes",
-          "body": "Vous êtes responsable de vos propres impôts sur ce que vous gagnez via Lykpass, et de l'exactitude des informations fiscales que vous nous fournissez ainsi qu'au prestataire de paiement."
-        },
-        "consent": {
-          "title": "Preuve de votre acceptation",
-          "body": "Lorsque vous acceptez ces conditions, nous enregistrons la version, la date et l'heure, votre compte, votre adresse IP et votre navigateur. Nous conservons ces éléments comme preuve de votre accord."
-        },
-        "changes": {
-          "title": "Modification de ces conditions",
-          "body": "Lorsque ces conditions changent, nous publions une nouvelle version ici et vous demandons de l'accepter à votre prochaine visite de la configuration des virements. La version en vigueur est indiquée en haut de cette page."
-        },
-        "contact": {
-          "title": "Questions",
-          "body": "Si un point n'est pas clair, ou si vous contestez une déduction ou une suspension, contactez l'assistance Lykpass et une personne examinera votre demande."
-        }
-      },
-      "xenditTerms": "Conditions générales de Xendit",
-      "xenditPrivacy": "Politique de confidentialité de Xendit",
-      "paystackTerms": "Conditions d'utilisation de Paystack",
-      "paystackPrivacy": "Politique de confidentialité de Paystack"
+      "inForce": "En vigueur depuis le {date}",
+      "takesEffect": "Entre en vigueur le {date}",
+      "applied": "Appliquée du {from} au {to}",
+      "minutes": "{n} min de lecture | {n} min de lecture",
+      "pickVersion": "Version",
+      "allVersions": "Historique des versions ({n})",
+      "print": "Imprimer ou enregistrer en PDF",
+      "toc": "Sur cette page",
+      "copyLink": "Copier un lien vers « {title} »",
+      "copied": "Lien copié. Il ouvre cette section.",
+      "translation": "Ceci est une traduction. En cas de divergence avec le texte anglais, le texte anglais prévaut.",
+      "readEnglish": "Lire en anglais"
+    },
+    "status": {
+      "CURRENT": "En vigueur",
+      "UPCOMING": "À venir",
+      "ARCHIVED": "Version précédente"
+    },
+    "change": {
+      "ADDED": "Nouveau dans cette version",
+      "CHANGED": "Modifié dans cette version"
+    },
+    "banner": {
+      "archived": "Vous lisez une version précédente. Elle ne s’applique plus, mais reste disponible pour que vous puissiez voir ce qui s’appliquait auparavant.",
+      "upcoming": "Cette version est annoncée et entre en vigueur le {date}. D’ici là, la version en vigueur s’applique.",
+      "announced": "Une version mise à jour entre en vigueur le {date}.",
+      "preview": "Voir ce qui change",
+      "readCurrent": "Lire la version en vigueur",
+      "fallback": "Cette version n’est pas encore disponible en {language}, elle est donc affichée en anglais."
+    },
+    "changes": {
+      "title": "Ce qui a changé",
+      "against": "Par rapport à la version {version}",
+      "updated": "{n} section modifiée | {n} sections modifiées",
+      "added": "{n} nouvelle section | {n} nouvelles sections",
+      "removed": "{n} section supprimée | {n} sections supprimées",
+      "removedList": "Supprimé : {list}",
+      "onlyChanged": "Afficher uniquement les changements",
+      "showAll": "Afficher tout le document"
+    },
+    "history": {
+      "title": "Historique des versions",
+      "intro": "Chaque version reste disponible, pour que vous puissiez toujours voir ce qui s’appliquait et quand.",
+      "from": "À partir du {date}",
+      "read": "Lire cette version",
+      "reading": "Vous lisez cette version"
+    },
+    "help": {
+      "title": "Des questions sur nos conditions ?",
+      "body": "Écrivez-nous, une personne de notre équipe vous répondra.",
+      "cta": "Contacter l’assistance"
+    },
+    "notFound": {
+      "title": "Document introuvable",
+      "body": "Ce document ou cette version n’existe pas. Il a peut-être été renommé.",
+      "back": "Voir tous les documents juridiques"
+    },
+    "failed": {
+      "title": "Chargement impossible",
+      "body": "Vérifiez votre connexion et réessayez dans un instant.",
+      "retry": "Réessayer"
     }
   },
   "notifications": {
@@ -2247,8 +2263,12 @@
         "create": "Créer un événement",
         "pricing": "Prix et prévisions",
         "online": "Événements en ligne",
-        "payoutTerms": "Conditions de virement"
-      }
+        "payoutTerms": "Conditions de virement",
+        "terms": "Conditions d’utilisation",
+        "privacyPolicy": "Politique de confidentialité",
+        "legalHub": "Tous les documents juridiques"
+      },
+      "legal": "Mentions juridiques"
     },
     "ask": {
       "label": "Décrivez ce qui vous fait envie",

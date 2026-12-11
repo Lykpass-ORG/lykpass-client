@@ -26,8 +26,12 @@
         "create": "Crear un evento",
         "pricing": "Precios y previsiones",
         "online": "Eventos online",
-        "payoutTerms": "Condiciones de pago"
-      }
+        "payoutTerms": "Condiciones de pago",
+        "terms": "Términos del servicio",
+        "privacyPolicy": "Política de privacidad",
+        "legalHub": "Todos los documentos legales"
+      },
+      "legal": "Legal"
     },
     "ask": {
       "label": "Describe lo que te apetece hacer",
