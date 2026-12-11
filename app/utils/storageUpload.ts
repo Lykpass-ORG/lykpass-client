@@ -75,3 +75,39 @@ export async function renderSquare(img: HTMLImageElement, crop: { cx: number; cy
   if (!png) throw new Error('encode')
   return png
 }
+
+/** What the API takes for an event cover (MediaPurpose.EVENT_COVER). */
+export const COVER_MAX_BYTES = 5 * 1024 * 1024
+/**
+ * An event cover ready to upload: scaled down to at most `maxWidth` pixels wide (never up), keeping its
+ * shape, as WebP; browsers that cannot encode WebP (older Safari) get JPEG on a white ground. The
+ * quality steps down until the file fits the API's 5 MB limit.
+ */
+export async function renderCover(img: HTMLImageElement, maxWidth = 1600): Promise<Blob> {
+  const { w, h } = imageSize(img)
+  const k = Math.min(1, maxWidth / w)
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.round(w * k))
+  canvas.height = Math.max(1, Math.round(h * k))
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('canvas')
+  ctx.imageSmoothingEnabled = true
+  ctx.imageSmoothingQuality = 'high'
+  const encode = (type: string, quality: number) => new Promise<Blob | null>((r) => canvas.toBlob(r, type, quality))
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+  let type = 'image/webp'
+  let blob = await encode(type, 0.86)
+  if (!blob || blob.type !== type) {
+    type = 'image/jpeg'
+    ctx.fillStyle = '#ffffff' // JPEG has no transparency: see-through parts would turn black
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+    blob = await encode(type, 0.88)
+  }
+  for (const quality of [0.75, 0.6, 0.45]) {
+    if (blob && blob.size <= COVER_MAX_BYTES) break
+    blob = await encode(type, quality)
+  }
+  if (!blob || blob.size > COVER_MAX_BYTES) throw new Error('encode')
+  return blob
+}

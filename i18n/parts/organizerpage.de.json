@@ -1,0 +1,28 @@
+{
+  "organizerPage": {
+    "notFound": {
+      "title": "Veranstalter nicht gefunden",
+      "body": "Diesen Veranstalter gibt es auf Lykpass nicht oder der Link ist falsch.",
+      "seoTitle": "Veranstalter nicht gefunden · Lykpass"
+    },
+    "error": {
+      "title": "Dieser Veranstalter konnte nicht geladen werden"
+    },
+    "since": "Auf Lykpass seit {date}",
+    "website": "Website, öffnet in einem neuen Tab",
+    "tabs": {
+      "label": "Events",
+      "upcoming": "Kommende",
+      "past": "Vergangene"
+    },
+    "empty": {
+      "upcoming": "{name} hat gerade nichts geplant",
+      "past": "{name} hat noch keine vergangenen Events",
+      "seePast": "Vergangene Events ansehen"
+    },
+    "seo": {
+      "title": "{name}: Events und Tickets · Lykpass",
+      "description": "Kommende und vergangene Events von {name}. Sieh dir Termine und echte Preise an und buch Tickets auf Lykpass."
+    }
+  }
+}

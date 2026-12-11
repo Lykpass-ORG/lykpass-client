@@ -35,7 +35,7 @@
     },
     "ask": {
       "label": "Describe what you feel like doing",
-      "placeholder": "Rooftop jazz night under ₦15k this weekend",
+      "placeholder": "Rooftop jazz night this weekend",
       "submit": "Find events",
       "submitLabel": "Search"
     },
@@ -45,7 +45,9 @@
       "why": "Why this event",
       "soldOut": "Sold out",
       "from": "From",
-      "view": "View"
+      "view": "View",
+      "sellingFast": "Selling fast",
+      "salesEnded": "Sales ended"
     },
     "aiLabel": "AI-assisted",
     "comingSoon": {

@@ -1,10 +1,31 @@
 import { events } from '~/data/events'
-import type { EventStatus, LykEvent, Moderation, Order } from '~/types'
+import type { EventStatus, LykEvent, Order, TicketTier, TierSaleStatus } from '~/types'
 
-export const isPublic = (e: LykEvent) => !e.moderation || e.moderation.state === 'clear'
+export const isPublic = (e: LykEvent) => e.status !== 'draft' && (!e.moderation || e.moderation.state === 'clear')
+/** May appear in lists: public, and not reachable by its link only. An unlisted event opens from its link and nowhere else. */
+export const isListed = (e: LykEvent) => isPublic(e) && e.visibility === 'public'
+/** Where an event happens, in a line: "Terra Kulture, Lagos", or "Online" for one with no venue. */
+export const placeLabel = (e: Pick<LykEvent, 'format' | 'venue' | 'city'>) => [e.venue, e.city].filter(Boolean).join(', ') || (e.format === 'online' ? formatLabel('online') : '')
 export const isOver = (e: Pick<LykEvent, 'status' | 'endsAt'>) => ['ended', 'cancelled'].includes(e.status) || new Date(e.endsAt) < new Date()
 /** The status to show: an event whose end time has passed reads as ended, even before its stored status catches up. Replays and cancellations keep theirs. */
 export const shownStatus = (e: Pick<LykEvent, 'status' | 'endsAt'>): EventStatus => (['scheduled', 'starting-soon', 'live'].includes(e.status) && isOver(e) ? 'ended' : e.status)
+
+/** Where a tier's sales stand, counting tickets taken on this device since the API was read. */
+export const tierState = (t: Pick<TicketTier, 'saleStatus' | 'remaining' | 'minPerOrder'>): TierSaleStatus => (t.saleStatus !== 'ended' && t.remaining < Math.max(1, t.minPerOrder) ? 'sold-out' : t.saleStatus)
+
+export type OfferState = 'cancelled' | 'ended' | 'paused' | 'on-sale' | 'scheduled' | 'sold-out' | 'sales-ended'
+/**
+ * What a card or a page says about buying: the state, and the lowest price still to be had (null when
+ * nothing is, 0 when a free ticket is). Tiers not yet on sale count towards the price: "From ₦5,000".
+ */
+export function eventOffer(e: Pick<LykEvent, 'status' | 'endsAt' | 'salesPaused' | 'tiers'>): { state: OfferState; from: number | null } {
+  const tiers = e.tiers.filter((t) => !t.hidden).map((t) => ({ price: t.price, state: tierState(t) }))
+  const open = tiers.filter((t) => t.state === 'on-sale' || t.state === 'scheduled')
+  const from = open.length ? Math.min(...open.map((t) => t.price)) : null
+  const state: OfferState = e.status === 'cancelled' ? 'cancelled' : isOver(e) ? 'ended' : e.salesPaused ? 'paused'
+    : open.some((t) => t.state === 'on-sale') ? 'on-sale' : open.length ? 'scheduled' : tiers.some((t) => t.state === 'sold-out') ? 'sold-out' : 'sales-ended'
+  return { state, from }
+}
 
 export type BlockKind = 'unavailable' | 'cancelled' | 'paused' | 'ended'
 /** Which kind of block bookingBlock() reports, for pages that show more than its sentence. Keep the order the same. */
@@ -25,48 +46,8 @@ export function bookingBlock(e: LykEvent): string | null {
   return null
 }
 
-/*
- * Moderation reasons and notes are stored in English with the event (they're part of the record a reviewer sees).
- * Show them with moderationText(), which translates the known ones and passes anything else through.
- */
-const moderationKeys: Record<string, string> = {
-  'Possible prohibited content': 'prohibited',
-  'Says "free" but has priced tickets (misleading pricing)': 'free',
-  'Unusually high ticket price': 'price',
-  'Looks like spam': 'spam',
-  'Possible duplicate listing': 'duplicate',
-  'Cleared automatically after edits': 'cleared',
-}
-export const moderationText = (s: string) => (moderationKeys[s] ? tr(`org.ops.moderation.${moderationKeys[s]}`) : s)
-
-const banned = /\b(guaranteed returns|get rich|crypto giveaway|weapons?|firearms?|escort|adult services|counterfeit|fake id)\b/i
-/** Moderation triage (AI-05): rules flag, a human decides. Nothing here ever blocks an event on its own. */
-export function moderationCheck(e: Pick<LykEvent, 'title' | 'summary' | 'description' | 'tiers' | 'slug'>): Moderation {
-  const reasons: string[] = []
-  let priority: Moderation['priority'] = 'low'
-  const text = `${e.title} ${e.summary} ${e.description}`
-  if (banned.test(text)) { reasons.push('Possible prohibited content'); priority = 'high' }
-  if (/\bfree\b/i.test(`${e.title} ${e.summary}`) && e.tiers.some((t) => t.price > 0) && !e.tiers.every((t) => t.price > 0 && /free (entry|drink|first)/i.test(text))) { reasons.push('Says "free" but has priced tickets (misleading pricing)'); priority = priority === 'high' ? 'high' : 'medium' }
-  if (e.tiers.some((t) => t.price > 500000)) { reasons.push('Unusually high ticket price'); priority = priority === 'high' ? 'high' : 'medium' }
-  if ((text.match(/https?:\/\//g) ?? []).length > 2 || /(.)\1{7,}/.test(text) || (text.length > 40 && text.replace(/[^A-Z]/g, '').length / text.replace(/[^A-Za-z]/g, '').length > 0.7)) { reasons.push('Looks like spam'); priority = priority === 'high' ? 'high' : 'medium' }
-  if (events.some((x) => x.slug !== e.slug && x.title.trim().toLowerCase() === e.title.trim().toLowerCase())) { reasons.push('Possible duplicate listing'); priority = priority === 'high' ? 'high' : 'low' }
-  return { state: reasons.length ? 'in-review' : 'clear', reasons, priority, submittedAt: new Date().toISOString() }
-}
-
-/**
- * Change an event: saved by the API first, then the event here is replaced with what it answers. Throws the
- * API's error (already in the user's language) when it refuses.
- * Tier edits are limited on purpose: price can change (it only affects new sales) and capacity can only grow.
- */
-export async function patchEvent(slug: string, patch: Partial<LykEvent> = {}, tierEdits: Record<string, { price?: number; capacityAdd?: number }> = {}) {
-  const ev = useEvents()
-  await ev.update(slug, patch)
-  if (Object.keys(tierEdits).length) await ev.updateTiers(slug, tierEdits)
-}
-
-/** Cancel an event: it stops selling, and every paid order moves to a refund request for an admin to decide. */
-export async function cancelEvent(slug: string, orders: Order[]) {
-  await useEvents().cancel(slug)
+/** After an event is cancelled: every paid order on this device moves to a refund request for an admin to decide. Answers how many. */
+export function requestRefundsFor(slug: string, orders: Order[]) {
   let n = 0
   for (const o of orders) if (o.eventSlug === slug && o.status === 'paid') { o.status = 'refund-requested'; o.refundReason = 'Event cancelled by the organizer'; n++ }
   return n

@@ -279,7 +279,7 @@ export function useAuthRedirect() {
   const localePath = useLocalePath()
   /** Only same-site paths are honoured, so a crafted ?next= can never send someone to another site. */
   const next = computed(() => safeNext(route.query.next))
-  const kind = computed<SignupKind>(() => (route.query.as === 'organizer' || (route.query.as !== 'attendee' && stripLocale(next.value).startsWith('/organizer')) ? 'organizer' : 'attendee'))
+  const kind = computed<SignupKind>(() => (route.query.as === 'organizer' || (route.query.as !== 'attendee' && /^\/organizer(?![\w-])/.test(stripLocale(next.value))) ? 'organizer' : 'attendee'))
   const query = computed(() => ({ ...(route.query.as ? { as: String(route.query.as) } : {}), ...(next.value ? { next: next.value } : {}) }))
   const go = (wantOrganizer = kind.value === 'organizer') => {
     // Accepting a team invitation comes first: that page is why they signed in.

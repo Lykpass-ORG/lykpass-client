@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarPlus, CornerDownLeft, ListPlus, Megaphone, Radio, Search, Users, LayoutDashboard } from 'lucide-vue-next'
+import { CalendarDays, CalendarPlus, CornerDownLeft, ListPlus, Megaphone, Radio, Search, Users, LayoutDashboard } from 'lucide-vue-next'
 import type { Component } from 'vue'
 const open = defineModel<boolean>({ required: true })
 const props = defineProps<{ role?: OrgRole }>()
@@ -18,6 +18,7 @@ const go = (to: string) => () => { router.push(orgPath(to)) }
 // Labels, hints and groups are i18n keys, translated when the list is built (inside `items`), so a language switch re-renders them.
 const base: Item[] = [
   { id: 'p-dash', label: 'org.nav.dashboard', icon: LayoutDashboard, group: 'org.palette.pages', run: go('/organizer') },
+  { id: 'p-evs', label: 'org.nav.myEvents', icon: CalendarDays, group: 'org.palette.pages', run: go('/organizer/events') },
   { id: 'p-att', label: 'org.nav.attendees', icon: Users, group: 'org.palette.pages', run: go('/organizer/attendees') },
   { id: 'p-mkt', label: 'org.nav.marketing', icon: Megaphone, group: 'org.palette.pages', run: go('/organizer/marketing') },
   { id: 'p-str', label: 'org.nav.stream', icon: Radio, group: 'org.palette.pages', run: go('/organizer/stream') },

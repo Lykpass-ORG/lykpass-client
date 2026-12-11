@@ -175,7 +175,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
             <div class="p-5">
             <h2 id="sum-h" class="sr-only">{{ t('checkout.summary.title') }}</h2>
             <p class="font-display text-3xl font-semibold leading-none">{{ event.title }}</p>
-            <p class="meta mt-2">{{ fmtDate(event.startsAt) }} {{ fmtTime(event.startsAt) }}</p>
+            <p class="meta mt-2">{{ fmtDate(event.startsAt, null, event.timezone) }} {{ fmtTime(event.startsAt, event.timezone) }} {{ zoneLabel(event.timezone, event.startsAt) }}</p>
             <ul class="mt-5 space-y-2 border-t border-line pt-4 text-sm">
               <li v-for="l in lines" :key="l.tier.id" class="flex justify-between gap-3"><span>{{ l.qty }} × {{ l.tier.name }}<span v-if="l.tier.groupSize > 1" class="text-mute"> {{ t('checkout.summary.admits', l.tier.groupSize) }}</span></span><span class="tabular">{{ naira(l.tier.price * l.qty, cur) }}</span></li>
             </ul>

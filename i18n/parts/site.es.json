@@ -35,7 +35,7 @@
     },
     "ask": {
       "label": "Describe lo que te apetece hacer",
-      "placeholder": "Noche de jazz en una azotea por menos de ₦15k este finde",
+      "placeholder": "Noche de jazz en una azotea este finde",
       "submit": "Buscar eventos",
       "submitLabel": "Buscar"
     },
@@ -45,7 +45,9 @@
       "why": "Por qué este evento",
       "soldOut": "Agotado",
       "from": "Desde",
-      "view": "Ver"
+      "view": "Ver",
+      "sellingFast": "Muy solicitado",
+      "salesEnded": "Venta finalizada"
     },
     "aiLabel": "Con ayuda de IA",
     "comingSoon": {

@@ -5,13 +5,13 @@
       "hero": {
         "eyebrow": "Sag Boris, worauf du Lust hast",
         "title": "Sag, was du willst. Hol dir echte, buchbare Events.",
-        "sub": "Budget, Datum, Vibe, Parkplatz: Beschreib es in deinen eigenen Worten. Jeder Preis und jedes Datum kommt direkt vom Event."
+        "sub": "Stadt, Datum, Vibe, kostenlos oder online: Beschreib es in deinen eigenen Worten. Jeder Preis und jedes Datum kommt direkt vom Event."
       },
       "prompts": {
-        "rooftop": "Rooftop-Jazz unter 15.000 ₦ am Wochenende",
+        "rooftop": "Rooftop-Jazz am Wochenende",
         "abuja": "Kostenlose Events in Abuja",
-        "online": "Online-Events heute Abend unter 5.000 ₦",
-        "chill": "Entspannte Live-Musik mit Parkplatz"
+        "online": "Online-Events heute Abend",
+        "chill": "Entspannte Live-Musik nächste Woche"
       },
       "categories": "Nach Kategorie stöbern",
       "forYou": {
@@ -59,16 +59,6 @@
       "pageTitle": "Events entdecken · Lykpass",
       "thinking": "Ich lese deine Anfrage…",
       "understood": "Boris hat verstanden:",
-      "standard": "Standardsuche",
-      "keywordMatches": "Treffer nach Stichwörtern.",
-      "refine": {
-        "title": "Suche verfeinern",
-        "cheaper": "Günstiger",
-        "parking": "Mit Parkplatz",
-        "online": "Nur online",
-        "plan": "Wochenende planen"
-      },
-      "aiUnavailable": "Die KI-Suche ist gerade nicht verfügbar. Du siehst Standardergebnisse nach Stichwörtern und Filtern.",
       "aiOff": "Die KI-Suche ist gerade ausgeschaltet. Du siehst Standardergebnisse nach Stichwörtern und Filtern.",
       "bookingNormal": "Buchen funktioniert ganz normal.",
       "filters": {
@@ -78,27 +68,39 @@
         "anywhere": "Überall",
         "format": "Format",
         "any": "Egal",
-        "maxPrice": "Höchstpreis",
-        "maxPriceLabel": "Höchstpreis in Naira",
-        "parking": "Parkplatz vorhanden",
-        "clear": "Filter löschen",
-        "simulateOutage": "Prototyp: KI-Ausfall simulieren"
+        "allCategories": "Alle",
+        "date": "Datum",
+        "anyDate": "Jedes Datum",
+        "pickDates": "Zeitraum wählen",
+        "from": "Von",
+        "to": "Bis",
+        "free": "Kostenlos",
+        "freeOnly": "Nur kostenlose Events",
+        "fromDate": "Ab {date}",
+        "untilDate": "Bis {date}",
+        "active": "Aktive Filter:",
+        "remove": "Filter entfernen: {filter}",
+        "clearAll": "Alle löschen"
       },
       "results": "Ergebnisse",
       "allUpcoming": "Alle kommenden Events",
       "count": "{n} Event | {n} Events",
-      "rankedNote": "Mit KI sortiert. Alle Fakten stammen aus dem Datensatz des jeweiligen Events.",
-      "plan": {
-        "title": "Dein Plan",
-        "hide": "Ausblenden",
-        "intro": "Die besten Treffer in zeitlicher Reihenfolge, mit mindestens 90 Minuten zwischen den Events. Jede Uhrzeit und jeder Preis kommt direkt vom Event.",
-        "timeRange": "{start} bis {end}",
-        "daysLater": "{n} Tag später | {n} Tage später",
-        "hoursLater": "{h} Std. {m} Min. später"
-      },
       "empty": {
         "title": "Kein Event passt zu allem",
-        "body": "Nichts Verfügbares erfüllt alle Filter. Versuch es mit mehr Budget, einem größeren Zeitraum oder weniger Filtern."
+        "body": "Kein kommendes Event erfüllt alle Filter. Versuch es mit einem größeren Zeitraum, einer anderen Stadt oder weniger Filtern.",
+        "host": "Du veranstaltest so etwas?"
+      },
+      "countMore": "{n}+ Events",
+      "sorted": "Nächste zuerst",
+      "loadMore": "Mehr Events anzeigen",
+      "moreFailed": "Weitere Events konnten nicht geladen werden.",
+      "error": {
+        "title": "Events konnten nicht geladen werden",
+        "body": "Prüf deine Verbindung und versuch es noch einmal."
+      },
+      "none": {
+        "title": "Hier gibt es noch keine Events",
+        "body": "Die ersten sind unterwegs. Du veranstaltest etwas? Stell es auf Lykpass ein, dann erscheint es hier."
       }
     },
     "saved": {
@@ -110,7 +112,18 @@
       "emptyTitle": "Noch nichts gemerkt",
       "emptyBody": "Tippe bei einem Event auf das Herz, um es hier zu speichern.",
       "find": "Events finden",
-      "past": "Vergangen und abgesagt"
+      "past": "Vergangen und abgesagt",
+      "error": "Deine gemerkten Events konnten nicht geladen werden",
+      "offer": {
+        "title": "Auf allen Geräten dabei",
+        "body": "Sie sind nur auf diesem Gerät gemerkt. Melde dich an, dann hast du sie überall.",
+        "cta": "Anmelden",
+        "toast": "Auf diesem Gerät gemerkt. Melde dich an, um es überall zu haben."
+      },
+      "failed": {
+        "save": "Das Event konnte nicht gemerkt werden. Versuch es noch einmal.",
+        "unsave": "Das Event konnte nicht entfernt werden. Versuch es noch einmal."
+      }
     }
   }
 }

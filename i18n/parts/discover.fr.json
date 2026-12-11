@@ -5,13 +5,13 @@
       "hero": {
         "eyebrow": "Dites à Boris ce qui vous fait envie",
         "title": "Dites ce que vous voulez. Obtenez de vrais événements à réserver.",
-        "sub": "Budget, date, ambiance, parking : décrivez-le avec vos mots. Chaque prix et chaque date affichés viennent de l’événement lui-même."
+        "sub": "Ville, date, ambiance, gratuit ou en ligne : décrivez-le avec vos mots. Chaque prix et chaque date affichés viennent de l’événement lui-même."
       },
       "prompts": {
-        "rooftop": "Soirée jazz sur un rooftop à moins de 15 000 ₦ ce week-end",
+        "rooftop": "Soirée jazz sur un rooftop ce week-end",
         "abuja": "Sorties gratuites à Abuja",
-        "online": "Événements en ligne ce soir à moins de 5 000 ₦",
-        "chill": "Musique live tranquille avec parking"
+        "online": "Événements en ligne ce soir",
+        "chill": "Musique live tranquille la semaine prochaine"
       },
       "categories": "Parcourir par catégorie",
       "forYou": {
@@ -59,16 +59,6 @@
       "pageTitle": "Découvrir des événements · Lykpass",
       "thinking": "Je lis votre demande…",
       "understood": "Boris a compris :",
-      "standard": "Recherche classique",
-      "keywordMatches": "Résultats par mots-clés.",
-      "refine": {
-        "title": "Affiner la recherche",
-        "cheaper": "Moins cher",
-        "parking": "Avec parking",
-        "online": "En ligne uniquement",
-        "plan": "Planifier mon week-end"
-      },
-      "aiUnavailable": "La recherche IA est indisponible pour le moment : vous voyez les résultats classiques par mots-clés et filtres.",
       "aiOff": "La recherche IA est désactivée pour le moment : vous voyez les résultats classiques par mots-clés et filtres.",
       "bookingNormal": "La réservation fonctionne normalement.",
       "filters": {
@@ -78,27 +68,39 @@
         "anywhere": "Partout",
         "format": "Format",
         "any": "Indifférent",
-        "maxPrice": "Prix max.",
-        "maxPriceLabel": "Prix maximum en nairas",
-        "parking": "Parking disponible",
-        "clear": "Effacer les filtres",
-        "simulateOutage": "Prototype : simuler une panne de l’IA"
+        "allCategories": "Toutes",
+        "date": "Date",
+        "anyDate": "Toutes les dates",
+        "pickDates": "Choisir des dates",
+        "from": "Du",
+        "to": "Au",
+        "free": "Gratuit",
+        "freeOnly": "Événements gratuits uniquement",
+        "fromDate": "À partir du {date}",
+        "untilDate": "Jusqu’au {date}",
+        "active": "Filtres actifs :",
+        "remove": "Retirer le filtre : {filter}",
+        "clearAll": "Tout effacer"
       },
       "results": "Résultats",
       "allUpcoming": "Tous les événements à venir",
       "count": "{n} événement | {n} événements",
-      "rankedNote": "Classé par l’IA. Les informations affichées viennent de la fiche de chaque événement.",
-      "plan": {
-        "title": "Votre programme",
-        "hide": "Masquer",
-        "intro": "Les meilleurs résultats par ordre chronologique, avec au moins 90 minutes entre deux événements. Chaque horaire et chaque prix viennent de l’événement lui-même.",
-        "timeRange": "de {start} à {end}",
-        "daysLater": "{n} jour plus tard | {n} jours plus tard",
-        "hoursLater": "{h} h {m} min plus tard"
-      },
       "empty": {
         "title": "Aucun événement ne correspond à tout ça",
-        "body": "Rien de disponible ne répond à tous les filtres. Essayez un budget plus élevé, des dates plus larges ou moins de filtres."
+        "body": "Aucun événement à venir ne répond à tous les filtres. Essayez des dates plus larges, une autre ville ou moins de filtres.",
+        "host": "Vous organisez un événement de ce genre ?"
+      },
+      "countMore": "{n}+ événements",
+      "sorted": "Du plus proche au plus lointain",
+      "loadMore": "Afficher plus d’événements",
+      "moreFailed": "Impossible de charger plus d’événements.",
+      "error": {
+        "title": "Impossible de charger les événements",
+        "body": "Vérifiez votre connexion, puis réessayez."
+      },
+      "none": {
+        "title": "Pas encore d’événements ici",
+        "body": "Les premiers arrivent bientôt. Vous organisez quelque chose ? Publiez-le sur Lykpass et il apparaîtra ici."
       }
     },
     "saved": {
@@ -110,7 +112,18 @@
       "emptyTitle": "Rien d’enregistré pour l’instant",
       "emptyBody": "Touchez le cœur d’un événement pour le garder ici.",
       "find": "Trouver des événements",
-      "past": "Passés et annulés"
+      "past": "Passés et annulés",
+      "error": "Impossible de charger vos événements enregistrés",
+      "offer": {
+        "title": "Retrouvez-les sur tous vos appareils",
+        "body": "Ils sont enregistrés sur cet appareil uniquement. Connectez-vous pour les retrouver partout.",
+        "cta": "Se connecter",
+        "toast": "Enregistré sur cet appareil. Connectez-vous pour le retrouver partout."
+      },
+      "failed": {
+        "save": "Impossible d’enregistrer cet événement. Réessayez.",
+        "unsave": "Impossible de retirer cet événement. Réessayez."
+      }
     }
   }
 }

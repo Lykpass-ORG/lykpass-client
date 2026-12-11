@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { events, categories } from '~/data/events'
-import { isPublic } from '~/composables/useEventOps'
+import { isListed, isOver } from '~/composables/useEventOps'
+import type { ApiEvent, ApiEventCity } from '~/utils/api'
 const { t, localeProperties } = useI18n()
 const localePath = useLocalePath()
 const abs = useAbsoluteUrl()
@@ -33,21 +34,31 @@ usePageSeo(() => ({
   ],
 }))
 const router = useRouter()
-const go = (q: string) => router.push(localePath({ path: '/events', query: { q } }))
+const api = useApi()
+const aiFlags = useAiFlags()
+// A sentence is read into the catalogue's filters (the cities with events help it spot a city); with AI search off the words are searched as typed.
+const go = async (text: string) => {
+  const cities = aiFlags.value.search ? await api.get<ApiEventCity[]>('/events/cities').then((r) => r.data.map((c) => c.city)).catch(() => [] as string[]) : []
+  await router.push(localePath({ path: '/events', query: filtersQuery(aiFlags.value.search ? parseAsk(text, cities) : { ...noFilters(), q: text.slice(0, 80) }) }))
+}
 const prompts = computed(() => [t('discover.home.prompts.rooftop'), t('discover.home.prompts.abuja'), t('discover.home.prompts.online'), t('discover.home.prompts.chill')])
 const grounded = computed(() => ['plain', 'real', 'live', 'control'].map((id) => ({ id })).map((g) => ({ ...g, title: t(`discover.home.grounded.${g.id}.title`), body: t(`discover.home.grounded.${g.id}.body`) })))
 const privacy = usePrivacy()
-const aiFlags = useAiFlags()
 const forYou = computed(() => {
   if (!aiFlags.value.personalization || !privacy.value.personalization || !privacy.value.interests.length) return []
-  return events.filter((e) => isPublic(e) && !['ended', 'cancelled'].includes(e.status)).map((e) => {
+  return events.filter((e) => isListed(e) && !isOver(e)).map((e) => {
     const hay = `${e.title} ${e.summary} ${e.tags.join(' ')} ${e.category}`.toLowerCase()
     const hit = privacy.value.interests.filter((i) => hay.includes(i))
     return { e, reasons: hit.map((i) => t('discover.home.forYou.because', { interest: i })).slice(0, 2), n: hit.length }
   }).filter((x) => x.n).sort((a, b) => b.n - a.n).slice(0, 3)
 })
-const featured = computed(() => events.filter(isPublic).sort((a, b) => b.popularity - a.popularity).slice(0, 3))
-const soon = computed(() => events.filter((e) => isPublic(e) && !['ended', 'cancelled'].includes(e.status)).sort((a, b) => +new Date(a.startsAt) - +new Date(b.startsAt)).slice(0, 6))
+// What is on next comes straight from the API (soonest first), so it is right however large the catalogue grows.
+const { readUpcoming } = useEvents()
+// If the API can't be reached the lists are left out: the rest of the page still stands.
+const { data: next } = await useAsyncData<ApiEvent[] | null>('home-upcoming', () => readUpcoming().catch(() => null))
+const upcoming = computed(() => (next.value ?? []).map(toLykEvent).filter((e) => !isOver(e)))
+const featured = computed(() => [...upcoming.value].sort((a, b) => b.popularity - a.popularity).slice(0, 3))
+const soon = computed(() => upcoming.value.slice(0, 6))
 </script>
 
 <template>
@@ -77,7 +88,7 @@ const soon = computed(() => events.filter((e) => isPublic(e) && !['ended', 'canc
     <section class="mx-auto max-w-[78rem] px-5 sm:px-8" aria-labelledby="cats">
       <h2 id="cats" class="sr-only">{{ t('discover.home.categories') }}</h2>
       <div class="hide-scrollbar -mx-5 flex gap-7 overflow-x-auto border-b border-line px-5 sm:mx-0 sm:px-0">
-        <NuxtLink v-for="c in categories" :key="c" :to="localePath({ path: '/events', query: { category: c } })" class="-mb-px shrink-0 border-b-2 border-transparent py-4 text-[0.95rem] font-medium text-mute transition-colors duration-150 hover:border-brand hover:text-ink">{{ categoryLabel(c) }}</NuxtLink>
+        <NuxtLink v-for="c in categories" :key="c" :to="localePath({ path: '/events', query: { category: categorySlug(c) } })" class="-mb-px shrink-0 border-b-2 border-transparent py-4 text-[0.95rem] font-medium text-mute transition-colors duration-150 hover:border-brand hover:text-ink">{{ categoryLabel(c) }}</NuxtLink>
       </div>
     </section>
 
@@ -95,6 +106,16 @@ const soon = computed(() => events.filter((e) => isPublic(e) && !['ended', 'canc
 
     </ClientOnly>
 
+    <!-- Nothing coming up yet: say so once, and ask the people who can change that. -->
+    <section v-if="next && !upcoming.length" class="mx-auto mt-16 max-w-[78rem] px-5 sm:px-8" aria-labelledby="none">
+      <div class="rounded-panel bg-tint p-8 text-center sm:p-12">
+        <BrandBoris :size="72" class="mx-auto" />
+        <h2 id="none" class="mt-4 font-display text-3xl font-semibold sm:text-4xl">{{ t('discover.events.none.title') }}</h2>
+        <p class="mx-auto mt-2 max-w-md text-mute">{{ t('discover.events.none.body') }}</p>
+        <UiAppButton :to="localePath('/organizer')" class="mt-6">{{ t('discover.home.organizer.cta') }}</UiAppButton>
+      </div>
+    </section>
+    <template v-else-if="next">
     <section class="mx-auto mt-16 max-w-[78rem] px-5 sm:px-8" aria-labelledby="pop">
       <div class="flex items-end justify-between gap-4 border-t-2 border-ink pt-4">
         <h2 id="pop" class="font-display text-4xl font-semibold sm:text-5xl">{{ t('discover.home.popular') }}</h2>
@@ -112,6 +133,7 @@ const soon = computed(() => events.filter((e) => isPublic(e) && !['ended', 'canc
         <EventRow v-for="e in soon" :key="e.id" :event="e" />
       </div>
     </section>
+    </template>
 
     <section class="mx-auto mt-24 max-w-[78rem] px-5 sm:px-8" aria-labelledby="grounded">
       <div class="grid gap-x-16 gap-y-8 border-t-2 border-ink pt-4 lg:grid-cols-[1fr_1.15fr]">

@@ -1,0 +1,333 @@
+{
+  "orgEvents": {
+    "actions": {
+      "copyLink": "Copy link",
+      "copyFailed": "We couldn’t copy the link. Copy it from the address bar instead.",
+      "linkCopied": "Link copied.",
+      "linkCopiedDraft": "Link copied. It only works once the event is published.",
+      "publish": "Publish",
+      "published": "Your event is published.",
+      "unpublish": "Unpublish",
+      "unpublished": "Back to a draft. It is no longer public.",
+      "duplicate": "Duplicate",
+      "duplicated": "Copy created as a draft.",
+      "delete": "Delete",
+      "deleted": "Event deleted.",
+      "notReady": "Not ready to publish yet. Still needed: {list}.",
+      "why": {
+        "viewDraft": "Drafts have no public page yet.",
+        "deleteSold": "{n} ticket is sold. Cancel the event instead, so the buyer can be refunded. | {n} tickets are sold. Cancel the event instead, so buyers can be refunded.",
+        "unpublishSold": "{n} ticket is sold, so it has to stay public. Pause sales or cancel instead. | {n} tickets are sold, so it has to stay public. Pause sales or cancel instead.",
+        "cancelDraft": "A draft was never public, so there is nothing to cancel. Delete it instead.",
+        "alreadyCancelled": "This event is already cancelled.",
+        "pauseDraft": "Nothing is on sale until the event is published.",
+        "ended": "The event has ended, so sales are closed."
+      }
+    },
+    "confirm": {
+      "publish": {
+        "title": "Publish {title}?",
+        "body": "It goes live straight away: people can find it on Lykpass and buy tickets.",
+        "bodyUnlisted": "It goes live straight away. It is unlisted, so only people with the link can open it and buy tickets."
+      },
+      "unpublish": {
+        "title": "Unpublish {title}?",
+        "body": "It becomes a draft again. Its page stops working until you publish it again."
+      },
+      "duplicate": {
+        "title": "Duplicate {title}?",
+        "body": "You get a new draft with the same details and tickets. Set a new date, then publish. An uploaded cover is not copied."
+      },
+      "delete": {
+        "title": "Delete {title}?",
+        "body": "The event and its page are removed for good. This can’t be undone.",
+        "bodyDraft": "The draft is removed for good. This can’t be undone."
+      },
+      "save": {
+        "title": "Save your changes?",
+        "body": "The event page is updated straight away.",
+        "bodyDraft": "The draft is updated. Nothing is public until you publish.",
+        "bodyReschedule": "The date or time changes for people who already hold tickets. The event page is updated straight away."
+      },
+      "tiers": {
+        "title": "Save tickets?",
+        "body": "Prices, quantities and the order of your tickets are updated.",
+        "bodySold": "New prices apply to new sales only. People who already bought keep what they paid for."
+      },
+      "leave": {
+        "title": "Leave without saving?",
+        "body": "You have changes on this page that aren’t saved yet. They will be lost.",
+        "leave": "Leave",
+        "stay": "Keep editing"
+      }
+    },
+    "cover": {
+      "upload": "Upload a picture",
+      "replace": "Replace picture",
+      "remove": "Remove picture",
+      "yours": "Your picture",
+      "drop": "Drop to use as cover",
+      "preparing": "Preparing your picture…",
+      "uploading": "Uploading… {pct}%",
+      "progress": "Upload progress",
+      "hint": "PNG, JPEG or WebP. Landscape works best (16:9). We resize it for you.",
+      "stock": "Or pick one of ours",
+      "stockN": "Picture {n}",
+      "stockLocked": "Remove your picture to use one of ours.",
+      "waitingSave": "Your picture is uploaded when the draft is saved.",
+      "waitingDetails": "Add a title and a date: your picture is uploaded as soon as the draft can be saved.",
+      "failed": "The picture wasn’t uploaded. {why}",
+      "notConfigured": "Picture uploads aren’t available right now. Pick one of ours for the moment.",
+      "removeQ": "Remove your picture?",
+      "removeBody": "The event goes back to one of our pictures.",
+      "replaceQ": "Use this picture as the cover?",
+      "replaceBody": "The event page shows it straight away."
+    },
+    "dash": {
+      "draftsTitle": "Drafts",
+      "draftsHint": "Only your team can see these. Finish and publish when you’re ready.",
+      "finish": "Finish and publish",
+      "needs": "Still needs: {list}",
+      "readyToPublish": "Ready to publish",
+      "allEvents": "All events",
+      "noLive": {
+        "title": "Nothing published yet",
+        "text": "Publish an event and its sales, forecast and attendees show up here."
+      }
+    },
+    "extras": {
+      "title": "More for your event page",
+      "intro": "Optional. Each section only appears on the page when you fill it in.",
+      "optional": "Optional",
+      "count": "{n} added | {n} added",
+      "remove": "Remove {what}",
+      "lineup": {
+        "title": "Line-up",
+        "intro": "Who is performing, speaking or hosting.",
+        "name": "Name",
+        "namePh": "e.g. DJ Kemi",
+        "role": "Role",
+        "rolePh": "e.g. Headliner, Host",
+        "add": "Add a person",
+        "one": "this person"
+      },
+      "agenda": {
+        "title": "Agenda",
+        "intro": "What happens when, in the event’s own time.",
+        "time": "Time",
+        "what": "What happens",
+        "whatPh": "e.g. Doors open",
+        "note": "A short note (optional)",
+        "add": "Add an agenda item",
+        "one": "this item"
+      },
+      "faqs": {
+        "title": "Questions and answers",
+        "intro": "Answer what people always ask: parking, dress code, what to bring.",
+        "question": "Question",
+        "questionPh": "e.g. Is there parking?",
+        "answer": "Answer",
+        "add": "Add a question",
+        "one": "this question"
+      }
+    },
+    "form": {
+      "summaryHelp": "One line shown under the title and in search results.",
+      "descriptionHelp": "What people will experience, who it is for, what is included.",
+      "chipsCount": "({n} of {max})",
+      "removeChip": "Remove {item}",
+      "tagsPlaceholder": "Add a tag",
+      "tagsHelp": "Press Enter or a comma after each tag. Tags help people find your event.",
+      "formatHint": {
+        "inPerson": "People come to a venue",
+        "online": "Watched from anywhere",
+        "hybrid": "A venue and a stream"
+      },
+      "parking": "There is parking at the venue",
+      "when": "Date and time",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "zone": "Time zone",
+      "zoneSearch": "Search a city or time zone",
+      "zoneYours": "Your current time zone",
+      "zoneNone": "No time zone matches.",
+      "zoneNote": "Times are in the event’s time zone. Everyone sees them in that zone.",
+      "visibility": {
+        "title": "Who can find it",
+        "public": "Public",
+        "publicHint": "Shown in search and on Lykpass for everyone.",
+        "unlisted": "Unlisted",
+        "unlistedHint": "Only people with the link can open it."
+      },
+      "link": "Event link",
+      "linkPlaceholder": "your-event-name",
+      "linkPreview": "Your page:",
+      "linkAuto": "Leave it empty and we make one from the title.",
+      "linkHelp": "Lowercase letters, numbers and hyphens.",
+      "linkChangeNote": "Changing it breaks the old link wherever you have already shared it.",
+      "err": {
+        "title": "Add a title (at least 3 characters).",
+        "date": "Pick the date of the event.",
+        "endSame": "The end has to be after the start.",
+        "future": "The event has to start in the future.",
+        "venue": "Add the venue and the city.",
+        "streamLink": "Add the link where people watch. It has to start with https://",
+        "slugChars": "Use lowercase letters, numbers and single hyphens, with no hyphen at the start or end.",
+        "slugShort": "The link needs at least 3 characters.",
+        "slugTaken": "That link is already in use. Try another one.",
+        "faq": "Every question needs an answer (and every answer a question).",
+        "agenda": "Say what happens for every agenda item that has a note.",
+        "lineup": "Add a name for everyone in the line-up.",
+        "allHidden": "At least one ticket has to be visible on the event page.",
+        "tooManyTiers": "An event can have up to {max} ticket types."
+      }
+    },
+    "list": {
+      "intro": "Every event you run: drafts, on sale, past and cancelled.",
+      "loading": "Loading your events",
+      "failed": "We couldn’t load your events",
+      "retry": "Try again",
+      "emptyText": "Describe it in a sentence, add tickets and publish when you’re ready. You can save a draft at any point.",
+      "filter": "Filter events",
+      "tabs": {
+        "all": "All",
+        "drafts": "Drafts",
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "cancelled": "Cancelled"
+      },
+      "search": "Search your events",
+      "clearSearch": "Clear search",
+      "shown": "{n} event shown | {n} events shown",
+      "noMatch": "Nothing matches “{q}”",
+      "noMatchHint": "Check the spelling or search for a venue or city.",
+      "none": {
+        "all": "No events here",
+        "drafts": "No drafts",
+        "upcoming": "Nothing coming up",
+        "past": "No past events yet",
+        "cancelled": "No cancelled events"
+      },
+      "noneHint": "Events move between these tabs as they are published, happen or get cancelled.",
+      "showAll": "Show all events",
+      "menu": "Actions for {title}"
+    },
+    "state": {
+      "draft": "Draft",
+      "onSale": "On sale",
+      "paused": "Sales paused",
+      "soldOut": "Sold out",
+      "ended": "Ended",
+      "cancelled": "Cancelled",
+      "unlisted": "Unlisted",
+      "unlistedHint": "Only people with the link can open it."
+    },
+    "missing": {
+      "starts_at": "a start date in the future",
+      "tiers": "a ticket people can see",
+      "venue": "a venue",
+      "city": "a city"
+    },
+    "ready": {
+      "done": "Done",
+      "missing": "Missing",
+      "hint": {
+        "starts_at": "Pick a start date and time that haven’t passed.",
+        "venue": "Add both under Details.",
+        "tiers": "Add at least one ticket that isn’t hidden, with a name."
+      }
+    },
+    "tier": {
+      "presetsNote": "Pick a ready-made ticket or start from scratch. You can rename and change everything.",
+      "kind": "Paid or free",
+      "paid": "Paid",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "sold": "{n} sold | {n} sold",
+      "soldRules": "{n} ticket is sold: people per ticket is locked, and the quantity can’t go below {n}. A new price applies to new sales only. | {n} tickets are sold: people per ticket is locked, and the quantity can’t go below {n}. A new price applies to new sales only.",
+      "description": "Short description",
+      "descriptionPh": "What this ticket gets you",
+      "perks": "What’s included",
+      "perksPh": "e.g. Welcome drink",
+      "more": "Sales window, limits and visibility",
+      "minPerOrder": "Minimum per order",
+      "salesStart": "Sales start",
+      "salesStartNow": "As soon as it’s published",
+      "salesStartTime": "Sales start time",
+      "salesEnd": "Sales end",
+      "salesEndEvent": "When the event ends",
+      "salesEndTime": "Sales end time",
+      "clear": "Clear",
+      "hidden": "Hide this ticket from the event page",
+      "hiddenHint": "Keep it for guests, sponsors or later. Hidden tickets can’t be bought from the page.",
+      "hiddenBadge": "Hidden",
+      "err": {
+        "minOne": "Quantity and people per ticket have to be at least 1.",
+        "belowSold": "The quantity can’t go below the {n} ticket already sold. | The quantity can’t go below the {n} tickets already sold.",
+        "minAboveMax": "The minimum per order can’t be more than the maximum.",
+        "maxAboveCapacity": "The maximum per order can’t be more than the tickets to sell.",
+        "salesWindow": "Sales have to end after they start.",
+        "lastVisible": "A published event needs at least one ticket people can see. Unpublish it first to hide or remove them all."
+      },
+      "why": {
+        "removeSold": "{n} ticket is sold, so this can’t be removed. Hide it to stop selling it. | {n} tickets are sold, so this can’t be removed. Hide it to stop selling it."
+      }
+    },
+    "wizard": {
+      "saveDraft": "Save draft",
+      "saving": "Saving…",
+      "savedDraft": "Draft saved to your account",
+      "draftSaved": "Draft saved. Find it under Events.",
+      "draftSavedNoTiers": "Draft saved without the tickets: fix what is marked on the Tickets step and save again.",
+      "exitDraft": "Your draft is saved. Pick it up any time under Events.",
+      "done": {
+        "title": "{title} is live",
+        "body": "People can find it on Lykpass and buy tickets now. Share the link to get the word out.",
+        "bodyUnlisted": "It is unlisted: only people with this link can open it and buy tickets.",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "view": "View event",
+        "another": "Create another event"
+      }
+    },
+    "manage": {
+      "back": "Events",
+      "draft": {
+        "title": "This is a draft",
+        "body": "Only your team can see it. It has no public page until you publish.",
+        "saveFirst": "Save your changes first, then publish.",
+        "publish": "Publish event"
+      },
+      "ended": "This event has ended. You can still correct its details.",
+      "stats": {
+        "sold": "Tickets sold",
+        "gross": "Gross sales",
+        "left": "Tickets left"
+      },
+      "formatLocked": "The format can’t change once tickets are sold.",
+      "unsaved": "Unsaved changes",
+      "allSaved": "Everything is saved",
+      "discard": "Discard changes",
+      "ticketsIntro": "Add, change, reorder or remove tickets, then save them together.",
+      "addTier": "Add a ticket",
+      "soldRules": "Tickets with sales can’t be removed, and their quantity can’t go below what is sold. Hide one to stop selling it.",
+      "share": {
+        "title": "Share your event",
+        "draft": "Drafts aren’t public. Publish to get a page people can open."
+      },
+      "publish": {
+        "title": "Publish this event",
+        "text": "Makes the page public and opens ticket sales."
+      },
+      "unpublish": {
+        "title": "Unpublish this event",
+        "text": "Back to a draft, only while no ticket is sold."
+      },
+      "dupText": "Start a new draft with the same details and tickets. Pick a new date.",
+      "delete": {
+        "title": "Delete this event",
+        "text": "Removes it for good. Only possible while no ticket is sold."
+      }
+    }
+  }
+}

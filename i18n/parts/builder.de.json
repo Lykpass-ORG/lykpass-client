@@ -51,18 +51,14 @@
       "category": "Kategorie",
       "ageGuidance": "Altersempfehlung",
       "tags": "Tags",
-      "tagsHint": "(durch Kommas getrennt)",
       "format": "Format",
       "venue": "Location",
       "city": "Stadt",
       "address": "Adresse",
-      "date": "Datum",
-      "dateLabel": "Event-Datum",
       "starts": "Beginn",
       "startLabel": "Startzeit",
       "ends": "Ende",
       "endLabel": "Endzeit",
-      "lagosTime": "Alle Zeiten in Lagos-Zeit (WAT).",
       "overnight": "Dieses Event endet am nächsten Tag.",
       "venueCap": "Kapazität der Location",
       "venueCapHint": "(Personen, optional)",
@@ -74,9 +70,7 @@
     "defaults": {
       "ageAll": "Alle Altersgruppen.",
       "ageAdults": "Ab 18. Gültiger Ausweis am Einlass.",
-      "refund": "Volle Erstattung bis 7 Tage vor dem Event.",
-      "groupTicket": "Gruppenticket",
-      "oneEntry": "Ein Eintritt"
+      "refund": "Volle Erstattung bis 7 Tage vor dem Event."
     },
     "stream": {
       "title": "Stream",
@@ -91,19 +85,9 @@
       "replay": "Replay (Tage, 0 = keins)"
     },
     "errors": {
-      "title": "Gib einen Titel ein",
-      "description": "Beschreib das Event (mindestens ein Satz)",
-      "date": "Wähl ein Datum in der Zukunft",
-      "endSame": "Die Endzeit muss sich vom Beginn unterscheiden",
-      "max24h": "Events dürfen höchstens 24 Stunden dauern",
-      "venue": "Gib Location und Stadt an",
-      "streamLink": "Füg den https://-Link zu deinem externen Stream hinzu",
       "noTiers": "Füg mindestens eine Ticketkategorie hinzu",
       "tierName": "Jede Ticketkategorie braucht einen Namen",
       "tierNamesUnique": "Die Kategorien brauchen unterschiedliche Namen",
-      "aTier": "Eine Kategorie",
-      "maxPerOrder": "{name}: Das Maximum pro Bestellung darf die Tickets im Verkauf nicht übersteigen",
-      "minOne": "{name}: Personen pro Ticket und Tickets im Verkauf müssen mindestens 1 sein",
       "overCap": "Deine Tickets lassen {people} Personen zu, die Location fasst aber nur {cap}. Verkauf weniger Tickets oder erhöhe die Kapazität."
     },
     "tickets": {
@@ -137,18 +121,12 @@
       "publish": "Veröffentlichen"
     },
     "tiers": {
-      "setup": "Wie willst du deine Tickets einrichten?",
-      "general": "Standardkategorien",
-      "generalBody": "Wähl aus Standardnamen: {names}. Käufer kennen sie.",
-      "custom": "Eigene Kategorien",
-      "customBody": "Benenn eigene Kategorien und leg fest, wie viele Personen jede zulässt und wie viele du verkaufst.",
       "add": "Kategorie hinzufügen",
       "addCustom": "Eigene Kategorie hinzufügen",
       "empty": "Noch keine Kategorien. Füg mindestens eine hinzu, um Tickets zu verkaufen.",
       "name": "Name der Kategorie",
       "namePlaceholder": "z. B. Crew, Geburtstagstisch, Backstage",
       "nameRequired": "Gib dieser Kategorie einen Namen",
-      "generalBadge": "Standardkategorie",
       "remove": "{name} entfernen",
       "fallback": "Kategorie",
       "peoplePerTicket": "Personen pro Ticket",

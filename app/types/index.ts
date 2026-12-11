@@ -1,6 +1,19 @@
 export type EventFormat = 'in-person' | 'online' | 'hybrid'
-export type EventStatus = 'scheduled' | 'starting-soon' | 'live' | 'ended' | 'replay' | 'cancelled'
-export type Category = 'Music' | 'Nightlife' | 'Food & Drink' | 'Arts & Culture' | 'Business' | 'Tech' | 'Wellness' | 'Comedy'
+/** `draft`: only its organizer sees it (it never appears in the public catalogue). */
+export type EventStatus = 'draft' | 'scheduled' | 'starting-soon' | 'live' | 'ended' | 'replay' | 'cancelled'
+export type Category =
+  | 'Music' | 'Nightlife' | 'Food & Drink' | 'Arts & Culture' | 'Business' | 'Tech' | 'Wellness' | 'Comedy' | 'Sports' | 'Film'
+  | 'Fashion' | 'Education' | 'Family' | 'Community' | 'Charity' | 'Faith' | 'Gaming' | 'Travel' | 'Other'
+/** `unlisted`: reachable by its link, never listed in the catalogue. */
+export type EventVisibility = 'public' | 'unlisted'
+/** Where a tier's sales stand right now, as the API works it out. */
+export type TierSaleStatus = 'on-sale' | 'scheduled' | 'ended' | 'sold-out'
+/** What stops a draft from being published: the API's `publish_blockers`. */
+export type PublishBlocker = 'starts_at' | 'tiers' | 'venue' | 'city'
+export interface EventFaq { question: string; answer: string }
+/** One line of the programme. `time` is the clock time at the venue, "HH:MM". */
+export interface EventAgendaItem { time: string; title: string; description: string }
+export interface EventLineupItem { name: string; role: string }
 
 export type TierPreset = 'individual' | 'duo' | 'trio' | 'group-5' | 'table' | 'vip' | 'custom'
 
@@ -13,9 +26,18 @@ export interface TicketTier {
   /** Total tickets of this tier the organizer is selling. */
   capacity: number
   description: string
-  price: number // naira, 0 = free
+  price: number // major units of the event's currency, 0 = free
   remaining: number
   maxPerOrder: number
+  minPerOrder: number
+  /** ISO instants; null: on sale once published / until the event ends. */
+  salesStartsAt: string | null
+  salesEndsAt: string | null
+  saleStatus: TierSaleStatus
+  /** Kept off the event page. Only the organizer's view contains hidden tiers. */
+  hidden: boolean
+  /** Tickets sold. Only in the organizer's view. */
+  sold?: number
   perks: string[]
 }
 
@@ -34,7 +56,17 @@ export interface LykEvent {
   address: string
   startsAt: string // ISO
   endsAt: string
+  /** IANA name ("Africa/Lagos"): show the event's times in it (fmtDate / fmtTime take it). */
+  timezone: string
+  visibility: EventVisibility
+  publishedAt: string | null
+  /** The cover to show: the uploaded one, else one of our own pictures, else the default. */
   image: string
+  /** True when `image` is a file the organizer uploaded. */
+  hasUploadedCover: boolean
+  faqs: EventFaq[]
+  agenda: EventAgendaItem[]
+  lineup: EventLineupItem[]
   /** ISO 3166-1 alpha-2: where it is sold, the organizer's country. */
   country: string
   /** ISO 4217. Tier prices are in its major units (8000 = ₦8,000). */
@@ -49,30 +81,20 @@ export interface LykEvent {
   stream?: { source: 'lykluk' | 'external'; joinOpensMinutesBefore: number; replayDays?: number }
   /** Set when sales are paused by the organizer. Existing tickets stay valid. */
   salesPaused?: boolean
+  /* Only in the organizer's own view (useMyEvents); absent in the public catalogue. */
+  /** Where it is watched, when not on Lykluk. */
+  onlineUrl?: string | null
+  ticketsSold?: number
+  ticketsTotal?: number
+  /** Empty when a draft is ready to publish. */
+  publishBlockers?: PublishBlocker[]
+  createdAt?: string
+  updatedAt?: string
   /** Moderation triage: AI flags, a human decides. Absent means clear. */
   moderation?: Moderation
 }
 
 export interface Moderation { state: 'clear' | 'in-review' | 'rejected'; reasons: string[]; priority: 'low' | 'medium' | 'high'; submittedAt: string; decidedAt?: string; note?: string }
-
-export interface SearchSignal { label: string; kind: 'city' | 'price' | 'date' | 'category' | 'format' | 'vibe' | 'feature' }
-
-export interface ParsedQuery {
-  raw: string
-  city?: string
-  maxPrice?: number
-  dateRange?: { from: Date; to: Date; label: string }
-  category?: Category
-  format?: EventFormat
-  parking?: boolean
-  free?: boolean
-  keywords: string[]
-  signals: SearchSignal[]
-  /** Standard keyword search: events must contain at least one of the words. */
-  strict?: boolean
-}
-
-export interface SearchHit { event: LykEvent; reasons: string[]; score: number }
 
 export interface Attendee { id: string; name: string; email: string; group: number; code: string }
 

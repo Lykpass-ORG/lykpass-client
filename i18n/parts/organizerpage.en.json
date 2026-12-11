@@ -1,0 +1,28 @@
+{
+  "organizerPage": {
+    "notFound": {
+      "title": "Organizer not found",
+      "body": "This organizer isn't on Lykpass, or the link is wrong.",
+      "seoTitle": "Organizer not found · Lykpass"
+    },
+    "error": {
+      "title": "We couldn't load this organizer"
+    },
+    "since": "On Lykpass since {date}",
+    "website": "Website, opens in a new tab",
+    "tabs": {
+      "label": "Events",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "empty": {
+      "upcoming": "{name} has nothing coming up right now",
+      "past": "{name} has no past events yet",
+      "seePast": "See past events"
+    },
+    "seo": {
+      "title": "{name}: events and tickets · Lykpass",
+      "description": "Upcoming and past events by {name}. See dates and real prices, and book tickets on Lykpass."
+    }
+  }
+}

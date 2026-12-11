@@ -1,13 +1,16 @@
-import type { Category, EventFormat, LykEvent, TierPreset } from '~/types'
-import type { ApiEvent, ApiEventCategory, ApiEventFormat, ApiEventInput, ApiEventUpdate } from '~/utils/api'
+import type { Category, EventFormat, EventVisibility, LykEvent, TierPreset, TierSaleStatus } from '~/types'
+import type { ApiEvent, ApiEventCategory, ApiEventFormat, ApiEventVisibility, ApiTierSaleStatus } from '~/utils/api'
 
 /* The API speaks codes and minor units; the app speaks its own labels and major units. Map once, here. */
 
 const CATEGORY: Record<ApiEventCategory, Category> = {
   MUSIC: 'Music', NIGHTLIFE: 'Nightlife', FOOD_DRINK: 'Food & Drink', ARTS_CULTURE: 'Arts & Culture',
-  BUSINESS: 'Business', TECH: 'Tech', WELLNESS: 'Wellness', COMEDY: 'Comedy',
+  BUSINESS: 'Business', TECH: 'Tech', WELLNESS: 'Wellness', COMEDY: 'Comedy', SPORTS: 'Sports', FILM: 'Film',
+  FASHION: 'Fashion', EDUCATION: 'Education', FAMILY: 'Family', COMMUNITY: 'Community', CHARITY: 'Charity',
+  FAITH: 'Faith', GAMING: 'Gaming', TRAVEL: 'Travel', OTHER: 'Other',
 }
 const FORMAT: Record<ApiEventFormat, EventFormat> = { IN_PERSON: 'in-person', ONLINE: 'online', HYBRID: 'hybrid' }
+const SALE: Record<ApiTierSaleStatus, TierSaleStatus> = { ON_SALE: 'on-sale', SCHEDULED: 'scheduled', ENDED: 'ended', SOLD_OUT: 'sold-out' }
 const invert = <K extends string, V extends string>(o: Record<K, V>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, k])) as Record<V, K>
 const CATEGORY_CODE = invert(CATEGORY)
 const FORMAT_CODE = invert(FORMAT)
@@ -15,6 +18,8 @@ const PRESETS: readonly TierPreset[] = ['individual', 'duo', 'trio', 'group-5', 
 
 /** Picture shown when an event has no cover. */
 export const DEFAULT_COVER = '/images/crowd-golden.jpg'
+/** Our own pictures an organizer can pick as a cover instead of uploading one. */
+export const STOCK_COVERS = ['/images/live-singer.jpg', '/images/party-crowd.jpg', '/images/festival-stage.jpg', '/images/dance-floor.jpg', '/images/crowd-golden.jpg', '/images/organizer-orange.jpg', '/images/waxprint-dancers.jpg', '/images/portrait-orange-blazer.jpg'] as const
 
 /** Digits after the decimal point in a currency: 2 for NGN and GBP, 0 for JPY. */
 const digits = (currency: string) => {
@@ -25,7 +30,13 @@ export const toMinor = (n: number, currency: string) => Math.round(n * 10 ** dig
 
 export const categoryCode = (c: Category): ApiEventCategory => CATEGORY_CODE[c]
 export const formatCode = (f: EventFormat): ApiEventFormat => FORMAT_CODE[f]
+export const visibilityCode = (v: EventVisibility): ApiEventVisibility => (v === 'unlisted' ? 'UNLISTED' : 'PUBLIC')
 
+/**
+ * An event as the app uses it. The same shape serves the public catalogue and the organizer's own view;
+ * the organizer-only fields (`onlineUrl`, `ticketsSold`, `ticketsTotal`, `publishBlockers`, tier `sold`,
+ * hidden tiers) are filled only when the API sent them.
+ */
 export function toLykEvent(a: ApiEvent): LykEvent {
   return {
     id: a.id,
@@ -33,24 +44,33 @@ export function toLykEvent(a: ApiEvent): LykEvent {
     title: a.title,
     summary: a.summary,
     description: a.description,
-    category: CATEGORY[a.category],
+    category: CATEGORY[a.category] ?? 'Other',
     tags: a.tags,
     format: FORMAT[a.format],
     // Live, ended and replay are worked out from the times where they are shown (shownStatus()).
-    status: a.status === 'CANCELLED' ? 'cancelled' : 'scheduled',
+    status: a.status === 'DRAFT' ? 'draft' : a.status === 'CANCELLED' ? 'cancelled' : 'scheduled',
     city: a.city,
     venue: a.venue,
     address: a.address,
     startsAt: a.starts_at,
     endsAt: a.ends_at,
+    timezone: a.timezone || 'UTC',
+    visibility: a.visibility === 'UNLISTED' ? 'unlisted' : 'public',
+    publishedAt: a.published_at ?? null,
     image: a.image_url || DEFAULT_COVER,
+    hasUploadedCover: !!a.has_uploaded_cover,
+    faqs: a.faqs ?? [],
+    agenda: a.agenda ?? [],
+    lineup: a.lineup ?? [],
     country: a.country,
     currency: a.currency,
     organizer: { id: a.organizer.id, name: a.organizer.name, verified: a.organizer.verified, events: a.organizer.events, logo: a.organizer.logo_url },
     tiers: a.tiers.map((t) => ({
       id: t.id, name: t.name, preset: (PRESETS as readonly string[]).includes(t.preset) ? (t.preset as TierPreset) : 'custom',
       groupSize: t.group_size, capacity: t.capacity, remaining: t.remaining, description: t.description,
-      price: fromMinor(t.price, a.currency), maxPerOrder: t.max_per_order, perks: t.perks,
+      price: fromMinor(t.price, a.currency), maxPerOrder: t.max_per_order, minPerOrder: t.min_per_order ?? 1,
+      salesStartsAt: t.sales_starts_at ?? null, salesEndsAt: t.sales_ends_at ?? null, saleStatus: SALE[t.sale_status] ?? 'on-sale',
+      hidden: !!t.hidden, ...(t.sold != null ? { sold: t.sold } : {}), perks: t.perks,
     })),
     ageGuidance: a.age_guidance,
     refundPolicy: a.refund_policy,
@@ -58,37 +78,17 @@ export function toLykEvent(a: ApiEvent): LykEvent {
     popularity: a.popularity,
     stream: a.stream ? { source: a.stream.source, joinOpensMinutesBefore: a.stream.join_opens_minutes_before, replayDays: a.stream.replay_days ?? undefined } : undefined,
     salesPaused: a.sales_paused,
+    ...(a.online_url !== undefined ? { onlineUrl: a.online_url } : {}),
+    ...(a.tickets_sold != null ? { ticketsSold: a.tickets_sold } : {}),
+    ...(a.tickets_total != null ? { ticketsTotal: a.tickets_total } : {}),
+    ...(a.publish_blockers != null ? { publishBlockers: a.publish_blockers } : {}),
+    createdAt: a.created_at,
+    updatedAt: a.updated_at,
   }
 }
 
-/** The fields of an edit the API stores. Anything else (moderation notes) stays on this device. */
-export function toEventUpdate(p: Partial<LykEvent>): ApiEventUpdate {
-  const out: ApiEventUpdate = {}
-  if (p.title !== undefined) out.title = p.title
-  if (p.summary !== undefined) out.summary = p.summary
-  if (p.description !== undefined) out.description = p.description
-  if (p.category !== undefined) out.category = categoryCode(p.category)
-  if (p.tags !== undefined) out.tags = p.tags
-  if (p.city !== undefined) out.city = p.city
-  if (p.venue !== undefined) out.venue = p.venue
-  if (p.address !== undefined) out.address = p.address
-  if (p.startsAt !== undefined) out.starts_at = p.startsAt
-  if (p.endsAt !== undefined) out.ends_at = p.endsAt
-  if (p.image !== undefined) out.image_url = p.image === DEFAULT_COVER ? null : p.image
-  if (p.ageGuidance !== undefined) out.age_guidance = p.ageGuidance
-  if (p.refundPolicy !== undefined) out.refund_policy = p.refundPolicy
-  if (p.parking !== undefined) out.parking = p.parking
-  if (p.salesPaused !== undefined) out.sales_paused = p.salesPaused
-  return out
+/** What the public catalogue holds for an organizer's event: no hidden tiers, nothing only the organizer sees. */
+export function toPublicEvent(e: LykEvent): LykEvent {
+  const { onlineUrl: _o, ticketsSold: _s, ticketsTotal: _t, publishBlockers: _b, ...rest } = e
+  return { ...rest, tiers: e.tiers.filter((t) => !t.hidden).map(({ sold: _sold, ...t }) => t) }
 }
-
-export type NewEvent = Omit<ApiEventInput, 'category' | 'format' | 'tiers'> & {
-  category: Category; format: EventFormat
-  tiers: { name: string; preset: string; groupSize: number; capacity: number; description: string; price: number; maxPerOrder: number; perks: string[] }[]
-}
-export const toEventInput = (e: NewEvent, currency: string): ApiEventInput => ({
-  ...e,
-  category: categoryCode(e.category),
-  format: formatCode(e.format),
-  tiers: e.tiers.map((t) => ({ name: t.name, preset: t.preset, group_size: t.groupSize, capacity: t.capacity, description: t.description, price: toMinor(t.price, currency), max_per_order: t.maxPerOrder, perks: t.perks })),
-})

@@ -6,7 +6,7 @@ export const siteOrigin = () => {
   return (base || 'https://app.lykpass.com').replace(/\/$/, '')
 }
 
-interface SitemapEvent { slug: string; status: string; starts_at: string; image_url: string | null }
+interface SitemapEvent { slug: string; status: string; starts_at: string; image_url: string | null; organizer: { id: string } }
 interface Page { data: SitemapEvent[]; meta: { pagination?: { next_cursor: string | null } | null } }
 
 /** Events that may appear in search: every event the API lists that isn't cancelled (up to 1,000). */

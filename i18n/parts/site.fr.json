@@ -35,7 +35,7 @@
     },
     "ask": {
       "label": "Décrivez ce qui vous fait envie",
-      "placeholder": "Soirée jazz sur un rooftop à moins de 15 000 ₦ ce week-end",
+      "placeholder": "Soirée jazz sur un rooftop ce week-end",
       "submit": "Trouver",
       "submitLabel": "Rechercher"
     },
@@ -45,7 +45,9 @@
       "why": "Pourquoi cet événement",
       "soldOut": "Complet",
       "from": "Dès",
-      "view": "Voir"
+      "view": "Voir",
+      "sellingFast": "Très demandé",
+      "salesEnded": "Ventes terminées"
     },
     "aiLabel": "Assisté par IA",
     "comingSoon": {

@@ -1,15 +1,16 @@
-import { events, getEvent, setCatalogue, upsertEvent } from '~/data/events'
+import { events, setCatalogue, upsertEvent } from '~/data/events'
 import type { LykEvent } from '~/types'
-import type { ApiEnvelope, ApiEvent, ApiEventUpdate } from '~/utils/api'
-import { toEventInput, toEventUpdate, toLykEvent, toMinor, type NewEvent } from '~/utils/eventsApi'
+import type { ApiEnvelope, ApiEvent } from '~/utils/api'
+import { ApiError } from '~/utils/api'
 
 /** Pages of 100 read when the app starts. The catalogue is small for now; past this, pages should ask the API. */
 const CATALOGUE_PAGES = 5
 /** The server reuses one read of the catalogue for this long, so every page view doesn't call the API. */
 const SERVER_TTL_MS = 30_000
 let serverCache: { at: number; list: ApiEvent[] } | null = null
+let upcomingCache: { at: number; list: ApiEvent[] } | null = null
 
-/** Events from the API: reading the catalogue, and an organizer's changes (each saved by the API first). */
+/** The public catalogue, read from the API. An organizer's own events and every change to them: useMyEvents. */
 export function useEvents() {
   const api = useApi()
 
@@ -27,9 +28,24 @@ export function useEvents() {
     return list
   }
 
-  /** One event, read from the API when it isn't in the catalogue yet (a link to a brand-new event). */
+  /**
+   * One event by its link, read from the API when it isn't in the catalogue (an unlisted event, a
+   * brand-new one). Null when there is no such event; any other failure throws, so a page can offer Retry.
+   */
   const fetchEvent = async (slug: string): Promise<ApiEvent | null> => {
-    try { return (await api.get<ApiEvent>(`/events/${encodeURIComponent(slug)}`)).data } catch { return null }
+    try { return (await api.get<ApiEvent>(`/events/${encodeURIComponent(slug)}`)).data } catch (e) {
+      // 422: a slug the API's own pattern refuses, so no event can have it.
+      if (e instanceof ApiError && (e.status === 404 || e.status === 422)) return null
+      throw e
+    }
+  }
+
+  /** The next events to happen, soonest first, for the home page. The server reuses one read briefly. */
+  const readUpcoming = async (): Promise<ApiEvent[]> => {
+    if (import.meta.server && upcomingCache && Date.now() - upcomingCache.at < SERVER_TTL_MS) return upcomingCache.list
+    const list = (await api.get<ApiEvent[]>('/events?upcoming=true&limit=24')).data
+    if (import.meta.server) upcomingCache = { at: Date.now(), list }
+    return list
   }
 
   const keep = (a: ApiEvent, local?: LykEvent) => {
@@ -38,41 +54,5 @@ export function useEvents() {
     return upsertEvent(next)
   }
 
-  /** Publish a new event for the organizer being worked in. Prices are in major units of `currency`. */
-  const create = async (e: NewEvent, currency: string) =>
-    keep((await api.post<ApiEvent>('/organizers/me/events', toEventInput(e, currency), true)).data)
-
-  /** Save an edit. Only what the API stores is sent; the event is replaced with what it answers. */
-  const update = async (slug: string, patch: Partial<LykEvent>) => {
-    const e = getEvent(slug)
-    if (!e) return
-    if (patch.moderation !== undefined) e.moderation = patch.moderation
-    const body: ApiEventUpdate = toEventUpdate(patch)
-    if (!Object.keys(body).length) return e
-    return keep((await api.patch<ApiEvent>(`/organizers/me/events/${e.id}`, body)).data, e)
-  }
-
-  /** Change ticket tiers: a new price (new sales only) and/or more capacity. */
-  const updateTiers = async (slug: string, edits: Record<string, { price?: number; capacityAdd?: number }>) => {
-    let e = getEvent(slug)
-    if (!e) return
-    for (const [id, ed] of Object.entries(edits)) {
-      const tier = e.tiers.find((x) => x.id === id)
-      if (!tier) continue
-      const body: { price?: number; capacity?: number } = {}
-      if (ed.price !== undefined) body.price = toMinor(Math.max(0, ed.price), e.currency)
-      if (ed.capacityAdd) body.capacity = tier.capacity + ed.capacityAdd
-      if (!Object.keys(body).length) continue
-      e = keep((await api.patch<ApiEvent>(`/organizers/me/events/${e.id}/tiers/${id}`, body)).data, e)
-    }
-    return e
-  }
-
-  const cancel = async (slug: string) => {
-    const e = getEvent(slug)
-    if (!e) return
-    return keep((await api.post<ApiEvent>(`/organizers/me/events/${e.id}/cancel`, undefined, true)).data, e)
-  }
-
-  return { events, readCatalogue, setCatalogue, fetchEvent, keep, create, update, updateTiers, cancel }
+  return { events, readCatalogue, readUpcoming, setCatalogue, fetchEvent, keep }
 }

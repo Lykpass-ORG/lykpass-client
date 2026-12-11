@@ -24,7 +24,8 @@
     "skipToContent": "Skip to content",
     "home": "Lykpass home",
     "toDark": "Switch to dark theme",
-    "toLight": "Switch to light theme"
+    "toLight": "Switch to light theme",
+    "retry": "Try again"
   },
   "enums": {
     "category": {
@@ -35,7 +36,18 @@
       "business": "Business",
       "tech": "Tech",
       "wellness": "Wellness",
-      "comedy": "Comedy"
+      "comedy": "Comedy",
+      "sports": "Sports",
+      "film": "Film",
+      "fashion": "Fashion",
+      "education": "Education",
+      "family": "Family",
+      "community": "Community",
+      "charity": "Charity",
+      "faith": "Faith",
+      "gaming": "Gaming",
+      "travel": "Travel",
+      "other": "Other"
     },
     "format": {
       "inPerson": "In person",
@@ -48,7 +60,8 @@
       "live": "Live now",
       "ended": "Ended",
       "replay": "Replay available",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "draft": "Draft"
     },
     "preset": {
       "individual": "Individual",
@@ -539,18 +552,14 @@
       "category": "Category",
       "ageGuidance": "Age guidance",
       "tags": "Tags",
-      "tagsHint": "(comma separated)",
       "format": "Format",
       "venue": "Venue",
       "city": "City",
       "address": "Address",
-      "date": "Date",
-      "dateLabel": "Event date",
       "starts": "Starts",
       "startLabel": "Start time",
       "ends": "Ends",
       "endLabel": "End time",
-      "lagosTime": "All times are Lagos time (WAT).",
       "overnight": "This event ends the next day.",
       "venueCap": "Venue capacity",
       "venueCapHint": "(people, optional)",
@@ -562,9 +571,7 @@
     "defaults": {
       "ageAll": "All ages.",
       "ageAdults": "18+. Valid ID at the door.",
-      "refund": "Full refund up to 7 days before the event.",
-      "groupTicket": "Group ticket",
-      "oneEntry": "One entry"
+      "refund": "Full refund up to 7 days before the event."
     },
     "stream": {
       "title": "Stream",
@@ -579,19 +586,9 @@
       "replay": "Replay (days, 0 = none)"
     },
     "errors": {
-      "title": "Add a title",
-      "description": "Describe the event (at least a sentence)",
-      "date": "Pick a date in the future",
-      "endSame": "End time must be different from the start",
-      "max24h": "Events can run for up to 24 hours",
-      "venue": "Add the venue and city",
-      "streamLink": "Add the https:// link to your external stream",
       "noTiers": "Add at least one ticket tier",
       "tierName": "Every tier needs a name",
       "tierNamesUnique": "Tier names must be different",
-      "aTier": "A tier",
-      "maxPerOrder": "{name}: max per order can't be more than the tickets you're selling",
-      "minOne": "{name}: people per ticket and tickets to sell must be at least 1",
       "overCap": "Your tickets admit {people} people but the venue holds {cap}. Lower the tickets to sell or raise the venue capacity."
     },
     "tickets": {
@@ -625,18 +622,12 @@
       "publish": "Publish event"
     },
     "tiers": {
-      "setup": "How do you want to set up tickets?",
-      "general": "General tiers",
-      "generalBody": "Pick from standard names: {names}. Buyers recognise them.",
-      "custom": "Custom tiers",
-      "customBody": "Name your own tiers, set how many people each admits and how many you'll sell.",
       "add": "Add a tier",
       "addCustom": "Add custom tier",
       "empty": "No tiers yet. Add at least one to sell tickets.",
       "name": "Tier name",
       "namePlaceholder": "e.g. Squad, Birthday table, Backstage",
       "nameRequired": "Give this tier a name",
-      "generalBadge": "General tier",
       "remove": "Remove {name}",
       "fallback": "tier",
       "peoplePerTicket": "People per ticket",
@@ -840,13 +831,13 @@
       "hero": {
         "eyebrow": "Tell Boris what you feel like doing",
         "title": "Say what you want. Get real, bookable events.",
-        "sub": "Budget, date, vibe, parking: describe it in your own words. Every price and date you see comes from the event itself."
+        "sub": "City, date, vibe, free or online: describe it in your own words. Every price and date you see comes from the event itself."
       },
       "prompts": {
-        "rooftop": "Rooftop jazz night under ₦15k this weekend",
+        "rooftop": "Rooftop jazz night this weekend",
         "abuja": "Free things to do in Abuja",
-        "online": "Online events tonight under ₦5k",
-        "chill": "Chill live music with parking"
+        "online": "Online events tonight",
+        "chill": "Chill live music next week"
       },
       "categories": "Browse by category",
       "forYou": {
@@ -894,16 +885,6 @@
       "pageTitle": "Discover events · Lykpass",
       "thinking": "Reading your request…",
       "understood": "Boris understood:",
-      "standard": "Standard search",
-      "keywordMatches": "Showing keyword matches.",
-      "refine": {
-        "title": "Refine your search",
-        "cheaper": "Cheaper",
-        "parking": "Somewhere with parking",
-        "online": "Online only",
-        "plan": "Plan my weekend"
-      },
-      "aiUnavailable": "AI search is unavailable right now, so you're seeing standard keyword and filter results.",
       "aiOff": "AI search is switched off right now, so you're seeing standard keyword and filter results.",
       "bookingNormal": "Booking works as normal.",
       "filters": {
@@ -913,27 +894,39 @@
         "anywhere": "Anywhere",
         "format": "Format",
         "any": "Any",
-        "maxPrice": "Max price",
-        "maxPriceLabel": "Maximum price in naira",
-        "parking": "Parking available",
-        "clear": "Clear filters",
-        "simulateOutage": "Prototype: simulate AI outage"
+        "allCategories": "All",
+        "date": "Date",
+        "anyDate": "Any date",
+        "pickDates": "Pick dates",
+        "from": "From",
+        "to": "To",
+        "free": "Free",
+        "freeOnly": "Free events only",
+        "fromDate": "From {date}",
+        "untilDate": "Until {date}",
+        "active": "Active filters:",
+        "remove": "Remove filter: {filter}",
+        "clearAll": "Clear all"
       },
       "results": "Results",
       "allUpcoming": "All upcoming events",
       "count": "{n} event | {n} events",
-      "rankedNote": "Ranked with AI. Facts shown come from each event's record.",
-      "plan": {
-        "title": "Your plan",
-        "hide": "Hide",
-        "intro": "The best matches in time order, with at least 90 minutes between events. Every time and price is from the event itself.",
-        "timeRange": "{start} to {end}",
-        "daysLater": "{n} day later | {n} days later",
-        "hoursLater": "{h} h {m} min later"
-      },
       "empty": {
         "title": "No events match all of that",
-        "body": "Nothing available meets every filter. Try a higher budget, a wider date or fewer filters."
+        "body": "Nothing coming up fits every filter. Try wider dates, another city or fewer filters.",
+        "host": "Hosting something like this?"
+      },
+      "countMore": "{n}+ events",
+      "sorted": "Soonest first",
+      "loadMore": "Show more events",
+      "moreFailed": "We couldn't load more events.",
+      "error": {
+        "title": "We couldn't load events",
+        "body": "Check your connection and try again."
+      },
+      "none": {
+        "title": "No events here yet",
+        "body": "The first ones are on their way. Hosting something? Put it on Lykpass and it shows up here."
       }
     },
     "saved": {
@@ -945,7 +938,18 @@
       "emptyTitle": "Nothing saved yet",
       "emptyBody": "Tap the heart on an event to keep it here.",
       "find": "Find events",
-      "past": "Past and cancelled"
+      "past": "Past and cancelled",
+      "error": "We couldn't load your saved events",
+      "offer": {
+        "title": "Keep these on every device",
+        "body": "They're saved on this device only. Sign in and they follow you everywhere.",
+        "cta": "Sign in",
+        "toast": "Saved on this device. Sign in to keep it everywhere."
+      },
+      "failed": {
+        "save": "We couldn't save that event. Try again.",
+        "unsave": "We couldn't remove that event. Try again."
+      }
     }
   },
   "event": {
@@ -976,11 +980,38 @@
     "saved": "Saved",
     "details": {
       "label": "Event details",
-      "time": "{start} to {end}, Lagos time",
+      "yourTime": "Your time: {when}",
+      "maps": "Open in Maps",
+      "online": "Online event",
+      "onlineHint": "The organizer tells ticket holders how to join.",
       "age": "Age guidance",
       "parking": "Parking available",
       "noParking": "No parking listed",
       "byOrganizer": "Listed by the organizer"
+    },
+    "unlisted": "This event is unlisted. Only people with the link can see it.",
+    "error": {
+      "title": "We couldn't load this event",
+      "body": "Check your connection and try again."
+    },
+    "tags": "Tags",
+    "lineup": "Line-up",
+    "agenda": "Schedule",
+    "agendaZone": "All times {zone}",
+    "faqs": "Questions and answers",
+    "more": "More from {name}",
+    "share": {
+      "title": "Share this event",
+      "native": "Share",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "copyFailed": "We couldn't copy the link. Copy it from the address bar.",
+      "on": "Share on {network}"
+    },
+    "calendar": {
+      "add": "Add to calendar",
+      "google": "Google Calendar",
+      "ics": "Apple, Outlook and others (.ics)"
     },
     "about": "About this event",
     "live": {
@@ -991,11 +1022,18 @@
     "refundPolicy": "Refund policy",
     "organizer": {
       "label": "Organizer",
+      "by": "By {name}",
+      "view": "View organizer",
       "verified": "Verified organizer",
       "events": "{n} event on Lykpass | {n} events on Lykpass"
     },
     "tickets": {
       "title": "Tickets",
+      "soon": "On sale soon",
+      "salesStart": "Sales start {date}",
+      "salesEnd": "Sales end {date}",
+      "minPerOrder": "Minimum {n} per order",
+      "maxPerOrder": "Maximum {n} per order",
       "onlyLeft": "Only {n} left",
       "each": "{price} each",
       "removeOne": "Remove one {name} ticket",
@@ -1045,7 +1083,7 @@
         "left": "{n} left",
         "parkingYes": "Yes, parking is available at {venue}.",
         "parkingNo": "The organizer hasn't listed parking at {venue}. A ride-hailing drop-off is the safer plan.",
-        "when": "{date}, {start} to {end} (Lagos time).",
+        "when": "{when}.",
         "noStream": "This is an in-person event with no livestream.",
         "join": "Ticket holders get a Join live button on their ticket {n} minute before the start. | Ticket holders get a Join live button on their ticket {n} minutes before the start.",
         "replay": "Replay access lasts {n} day for ticket holders. | Replay access lasts {n} days for ticket holders.",
@@ -1180,6 +1218,7 @@
       "grow": "Grow",
       "business": "Business",
       "dashboard": "Dashboard",
+      "myEvents": "Events",
       "createEvent": "Create event",
       "attendees": "Attendees and guest list",
       "marketing": "Marketing",
@@ -1373,14 +1412,6 @@
         "cancelled": "This event was cancelled.",
         "paused": "Ticket sales are paused by the organizer. Existing tickets stay valid.",
         "ended": "This event has ended."
-      },
-      "moderation": {
-        "prohibited": "Possible prohibited content",
-        "free": "Says “free” but has priced tickets (misleading pricing)",
-        "price": "Unusually high ticket price",
-        "spam": "Looks like spam",
-        "duplicate": "Possible duplicate listing",
-        "cleared": "Cleared automatically after edits"
       }
     },
     "dashboard": {
@@ -1395,10 +1426,6 @@
         "evening": "Good evening, {name}"
       },
       "intro": "Here's how your events are doing. Figures are sample data in this prototype.",
-      "inReviewTitle": "{title} is in review.",
-      "inReview": "{title} A person checks flagged listings before they go live: {reasons}. You can fix it from the event page and it goes back in the queue.",
-      "published": "Your event is published and live on the attendee site.",
-      "viewIt": "View it",
       "summary": "Summary",
       "gross": "Gross ticket sales",
       "grossNote": "{tickets} across {events}, before payment provider fees",
@@ -1423,8 +1450,6 @@
       },
       "yourEvents": "Your events",
       "soldOf": "{sold} of {total} sold",
-      "underReview": "Under review",
-      "rejected": "Rejected",
       "selected": "Selected event",
       "byTier": "Sales by tier",
       "tierSplit": "Tier split: {list}",
@@ -1562,61 +1587,22 @@
       "manage": "Manage",
       "notFound": "Event not found",
       "notFoundText": "It may belong to another organizer or no longer exist.",
-      "backToDashboard": "Back to dashboard",
-      "soldOf": "{sold} of {total} tickets sold",
-      "salesPaused": "Sales paused",
       "viewPublic": "View public page",
-      "inReview": "This event is in review and isn't public yet.",
-      "rejected": "This event was rejected.",
-      "reviewerNote": "Reviewer note: {note}",
-      "fixAndSave": "Edit the details below and save to send it back for review.",
-      "closedEnded": "This event has ended, so editing is closed.",
       "closedCancelled": "This event was cancelled, so editing is closed.",
       "details": "Details",
-      "f": {
-        "title": "Title",
-        "summary": "One-line summary",
-        "description": "Description",
-        "category": "Category",
-        "age": "Age guidance",
-        "venue": "Venue",
-        "city": "City",
-        "address": "Address",
-        "date": "Date",
-        "eventDate": "Event date",
-        "starts": "Starts",
-        "startTime": "Start time",
-        "ends": "Ends",
-        "endTime": "End time",
-        "refund": "Refund policy"
-      },
       "refundNote": "Changing this only applies to new buyers. People who already bought keep the policy they agreed to.",
       "rescheduleAck": "You're changing the date or time with {n} ticket sold. Ticket holders are emailed the new time and may ask for refunds. | You're changing the date or time with {n} tickets sold. Ticket holders are emailed the new time and may ask for refunds.",
       "saveChanges": "Save changes",
       "err": {
-        "title": "Add a title",
-        "description": "Describe the event (at least a sentence)",
-        "venue": "Add the venue and city",
-        "date": "Pick a date",
-        "future": "A new date has to be in the future",
-        "end": "End time must be different from the start",
         "ack": "Confirm that ticket holders will be told about the new time"
       },
       "tickets": "Tickets",
-      "ticketsIntro": "You can change a price (new sales only) and add capacity. You can't lower capacity below what's sold, or change the name or people per ticket once tickets have sold.",
-      "admits": "admits {n}",
-      "tierSold": "{sold} sold of {total}",
-      "locked": "Name and people per ticket are locked because tickets have sold.",
-      "price": "Price per ticket ({currency})",
-      "addCapacity": "Add capacity (tickets)",
       "saveTickets": "Save tickets",
       "actions": "Actions",
       "dup": {
         "title": "Duplicate this event",
-        "text": "Start a new draft with the same details and tickets. Pick a new date.",
         "button": "Duplicate"
       },
-      "copyTitle": "{title} (copy)",
       "pause": {
         "pauseTitle": "Pause ticket sales",
         "resumeTitle": "Resume ticket sales",
@@ -1642,9 +1628,6 @@
         "confirmWord": "CANCEL"
       },
       "toast": {
-        "live": "Saved. Your event is live again.",
-        "review": "Saved and sent back for review.",
-        "rescheduled": "Saved. Ticket holders will be emailed the new time (simulated).",
         "saved": "Changes saved.",
         "tiers": "Tickets updated. New prices apply to new sales only.",
         "paused": "Sales paused. Existing tickets stay valid.",
@@ -2114,6 +2097,363 @@
       "keysHint": "Type to find · ↑ ↓ to move · Enter to open"
     }
   },
+  "organizerPage": {
+    "notFound": {
+      "title": "Organizer not found",
+      "body": "This organizer isn't on Lykpass, or the link is wrong.",
+      "seoTitle": "Organizer not found · Lykpass"
+    },
+    "error": {
+      "title": "We couldn't load this organizer"
+    },
+    "since": "On Lykpass since {date}",
+    "website": "Website, opens in a new tab",
+    "tabs": {
+      "label": "Events",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "empty": {
+      "upcoming": "{name} has nothing coming up right now",
+      "past": "{name} has no past events yet",
+      "seePast": "See past events"
+    },
+    "seo": {
+      "title": "{name}: events and tickets · Lykpass",
+      "description": "Upcoming and past events by {name}. See dates and real prices, and book tickets on Lykpass."
+    }
+  },
+  "orgEvents": {
+    "actions": {
+      "copyLink": "Copy link",
+      "copyFailed": "We couldn’t copy the link. Copy it from the address bar instead.",
+      "linkCopied": "Link copied.",
+      "linkCopiedDraft": "Link copied. It only works once the event is published.",
+      "publish": "Publish",
+      "published": "Your event is published.",
+      "unpublish": "Unpublish",
+      "unpublished": "Back to a draft. It is no longer public.",
+      "duplicate": "Duplicate",
+      "duplicated": "Copy created as a draft.",
+      "delete": "Delete",
+      "deleted": "Event deleted.",
+      "notReady": "Not ready to publish yet. Still needed: {list}.",
+      "why": {
+        "viewDraft": "Drafts have no public page yet.",
+        "deleteSold": "{n} ticket is sold. Cancel the event instead, so the buyer can be refunded. | {n} tickets are sold. Cancel the event instead, so buyers can be refunded.",
+        "unpublishSold": "{n} ticket is sold, so it has to stay public. Pause sales or cancel instead. | {n} tickets are sold, so it has to stay public. Pause sales or cancel instead.",
+        "cancelDraft": "A draft was never public, so there is nothing to cancel. Delete it instead.",
+        "alreadyCancelled": "This event is already cancelled.",
+        "pauseDraft": "Nothing is on sale until the event is published.",
+        "ended": "The event has ended, so sales are closed."
+      }
+    },
+    "confirm": {
+      "publish": {
+        "title": "Publish {title}?",
+        "body": "It goes live straight away: people can find it on Lykpass and buy tickets.",
+        "bodyUnlisted": "It goes live straight away. It is unlisted, so only people with the link can open it and buy tickets."
+      },
+      "unpublish": {
+        "title": "Unpublish {title}?",
+        "body": "It becomes a draft again. Its page stops working until you publish it again."
+      },
+      "duplicate": {
+        "title": "Duplicate {title}?",
+        "body": "You get a new draft with the same details and tickets. Set a new date, then publish. An uploaded cover is not copied."
+      },
+      "delete": {
+        "title": "Delete {title}?",
+        "body": "The event and its page are removed for good. This can’t be undone.",
+        "bodyDraft": "The draft is removed for good. This can’t be undone."
+      },
+      "save": {
+        "title": "Save your changes?",
+        "body": "The event page is updated straight away.",
+        "bodyDraft": "The draft is updated. Nothing is public until you publish.",
+        "bodyReschedule": "The date or time changes for people who already hold tickets. The event page is updated straight away."
+      },
+      "tiers": {
+        "title": "Save tickets?",
+        "body": "Prices, quantities and the order of your tickets are updated.",
+        "bodySold": "New prices apply to new sales only. People who already bought keep what they paid for."
+      },
+      "leave": {
+        "title": "Leave without saving?",
+        "body": "You have changes on this page that aren’t saved yet. They will be lost.",
+        "leave": "Leave",
+        "stay": "Keep editing"
+      }
+    },
+    "cover": {
+      "upload": "Upload a picture",
+      "replace": "Replace picture",
+      "remove": "Remove picture",
+      "yours": "Your picture",
+      "drop": "Drop to use as cover",
+      "preparing": "Preparing your picture…",
+      "uploading": "Uploading… {pct}%",
+      "progress": "Upload progress",
+      "hint": "PNG, JPEG or WebP. Landscape works best (16:9). We resize it for you.",
+      "stock": "Or pick one of ours",
+      "stockN": "Picture {n}",
+      "stockLocked": "Remove your picture to use one of ours.",
+      "waitingSave": "Your picture is uploaded when the draft is saved.",
+      "waitingDetails": "Add a title and a date: your picture is uploaded as soon as the draft can be saved.",
+      "failed": "The picture wasn’t uploaded. {why}",
+      "notConfigured": "Picture uploads aren’t available right now. Pick one of ours for the moment.",
+      "removeQ": "Remove your picture?",
+      "removeBody": "The event goes back to one of our pictures.",
+      "replaceQ": "Use this picture as the cover?",
+      "replaceBody": "The event page shows it straight away."
+    },
+    "dash": {
+      "draftsTitle": "Drafts",
+      "draftsHint": "Only your team can see these. Finish and publish when you’re ready.",
+      "finish": "Finish and publish",
+      "needs": "Still needs: {list}",
+      "readyToPublish": "Ready to publish",
+      "allEvents": "All events",
+      "noLive": {
+        "title": "Nothing published yet",
+        "text": "Publish an event and its sales, forecast and attendees show up here."
+      }
+    },
+    "extras": {
+      "title": "More for your event page",
+      "intro": "Optional. Each section only appears on the page when you fill it in.",
+      "optional": "Optional",
+      "count": "{n} added | {n} added",
+      "remove": "Remove {what}",
+      "lineup": {
+        "title": "Line-up",
+        "intro": "Who is performing, speaking or hosting.",
+        "name": "Name",
+        "namePh": "e.g. DJ Kemi",
+        "role": "Role",
+        "rolePh": "e.g. Headliner, Host",
+        "add": "Add a person",
+        "one": "this person"
+      },
+      "agenda": {
+        "title": "Agenda",
+        "intro": "What happens when, in the event’s own time.",
+        "time": "Time",
+        "what": "What happens",
+        "whatPh": "e.g. Doors open",
+        "note": "A short note (optional)",
+        "add": "Add an agenda item",
+        "one": "this item"
+      },
+      "faqs": {
+        "title": "Questions and answers",
+        "intro": "Answer what people always ask: parking, dress code, what to bring.",
+        "question": "Question",
+        "questionPh": "e.g. Is there parking?",
+        "answer": "Answer",
+        "add": "Add a question",
+        "one": "this question"
+      }
+    },
+    "form": {
+      "summaryHelp": "One line shown under the title and in search results.",
+      "descriptionHelp": "What people will experience, who it is for, what is included.",
+      "chipsCount": "({n} of {max})",
+      "removeChip": "Remove {item}",
+      "tagsPlaceholder": "Add a tag",
+      "tagsHelp": "Press Enter or a comma after each tag. Tags help people find your event.",
+      "formatHint": {
+        "inPerson": "People come to a venue",
+        "online": "Watched from anywhere",
+        "hybrid": "A venue and a stream"
+      },
+      "parking": "There is parking at the venue",
+      "when": "Date and time",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "zone": "Time zone",
+      "zoneSearch": "Search a city or time zone",
+      "zoneYours": "Your current time zone",
+      "zoneNone": "No time zone matches.",
+      "zoneNote": "Times are in the event’s time zone. Everyone sees them in that zone.",
+      "visibility": {
+        "title": "Who can find it",
+        "public": "Public",
+        "publicHint": "Shown in search and on Lykpass for everyone.",
+        "unlisted": "Unlisted",
+        "unlistedHint": "Only people with the link can open it."
+      },
+      "link": "Event link",
+      "linkPlaceholder": "your-event-name",
+      "linkPreview": "Your page:",
+      "linkAuto": "Leave it empty and we make one from the title.",
+      "linkHelp": "Lowercase letters, numbers and hyphens.",
+      "linkChangeNote": "Changing it breaks the old link wherever you have already shared it.",
+      "err": {
+        "title": "Add a title (at least 3 characters).",
+        "date": "Pick the date of the event.",
+        "endSame": "The end has to be after the start.",
+        "future": "The event has to start in the future.",
+        "venue": "Add the venue and the city.",
+        "streamLink": "Add the link where people watch. It has to start with https://",
+        "slugChars": "Use lowercase letters, numbers and single hyphens, with no hyphen at the start or end.",
+        "slugShort": "The link needs at least 3 characters.",
+        "slugTaken": "That link is already in use. Try another one.",
+        "faq": "Every question needs an answer (and every answer a question).",
+        "agenda": "Say what happens for every agenda item that has a note.",
+        "lineup": "Add a name for everyone in the line-up.",
+        "allHidden": "At least one ticket has to be visible on the event page.",
+        "tooManyTiers": "An event can have up to {max} ticket types."
+      }
+    },
+    "list": {
+      "intro": "Every event you run: drafts, on sale, past and cancelled.",
+      "loading": "Loading your events",
+      "failed": "We couldn’t load your events",
+      "retry": "Try again",
+      "emptyText": "Describe it in a sentence, add tickets and publish when you’re ready. You can save a draft at any point.",
+      "filter": "Filter events",
+      "tabs": {
+        "all": "All",
+        "drafts": "Drafts",
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "cancelled": "Cancelled"
+      },
+      "search": "Search your events",
+      "clearSearch": "Clear search",
+      "shown": "{n} event shown | {n} events shown",
+      "noMatch": "Nothing matches “{q}”",
+      "noMatchHint": "Check the spelling or search for a venue or city.",
+      "none": {
+        "all": "No events here",
+        "drafts": "No drafts",
+        "upcoming": "Nothing coming up",
+        "past": "No past events yet",
+        "cancelled": "No cancelled events"
+      },
+      "noneHint": "Events move between these tabs as they are published, happen or get cancelled.",
+      "showAll": "Show all events",
+      "menu": "Actions for {title}"
+    },
+    "state": {
+      "draft": "Draft",
+      "onSale": "On sale",
+      "paused": "Sales paused",
+      "soldOut": "Sold out",
+      "ended": "Ended",
+      "cancelled": "Cancelled",
+      "unlisted": "Unlisted",
+      "unlistedHint": "Only people with the link can open it."
+    },
+    "missing": {
+      "starts_at": "a start date in the future",
+      "tiers": "a ticket people can see",
+      "venue": "a venue",
+      "city": "a city"
+    },
+    "ready": {
+      "done": "Done",
+      "missing": "Missing",
+      "hint": {
+        "starts_at": "Pick a start date and time that haven’t passed.",
+        "venue": "Add both under Details.",
+        "tiers": "Add at least one ticket that isn’t hidden, with a name."
+      }
+    },
+    "tier": {
+      "presetsNote": "Pick a ready-made ticket or start from scratch. You can rename and change everything.",
+      "kind": "Paid or free",
+      "paid": "Paid",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "sold": "{n} sold | {n} sold",
+      "soldRules": "{n} ticket is sold: people per ticket is locked, and the quantity can’t go below {n}. A new price applies to new sales only. | {n} tickets are sold: people per ticket is locked, and the quantity can’t go below {n}. A new price applies to new sales only.",
+      "description": "Short description",
+      "descriptionPh": "What this ticket gets you",
+      "perks": "What’s included",
+      "perksPh": "e.g. Welcome drink",
+      "more": "Sales window, limits and visibility",
+      "minPerOrder": "Minimum per order",
+      "salesStart": "Sales start",
+      "salesStartNow": "As soon as it’s published",
+      "salesStartTime": "Sales start time",
+      "salesEnd": "Sales end",
+      "salesEndEvent": "When the event ends",
+      "salesEndTime": "Sales end time",
+      "clear": "Clear",
+      "hidden": "Hide this ticket from the event page",
+      "hiddenHint": "Keep it for guests, sponsors or later. Hidden tickets can’t be bought from the page.",
+      "hiddenBadge": "Hidden",
+      "err": {
+        "minOne": "Quantity and people per ticket have to be at least 1.",
+        "belowSold": "The quantity can’t go below the {n} ticket already sold. | The quantity can’t go below the {n} tickets already sold.",
+        "minAboveMax": "The minimum per order can’t be more than the maximum.",
+        "maxAboveCapacity": "The maximum per order can’t be more than the tickets to sell.",
+        "salesWindow": "Sales have to end after they start.",
+        "lastVisible": "A published event needs at least one ticket people can see. Unpublish it first to hide or remove them all."
+      },
+      "why": {
+        "removeSold": "{n} ticket is sold, so this can’t be removed. Hide it to stop selling it. | {n} tickets are sold, so this can’t be removed. Hide it to stop selling it."
+      }
+    },
+    "wizard": {
+      "saveDraft": "Save draft",
+      "saving": "Saving…",
+      "savedDraft": "Draft saved to your account",
+      "draftSaved": "Draft saved. Find it under Events.",
+      "draftSavedNoTiers": "Draft saved without the tickets: fix what is marked on the Tickets step and save again.",
+      "exitDraft": "Your draft is saved. Pick it up any time under Events.",
+      "done": {
+        "title": "{title} is live",
+        "body": "People can find it on Lykpass and buy tickets now. Share the link to get the word out.",
+        "bodyUnlisted": "It is unlisted: only people with this link can open it and buy tickets.",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "view": "View event",
+        "another": "Create another event"
+      }
+    },
+    "manage": {
+      "back": "Events",
+      "draft": {
+        "title": "This is a draft",
+        "body": "Only your team can see it. It has no public page until you publish.",
+        "saveFirst": "Save your changes first, then publish.",
+        "publish": "Publish event"
+      },
+      "ended": "This event has ended. You can still correct its details.",
+      "stats": {
+        "sold": "Tickets sold",
+        "gross": "Gross sales",
+        "left": "Tickets left"
+      },
+      "formatLocked": "The format can’t change once tickets are sold.",
+      "unsaved": "Unsaved changes",
+      "allSaved": "Everything is saved",
+      "discard": "Discard changes",
+      "ticketsIntro": "Add, change, reorder or remove tickets, then save them together.",
+      "addTier": "Add a ticket",
+      "soldRules": "Tickets with sales can’t be removed, and their quantity can’t go below what is sold. Hide one to stop selling it.",
+      "share": {
+        "title": "Share your event",
+        "draft": "Drafts aren’t public. Publish to get a page people can open."
+      },
+      "publish": {
+        "title": "Publish this event",
+        "text": "Makes the page public and opens ticket sales."
+      },
+      "unpublish": {
+        "title": "Unpublish this event",
+        "text": "Back to a draft, only while no ticket is sold."
+      },
+      "dupText": "Start a new draft with the same details and tickets. Pick a new date.",
+      "delete": {
+        "title": "Delete this event",
+        "text": "Removes it for good. Only possible while no ticket is sold."
+      }
+    }
+  },
   "privacy": {
     "title": "Privacy and AI data",
     "intro": "Search always works without any of this. Personalization is opt-in, and you can switch it off or delete everything at any time.",
@@ -2171,37 +2511,12 @@
     }
   },
   "search": {
-    "signal": {
-      "free": "Free",
-      "under": "Under {price}",
-      "parking": "Parking"
-    },
     "date": {
       "today": "Today",
       "tomorrow": "Tomorrow",
       "thisWeekend": "This weekend",
       "nextWeek": "Next week",
-      "thisWeek": "This week",
-      "december": "December"
-    },
-    "vibe": {
-      "chill": "chill",
-      "rooftop": "rooftop",
-      "beach": "beach",
-      "outdoor": "outdoor",
-      "family": "family",
-      "sunset": "sunset",
-      "dateNight": "date night",
-      "networking": "networking"
-    },
-    "reason": {
-      "matches": "Matches “{term}”",
-      "inCity": "In {city}",
-      "free": "Free to attend",
-      "withinBudget": "From {price}, within budget",
-      "parking": "Parking available",
-      "popular": "Popular right now",
-      "upcoming": "Upcoming"
+      "thisWeek": "This week"
     }
   },
   "seo": {
@@ -2267,7 +2582,7 @@
     },
     "ask": {
       "label": "Describe what you feel like doing",
-      "placeholder": "Rooftop jazz night under ₦15k this weekend",
+      "placeholder": "Rooftop jazz night this weekend",
       "submit": "Find events",
       "submitLabel": "Search"
     },
@@ -2277,7 +2592,9 @@
       "why": "Why this event",
       "soldOut": "Sold out",
       "from": "From",
-      "view": "View"
+      "view": "View",
+      "sellingFast": "Selling fast",
+      "salesEnded": "Sales ended"
     },
     "aiLabel": "AI-assisted",
     "comingSoon": {

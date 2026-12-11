@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import type { LykEvent } from '~/types'
+import type { Category, LykEvent } from '~/types'
 
 /**
  * The event catalogue, read from the API (GET /events) when the app starts: see plugins/events.ts and
@@ -18,6 +18,14 @@ export const upsertEvent = (e: LykEvent) => {
   return events[i >= 0 ? i : events.length - 1]!
 }
 
-export const cities = ['Lagos', 'Abuja', 'Port Harcourt'] as const
-export const categories = ['Music', 'Nightlife', 'Food & Drink', 'Arts & Culture', 'Business', 'Tech', 'Wellness', 'Comedy'] as const
+/** Take an event out of the catalogue (it was deleted, or went back to a draft). */
+export const removeEvent = (id: string) => {
+  const i = events.findIndex((x) => x.id === id)
+  if (i >= 0) events.splice(i, 1)
+}
+
+export const categories = [
+  'Music', 'Nightlife', 'Food & Drink', 'Arts & Culture', 'Business', 'Tech', 'Wellness', 'Comedy', 'Sports', 'Film',
+  'Fashion', 'Education', 'Family', 'Community', 'Charity', 'Faith', 'Gaming', 'Travel', 'Other',
+] as const satisfies readonly Category[]
 export const getEvent = (slug: string) => events.find((e) => e.slug === slug)

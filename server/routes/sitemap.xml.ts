@@ -3,6 +3,8 @@ export default defineEventHandler(async (event) => {
   const origin = siteOrigin()
   // The API being down must not break the sitemap: list the fixed pages and let crawlers come back.
   const [listed, legal] = await Promise.all([indexableEvents().catch(() => []), legalDocuments().catch((e) => { console.error('sitemap: legal documents', e); return [] })])
+  // An organizer's public page is listed once they have an event that is.
+  const organizers = [...new Set(listed.map((e) => e.organizer.id))]
   const legalUpdated = legal.map((d) => d.current!.effective_at.slice(0, 10)).sort().at(-1)
   const pages: { path: string; lastmod?: string; priority: string; changefreq: string; image?: string }[] = [
     { path: '', priority: '1.0', changefreq: 'daily' },
@@ -10,6 +12,7 @@ export default defineEventHandler(async (event) => {
     { path: '/legal', lastmod: legalUpdated, priority: '0.4', changefreq: 'monthly' },
     ...legal.map((d) => ({ path: `/legal/${d.key}`, lastmod: d.current!.effective_at.slice(0, 10), priority: '0.4', changefreq: 'monthly' })),
     ...listed.map((e) => ({ path: `/events/${e.slug}`, lastmod: e.starts_at.slice(0, 10), priority: '0.8', changefreq: 'daily', image: e.image_url ?? undefined })),
+    ...organizers.map((id) => ({ path: `/organizers/${id}`, priority: '0.5', changefreq: 'weekly' })),
   ]
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   const urls = pages.flatMap((p) => seoLocales.map((l) => {

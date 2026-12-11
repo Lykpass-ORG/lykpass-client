@@ -35,7 +35,7 @@
     },
     "ask": {
       "label": "Beschreib, worauf du Lust hast",
-      "placeholder": "Rooftop-Jazz unter 15.000 ₦ am Wochenende",
+      "placeholder": "Rooftop-Jazz am Wochenende",
       "submit": "Events finden",
       "submitLabel": "Suchen"
     },
@@ -45,7 +45,9 @@
       "why": "Warum dieses Event",
       "soldOut": "Ausverkauft",
       "from": "Ab",
-      "view": "Ansehen"
+      "view": "Ansehen",
+      "sellingFast": "Sehr gefragt",
+      "salesEnded": "Verkauf beendet"
     },
     "aiLabel": "KI-gestützt",
     "comingSoon": {

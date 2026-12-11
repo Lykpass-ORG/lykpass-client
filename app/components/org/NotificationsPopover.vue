@@ -8,7 +8,7 @@ import type { BellExtra } from '~/components/NotificationBell.vue'
  */
 const { t } = useI18n()
 const orgPath = useOrgPath()
-const list = useOrgEvents()
+const list = usePublicOrgEvents()
 const orders = useOrders()
 const org = useOrganizer()
 const read = ref<string[]>([])

@@ -3,10 +3,12 @@ import { CheckCircle2, Info, Wand2 } from 'lucide-vue-next'
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
 useHead(() => ({ title: `${t('org.nav.marketing')} · Lykpass` }))
-const list = useOrgEvents()
+const list = usePublicOrgEvents()
 const slug = ref(list.value[0]?.slug ?? '')
+// The list is read from the API after the page opens: pick the first event once it is there, and again if the chosen one goes.
+watch(list, (now) => { if (!now.some((e) => e.slug === slug.value)) slug.value = now[0]?.slug ?? '' })
 const ev = computed(() => list.value.find((e) => e.slug === slug.value))
-const eventOptions = computed(() => list.value.map((e) => ({ value: e.slug, label: e.title, hint: `${fmtDate(e.startsAt)} · ${e.city}` })))
+const eventOptions = computed(() => list.value.map((e) => ({ value: e.slug, label: e.title, hint: [fmtDate(e.startsAt, undefined, e.timezone), placeLabel(e)].filter(Boolean).join(' · ') })))
 watch(slug, () => (draft.value = null))
 const over = computed(() => !!ev.value && (['ended', 'cancelled'].includes(ev.value.status) || new Date(ev.value.endsAt) < new Date()))
 const thinking = ref(false)
@@ -18,7 +20,7 @@ const gen = () => {
   if (!e) return
   thinking.value = true; sent.value = false
   setTimeout(() => {
-    const date = fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' })
+    const date = fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }, e.timezone)
     const from = priceFrom(e.tiers)
     const grp = e.tiers.find((t) => t.groupSize > 1)
     const subjects = [t('org.marketing.subj.when', { title: e.title, date, city: e.city }), from !== null ? t('org.marketing.subj.from', { price: naira(from), title: e.title }) : t('org.marketing.subj.almost', { title: e.title }), grp ? t('org.marketing.subj.crew', { tier: grp.name, title: e.title }) : t('org.marketing.subj.spot', { title: e.title })]
@@ -27,7 +29,7 @@ const gen = () => {
       body: [
         t('org.marketing.body.hi', { token: '{first_name}' }),
         e.summary,
-        `${t('org.marketing.body.when', { date, time: fmtTime(e.startsAt) })}\n${t('org.marketing.body.where', { venue: e.venue, city: e.city })}\n${from !== null ? t('org.marketing.body.from', { price: naira(from) }) : ''}${grp ? ` ${t('org.marketing.body.group', { tier: grp.name, n: grp.groupSize })}` : ''}`,
+        `${t('org.marketing.body.when', { date, time: `${fmtTime(e.startsAt, e.timezone)} ${zoneLabel(e.timezone, e.startsAt)}` })}\n${t('org.marketing.body.where', { venue: e.venue, city: e.city })}\n${from !== null ? t('org.marketing.body.from', { price: naira(from) }) : ''}${grp ? ` ${t('org.marketing.body.group', { tier: grp.name, n: grp.groupSize })}` : ''}`,
         t('org.marketing.body.cta'),
         t('org.marketing.body.unsubscribe'),
       ].join('\n\n'),

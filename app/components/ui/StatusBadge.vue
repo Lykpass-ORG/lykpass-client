@@ -2,6 +2,7 @@
 import type { EventStatus } from '~/types'
 const props = defineProps<{ status: EventStatus }>()
 const cls: Record<EventStatus, string> = {
+  draft: 'bg-grp text-mute ring-1 ring-sep',
   scheduled: 'bg-tint text-ink-2',
   'starting-soon': 'bg-warn-tint text-warn',
   live: 'bg-brand text-on-brand',

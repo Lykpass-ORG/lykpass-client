@@ -107,24 +107,61 @@ export interface InvitationPreview { organizer_name: string; role: TeamRole; inv
  * A signed form for sending a file straight to storage (POST /…/uploads). Post every `fields` entry, then the
  * file last as `file`, to `url`; then confirm `upload_id` with the API. Valid until `expires_at`.
  */
-export type ApiEventCategory = 'MUSIC' | 'NIGHTLIFE' | 'FOOD_DRINK' | 'ARTS_CULTURE' | 'BUSINESS' | 'TECH' | 'WELLNESS' | 'COMEDY'
+export type ApiEventCategory =
+  | 'MUSIC' | 'NIGHTLIFE' | 'FOOD_DRINK' | 'ARTS_CULTURE' | 'BUSINESS' | 'TECH' | 'WELLNESS' | 'COMEDY' | 'SPORTS' | 'FILM'
+  | 'FASHION' | 'EDUCATION' | 'FAMILY' | 'COMMUNITY' | 'CHARITY' | 'FAITH' | 'GAMING' | 'TRAVEL' | 'OTHER'
 export type ApiEventFormat = 'IN_PERSON' | 'ONLINE' | 'HYBRID'
+/** DRAFT: only its organizer sees it. Live and ended are worked out from the times. */
+export type ApiEventStatus = 'DRAFT' | 'PUBLISHED' | 'CANCELLED'
+/** UNLISTED: public by its link, but never in the catalogue. */
+export type ApiEventVisibility = 'PUBLIC' | 'UNLISTED'
+export type ApiTierSaleStatus = 'ON_SALE' | 'SCHEDULED' | 'ENDED' | 'SOLD_OUT'
+/** What stops a draft from being published (`publish_blockers`, and `data.missing` of EVENT_NOT_READY). */
+export type ApiPublishBlocker = 'starts_at' | 'tiers' | 'venue' | 'city'
 export interface ApiEventStream { source: 'lykluk' | 'external'; join_opens_minutes_before: number; replay_days: number | null }
-/** Prices are integers in minor units of `currency` (800000 = ₦8,000.00). */
-export interface ApiEventTier { id: string; name: string; preset: string; group_size: number; capacity: number; remaining: number; description: string; price: number; max_per_order: number; perks: string[] }
-export interface ApiEvent {
-  id: string; slug: string; status: 'PUBLISHED' | 'CANCELLED'; title: string; summary: string; description: string; category: ApiEventCategory; tags: string[]; format: ApiEventFormat
-  country: string; currency: string; city: string; venue: string; address: string; starts_at: string; ends_at: string; image_url: string | null; age_guidance: string; refund_policy: string
-  parking: boolean; stream: ApiEventStream | null; sales_paused: boolean; popularity: number
-  organizer: { id: string; name: string; verified: boolean; events: number; logo_url: string | null }
-  tiers: ApiEventTier[]; created_at: string; updated_at: string
+export interface ApiEventFaq { question: string; answer: string }
+/** `time` is the clock time at the venue, "HH:MM". */
+export interface ApiEventAgendaItem { time: string; title: string; description: string }
+export interface ApiEventLineupItem { name: string; role: string }
+/** Prices are integers in minor units of `currency` (800000 = ₦8,000.00). `sold` is only in the organizer's view. */
+export interface ApiEventTier {
+  id: string; name: string; preset: string; group_size: number; capacity: number; remaining: number; description: string; price: number
+  max_per_order: number; min_per_order: number; sales_starts_at: string | null; sales_ends_at: string | null; sale_status: ApiTierSaleStatus
+  hidden: boolean; sold?: number | null; perks: string[]
 }
-export interface ApiEventTierInput { name: string; preset: string; group_size: number; capacity: number; description: string; price: number; max_per_order: number; perks: string[] }
+export interface ApiEvent {
+  id: string; slug: string; status: ApiEventStatus; visibility: ApiEventVisibility; published_at: string | null
+  title: string; summary: string; description: string; category: ApiEventCategory; tags: string[]; format: ApiEventFormat
+  country: string; currency: string; city: string; venue: string; address: string; starts_at: string; ends_at: string
+  /** IANA name: show the times in it. */ timezone: string
+  image_url: string | null; has_uploaded_cover: boolean; age_guidance: string; refund_policy: string
+  parking: boolean; stream: ApiEventStream | null; sales_paused: boolean; popularity: number
+  faqs: ApiEventFaq[]; agenda: ApiEventAgendaItem[]; lineup: ApiEventLineupItem[]
+  organizer: { id: string; name: string; verified: boolean; events: number; logo_url: string | null }
+  tiers: ApiEventTier[]
+  /** Only in the organizer's own view (/organizers/me/events); null or absent in the public catalogue. */
+  online_url?: string | null; tickets_sold?: number | null; tickets_total?: number | null; publish_blockers?: ApiPublishBlocker[] | null
+  created_at: string; updated_at: string
+}
+/** A city with events coming up (GET /events/cities, busiest first). */
+export interface ApiEventCity { city: string; country: string; events: number }
+/** An organizer's public page (GET /organizers/{id}/public). `events`: public events, past and coming. */
+export interface ApiOrganizerPublic { id: string; name: string; verified: boolean; logo_url: string | null; country: string; website: string | null; events: number; since: string }
+export interface ApiEventTierInput {
+  name: string; preset: string; group_size: number; capacity: number; description: string; price: number
+  max_per_order: number; min_per_order: number; sales_starts_at: string | null; sales_ends_at: string | null; hidden: boolean; perks: string[]
+}
+/** PATCH …/tiers/{id}: only what is sent changes; the sales window sent as null is cleared. */
+export type ApiEventTierUpdate = Partial<ApiEventTierInput>
+/** POST /organizers/me/events: saved as a draft unless `publish` is true. */
 export interface ApiEventInput {
   title: string; summary: string; description: string; category: ApiEventCategory; tags: string[]; format: ApiEventFormat; city: string; venue: string; address: string
-  starts_at: string; ends_at: string; image_url: string | null; age_guidance: string; refund_policy: string; parking: boolean; stream: ApiEventStream | null; tiers: ApiEventTierInput[]
+  starts_at: string; ends_at: string; timezone: string; visibility: ApiEventVisibility; slug?: string | null
+  image_url: string | null; online_url: string | null; age_guidance: string; refund_policy: string; parking: boolean; stream: ApiEventStream | null
+  faqs: ApiEventFaq[]; agenda: ApiEventAgendaItem[]; lineup: ApiEventLineupItem[]; tiers: ApiEventTierInput[]; publish?: boolean
 }
-export type ApiEventUpdate = Partial<Omit<ApiEventInput, 'tiers' | 'format'>> & { sales_paused?: boolean }
+/** PATCH /organizers/me/events/{id}: only what is sent changes. Tiers change through their own endpoints. */
+export type ApiEventUpdate = Partial<Omit<ApiEventInput, 'tiers' | 'publish'>> & { sales_paused?: boolean }
 
 export interface ApiUploadTicket { upload_id: string; method: 'POST'; url: string; fields: Record<string, string>; max_bytes: number; expires_at: string }
 /** A device signed in to the account. */

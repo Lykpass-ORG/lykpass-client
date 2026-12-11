@@ -32,14 +32,14 @@ export function draftFromBrief(brief: string) {
   const q = brief.toLowerCase()
   const cat: Category = catRules.find(([re]) => re.test(q))?.[1] ?? 'Business'
   const format: EventFormat = hybridRe.test(q) ? 'hybrid' : onlineRe.test(q) ? 'online' : 'in-person'
-  const city = ['Lagos', 'Abuja', 'Port Harcourt'].find((c) => q.includes(c.toLowerCase())) ?? (format === 'online' ? 'Online' : '')
+  const city = ['Lagos', 'Abuja', 'Port Harcourt'].find((c) => q.includes(c.toLowerCase())) ?? ''
   const first = brief.trim().split(/[.\n]/)[0]!.replace(/\s+/g, ' ').slice(0, 60)
   const title = first.replace(otherArticleRe, '').replace(enArticleRe, '').replace(firstLetterRe, (c) => c.toUpperCase()).replace(placeTimeTailRe, '') || tr('builder.copilot.untitled')
   const adults = adultsRe.test(q)
   const tags = [...new Set(q.replace(nonLetterRe, ' ').split(/\s+/).filter((w) => w.length > 3 && !stop.has(w)))].slice(0, 5)
   return {
     title,
-    summary: city && city !== 'Online' ? tr('builder.copilot.summaryCity', { title, city }) : tr('builder.copilot.summary', { title }),
+    summary: city ? tr('builder.copilot.summaryCity', { title, city }) : tr('builder.copilot.summary', { title }),
     description: `${brief.trim().replace(/\s+/g, ' ')}\n\n${tr('builder.copilot.descriptionTail')}`,
     category: cat, tags, format, city, ageGuidance: tr(adults ? 'builder.defaults.ageAdults' : 'builder.defaults.ageAll'),
   }
@@ -59,10 +59,20 @@ export function suggestPrice(category: Category, groupSize: number, excludeSlug 
   return { price: Math.round((mid * groupSize) / 500) * 500, comparables: sorted.slice(0, 4), note: trn('builder.copilot.priceNote', groupSize, { count: comps.length, category: categoryLabel(category) }) }
 }
 
-export interface DraftTier { uid: string; name: string; preset: TierPreset; groupSize: number; price: number; capacity: number; maxPerOrder: number; description: string }
+/** A ticket tier as it is edited (the wizard, and the manage page's tier editor). Prices are in major units. */
+export interface DraftTier {
+  /** Stable key on this device. */ uid: string
+  /** The API's id, once the tier is saved. */ id?: string
+  name: string; preset: TierPreset; groupSize: number; price: number; capacity: number; minPerOrder: number; maxPerOrder: number; description: string; perks: string[]
+  /** Kept off the event page (sold by direct link or at the door). */ hidden: boolean
+  /** When sales open and close, as a date and clock time in the event's time zone. An empty date means no limit. */
+  salesStartDate: string; salesStartTime: string; salesEndDate: string; salesEndTime: string
+  /** Tickets already sold: 0 for a tier that isn't saved yet. */ sold: number
+}
 let n = 0
-/** A new tier from a preset. Its name and description are copied in the active language and become the organizer's own text. */
+export const tierUid = () => `d${Date.now().toString(36)}${++n}`
+/** A new tier from a preset. Its name, description and perks are copied in the active language and become the organizer's own text. */
 export const newTier = (preset: TierPreset): DraftTier => {
   const d = presetFor(preset)
-  return { uid: `d${++n}`, name: d?.name ?? '', preset, groupSize: d?.groupSize ?? 1, price: 0, capacity: 50, maxPerOrder: 4, description: d?.hint ?? '' }
+  return { uid: tierUid(), name: d?.name ?? '', preset, groupSize: d?.groupSize ?? 1, price: 0, capacity: 50, minPerOrder: 1, maxPerOrder: 4, description: d?.hint ?? '', perks: [...(d?.perks ?? [])], hidden: false, salesStartDate: '', salesStartTime: '09:00', salesEndDate: '', salesEndTime: '18:00', sold: 0 }
 }

@@ -51,18 +51,14 @@
       "category": "Catégorie",
       "ageGuidance": "Âge conseillé",
       "tags": "Tags",
-      "tagsHint": "(séparés par des virgules)",
       "format": "Format",
       "venue": "Lieu",
       "city": "Ville",
       "address": "Adresse",
-      "date": "Date",
-      "dateLabel": "Date de l’événement",
       "starts": "Début",
       "startLabel": "Heure de début",
       "ends": "Fin",
       "endLabel": "Heure de fin",
-      "lagosTime": "Toutes les heures sont à l’heure de Lagos (WAT).",
       "overnight": "Cet événement se termine le lendemain.",
       "venueCap": "Capacité du lieu",
       "venueCapHint": "(personnes, facultatif)",
@@ -74,9 +70,7 @@
     "defaults": {
       "ageAll": "Tous âges.",
       "ageAdults": "18 ans et plus. Pièce d’identité exigée à l’entrée.",
-      "refund": "Remboursement intégral jusqu’à 7 jours avant l’événement.",
-      "groupTicket": "Billet de groupe",
-      "oneEntry": "Une entrée"
+      "refund": "Remboursement intégral jusqu’à 7 jours avant l’événement."
     },
     "stream": {
       "title": "Streaming",
@@ -91,19 +85,9 @@
       "replay": "Replay (jours, 0 = aucun)"
     },
     "errors": {
-      "title": "Ajoutez un titre",
-      "description": "Décrivez l’événement (au moins une phrase)",
-      "date": "Choisissez une date à venir",
-      "endSame": "L’heure de fin doit être différente de celle du début",
-      "max24h": "Un événement peut durer 24 heures au maximum",
-      "venue": "Ajoutez le lieu et la ville",
-      "streamLink": "Ajoutez le lien https:// de votre streaming externe",
       "noTiers": "Ajoutez au moins une catégorie de billet",
       "tierName": "Chaque catégorie de billet doit avoir un nom",
       "tierNamesUnique": "Les catégories doivent avoir des noms différents",
-      "aTier": "Une catégorie",
-      "maxPerOrder": "{name} : le maximum par commande ne peut pas dépasser le nombre de billets en vente",
-      "minOne": "{name} : les personnes par billet et les billets en vente doivent être d’au moins 1",
       "overCap": "Vos billets font entrer {people} personnes, mais le lieu n’en accueille que {cap}. Réduisez les billets en vente ou augmentez la capacité du lieu."
     },
     "tickets": {
@@ -137,18 +121,12 @@
       "publish": "Publier l’événement"
     },
     "tiers": {
-      "setup": "Comment voulez-vous configurer vos billets ?",
-      "general": "Catégories standard",
-      "generalBody": "Choisissez parmi des noms standard : {names}. Les acheteurs les connaissent.",
-      "custom": "Catégories personnalisées",
-      "customBody": "Nommez vos propres catégories, indiquez combien de personnes chacune fait entrer et combien vous en vendrez.",
       "add": "Ajouter une catégorie",
       "addCustom": "Ajouter une catégorie personnalisée",
       "empty": "Aucune catégorie pour l’instant. Ajoutez-en au moins une pour vendre des billets.",
       "name": "Nom de la catégorie",
       "namePlaceholder": "ex. Bande, Table anniversaire, Backstage",
       "nameRequired": "Donnez un nom à cette catégorie",
-      "generalBadge": "Catégorie standard",
       "remove": "Retirer {name}",
       "fallback": "la catégorie",
       "peoplePerTicket": "Personnes par billet",

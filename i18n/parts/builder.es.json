@@ -51,18 +51,14 @@
       "category": "Categoría",
       "ageGuidance": "Edad recomendada",
       "tags": "Etiquetas",
-      "tagsHint": "(separadas por comas)",
       "format": "Formato",
       "venue": "Lugar",
       "city": "Ciudad",
       "address": "Dirección",
-      "date": "Fecha",
-      "dateLabel": "Fecha del evento",
       "starts": "Empieza",
       "startLabel": "Hora de inicio",
       "ends": "Termina",
       "endLabel": "Hora de fin",
-      "lagosTime": "Todas las horas son de Lagos (WAT).",
       "overnight": "Este evento termina al día siguiente.",
       "venueCap": "Aforo del lugar",
       "venueCapHint": "(personas, opcional)",
@@ -74,9 +70,7 @@
     "defaults": {
       "ageAll": "Todas las edades.",
       "ageAdults": "Mayores de 18. Se pide documento de identidad en la puerta.",
-      "refund": "Reembolso completo hasta 7 días antes del evento.",
-      "groupTicket": "Entrada de grupo",
-      "oneEntry": "Un acceso"
+      "refund": "Reembolso completo hasta 7 días antes del evento."
     },
     "stream": {
       "title": "Streaming",
@@ -91,19 +85,9 @@
       "replay": "Repetición (días, 0 = ninguna)"
     },
     "errors": {
-      "title": "Añade un título",
-      "description": "Describe el evento (al menos una frase)",
-      "date": "Elige una fecha futura",
-      "endSame": "La hora de fin debe ser distinta de la de inicio",
-      "max24h": "Los eventos pueden durar como máximo 24 horas",
-      "venue": "Añade el lugar y la ciudad",
-      "streamLink": "Añade el enlace https:// de tu streaming externo",
       "noTiers": "Añade al menos un tipo de entrada",
       "tierName": "Cada tipo de entrada necesita un nombre",
       "tierNamesUnique": "Los tipos de entrada deben tener nombres distintos",
-      "aTier": "Un tipo de entrada",
-      "maxPerOrder": "{name}: el máximo por pedido no puede superar las entradas a la venta",
-      "minOne": "{name}: las personas por entrada y las entradas a la venta deben ser al menos 1",
       "overCap": "Tus entradas admiten a {people} personas, pero el aforo del lugar es de {cap}. Reduce las entradas a la venta o aumenta el aforo."
     },
     "tickets": {
@@ -137,18 +121,12 @@
       "publish": "Publicar evento"
     },
     "tiers": {
-      "setup": "¿Cómo quieres configurar las entradas?",
-      "general": "Tipos estándar",
-      "generalBody": "Elige entre nombres estándar: {names}. Los compradores los reconocen.",
-      "custom": "Tipos personalizados",
-      "customBody": "Pon nombre a tus propios tipos y define cuántas personas admite cada uno y cuántas entradas venderás.",
       "add": "Añadir un tipo",
       "addCustom": "Añadir tipo personalizado",
       "empty": "Aún no hay tipos de entrada. Añade al menos uno para vender entradas.",
       "name": "Nombre del tipo",
       "namePlaceholder": "p. ej., Squad, Mesa de cumpleaños, Backstage",
       "nameRequired": "Ponle un nombre a este tipo",
-      "generalBadge": "Tipo estándar",
       "remove": "Quitar {name}",
       "fallback": "el tipo",
       "peoplePerTicket": "Personas por entrada",

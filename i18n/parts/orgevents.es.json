@@ -1,0 +1,333 @@
+{
+  "orgEvents": {
+    "actions": {
+      "copyLink": "Copiar enlace",
+      "copyFailed": "No pudimos copiar el enlace. Cópialo desde la barra de direcciones.",
+      "linkCopied": "Enlace copiado.",
+      "linkCopiedDraft": "Enlace copiado. Solo funcionará cuando el evento esté publicado.",
+      "publish": "Publicar",
+      "published": "Tu evento está publicado.",
+      "unpublish": "Retirar",
+      "unpublished": "Vuelve a ser un borrador. Ya no es público.",
+      "duplicate": "Duplicar",
+      "duplicated": "Copia creada como borrador.",
+      "delete": "Eliminar",
+      "deleted": "Evento eliminado.",
+      "notReady": "Aún no está listo para publicar. Falta: {list}.",
+      "why": {
+        "viewDraft": "Los borradores aún no tienen página pública.",
+        "deleteSold": "Hay {n} entrada vendida. Cancela el evento para que se pueda reembolsar. | Hay {n} entradas vendidas. Cancela el evento para que se puedan reembolsar.",
+        "unpublishSold": "Hay {n} entrada vendida, así que debe seguir público. Pausa las ventas o cancela. | Hay {n} entradas vendidas, así que debe seguir público. Pausa las ventas o cancela.",
+        "cancelDraft": "Un borrador nunca fue público, así que no hay nada que cancelar. Elimínalo.",
+        "alreadyCancelled": "Este evento ya está cancelado.",
+        "pauseDraft": "No hay nada a la venta hasta que se publique el evento.",
+        "ended": "El evento ha terminado y las ventas están cerradas."
+      }
+    },
+    "confirm": {
+      "publish": {
+        "title": "¿Publicar {title}?",
+        "body": "Se publica al instante: cualquiera puede encontrarlo en Lykpass y comprar entradas.",
+        "bodyUnlisted": "Se publica al instante. No aparece en el catálogo: solo quien tenga el enlace puede abrirlo y comprar entradas."
+      },
+      "unpublish": {
+        "title": "¿Retirar {title}?",
+        "body": "Vuelve a ser un borrador. Su página deja de funcionar hasta que lo publiques de nuevo."
+      },
+      "duplicate": {
+        "title": "¿Duplicar {title}?",
+        "body": "Obtienes un borrador nuevo con los mismos datos y entradas. Elige una fecha nueva y publícalo. La portada subida no se copia."
+      },
+      "delete": {
+        "title": "¿Eliminar {title}?",
+        "body": "El evento y su página se eliminan para siempre. No se puede deshacer.",
+        "bodyDraft": "El borrador se elimina para siempre. No se puede deshacer."
+      },
+      "save": {
+        "title": "¿Guardar los cambios?",
+        "body": "La página del evento se actualiza al instante.",
+        "bodyDraft": "El borrador se actualiza. Nada es público hasta que publiques.",
+        "bodyReschedule": "La fecha o la hora cambian para quienes ya tienen entradas. La página del evento se actualiza al instante."
+      },
+      "tiers": {
+        "title": "¿Guardar las entradas?",
+        "body": "Se actualizan los precios, las cantidades y el orden de tus entradas.",
+        "bodySold": "Los precios nuevos solo se aplican a las ventas nuevas. Quien ya compró conserva lo que pagó."
+      },
+      "leave": {
+        "title": "¿Salir sin guardar?",
+        "body": "Hay cambios en esta página que aún no se han guardado. Se perderán.",
+        "leave": "Salir",
+        "stay": "Seguir editando"
+      }
+    },
+    "cover": {
+      "upload": "Subir una imagen",
+      "replace": "Cambiar imagen",
+      "remove": "Quitar imagen",
+      "yours": "Tu imagen",
+      "drop": "Suelta para usarla de portada",
+      "preparing": "Preparando tu imagen…",
+      "uploading": "Subiendo… {pct} %",
+      "progress": "Progreso de la subida",
+      "hint": "PNG, JPEG o WebP. Mejor en horizontal (16:9). La ajustamos por ti.",
+      "stock": "O elige una de las nuestras",
+      "stockN": "Imagen {n}",
+      "stockLocked": "Quita tu imagen para usar una de las nuestras.",
+      "waitingSave": "Tu imagen se sube cuando se guarde el borrador.",
+      "waitingDetails": "Añade un título y una fecha: tu imagen se sube en cuanto se pueda guardar el borrador.",
+      "failed": "No se subió la imagen. {why}",
+      "notConfigured": "Ahora mismo no se pueden subir imágenes. Elige una de las nuestras por el momento.",
+      "removeQ": "¿Quitar tu imagen?",
+      "removeBody": "El evento vuelve a usar una de nuestras imágenes.",
+      "replaceQ": "¿Usar esta imagen como portada?",
+      "replaceBody": "La página del evento la muestra al instante."
+    },
+    "dash": {
+      "draftsTitle": "Borradores",
+      "draftsHint": "Solo tu equipo los ve. Termínalos y publícalos cuando quieras.",
+      "finish": "Terminar y publicar",
+      "needs": "Falta: {list}",
+      "readyToPublish": "Listo para publicar",
+      "allEvents": "Todos los eventos",
+      "noLive": {
+        "title": "Aún no hay nada publicado",
+        "text": "Publica un evento y aquí aparecerán sus ventas, su previsión y sus asistentes."
+      }
+    },
+    "extras": {
+      "title": "Más para la página de tu evento",
+      "intro": "Opcional. Cada sección solo aparece en la página si la rellenas.",
+      "optional": "Opcional",
+      "count": "{n} añadido | {n} añadidos",
+      "remove": "Quitar {what}",
+      "lineup": {
+        "title": "Cartel",
+        "intro": "Quién actúa, habla o presenta.",
+        "name": "Nombre",
+        "namePh": "p. ej., DJ Kemi",
+        "role": "Papel",
+        "rolePh": "p. ej., Cabeza de cartel, Presentador",
+        "add": "Añadir persona",
+        "one": "esta persona"
+      },
+      "agenda": {
+        "title": "Programa",
+        "intro": "Qué pasa y cuándo, en la hora del evento.",
+        "time": "Hora",
+        "what": "Qué pasa",
+        "whatPh": "p. ej., Apertura de puertas",
+        "note": "Una nota breve (opcional)",
+        "add": "Añadir un punto",
+        "one": "este punto"
+      },
+      "faqs": {
+        "title": "Preguntas y respuestas",
+        "intro": "Responde a lo que siempre te preguntan: aparcamiento, vestimenta, qué llevar.",
+        "question": "Pregunta",
+        "questionPh": "p. ej., ¿Hay aparcamiento?",
+        "answer": "Respuesta",
+        "add": "Añadir pregunta",
+        "one": "esta pregunta"
+      }
+    },
+    "form": {
+      "summaryHelp": "Una línea que se muestra bajo el título y en los resultados de búsqueda.",
+      "descriptionHelp": "Qué van a vivir los asistentes, para quién es y qué incluye.",
+      "chipsCount": "({n} de {max})",
+      "removeChip": "Quitar {item}",
+      "tagsPlaceholder": "Añadir etiqueta",
+      "tagsHelp": "Pulsa Intro o una coma después de cada etiqueta. Las etiquetas ayudan a encontrar tu evento.",
+      "formatHint": {
+        "inPerson": "El público va al lugar",
+        "online": "Se ve desde cualquier lugar",
+        "hybrid": "En el lugar y en línea"
+      },
+      "parking": "Hay aparcamiento en el lugar",
+      "when": "Fecha y hora",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha de fin",
+      "zone": "Zona horaria",
+      "zoneSearch": "Buscar una ciudad o zona horaria",
+      "zoneYours": "Tu zona horaria actual",
+      "zoneNone": "Ninguna zona horaria coincide.",
+      "zoneNote": "Las horas están en la zona horaria del evento. Todo el mundo las ve en esa zona.",
+      "visibility": {
+        "title": "Quién puede encontrarlo",
+        "public": "Público",
+        "publicHint": "Aparece en la búsqueda y en Lykpass para todo el mundo.",
+        "unlisted": "No listado",
+        "unlistedHint": "Solo quien tenga el enlace puede abrirlo."
+      },
+      "link": "Enlace del evento",
+      "linkPlaceholder": "nombre-de-tu-evento",
+      "linkPreview": "Tu página:",
+      "linkAuto": "Déjalo vacío y creamos uno a partir del título.",
+      "linkHelp": "Letras minúsculas, números y guiones.",
+      "linkChangeNote": "Si lo cambias, el enlace antiguo dejará de funcionar donde ya lo hayas compartido.",
+      "err": {
+        "title": "Añade un título (al menos 3 caracteres).",
+        "date": "Elige la fecha del evento.",
+        "endSame": "El final tiene que ser después del inicio.",
+        "future": "El evento tiene que empezar en el futuro.",
+        "venue": "Añade el lugar y la ciudad.",
+        "streamLink": "Añade el enlace para verlo. Tiene que empezar por https://",
+        "slugChars": "Usa letras minúsculas, números y guiones sueltos, sin guion al principio ni al final.",
+        "slugShort": "El enlace necesita al menos 3 caracteres.",
+        "slugTaken": "Ese enlace ya está en uso. Prueba con otro.",
+        "faq": "Cada pregunta necesita una respuesta (y cada respuesta, una pregunta).",
+        "agenda": "Indica qué pasa en cada punto del programa que tenga una nota.",
+        "lineup": "Añade un nombre para cada persona del cartel.",
+        "allHidden": "Al menos una entrada tiene que verse en la página del evento.",
+        "tooManyTiers": "Un evento puede tener hasta {max} tipos de entrada."
+      }
+    },
+    "list": {
+      "intro": "Todos tus eventos: borradores, a la venta, pasados y cancelados.",
+      "loading": "Cargando tus eventos",
+      "failed": "No pudimos cargar tus eventos",
+      "retry": "Reintentar",
+      "emptyText": "Descríbelo en una frase, añade entradas y publícalo cuando quieras. Puedes guardar un borrador en cualquier momento.",
+      "filter": "Filtrar eventos",
+      "tabs": {
+        "all": "Todos",
+        "drafts": "Borradores",
+        "upcoming": "Próximos",
+        "past": "Pasados",
+        "cancelled": "Cancelados"
+      },
+      "search": "Buscar en tus eventos",
+      "clearSearch": "Borrar búsqueda",
+      "shown": "{n} evento mostrado | {n} eventos mostrados",
+      "noMatch": "Nada coincide con «{q}»",
+      "noMatchHint": "Revisa la ortografía o busca por lugar o ciudad.",
+      "none": {
+        "all": "No hay eventos aquí",
+        "drafts": "No hay borradores",
+        "upcoming": "No hay nada próximo",
+        "past": "Aún no hay eventos pasados",
+        "cancelled": "No hay eventos cancelados"
+      },
+      "noneHint": "Los eventos cambian de pestaña cuando se publican, se celebran o se cancelan.",
+      "showAll": "Ver todos los eventos",
+      "menu": "Acciones para {title}"
+    },
+    "state": {
+      "draft": "Borrador",
+      "onSale": "A la venta",
+      "paused": "Ventas en pausa",
+      "soldOut": "Agotado",
+      "ended": "Finalizado",
+      "cancelled": "Cancelado",
+      "unlisted": "No listado",
+      "unlistedHint": "Solo quien tenga el enlace puede abrirlo."
+    },
+    "missing": {
+      "starts_at": "una fecha de inicio futura",
+      "tiers": "una entrada visible",
+      "venue": "un lugar",
+      "city": "una ciudad"
+    },
+    "ready": {
+      "done": "Hecho",
+      "missing": "Falta",
+      "hint": {
+        "starts_at": "Elige una fecha y una hora de inicio que no hayan pasado.",
+        "venue": "Añade ambos en Detalles.",
+        "tiers": "Añade al menos una entrada con nombre que no esté oculta."
+      }
+    },
+    "tier": {
+      "presetsNote": "Elige una entrada ya preparada o empieza de cero. Puedes renombrarlo y cambiarlo todo.",
+      "kind": "De pago o gratis",
+      "paid": "De pago",
+      "moveUp": "Subir {name}",
+      "moveDown": "Bajar {name}",
+      "sold": "{n} vendida | {n} vendidas",
+      "soldRules": "Hay {n} entrada vendida: las personas por entrada están bloqueadas y la cantidad no puede bajar de {n}. Un precio nuevo solo se aplica a las ventas nuevas. | Hay {n} entradas vendidas: las personas por entrada están bloqueadas y la cantidad no puede bajar de {n}. Un precio nuevo solo se aplica a las ventas nuevas.",
+      "description": "Descripción breve",
+      "descriptionPh": "Qué incluye esta entrada",
+      "perks": "Qué incluye",
+      "perksPh": "p. ej., Bebida de bienvenida",
+      "more": "Periodo de venta, límites y visibilidad",
+      "minPerOrder": "Mínimo por pedido",
+      "salesStart": "Inicio de ventas",
+      "salesStartNow": "En cuanto se publique",
+      "salesStartTime": "Hora de inicio de ventas",
+      "salesEnd": "Fin de ventas",
+      "salesEndEvent": "Cuando termine el evento",
+      "salesEndTime": "Hora de fin de ventas",
+      "clear": "Borrar",
+      "hidden": "Ocultar esta entrada en la página del evento",
+      "hiddenHint": "Guárdala para invitados, patrocinadores o más adelante. Las entradas ocultas no se pueden comprar desde la página.",
+      "hiddenBadge": "Oculta",
+      "err": {
+        "minOne": "La cantidad y las personas por entrada tienen que ser al menos 1.",
+        "belowSold": "La cantidad no puede bajar de la {n} entrada ya vendida. | La cantidad no puede bajar de las {n} entradas ya vendidas.",
+        "minAboveMax": "El mínimo por pedido no puede superar el máximo.",
+        "maxAboveCapacity": "El máximo por pedido no puede superar las entradas a la venta.",
+        "salesWindow": "Las ventas tienen que terminar después de empezar.",
+        "lastVisible": "Un evento publicado necesita al menos una entrada visible. Retíralo primero para ocultarlas o quitarlas todas."
+      },
+      "why": {
+        "removeSold": "Hay {n} entrada vendida, así que no se puede quitar. Ocúltala para dejar de venderla. | Hay {n} entradas vendidas, así que no se puede quitar. Ocúltala para dejar de venderla."
+      }
+    },
+    "wizard": {
+      "saveDraft": "Guardar borrador",
+      "saving": "Guardando…",
+      "savedDraft": "Borrador guardado en tu cuenta",
+      "draftSaved": "Borrador guardado. Lo encontrarás en Eventos.",
+      "draftSavedNoTiers": "Borrador guardado sin las entradas: corrige lo marcado en el paso Entradas y guarda de nuevo.",
+      "exitDraft": "Tu borrador está guardado. Retómalo cuando quieras en Eventos.",
+      "done": {
+        "title": "{title} ya está publicado",
+        "body": "Ya se puede encontrar en Lykpass y comprar entradas. Comparte el enlace para darlo a conocer.",
+        "bodyUnlisted": "No está listado: solo quien tenga este enlace puede abrirlo y comprar entradas.",
+        "copy": "Copiar enlace",
+        "copied": "Copiado",
+        "view": "Ver evento",
+        "another": "Crear otro evento"
+      }
+    },
+    "manage": {
+      "back": "Eventos",
+      "draft": {
+        "title": "Esto es un borrador",
+        "body": "Solo tu equipo lo ve. No tiene página pública hasta que lo publiques.",
+        "saveFirst": "Guarda primero los cambios y luego publica.",
+        "publish": "Publicar evento"
+      },
+      "ended": "Este evento ha terminado. Todavía puedes corregir sus datos.",
+      "stats": {
+        "sold": "Entradas vendidas",
+        "gross": "Ventas brutas",
+        "left": "Entradas disponibles"
+      },
+      "formatLocked": "El formato no se puede cambiar una vez vendidas entradas.",
+      "unsaved": "Cambios sin guardar",
+      "allSaved": "Todo está guardado",
+      "discard": "Descartar cambios",
+      "ticketsIntro": "Añade, cambia, reordena o quita entradas y guárdalas todas a la vez.",
+      "addTier": "Añadir entrada",
+      "soldRules": "Las entradas con ventas no se pueden quitar, y su cantidad no puede bajar de lo vendido. Oculta una para dejar de venderla.",
+      "share": {
+        "title": "Comparte tu evento",
+        "draft": "Los borradores no son públicos. Publica para tener una página que cualquiera pueda abrir."
+      },
+      "publish": {
+        "title": "Publicar este evento",
+        "text": "Hace pública la página y abre la venta de entradas."
+      },
+      "unpublish": {
+        "title": "Retirar este evento",
+        "text": "Vuelve a borrador, solo mientras no se haya vendido ninguna entrada."
+      },
+      "dupText": "Empieza un borrador nuevo con los mismos datos y entradas. Elige una fecha nueva.",
+      "delete": {
+        "title": "Eliminar este evento",
+        "text": "Lo elimina para siempre. Solo es posible mientras no se haya vendido ninguna entrada."
+      }
+    }
+  }
+}

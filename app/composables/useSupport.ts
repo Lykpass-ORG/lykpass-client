@@ -7,7 +7,7 @@ export type SupportAction =
   | { kind: 'link'; to: string; label: string }
 export interface SupportReply { text: string; tool?: string; actions?: SupportAction[]; confident: boolean }
 
-const when = (iso: string) => `${fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long' })}, ${fmtTime(iso)}`
+const when = (iso: string, zone: string) => `${fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long' }, zone)}, ${fmtTime(iso, zone)} ${zoneLabel(zone, iso)}`
 const days = (iso: string) => Math.round((+new Date(iso) - Date.now()) / 86400000)
 const statusKey: Record<Order['status'], string> = { paid: 'paid', 'refund-requested': 'refundRequested', refunded: 'refunded' }
 const orderStatus = (s: Order['status']) => tr(`support.reply.orderStatus.${statusKey[s]}`)
@@ -67,7 +67,7 @@ export function answerSupport(text: string, orders: Order[]): SupportReply {
       if (e.status === 'cancelled') return r('stream.cancelled', { title: e.title })
       const mins = Math.round((+new Date(e.startsAt) - Date.now()) / 60000)
       const open = e.status === 'live' || e.status === 'starting-soon' || mins <= e.stream!.joinOpensMinutesBefore
-      return open ? r('stream.open', { title: e.title }) : r('stream.later', { title: e.title, n: e.stream!.joinOpensMinutesBefore, when: when(e.startsAt) })
+      return open ? r('stream.open', { title: e.title }) : r('stream.later', { title: e.title, n: e.stream!.joinOpensMinutesBefore, when: when(e.startsAt, e.timezone) })
     })
     return { text: r('stream.wrap', { lines: lines.join(' ') }), tool: r('tools.joinGrant'), actions: [openTickets(), talk()], confident: true }
   }

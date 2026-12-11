@@ -24,7 +24,8 @@
     "skipToContent": "Skip to content",
     "home": "Lykpass home",
     "toDark": "Switch to dark theme",
-    "toLight": "Switch to light theme"
+    "toLight": "Switch to light theme",
+    "retry": "Try again"
   },
   "enums": {
     "category": {
@@ -35,7 +36,18 @@
       "business": "Business",
       "tech": "Tech",
       "wellness": "Wellness",
-      "comedy": "Comedy"
+      "comedy": "Comedy",
+      "sports": "Sports",
+      "film": "Film",
+      "fashion": "Fashion",
+      "education": "Education",
+      "family": "Family",
+      "community": "Community",
+      "charity": "Charity",
+      "faith": "Faith",
+      "gaming": "Gaming",
+      "travel": "Travel",
+      "other": "Other"
     },
     "format": {
       "inPerson": "In person",
@@ -48,7 +60,8 @@
       "live": "Live now",
       "ended": "Ended",
       "replay": "Replay available",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "draft": "Draft"
     },
     "preset": {
       "individual": "Individual",

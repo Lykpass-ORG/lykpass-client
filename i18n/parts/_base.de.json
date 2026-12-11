@@ -24,7 +24,8 @@
     "skipToContent": "Zum Inhalt springen",
     "home": "Lykpass Startseite",
     "toDark": "Dunkles Design aktivieren",
-    "toLight": "Helles Design aktivieren"
+    "toLight": "Helles Design aktivieren",
+    "retry": "Erneut versuchen"
   },
   "enums": {
     "category": {
@@ -35,7 +36,18 @@
       "business": "Business",
       "tech": "Tech",
       "wellness": "Wellness",
-      "comedy": "Comedy"
+      "comedy": "Comedy",
+      "sports": "Sport",
+      "film": "Film",
+      "fashion": "Mode",
+      "education": "Bildung",
+      "family": "Familie",
+      "community": "Community",
+      "charity": "Wohltätigkeit",
+      "faith": "Glaube",
+      "gaming": "Gaming",
+      "travel": "Reisen",
+      "other": "Sonstiges"
     },
     "format": {
       "inPerson": "Vor Ort",
@@ -48,7 +60,8 @@
       "live": "Jetzt live",
       "ended": "Beendet",
       "replay": "Aufzeichnung verfügbar",
-      "cancelled": "Abgesagt"
+      "cancelled": "Abgesagt",
+      "draft": "Entwurf"
     },
     "preset": {
       "individual": "Einzelticket",

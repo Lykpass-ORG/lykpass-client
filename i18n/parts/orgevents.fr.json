@@ -1,0 +1,333 @@
+{
+  "orgEvents": {
+    "actions": {
+      "copyLink": "Copier le lien",
+      "copyFailed": "Impossible de copier le lien. Copiez-le depuis la barre d’adresse.",
+      "linkCopied": "Lien copié.",
+      "linkCopiedDraft": "Lien copié. Il ne fonctionnera qu’une fois l’événement publié.",
+      "publish": "Publier",
+      "published": "Votre événement est publié.",
+      "unpublish": "Dépublier",
+      "unpublished": "De nouveau en brouillon. Il n’est plus public.",
+      "duplicate": "Dupliquer",
+      "duplicated": "Copie créée comme brouillon.",
+      "delete": "Supprimer",
+      "deleted": "Événement supprimé.",
+      "notReady": "Pas encore prêt à être publié. Il manque : {list}.",
+      "why": {
+        "viewDraft": "Les brouillons n’ont pas encore de page publique.",
+        "deleteSold": "{n} billet est vendu. Annulez plutôt l’événement pour que l’acheteur soit remboursé. | {n} billets sont vendus. Annulez plutôt l’événement pour que les acheteurs soient remboursés.",
+        "unpublishSold": "{n} billet est vendu : il doit rester public. Mettez les ventes en pause ou annulez. | {n} billets sont vendus : il doit rester public. Mettez les ventes en pause ou annulez.",
+        "cancelDraft": "Un brouillon n’a jamais été public : il n’y a rien à annuler. Supprimez-le plutôt.",
+        "alreadyCancelled": "Cet événement est déjà annulé.",
+        "pauseDraft": "Rien n’est en vente tant que l’événement n’est pas publié.",
+        "ended": "L’événement est terminé : les ventes sont closes."
+      }
+    },
+    "confirm": {
+      "publish": {
+        "title": "Publier {title} ?",
+        "body": "Il est mis en ligne immédiatement : tout le monde peut le trouver sur Lykpass et acheter des billets.",
+        "bodyUnlisted": "Il est mis en ligne immédiatement. Il est non répertorié : seules les personnes ayant le lien peuvent l’ouvrir et acheter des billets."
+      },
+      "unpublish": {
+        "title": "Dépublier {title} ?",
+        "body": "Il redevient un brouillon. Sa page ne fonctionne plus jusqu’à la prochaine publication."
+      },
+      "duplicate": {
+        "title": "Dupliquer {title} ?",
+        "body": "Vous obtenez un nouveau brouillon avec les mêmes détails et billets. Choisissez une nouvelle date, puis publiez. Une image importée n’est pas copiée."
+      },
+      "delete": {
+        "title": "Supprimer {title} ?",
+        "body": "L’événement et sa page sont supprimés définitivement. Cette action est irréversible.",
+        "bodyDraft": "Le brouillon est supprimé définitivement. Cette action est irréversible."
+      },
+      "save": {
+        "title": "Enregistrer vos modifications ?",
+        "body": "La page de l’événement est mise à jour immédiatement.",
+        "bodyDraft": "Le brouillon est mis à jour. Rien n’est public tant que vous ne publiez pas.",
+        "bodyReschedule": "La date ou l’heure change pour les personnes qui ont déjà des billets. La page de l’événement est mise à jour immédiatement."
+      },
+      "tiers": {
+        "title": "Enregistrer les billets ?",
+        "body": "Les prix, les quantités et l’ordre de vos billets sont mis à jour.",
+        "bodySold": "Les nouveaux prix ne s’appliquent qu’aux nouvelles ventes. Les personnes ayant déjà acheté gardent ce qu’elles ont payé."
+      },
+      "leave": {
+        "title": "Quitter sans enregistrer ?",
+        "body": "Certaines modifications de cette page ne sont pas encore enregistrées. Elles seront perdues.",
+        "leave": "Quitter",
+        "stay": "Continuer à modifier"
+      }
+    },
+    "cover": {
+      "upload": "Importer une image",
+      "replace": "Remplacer l’image",
+      "remove": "Retirer l’image",
+      "yours": "Votre image",
+      "drop": "Déposez pour l’utiliser en couverture",
+      "preparing": "Préparation de votre image…",
+      "uploading": "Importation… {pct} %",
+      "progress": "Progression de l’importation",
+      "hint": "PNG, JPEG ou WebP. Le format paysage (16:9) convient le mieux. Nous la redimensionnons pour vous.",
+      "stock": "Ou choisissez l’une des nôtres",
+      "stockN": "Image {n}",
+      "stockLocked": "Retirez votre image pour utiliser l’une des nôtres.",
+      "waitingSave": "Votre image sera importée à l’enregistrement du brouillon.",
+      "waitingDetails": "Ajoutez un titre et une date : votre image sera importée dès que le brouillon pourra être enregistré.",
+      "failed": "L’image n’a pas été importée. {why}",
+      "notConfigured": "L’importation d’images n’est pas disponible pour le moment. Choisissez l’une des nôtres en attendant.",
+      "removeQ": "Retirer votre image ?",
+      "removeBody": "L’événement reprend l’une de nos images.",
+      "replaceQ": "Utiliser cette image comme couverture ?",
+      "replaceBody": "La page de l’événement l’affiche immédiatement."
+    },
+    "dash": {
+      "draftsTitle": "Brouillons",
+      "draftsHint": "Seule votre équipe les voit. Terminez et publiez quand vous êtes prêt.",
+      "finish": "Terminer et publier",
+      "needs": "Il manque : {list}",
+      "readyToPublish": "Prêt à être publié",
+      "allEvents": "Tous les événements",
+      "noLive": {
+        "title": "Rien de publié pour l’instant",
+        "text": "Publiez un événement : ses ventes, ses prévisions et ses participants s’afficheront ici."
+      }
+    },
+    "extras": {
+      "title": "Plus pour votre page d’événement",
+      "intro": "Facultatif. Chaque section n’apparaît sur la page que si vous la remplissez.",
+      "optional": "Facultatif",
+      "count": "{n} ajouté | {n} ajoutés",
+      "remove": "Retirer {what}",
+      "lineup": {
+        "title": "Programmation",
+        "intro": "Qui se produit, intervient ou anime.",
+        "name": "Nom",
+        "namePh": "ex. DJ Kemi",
+        "role": "Rôle",
+        "rolePh": "ex. Tête d’affiche, Animateur",
+        "add": "Ajouter une personne",
+        "one": "cette personne"
+      },
+      "agenda": {
+        "title": "Programme",
+        "intro": "Ce qui se passe et quand, à l’heure de l’événement.",
+        "time": "Heure",
+        "what": "Ce qui se passe",
+        "whatPh": "ex. Ouverture des portes",
+        "note": "Une courte note (facultatif)",
+        "add": "Ajouter une étape",
+        "one": "cette étape"
+      },
+      "faqs": {
+        "title": "Questions et réponses",
+        "intro": "Répondez à ce qu’on vous demande toujours : parking, tenue, quoi apporter.",
+        "question": "Question",
+        "questionPh": "ex. Y a-t-il un parking ?",
+        "answer": "Réponse",
+        "add": "Ajouter une question",
+        "one": "cette question"
+      }
+    },
+    "form": {
+      "summaryHelp": "Une ligne affichée sous le titre et dans les résultats de recherche.",
+      "descriptionHelp": "Ce que les gens vont vivre, à qui cela s’adresse, ce qui est inclus.",
+      "chipsCount": "({n} sur {max})",
+      "removeChip": "Retirer {item}",
+      "tagsPlaceholder": "Ajouter un tag",
+      "tagsHelp": "Appuyez sur Entrée ou tapez une virgule après chaque tag. Les tags aident à trouver votre événement.",
+      "formatHint": {
+        "inPerson": "Le public vient sur place",
+        "online": "À suivre de partout",
+        "hybrid": "Sur place et en ligne"
+      },
+      "parking": "Un parking est disponible sur place",
+      "when": "Date et heure",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "zone": "Fuseau horaire",
+      "zoneSearch": "Rechercher une ville ou un fuseau",
+      "zoneYours": "Votre fuseau horaire actuel",
+      "zoneNone": "Aucun fuseau horaire ne correspond.",
+      "zoneNote": "Les heures sont dans le fuseau de l’événement. Tout le monde les voit dans ce fuseau.",
+      "visibility": {
+        "title": "Qui peut le trouver",
+        "public": "Public",
+        "publicHint": "Visible dans la recherche et sur Lykpass pour tout le monde.",
+        "unlisted": "Non répertorié",
+        "unlistedHint": "Seules les personnes ayant le lien peuvent l’ouvrir."
+      },
+      "link": "Lien de l’événement",
+      "linkPlaceholder": "nom-de-votre-evenement",
+      "linkPreview": "Votre page :",
+      "linkAuto": "Laissez vide : nous en créons un à partir du titre.",
+      "linkHelp": "Lettres minuscules, chiffres et tirets.",
+      "linkChangeNote": "Le modifier casse l’ancien lien partout où vous l’avez déjà partagé.",
+      "err": {
+        "title": "Ajoutez un titre (au moins 3 caractères).",
+        "date": "Choisissez la date de l’événement.",
+        "endSame": "La fin doit être après le début.",
+        "future": "L’événement doit commencer dans le futur.",
+        "venue": "Ajoutez le lieu et la ville.",
+        "streamLink": "Ajoutez le lien pour regarder. Il doit commencer par https://",
+        "slugChars": "Utilisez des lettres minuscules, des chiffres et des tirets simples, sans tiret au début ni à la fin.",
+        "slugShort": "Le lien doit comporter au moins 3 caractères.",
+        "slugTaken": "Ce lien est déjà utilisé. Essayez-en un autre.",
+        "faq": "Chaque question a besoin d’une réponse (et chaque réponse d’une question).",
+        "agenda": "Indiquez ce qui se passe pour chaque étape du programme qui a une note.",
+        "lineup": "Ajoutez un nom pour chaque personne de la programmation.",
+        "allHidden": "Au moins un billet doit être visible sur la page de l’événement.",
+        "tooManyTiers": "Un événement peut avoir jusqu’à {max} types de billets."
+      }
+    },
+    "list": {
+      "intro": "Tous vos événements : brouillons, en vente, passés et annulés.",
+      "loading": "Chargement de vos événements",
+      "failed": "Impossible de charger vos événements",
+      "retry": "Réessayer",
+      "emptyText": "Décrivez-le en une phrase, ajoutez des billets et publiez quand vous êtes prêt. Vous pouvez enregistrer un brouillon à tout moment.",
+      "filter": "Filtrer les événements",
+      "tabs": {
+        "all": "Tous",
+        "drafts": "Brouillons",
+        "upcoming": "À venir",
+        "past": "Passés",
+        "cancelled": "Annulés"
+      },
+      "search": "Rechercher dans vos événements",
+      "clearSearch": "Effacer la recherche",
+      "shown": "{n} événement affiché | {n} événements affichés",
+      "noMatch": "Aucun résultat pour « {q} »",
+      "noMatchHint": "Vérifiez l’orthographe ou cherchez un lieu ou une ville.",
+      "none": {
+        "all": "Aucun événement ici",
+        "drafts": "Aucun brouillon",
+        "upcoming": "Rien à venir",
+        "past": "Aucun événement passé pour l’instant",
+        "cancelled": "Aucun événement annulé"
+      },
+      "noneHint": "Les événements changent d’onglet lorsqu’ils sont publiés, ont lieu ou sont annulés.",
+      "showAll": "Afficher tous les événements",
+      "menu": "Actions pour {title}"
+    },
+    "state": {
+      "draft": "Brouillon",
+      "onSale": "En vente",
+      "paused": "Ventes en pause",
+      "soldOut": "Complet",
+      "ended": "Terminé",
+      "cancelled": "Annulé",
+      "unlisted": "Non répertorié",
+      "unlistedHint": "Seules les personnes ayant le lien peuvent l’ouvrir."
+    },
+    "missing": {
+      "starts_at": "une date de début dans le futur",
+      "tiers": "un billet visible",
+      "venue": "un lieu",
+      "city": "une ville"
+    },
+    "ready": {
+      "done": "Fait",
+      "missing": "Manquant",
+      "hint": {
+        "starts_at": "Choisissez une date et une heure de début à venir.",
+        "venue": "Ajoutez les deux dans Détails.",
+        "tiers": "Ajoutez au moins un billet non masqué, avec un nom."
+      }
+    },
+    "tier": {
+      "presetsNote": "Choisissez un billet prêt à l’emploi ou partez de zéro. Vous pouvez tout renommer et modifier.",
+      "kind": "Payant ou gratuit",
+      "paid": "Payant",
+      "moveUp": "Monter {name}",
+      "moveDown": "Descendre {name}",
+      "sold": "{n} vendu | {n} vendus",
+      "soldRules": "{n} billet est vendu : le nombre de personnes par billet est verrouillé et la quantité ne peut pas descendre sous {n}. Un nouveau prix ne s’applique qu’aux nouvelles ventes. | {n} billets sont vendus : le nombre de personnes par billet est verrouillé et la quantité ne peut pas descendre sous {n}. Un nouveau prix ne s’applique qu’aux nouvelles ventes.",
+      "description": "Courte description",
+      "descriptionPh": "Ce que ce billet inclut",
+      "perks": "Ce qui est inclus",
+      "perksPh": "ex. Boisson de bienvenue",
+      "more": "Période de vente, limites et visibilité",
+      "minPerOrder": "Minimum par commande",
+      "salesStart": "Début des ventes",
+      "salesStartNow": "Dès la publication",
+      "salesStartTime": "Heure de début des ventes",
+      "salesEnd": "Fin des ventes",
+      "salesEndEvent": "À la fin de l’événement",
+      "salesEndTime": "Heure de fin des ventes",
+      "clear": "Effacer",
+      "hidden": "Masquer ce billet sur la page de l’événement",
+      "hiddenHint": "Gardez-le pour des invités, des sponsors ou plus tard. Les billets masqués ne peuvent pas être achetés depuis la page.",
+      "hiddenBadge": "Masqué",
+      "err": {
+        "minOne": "La quantité et le nombre de personnes par billet doivent être d’au moins 1.",
+        "belowSold": "La quantité ne peut pas descendre sous le {n} billet déjà vendu. | La quantité ne peut pas descendre sous les {n} billets déjà vendus.",
+        "minAboveMax": "Le minimum par commande ne peut pas dépasser le maximum.",
+        "maxAboveCapacity": "Le maximum par commande ne peut pas dépasser le nombre de billets à vendre.",
+        "salesWindow": "Les ventes doivent se terminer après leur début.",
+        "lastVisible": "Un événement publié a besoin d’au moins un billet visible. Dépubliez-le d’abord pour tous les masquer ou les retirer."
+      },
+      "why": {
+        "removeSold": "{n} billet est vendu : impossible de le retirer. Masquez-le pour arrêter de le vendre. | {n} billets sont vendus : impossible de le retirer. Masquez-le pour arrêter de le vendre."
+      }
+    },
+    "wizard": {
+      "saveDraft": "Enregistrer le brouillon",
+      "saving": "Enregistrement…",
+      "savedDraft": "Brouillon enregistré dans votre compte",
+      "draftSaved": "Brouillon enregistré. Retrouvez-le dans Événements.",
+      "draftSavedNoTiers": "Brouillon enregistré sans les billets : corrigez ce qui est signalé à l’étape Billets et enregistrez de nouveau.",
+      "exitDraft": "Votre brouillon est enregistré. Reprenez-le quand vous voulez dans Événements.",
+      "done": {
+        "title": "{title} est en ligne",
+        "body": "Tout le monde peut le trouver sur Lykpass et acheter des billets dès maintenant. Partagez le lien pour le faire connaître.",
+        "bodyUnlisted": "Il est non répertorié : seules les personnes ayant ce lien peuvent l’ouvrir et acheter des billets.",
+        "copy": "Copier le lien",
+        "copied": "Copié",
+        "view": "Voir l’événement",
+        "another": "Créer un autre événement"
+      }
+    },
+    "manage": {
+      "back": "Événements",
+      "draft": {
+        "title": "Ceci est un brouillon",
+        "body": "Seule votre équipe le voit. Il n’a pas de page publique tant que vous ne publiez pas.",
+        "saveFirst": "Enregistrez d’abord vos modifications, puis publiez.",
+        "publish": "Publier l’événement"
+      },
+      "ended": "Cet événement est terminé. Vous pouvez encore corriger ses détails.",
+      "stats": {
+        "sold": "Billets vendus",
+        "gross": "Ventes brutes",
+        "left": "Billets restants"
+      },
+      "formatLocked": "Le format ne peut plus changer une fois des billets vendus.",
+      "unsaved": "Modifications non enregistrées",
+      "allSaved": "Tout est enregistré",
+      "discard": "Annuler les modifications",
+      "ticketsIntro": "Ajoutez, modifiez, réordonnez ou retirez des billets, puis enregistrez-les ensemble.",
+      "addTier": "Ajouter un billet",
+      "soldRules": "Les billets déjà vendus ne peuvent pas être retirés, et leur quantité ne peut pas descendre sous le nombre vendu. Masquez-en un pour arrêter de le vendre.",
+      "share": {
+        "title": "Partager votre événement",
+        "draft": "Les brouillons ne sont pas publics. Publiez pour obtenir une page que tout le monde peut ouvrir."
+      },
+      "publish": {
+        "title": "Publier cet événement",
+        "text": "Rend la page publique et ouvre la vente des billets."
+      },
+      "unpublish": {
+        "title": "Dépublier cet événement",
+        "text": "Retour en brouillon, uniquement tant qu’aucun billet n’est vendu."
+      },
+      "dupText": "Créez un nouveau brouillon avec les mêmes détails et billets. Choisissez une nouvelle date.",
+      "delete": {
+        "title": "Supprimer cet événement",
+        "text": "Le supprime définitivement. Possible uniquement tant qu’aucun billet n’est vendu."
+      }
+    }
+  }
+}

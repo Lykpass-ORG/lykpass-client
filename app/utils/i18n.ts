@@ -19,11 +19,12 @@ export const trn = (key: string, count: number, params: Record<string, unknown> 
 
 const categoryKeys: Record<Category, string> = {
   Music: 'music', Nightlife: 'nightlife', 'Food & Drink': 'foodDrink', 'Arts & Culture': 'artsCulture',
-  Business: 'business', Tech: 'tech', Wellness: 'wellness', Comedy: 'comedy',
+  Business: 'business', Tech: 'tech', Wellness: 'wellness', Comedy: 'comedy', Sports: 'sports', Film: 'film', Fashion: 'fashion',
+  Education: 'education', Family: 'family', Community: 'community', Charity: 'charity', Faith: 'faith', Gaming: 'gaming', Travel: 'travel', Other: 'other',
 }
 const formatKeys: Record<EventFormat, string> = { 'in-person': 'inPerson', online: 'online', hybrid: 'hybrid' }
 const statusKeys: Record<EventStatus, string> = {
-  scheduled: 'scheduled', 'starting-soon': 'startingSoon', live: 'live', ended: 'ended', replay: 'replay', cancelled: 'cancelled',
+  draft: 'draft', scheduled: 'scheduled', 'starting-soon': 'startingSoon', live: 'live', ended: 'ended', replay: 'replay', cancelled: 'cancelled',
 }
 const presetKeys: Record<TierPreset, string> = {
   individual: 'individual', duo: 'duo', trio: 'trio', 'group-5': 'group5', table: 'table', vip: 'vip', custom: 'custom',

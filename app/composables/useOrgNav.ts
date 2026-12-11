@@ -1,4 +1,4 @@
-import { Landmark, CalendarPlus, Megaphone, Radio, Users, LayoutDashboard, LifeBuoy, Wallet, UsersRound, Inbox, Settings } from 'lucide-vue-next'
+import { Landmark, CalendarDays, CalendarPlus, Megaphone, Radio, Users, LayoutDashboard, LifeBuoy, Wallet, UsersRound, Inbox, Settings } from 'lucide-vue-next'
 import type { Component } from 'vue'
 
 export type OrgRole = 'owner' | 'manager' | 'door'
@@ -18,7 +18,7 @@ export const roleBlurb = (r: OrgRole) => tr(roleInfo[r].blurb)
 
 export const orgSections: NavSection[] = [
   { title: 'org.nav.overview', links: [{ name: 'org.nav.dashboard', href: '/organizer', icon: LayoutDashboard, exact: true, roles: ['owner', 'manager'] }] },
-  { title: 'org.nav.events', links: [{ name: 'org.nav.createEvent', href: '/organizer/new', icon: CalendarPlus, roles: ['owner', 'manager'] }, { name: 'org.nav.attendees', href: '/organizer/attendees', icon: Users }] },
+  { title: 'org.nav.events', links: [{ name: 'org.nav.myEvents', href: '/organizer/events', icon: CalendarDays, roles: ['owner', 'manager'] }, { name: 'org.nav.createEvent', href: '/organizer/new', icon: CalendarPlus, roles: ['owner', 'manager'] }, { name: 'org.nav.attendees', href: '/organizer/attendees', icon: Users }] },
   { title: 'org.nav.grow', links: [{ name: 'org.nav.marketing', href: '/organizer/marketing', icon: Megaphone, roles: ['owner', 'manager'] }, { name: 'org.nav.stream', href: '/organizer/stream', icon: Radio, roles: ['owner', 'manager'] }] },
   { title: 'org.nav.business', links: [{ name: 'org.nav.payouts', href: '/organizer/payouts', icon: Wallet, exact: true, roles: ['owner'] }, { name: 'org.nav.payoutAccounts', href: '/organizer/payouts/accounts', icon: Landmark, roles: ['owner'] }, { name: 'org.nav.team', href: '/organizer/team', icon: UsersRound, roles: ['owner'] }, { name: 'org.nav.settings', href: '/organizer/settings', icon: Settings }] },
 ]
@@ -68,7 +68,7 @@ export function routeAllowed(path: string, role: OrgRole): boolean {
   if (role === 'owner') return true
   const p = orgRel(path)
   const hit = flat(orgSections).filter((l) => linkActive(l, p)).sort((a, b) => b.href.length - a.href.length)[0]
-  if (!hit) return p.startsWith('/organizer/events/') ? role !== 'door' : true
+  if (!hit) return true
   return roleAllows(hit, role)
 }
 /** The raw home path for a role; turn it into an address with useOrgPath before navigating. */

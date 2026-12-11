@@ -32,8 +32,8 @@ export function answerEventQuestion(e: LykEvent, question: string): { text: stri
   }
   if (parkingRe.test(q)) return { text: tr(e.parking ? 'event.qa.answer.parkingYes' : 'event.qa.answer.parkingNo', { venue: e.venue }), source: tr('event.qa.source.venue'), known: true }
   if (ageRe.test(q)) return { text: e.ageGuidance, source: tr('event.qa.source.age'), known: true }
-  if (whereRe.test(q)) return { text: `${e.venue}, ${e.address}, ${e.city}.`, source: tr('event.qa.source.venue'), known: true }
-  if (whenRe.test(q)) return { text: tr('event.qa.answer.when', { date: fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }), start: fmtTime(e.startsAt), end: fmtTime(e.endsAt) }), source: tr('event.qa.source.schedule'), known: true }
+  if (whereRe.test(q)) return { text: `${fullAddress(e) || placeLabel(e)}.`, source: tr('event.qa.source.venue'), known: true }
+  if (whenRe.test(q)) return { text: tr('event.qa.answer.when', { when: fmtEventWhen(e, { weekday: 'long', day: 'numeric', month: 'long' }) }), source: tr('event.qa.source.schedule'), known: true }
   if (streamRe.test(q)) {
     if (!e.stream) return { text: tr('event.qa.answer.noStream'), source: tr('event.qa.source.format'), known: true }
     const replay = e.stream.replayDays ? ` ${trn('event.qa.answer.replay', e.stream.replayDays)}` : ''

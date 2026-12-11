@@ -5,13 +5,13 @@
       "hero": {
         "eyebrow": "Tell Boris what you feel like doing",
         "title": "Say what you want. Get real, bookable events.",
-        "sub": "Budget, date, vibe, parking: describe it in your own words. Every price and date you see comes from the event itself."
+        "sub": "City, date, vibe, free or online: describe it in your own words. Every price and date you see comes from the event itself."
       },
       "prompts": {
-        "rooftop": "Rooftop jazz night under ₦15k this weekend",
+        "rooftop": "Rooftop jazz night this weekend",
         "abuja": "Free things to do in Abuja",
-        "online": "Online events tonight under ₦5k",
-        "chill": "Chill live music with parking"
+        "online": "Online events tonight",
+        "chill": "Chill live music next week"
       },
       "categories": "Browse by category",
       "forYou": {
@@ -59,16 +59,6 @@
       "pageTitle": "Discover events · Lykpass",
       "thinking": "Reading your request…",
       "understood": "Boris understood:",
-      "standard": "Standard search",
-      "keywordMatches": "Showing keyword matches.",
-      "refine": {
-        "title": "Refine your search",
-        "cheaper": "Cheaper",
-        "parking": "Somewhere with parking",
-        "online": "Online only",
-        "plan": "Plan my weekend"
-      },
-      "aiUnavailable": "AI search is unavailable right now, so you're seeing standard keyword and filter results.",
       "aiOff": "AI search is switched off right now, so you're seeing standard keyword and filter results.",
       "bookingNormal": "Booking works as normal.",
       "filters": {
@@ -78,27 +68,39 @@
         "anywhere": "Anywhere",
         "format": "Format",
         "any": "Any",
-        "maxPrice": "Max price",
-        "maxPriceLabel": "Maximum price in naira",
-        "parking": "Parking available",
-        "clear": "Clear filters",
-        "simulateOutage": "Prototype: simulate AI outage"
+        "allCategories": "All",
+        "date": "Date",
+        "anyDate": "Any date",
+        "pickDates": "Pick dates",
+        "from": "From",
+        "to": "To",
+        "free": "Free",
+        "freeOnly": "Free events only",
+        "fromDate": "From {date}",
+        "untilDate": "Until {date}",
+        "active": "Active filters:",
+        "remove": "Remove filter: {filter}",
+        "clearAll": "Clear all"
       },
       "results": "Results",
       "allUpcoming": "All upcoming events",
       "count": "{n} event | {n} events",
-      "rankedNote": "Ranked with AI. Facts shown come from each event's record.",
-      "plan": {
-        "title": "Your plan",
-        "hide": "Hide",
-        "intro": "The best matches in time order, with at least 90 minutes between events. Every time and price is from the event itself.",
-        "timeRange": "{start} to {end}",
-        "daysLater": "{n} day later | {n} days later",
-        "hoursLater": "{h} h {m} min later"
-      },
       "empty": {
         "title": "No events match all of that",
-        "body": "Nothing available meets every filter. Try a higher budget, a wider date or fewer filters."
+        "body": "Nothing coming up fits every filter. Try wider dates, another city or fewer filters.",
+        "host": "Hosting something like this?"
+      },
+      "countMore": "{n}+ events",
+      "sorted": "Soonest first",
+      "loadMore": "Show more events",
+      "moreFailed": "We couldn't load more events.",
+      "error": {
+        "title": "We couldn't load events",
+        "body": "Check your connection and try again."
+      },
+      "none": {
+        "title": "No events here yet",
+        "body": "The first ones are on their way. Hosting something? Put it on Lykpass and it shows up here."
       }
     },
     "saved": {
@@ -110,7 +112,18 @@
       "emptyTitle": "Nothing saved yet",
       "emptyBody": "Tap the heart on an event to keep it here.",
       "find": "Find events",
-      "past": "Past and cancelled"
+      "past": "Past and cancelled",
+      "error": "We couldn't load your saved events",
+      "offer": {
+        "title": "Keep these on every device",
+        "body": "They're saved on this device only. Sign in and they follow you everywhere.",
+        "cta": "Sign in",
+        "toast": "Saved on this device. Sign in to keep it everywhere."
+      },
+      "failed": {
+        "save": "We couldn't save that event. Try again.",
+        "unsave": "We couldn't remove that event. Try again."
+      }
     }
   }
 }

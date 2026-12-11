@@ -29,7 +29,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     // Already signed in: the sign-in screens have nothing to offer, so go where this person belongs.
     const next = safeNext(to.query.next)
     if (stripLocale(next).startsWith('/join')) return navigateTo(next, { replace: true }) // back to the invitation
-    const wantsOrganizer = auth.isOrganizer.value || to.query.as === 'organizer' || stripLocale(next).startsWith('/organizer')
+    const wantsOrganizer = auth.isOrganizer.value || to.query.as === 'organizer' || /^\/organizer(?![\w-])/.test(stripLocale(next))
     if (wantsOrganizer) return navigateTo(auth.hasWorkspace.value ? next || localePath('/organizer') : onboarding, { replace: true })
     return navigateTo(next || localePath('/'), { replace: true })
   }

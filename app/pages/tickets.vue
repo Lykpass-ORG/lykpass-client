@@ -76,8 +76,8 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
             <span v-if="o.groupSize > 1" class="inline-flex items-center gap-1 rounded-tag bg-night px-2.5 py-1 text-xs font-semibold text-white"><Users class="h-3 w-3" aria-hidden /> {{ t('tickets.groupPeople', { tier: o.tierName, n: o.groupSize }, o.groupSize) }}</span>
           </div>
           <NuxtLink :to="localePath(`/events/${e.slug}`)" class="mt-3 block font-display text-4xl font-semibold leading-none underline-offset-4 hover:underline">{{ e.title }}</NuxtLink>
-          <p class="mt-2 text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }) }}, {{ fmtTime(e.startsAt) }}</p>
-          <p class="text-mute">{{ e.venue }}, {{ e.city }}</p>
+          <p class="mt-2 text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }, e.timezone) }}, {{ fmtTime(e.startsAt, e.timezone) }} {{ zoneLabel(e.timezone, e.startsAt) }}</p>
+          <p v-if="placeLabel(e)" class="text-mute">{{ placeLabel(e) }}</p>
           <p class="mt-3 flex items-center gap-2 text-sm font-medium" :aria-label="`${t('event.organizer.label')}: ${e.organizer.name}`"><UiOrgMark :src="e.organizer.logo" :name="e.organizer.name" class="h-6 w-6 rounded-md text-xs" /> <span aria-hidden="true">{{ e.organizer.name }}</span></p>
           <dl class="mt-5 grid grid-cols-3 gap-4 border-t border-line pt-4 text-sm">
             <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.ticket') }}</dt><dd class="mt-1 font-medium">{{ o.qty }} × {{ o.tierName }}</dd></div>

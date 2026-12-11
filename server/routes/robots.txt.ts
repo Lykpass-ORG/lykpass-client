@@ -4,6 +4,8 @@ export default defineEventHandler((event) => {
   setHeader(event, 'Cache-Control', 'public, max-age=3600')
   if (!useRuntimeConfig().public.indexable) return 'User-agent: *\nDisallow: /\n'
   const priv = ['/tickets', '/checkout', '/support', '/privacy', '/saved', '/account', '/organizer']
-  const lines = ['User-agent: *', 'Allow: /', ...seoLocales.flatMap((l) => priv.map((p) => `Disallow: /${l}${p}`)), ...priv.map((p) => `Disallow: ${p}`), '', `Sitemap: ${siteOrigin()}/sitemap.xml`, '']
+  // Rules match by prefix, and "/organizer" would also hide the public "/organizers/<id>" pages: the longer Allow wins.
+  const open = ['/organizers/']
+  const lines = ['User-agent: *', 'Allow: /', ...seoLocales.flatMap((l) => open.map((p) => `Allow: /${l}${p}`)), ...seoLocales.flatMap((l) => priv.map((p) => `Disallow: /${l}${p}`)), ...priv.map((p) => `Disallow: ${p}`), '', `Sitemap: ${siteOrigin()}/sitemap.xml`, '']
   return lines.join('\n')
 })

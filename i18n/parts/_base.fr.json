@@ -24,7 +24,8 @@
     "skipToContent": "Aller au contenu",
     "home": "Accueil Lykpass",
     "toDark": "Passer en mode sombre",
-    "toLight": "Passer en mode clair"
+    "toLight": "Passer en mode clair",
+    "retry": "Réessayer"
   },
   "enums": {
     "category": {
@@ -35,7 +36,18 @@
       "business": "Business",
       "tech": "Tech",
       "wellness": "Bien-être",
-      "comedy": "Humour"
+      "comedy": "Humour",
+      "sports": "Sport",
+      "film": "Cinéma",
+      "fashion": "Mode",
+      "education": "Éducation",
+      "family": "Famille",
+      "community": "Communauté",
+      "charity": "Caritatif",
+      "faith": "Spiritualité",
+      "gaming": "Jeux vidéo",
+      "travel": "Voyage",
+      "other": "Autre"
     },
     "format": {
       "inPerson": "En présentiel",
@@ -48,7 +60,8 @@
       "live": "En direct",
       "ended": "Terminé",
       "replay": "Replay disponible",
-      "cancelled": "Annulé"
+      "cancelled": "Annulé",
+      "draft": "Brouillon"
     },
     "preset": {
       "individual": "Individuel",

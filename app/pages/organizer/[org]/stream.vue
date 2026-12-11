@@ -5,7 +5,7 @@ const { t } = useI18n()
 const orgPath = useOrgPath()
 useHead(() => ({ title: `${t('org.nav.stream')} · Lykpass` }))
 const org = useOrganizer()
-const list = useOrgEvents()
+const list = usePublicOrgEvents()
 const online = computed(() => list.value.filter((e) => e.format !== 'in-person'))
 const sourceOptions = computed(() => [{ value: 'lykluk' as const, label: 'Lykluk Live', hint: t('org.stream.src.lyklukHint') }, { value: 'external' as const, label: t('org.stream.src.external'), hint: t('org.stream.src.externalHint') }])
 const consent = ref(false)
@@ -33,7 +33,7 @@ const inputCls = 'mt-1 w-full rounded-card border border-line bg-paper px-3 py-2
     <ul class="mt-8 space-y-6">
       <li v-for="e in online" :key="e.id" class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><p class="font-display text-xl font-semibold">{{ e.title }}</p><p class="text-sm text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }) }} · {{ fmtTime(e.startsAt) }}–{{ fmtTime(e.endsAt) }}</p></div>
+          <div><p class="font-display text-xl font-semibold">{{ e.title }}</p><p class="text-sm text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }, e.timezone) }} · {{ fmtTime(e.startsAt, e.timezone) }}–{{ fmtTime(e.endsAt, e.timezone) }} {{ zoneLabel(e.timezone, e.startsAt) }}</p></div>
           <UiStatusBadge :status="shownStatus(e)" />
         </div>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">

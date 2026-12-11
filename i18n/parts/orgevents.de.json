@@ -1,0 +1,333 @@
+{
+  "orgEvents": {
+    "actions": {
+      "copyLink": "Link kopieren",
+      "copyFailed": "Der Link konnte nicht kopiert werden. Kopiere ihn aus der Adressleiste.",
+      "linkCopied": "Link kopiert.",
+      "linkCopiedDraft": "Link kopiert. Er funktioniert erst, wenn das Event veröffentlicht ist.",
+      "publish": "Veröffentlichen",
+      "published": "Dein Event ist veröffentlicht.",
+      "unpublish": "Zurückziehen",
+      "unpublished": "Wieder ein Entwurf. Es ist nicht mehr öffentlich.",
+      "duplicate": "Duplizieren",
+      "duplicated": "Kopie als Entwurf erstellt.",
+      "delete": "Löschen",
+      "deleted": "Event gelöscht.",
+      "notReady": "Noch nicht bereit zur Veröffentlichung. Es fehlt noch: {list}.",
+      "why": {
+        "viewDraft": "Entwürfe haben noch keine öffentliche Seite.",
+        "deleteSold": "{n} Ticket ist verkauft. Sag das Event stattdessen ab, damit der Kauf erstattet werden kann. | {n} Tickets sind verkauft. Sag das Event stattdessen ab, damit die Käufe erstattet werden können.",
+        "unpublishSold": "{n} Ticket ist verkauft, deshalb bleibt es öffentlich. Pausiere den Verkauf oder sag ab. | {n} Tickets sind verkauft, deshalb bleibt es öffentlich. Pausiere den Verkauf oder sag ab.",
+        "cancelDraft": "Ein Entwurf war nie öffentlich, es gibt also nichts abzusagen. Lösche ihn stattdessen.",
+        "alreadyCancelled": "Dieses Event ist bereits abgesagt.",
+        "pauseDraft": "Vor der Veröffentlichung ist nichts im Verkauf.",
+        "ended": "Das Event ist vorbei, der Verkauf ist geschlossen."
+      }
+    },
+    "confirm": {
+      "publish": {
+        "title": "{title} veröffentlichen?",
+        "body": "Es geht sofort online: Alle können es auf Lykpass finden und Tickets kaufen.",
+        "bodyUnlisted": "Es geht sofort online. Es ist nicht gelistet: Nur wer den Link hat, kann es öffnen und Tickets kaufen."
+      },
+      "unpublish": {
+        "title": "{title} zurückziehen?",
+        "body": "Es wird wieder ein Entwurf. Die Seite funktioniert erst wieder, wenn du erneut veröffentlichst."
+      },
+      "duplicate": {
+        "title": "{title} duplizieren?",
+        "body": "Du bekommst einen neuen Entwurf mit denselben Details und Tickets. Wähle ein neues Datum und veröffentliche. Ein hochgeladenes Titelbild wird nicht kopiert."
+      },
+      "delete": {
+        "title": "{title} löschen?",
+        "body": "Das Event und seine Seite werden endgültig entfernt. Das lässt sich nicht rückgängig machen.",
+        "bodyDraft": "Der Entwurf wird endgültig entfernt. Das lässt sich nicht rückgängig machen."
+      },
+      "save": {
+        "title": "Änderungen speichern?",
+        "body": "Die Eventseite wird sofort aktualisiert.",
+        "bodyDraft": "Der Entwurf wird aktualisiert. Nichts ist öffentlich, bis du veröffentlichst.",
+        "bodyReschedule": "Datum oder Uhrzeit ändern sich für alle, die schon Tickets haben. Die Eventseite wird sofort aktualisiert."
+      },
+      "tiers": {
+        "title": "Tickets speichern?",
+        "body": "Preise, Mengen und Reihenfolge deiner Tickets werden aktualisiert.",
+        "bodySold": "Neue Preise gelten nur für neue Verkäufe. Wer schon gekauft hat, behält, wofür bezahlt wurde."
+      },
+      "leave": {
+        "title": "Ohne Speichern verlassen?",
+        "body": "Auf dieser Seite gibt es Änderungen, die noch nicht gespeichert sind. Sie gehen verloren.",
+        "leave": "Verlassen",
+        "stay": "Weiter bearbeiten"
+      }
+    },
+    "cover": {
+      "upload": "Bild hochladen",
+      "replace": "Bild ersetzen",
+      "remove": "Bild entfernen",
+      "yours": "Dein Bild",
+      "drop": "Loslassen, um es als Titelbild zu nutzen",
+      "preparing": "Dein Bild wird vorbereitet …",
+      "uploading": "Wird hochgeladen … {pct} %",
+      "progress": "Upload-Fortschritt",
+      "hint": "PNG, JPEG oder WebP. Querformat (16:9) passt am besten. Wir passen die Größe für dich an.",
+      "stock": "Oder wähle eines von uns",
+      "stockN": "Bild {n}",
+      "stockLocked": "Entferne dein Bild, um eines von uns zu nutzen.",
+      "waitingSave": "Dein Bild wird hochgeladen, sobald der Entwurf gespeichert wird.",
+      "waitingDetails": "Füge Titel und Datum hinzu: Dein Bild wird hochgeladen, sobald der Entwurf gespeichert werden kann.",
+      "failed": "Das Bild wurde nicht hochgeladen. {why}",
+      "notConfigured": "Bild-Uploads sind gerade nicht verfügbar. Wähle vorerst eines von uns.",
+      "removeQ": "Dein Bild entfernen?",
+      "removeBody": "Das Event zeigt wieder eines unserer Bilder.",
+      "replaceQ": "Dieses Bild als Titelbild verwenden?",
+      "replaceBody": "Die Eventseite zeigt es sofort."
+    },
+    "dash": {
+      "draftsTitle": "Entwürfe",
+      "draftsHint": "Nur dein Team sieht sie. Stell sie fertig und veröffentliche, wenn du so weit bist.",
+      "finish": "Fertigstellen und veröffentlichen",
+      "needs": "Es fehlt noch: {list}",
+      "readyToPublish": "Bereit zur Veröffentlichung",
+      "allEvents": "Alle Events",
+      "noLive": {
+        "title": "Noch nichts veröffentlicht",
+        "text": "Veröffentliche ein Event, dann erscheinen hier Verkäufe, Prognose und Gäste."
+      }
+    },
+    "extras": {
+      "title": "Mehr für deine Eventseite",
+      "intro": "Optional. Jeder Abschnitt erscheint nur auf der Seite, wenn du ihn ausfüllst.",
+      "optional": "Optional",
+      "count": "{n} hinzugefügt | {n} hinzugefügt",
+      "remove": "{what} entfernen",
+      "lineup": {
+        "title": "Line-up",
+        "intro": "Wer auftritt, spricht oder moderiert.",
+        "name": "Name",
+        "namePh": "z. B. DJ Kemi",
+        "role": "Rolle",
+        "rolePh": "z. B. Headliner, Moderation",
+        "add": "Person hinzufügen",
+        "one": "diese Person"
+      },
+      "agenda": {
+        "title": "Ablauf",
+        "intro": "Was wann passiert, in der Zeit des Events.",
+        "time": "Uhrzeit",
+        "what": "Was passiert",
+        "whatPh": "z. B. Einlass",
+        "note": "Kurze Notiz (optional)",
+        "add": "Programmpunkt hinzufügen",
+        "one": "diesen Punkt"
+      },
+      "faqs": {
+        "title": "Fragen und Antworten",
+        "intro": "Beantworte, was immer gefragt wird: Parken, Dresscode, was man mitbringen soll.",
+        "question": "Frage",
+        "questionPh": "z. B. Gibt es Parkplätze?",
+        "answer": "Antwort",
+        "add": "Frage hinzufügen",
+        "one": "diese Frage"
+      }
+    },
+    "form": {
+      "summaryHelp": "Eine Zeile unter dem Titel und in den Suchergebnissen.",
+      "descriptionHelp": "Was die Leute erwartet, für wen es ist, was enthalten ist.",
+      "chipsCount": "({n} von {max})",
+      "removeChip": "{item} entfernen",
+      "tagsPlaceholder": "Tag hinzufügen",
+      "tagsHelp": "Drücke nach jedem Tag Enter oder ein Komma. Tags helfen, dein Event zu finden.",
+      "formatHint": {
+        "inPerson": "Die Leute kommen vor Ort",
+        "online": "Von überall aus dabei",
+        "hybrid": "Vor Ort und im Stream"
+      },
+      "parking": "Am Veranstaltungsort gibt es Parkplätze",
+      "when": "Datum und Uhrzeit",
+      "startDate": "Startdatum",
+      "endDate": "Enddatum",
+      "zone": "Zeitzone",
+      "zoneSearch": "Stadt oder Zeitzone suchen",
+      "zoneYours": "Deine aktuelle Zeitzone",
+      "zoneNone": "Keine passende Zeitzone.",
+      "zoneNote": "Die Zeiten gelten in der Zeitzone des Events. Alle sehen sie in dieser Zone.",
+      "visibility": {
+        "title": "Wer es finden kann",
+        "public": "Öffentlich",
+        "publicHint": "Für alle in der Suche und auf Lykpass sichtbar.",
+        "unlisted": "Nicht gelistet",
+        "unlistedHint": "Nur wer den Link hat, kann es öffnen."
+      },
+      "link": "Event-Link",
+      "linkPlaceholder": "dein-event-name",
+      "linkPreview": "Deine Seite:",
+      "linkAuto": "Lass es leer, dann bilden wir einen aus dem Titel.",
+      "linkHelp": "Kleinbuchstaben, Zahlen und Bindestriche.",
+      "linkChangeNote": "Wenn du ihn änderst, funktioniert der alte Link überall dort nicht mehr, wo du ihn schon geteilt hast.",
+      "err": {
+        "title": "Füge einen Titel hinzu (mindestens 3 Zeichen).",
+        "date": "Wähle das Datum des Events.",
+        "endSame": "Das Ende muss nach dem Beginn liegen.",
+        "future": "Das Event muss in der Zukunft beginnen.",
+        "venue": "Füge Veranstaltungsort und Stadt hinzu.",
+        "streamLink": "Füge den Link zum Zuschauen hinzu. Er muss mit https:// beginnen.",
+        "slugChars": "Nutze Kleinbuchstaben, Zahlen und einzelne Bindestriche, ohne Bindestrich am Anfang oder Ende.",
+        "slugShort": "Der Link braucht mindestens 3 Zeichen.",
+        "slugTaken": "Dieser Link ist schon vergeben. Probier einen anderen.",
+        "faq": "Jede Frage braucht eine Antwort (und jede Antwort eine Frage).",
+        "agenda": "Sag bei jedem Programmpunkt mit Notiz, was passiert.",
+        "lineup": "Füge für alle im Line-up einen Namen hinzu.",
+        "allHidden": "Mindestens ein Ticket muss auf der Eventseite sichtbar sein.",
+        "tooManyTiers": "Ein Event kann bis zu {max} Ticketarten haben."
+      }
+    },
+    "list": {
+      "intro": "Alle deine Events: Entwürfe, im Verkauf, vergangene und abgesagte.",
+      "loading": "Deine Events werden geladen",
+      "failed": "Deine Events konnten nicht geladen werden",
+      "retry": "Erneut versuchen",
+      "emptyText": "Beschreib es in einem Satz, füge Tickets hinzu und veröffentliche, wenn du so weit bist. Du kannst jederzeit einen Entwurf speichern.",
+      "filter": "Events filtern",
+      "tabs": {
+        "all": "Alle",
+        "drafts": "Entwürfe",
+        "upcoming": "Anstehend",
+        "past": "Vergangen",
+        "cancelled": "Abgesagt"
+      },
+      "search": "Deine Events durchsuchen",
+      "clearSearch": "Suche löschen",
+      "shown": "{n} Event angezeigt | {n} Events angezeigt",
+      "noMatch": "Nichts passt zu „{q}“",
+      "noMatchHint": "Prüfe die Schreibweise oder suche nach Ort oder Stadt.",
+      "none": {
+        "all": "Hier gibt es keine Events",
+        "drafts": "Keine Entwürfe",
+        "upcoming": "Nichts steht an",
+        "past": "Noch keine vergangenen Events",
+        "cancelled": "Keine abgesagten Events"
+      },
+      "noneHint": "Events wechseln den Tab, wenn sie veröffentlicht werden, stattfinden oder abgesagt werden.",
+      "showAll": "Alle Events anzeigen",
+      "menu": "Aktionen für {title}"
+    },
+    "state": {
+      "draft": "Entwurf",
+      "onSale": "Im Verkauf",
+      "paused": "Verkauf pausiert",
+      "soldOut": "Ausverkauft",
+      "ended": "Beendet",
+      "cancelled": "Abgesagt",
+      "unlisted": "Nicht gelistet",
+      "unlistedHint": "Nur wer den Link hat, kann es öffnen."
+    },
+    "missing": {
+      "starts_at": "ein Startdatum in der Zukunft",
+      "tiers": "ein sichtbares Ticket",
+      "venue": "ein Veranstaltungsort",
+      "city": "eine Stadt"
+    },
+    "ready": {
+      "done": "Erledigt",
+      "missing": "Fehlt",
+      "hint": {
+        "starts_at": "Wähle ein Startdatum und eine Uhrzeit, die noch nicht vorbei sind.",
+        "venue": "Füge beides unter Details hinzu.",
+        "tiers": "Füge mindestens ein nicht verstecktes Ticket mit Namen hinzu."
+      }
+    },
+    "tier": {
+      "presetsNote": "Wähle ein fertiges Ticket oder fang bei null an. Du kannst alles umbenennen und ändern.",
+      "kind": "Bezahlt oder kostenlos",
+      "paid": "Bezahlt",
+      "moveUp": "{name} nach oben",
+      "moveDown": "{name} nach unten",
+      "sold": "{n} verkauft | {n} verkauft",
+      "soldRules": "{n} Ticket ist verkauft: Personen pro Ticket sind gesperrt, und die Menge kann nicht unter {n} sinken. Ein neuer Preis gilt nur für neue Verkäufe. | {n} Tickets sind verkauft: Personen pro Ticket sind gesperrt, und die Menge kann nicht unter {n} sinken. Ein neuer Preis gilt nur für neue Verkäufe.",
+      "description": "Kurzbeschreibung",
+      "descriptionPh": "Was dieses Ticket bietet",
+      "perks": "Was enthalten ist",
+      "perksPh": "z. B. Begrüßungsgetränk",
+      "more": "Verkaufszeitraum, Limits und Sichtbarkeit",
+      "minPerOrder": "Minimum pro Bestellung",
+      "salesStart": "Verkaufsstart",
+      "salesStartNow": "Sobald es veröffentlicht ist",
+      "salesStartTime": "Uhrzeit des Verkaufsstarts",
+      "salesEnd": "Verkaufsende",
+      "salesEndEvent": "Wenn das Event endet",
+      "salesEndTime": "Uhrzeit des Verkaufsendes",
+      "clear": "Löschen",
+      "hidden": "Dieses Ticket auf der Eventseite verstecken",
+      "hiddenHint": "Für Gäste, Sponsoren oder später. Versteckte Tickets können nicht über die Seite gekauft werden.",
+      "hiddenBadge": "Versteckt",
+      "err": {
+        "minOne": "Menge und Personen pro Ticket müssen mindestens 1 sein.",
+        "belowSold": "Die Menge kann nicht unter das {n} bereits verkaufte Ticket sinken. | Die Menge kann nicht unter die {n} bereits verkauften Tickets sinken.",
+        "minAboveMax": "Das Minimum pro Bestellung darf nicht über dem Maximum liegen.",
+        "maxAboveCapacity": "Das Maximum pro Bestellung darf nicht über der Ticketmenge liegen.",
+        "salesWindow": "Der Verkauf muss nach seinem Start enden.",
+        "lastVisible": "Ein veröffentlichtes Event braucht mindestens ein sichtbares Ticket. Zieh es zuerst zurück, um alle zu verstecken oder zu entfernen."
+      },
+      "why": {
+        "removeSold": "{n} Ticket ist verkauft, deshalb lässt es sich nicht entfernen. Versteck es, um den Verkauf zu stoppen. | {n} Tickets sind verkauft, deshalb lässt es sich nicht entfernen. Versteck es, um den Verkauf zu stoppen."
+      }
+    },
+    "wizard": {
+      "saveDraft": "Entwurf speichern",
+      "saving": "Wird gespeichert …",
+      "savedDraft": "Entwurf in deinem Konto gespeichert",
+      "draftSaved": "Entwurf gespeichert. Du findest ihn unter Events.",
+      "draftSavedNoTiers": "Entwurf ohne Tickets gespeichert: Behebe die markierten Punkte im Schritt Tickets und speichere erneut.",
+      "exitDraft": "Dein Entwurf ist gespeichert. Mach jederzeit unter Events weiter.",
+      "done": {
+        "title": "{title} ist online",
+        "body": "Alle können es jetzt auf Lykpass finden und Tickets kaufen. Teile den Link, damit es sich herumspricht.",
+        "bodyUnlisted": "Es ist nicht gelistet: Nur wer diesen Link hat, kann es öffnen und Tickets kaufen.",
+        "copy": "Link kopieren",
+        "copied": "Kopiert",
+        "view": "Event ansehen",
+        "another": "Noch ein Event erstellen"
+      }
+    },
+    "manage": {
+      "back": "Events",
+      "draft": {
+        "title": "Das ist ein Entwurf",
+        "body": "Nur dein Team sieht ihn. Es gibt keine öffentliche Seite, bis du veröffentlichst.",
+        "saveFirst": "Speichere zuerst deine Änderungen, dann veröffentliche.",
+        "publish": "Event veröffentlichen"
+      },
+      "ended": "Dieses Event ist vorbei. Du kannst die Details noch korrigieren.",
+      "stats": {
+        "sold": "Verkaufte Tickets",
+        "gross": "Bruttoumsatz",
+        "left": "Verbleibende Tickets"
+      },
+      "formatLocked": "Das Format lässt sich nicht mehr ändern, sobald Tickets verkauft sind.",
+      "unsaved": "Nicht gespeicherte Änderungen",
+      "allSaved": "Alles ist gespeichert",
+      "discard": "Änderungen verwerfen",
+      "ticketsIntro": "Füge Tickets hinzu, ändere, sortiere oder entferne sie und speichere dann alles zusammen.",
+      "addTier": "Ticket hinzufügen",
+      "soldRules": "Tickets mit Verkäufen lassen sich nicht entfernen, und ihre Menge kann nicht unter die verkaufte Zahl sinken. Versteck eines, um den Verkauf zu stoppen.",
+      "share": {
+        "title": "Dein Event teilen",
+        "draft": "Entwürfe sind nicht öffentlich. Veröffentliche, um eine Seite zu bekommen, die alle öffnen können."
+      },
+      "publish": {
+        "title": "Dieses Event veröffentlichen",
+        "text": "Macht die Seite öffentlich und öffnet den Ticketverkauf."
+      },
+      "unpublish": {
+        "title": "Dieses Event zurückziehen",
+        "text": "Zurück zum Entwurf, nur solange kein Ticket verkauft ist."
+      },
+      "dupText": "Starte einen neuen Entwurf mit denselben Details und Tickets. Wähle ein neues Datum.",
+      "delete": {
+        "title": "Dieses Event löschen",
+        "text": "Entfernt es endgültig. Nur möglich, solange kein Ticket verkauft ist."
+      }
+    }
+  }
+}

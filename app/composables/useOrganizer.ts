@@ -1,4 +1,3 @@
-import { events } from '~/data/events'
 import type { LykEvent } from '~/types'
 
 export interface StreamSettings { source: 'lykluk' | 'external'; fallbackLink: string; replayDays: number; sessionLimit: number; joinOpens: number; scheduled: boolean }
@@ -25,14 +24,19 @@ export const useCurrentOrganizerId = () => {
   const auth = useAuth()
   return computed(() => auth.activeWorkspace.value?.organizer_id ?? auth.state.value.organizer?.id ?? null)
 }
-/** Events of the organizer being worked in. Reactive, so a newly published event appears at once. */
-export const useOrgEvents = () => {
-  const id = useCurrentOrganizerId()
-  return computed(() => events.filter((e) => e.organizer.id === id.value))
+/**
+ * Every event of the organizer being worked in, drafts included, newest first, read from the API in
+ * the organizer's own view (see useMyEvents, which also holds the loading state and every change).
+ */
+export const useOrgEvents = () => useMyEvents().events
+/** The same without drafts: for pages about events people can see or hold tickets for (attendees, marketing, streams, payouts). */
+export const usePublicOrgEvents = () => {
+  const all = useOrgEvents()
+  return computed(() => all.value.filter((e) => e.status !== 'draft'))
 }
 
-export const soldOf = (e: LykEvent) => e.tiers.reduce((s, t) => s + (t.capacity - t.remaining), 0)
-export const capacityOf = (e: LykEvent) => e.tiers.reduce((s, t) => s + t.capacity, 0)
+export const soldOf = (e: LykEvent) => e.ticketsSold ?? e.tiers.reduce((s, t) => s + (t.sold ?? t.capacity - t.remaining), 0)
+export const capacityOf = (e: LykEvent) => e.ticketsTotal ?? e.tiers.reduce((s, t) => s + t.capacity, 0)
 export const peopleCapacity = (e: LykEvent) => e.tiers.reduce((s, t) => s + t.capacity * t.groupSize, 0)
-export const grossOf = (e: LykEvent) => e.tiers.reduce((s, t) => s + (t.capacity - t.remaining) * t.price, 0)
+export const grossOf = (e: LykEvent) => e.tiers.reduce((s, t) => s + (t.sold ?? t.capacity - t.remaining) * t.price, 0)
 export const streamDefaults = (e: LykEvent): StreamSettings => ({ source: e.stream?.source ?? 'lykluk', fallbackLink: '', replayDays: e.stream?.replayDays ?? 0, sessionLimit: 1, joinOpens: e.stream?.joinOpensMinutesBefore ?? 30, scheduled: false })
