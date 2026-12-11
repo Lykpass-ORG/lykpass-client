@@ -1,0 +1,28 @@
+{
+  "event": {
+    "off": {
+      "title": "Este evento se ha cancelado",
+      "titleOn": "Este evento se canceló el {date}",
+      "paid": "¿Tienes una entrada? Te devolvemos todo el dinero, cargos incluidos, a tu método de pago. No tienes que hacer nada, y escribimos a todas las personas con entrada.",
+      "free": "¿Tienes una entrada? Era gratuita, así que no hay nada que reembolsar. Escribimos a todas las personas con entrada.",
+      "timing": "El reembolso puede tardar de 5 a 10 días hábiles en aparecer en tu cuenta.",
+      "find": "Ver mi pedido"
+    }
+  },
+  "seo": {
+    "event": {
+      "cancelledTitle": "Cancelado: {title}, {date} · Lykpass",
+      "cancelledDescription": "El organizador canceló {title}, previsto para el {date}. Las entradas pagadas se reembolsan por completo."
+    }
+  },
+  "order": {
+    "off": {
+      "free": "Tu entrada era gratuita, así que no hay nada que reembolsar y no tienes que hacer nada.",
+      "refunding": "Te devolvemos todo el dinero: {amount}, cargos incluidos, a tu método de pago. No tienes que hacer nada. Escribiremos a {email} cuando esté enviado.",
+      "refunded": "Te hemos devuelto todo el dinero: {amount}, cargos incluidos, a tu método de pago.",
+      "sent": "Enviado el {date}. Puede tardar de 5 a 10 días hábiles en aparecer en tu cuenta.",
+      "pending": "No pagues ya este pedido. Si algún pago se completó, te lo devolvemos entero automáticamente.",
+      "freeRefund": "El organizador canceló este pedido. Era gratuito, así que no hay nada que reembolsar."
+    }
+  }
+}

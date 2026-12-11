@@ -46,13 +46,6 @@ export function bookingBlock(e: LykEvent): string | null {
   return null
 }
 
-/** After an event is cancelled: every paid order on this device moves to a refund request for an admin to decide. Answers how many. */
-export function requestRefundsFor(slug: string, orders: Order[]) {
-  let n = 0
-  for (const o of orders) if (o.eventSlug === slug && o.status === 'paid') { o.status = 'refund-requested'; o.refundReason = 'Event cancelled by the organizer'; n++ }
-  return n
-}
-
 /** Replay the stored orders onto ticket inventory once when the app loads. */
 export function applyInventory(orders: Order[]) {
   for (const o of orders) {

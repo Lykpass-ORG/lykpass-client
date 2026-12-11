@@ -1371,6 +1371,14 @@
       "afterInstall": "After installing you're brought back to this event.",
       "browser": "Watch in browser",
       "fallback": "Lykluk unavailable? The organizer's backup stream link is shown here for ticket holders."
+    },
+    "off": {
+      "title": "This event was cancelled",
+      "titleOn": "This event was cancelled on {date}",
+      "paid": "Have a ticket? You get all your money back, fees included, to the way you paid. You don't have to do anything, and we email everyone who has a ticket.",
+      "free": "Have a ticket? It was free, so there's nothing to refund. We email everyone who has a ticket.",
+      "timing": "Refunds can take 5 to 10 working days to show on your statement.",
+      "find": "Check my order"
     }
   },
   "guest": {
@@ -1579,6 +1587,14 @@
       "EVENT_CANCELLED": "The event was cancelled, so the whole order is refunded, fees included, to the way you paid.",
       "ORGANIZER": "The organizer refunded this order in full, fees included, to the way you paid.",
       "LATE_PAYMENT": "Your payment arrived after the tickets had sold out, so it is refunded in full to the way you paid."
+    },
+    "off": {
+      "free": "Your ticket was free, so there's nothing to refund and nothing for you to do.",
+      "refunding": "You get all your money back: {amount}, fees included, to the way you paid. You don't have to do anything. We'll email {email} when it's sent.",
+      "refunded": "We sent back all your money: {amount}, fees included, to the way you paid.",
+      "sent": "Sent on {date}. It can take 5 to 10 working days to show on your statement.",
+      "pending": "Please don't pay for this order any more. If a payment already went through, you get all of it back automatically.",
+      "freeRefund": "The organizer cancelled this order. It was free, so there's nothing to refund."
     }
   },
   "org": {
@@ -2001,7 +2017,7 @@
         "text": "Stops sales and moves every paid order to a refund request. An admin decides each refund.",
         "button": "Cancel event",
         "q": "Cancel {title}?",
-        "dlg": "This can't be undone. Sales stop and {n} paid order on this device moves to refund requests. Refunds are approved by an admin and paid through the payment provider, per your refund policy. Ticket holders are told by email. | This can't be undone. Sales stop and {n} paid orders on this device move to refund requests. Refunds are approved by an admin and paid through the payment provider, per your refund policy. Ticket holders are told by email.",
+        "dlg": "This can't be undone. Sales stop, and every paid order is refunded in full, fees included, automatically. Ticket holders are told by email right away.",
         "type": "Type {word} to confirm",
         "keep": "Keep event",
         "confirmWord": "CANCEL"
@@ -2011,7 +2027,7 @@
         "tiers": "Tickets updated. New prices apply to new sales only.",
         "paused": "Sales paused. Existing tickets stay valid.",
         "resumed": "Sales resumed.",
-        "cancelled": "Event cancelled. {n} order moved to refund requests for an admin to decide. | Event cancelled. {n} orders moved to refund requests for an admin to decide."
+        "cancelled": "Event cancelled. Ticket holders are being told, and paid orders refunded in full."
       }
     },
     "payouts": {
@@ -3023,7 +3039,9 @@
       "soldOut": "Sold out",
       "online": "Online",
       "notFoundTitle": "Event not found · Lykpass",
-      "notFoundDescription": "This event isn’t on Lykpass, or it’s no longer listed."
+      "notFoundDescription": "This event isn’t on Lykpass, or it’s no longer listed.",
+      "cancelledTitle": "Cancelled: {title}, {date} · Lykpass",
+      "cancelledDescription": "{title} on {date} was cancelled by the organizer. Paid tickets are refunded in full."
     },
     "crumbs": {
       "home": "Home",

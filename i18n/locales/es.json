@@ -1371,6 +1371,14 @@
       "afterInstall": "Después de instalarla vuelves a este evento.",
       "browser": "Ver en el navegador",
       "fallback": "¿Lykluk no está disponible? Aquí se muestra a quienes tienen entrada el enlace de emisión alternativo del organizador."
+    },
+    "off": {
+      "title": "Este evento se ha cancelado",
+      "titleOn": "Este evento se canceló el {date}",
+      "paid": "¿Tienes una entrada? Te devolvemos todo el dinero, cargos incluidos, a tu método de pago. No tienes que hacer nada, y escribimos a todas las personas con entrada.",
+      "free": "¿Tienes una entrada? Era gratuita, así que no hay nada que reembolsar. Escribimos a todas las personas con entrada.",
+      "timing": "El reembolso puede tardar de 5 a 10 días hábiles en aparecer en tu cuenta.",
+      "find": "Ver mi pedido"
     }
   },
   "guest": {
@@ -1579,6 +1587,14 @@
       "EVENT_CANCELLED": "El evento se canceló, así que todo el pedido se reembolsa, cargos incluidos, a tu método de pago.",
       "ORGANIZER": "El organizador reembolsó este pedido íntegro, cargos incluidos, a tu método de pago.",
       "LATE_PAYMENT": "Tu pago llegó cuando las entradas ya se habían agotado, así que se reembolsa íntegro a tu método de pago."
+    },
+    "off": {
+      "free": "Tu entrada era gratuita, así que no hay nada que reembolsar y no tienes que hacer nada.",
+      "refunding": "Te devolvemos todo el dinero: {amount}, cargos incluidos, a tu método de pago. No tienes que hacer nada. Escribiremos a {email} cuando esté enviado.",
+      "refunded": "Te hemos devuelto todo el dinero: {amount}, cargos incluidos, a tu método de pago.",
+      "sent": "Enviado el {date}. Puede tardar de 5 a 10 días hábiles en aparecer en tu cuenta.",
+      "pending": "No pagues ya este pedido. Si algún pago se completó, te lo devolvemos entero automáticamente.",
+      "freeRefund": "El organizador canceló este pedido. Era gratuito, así que no hay nada que reembolsar."
     }
   },
   "org": {
@@ -2001,7 +2017,7 @@
         "text": "Detiene las ventas y convierte cada pedido pagado en una solicitud de reembolso. Un administrador decide cada reembolso.",
         "button": "Cancelar evento",
         "q": "¿Cancelar {title}?",
-        "dlg": "No se puede deshacer. Las ventas se detienen y {n} pedido pagado en este dispositivo pasa a solicitud de reembolso. Los reembolsos los aprueba un administrador y se pagan a través del proveedor de pagos, según tu política de reembolso. Quienes tienen entrada reciben un aviso por email. | No se puede deshacer. Las ventas se detienen y {n} pedidos pagados en este dispositivo pasan a solicitudes de reembolso. Los reembolsos los aprueba un administrador y se pagan a través del proveedor de pagos, según tu política de reembolso. Quienes tienen entrada reciben un aviso por email.",
+        "dlg": "No se puede deshacer. Las ventas se detienen y cada pedido pagado se reembolsa por completo, cargos incluidos, de forma automática. Quienes tienen entrada reciben un email enseguida.",
         "type": "Escribe {word} para confirmar",
         "keep": "Mantener evento",
         "confirmWord": "CANCELAR"
@@ -2011,7 +2027,7 @@
         "tiers": "Entradas actualizadas. Los nuevos precios solo se aplican a nuevas ventas.",
         "paused": "Ventas en pausa. Las entradas existentes siguen siendo válidas.",
         "resumed": "Ventas reanudadas.",
-        "cancelled": "Evento cancelado. {n} pedido ha pasado a solicitud de reembolso para que decida un administrador. | Evento cancelado. {n} pedidos han pasado a solicitudes de reembolso para que decida un administrador."
+        "cancelled": "Evento cancelado. Avisamos a quienes tienen entrada y reembolsamos por completo los pedidos pagados."
       }
     },
     "payouts": {
@@ -3023,7 +3039,9 @@
       "soldOut": "Agotado",
       "online": "Online",
       "notFoundTitle": "Evento no encontrado · Lykpass",
-      "notFoundDescription": "Este evento no está en Lykpass o ya no está publicado."
+      "notFoundDescription": "Este evento no está en Lykpass o ya no está publicado.",
+      "cancelledTitle": "Cancelado: {title}, {date} · Lykpass",
+      "cancelledDescription": "El organizador canceló {title}, previsto para el {date}. Las entradas pagadas se reembolsan por completo."
     },
     "crumbs": {
       "home": "Inicio",

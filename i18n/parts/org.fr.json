@@ -419,7 +419,7 @@
         "text": "Arrête les ventes et transforme chaque commande payée en demande de remboursement. Un administrateur décide de chaque remboursement.",
         "button": "Annuler l’événement",
         "q": "Annuler {title} ?",
-        "dlg": "Action irréversible. Les ventes s’arrêtent et {n} commande payée sur cet appareil devient une demande de remboursement. Les remboursements sont validés par un administrateur et versés via le prestataire de paiement, selon votre politique de remboursement. Les détenteurs de billets sont prévenus par e-mail. | Action irréversible. Les ventes s’arrêtent et {n} commandes payées sur cet appareil deviennent des demandes de remboursement. Les remboursements sont validés par un administrateur et versés via le prestataire de paiement, selon votre politique de remboursement. Les détenteurs de billets sont prévenus par e-mail.",
+        "dlg": "Action irréversible. Les ventes s’arrêtent et chaque commande payée est remboursée intégralement, frais compris, automatiquement. Les détenteurs de billets sont prévenus tout de suite par e-mail.",
         "type": "Tapez {word} pour confirmer",
         "keep": "Garder l’événement",
         "confirmWord": "ANNULER"
@@ -429,7 +429,7 @@
         "tiers": "Billets mis à jour. Les nouveaux prix s’appliquent aux nouvelles ventes uniquement.",
         "paused": "Ventes suspendues. Les billets existants restent valables.",
         "resumed": "Ventes reprises.",
-        "cancelled": "Événement annulé. {n} commande est passée en demande de remboursement, à valider par un administrateur. | Événement annulé. {n} commandes sont passées en demande de remboursement, à valider par un administrateur."
+        "cancelled": "Événement annulé. Les détenteurs de billets sont prévenus et les commandes payées remboursées intégralement."
       }
     },
     "payouts": {

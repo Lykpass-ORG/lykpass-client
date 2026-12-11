@@ -1,0 +1,28 @@
+{
+  "event": {
+    "off": {
+      "title": "This event was cancelled",
+      "titleOn": "This event was cancelled on {date}",
+      "paid": "Have a ticket? You get all your money back, fees included, to the way you paid. You don't have to do anything, and we email everyone who has a ticket.",
+      "free": "Have a ticket? It was free, so there's nothing to refund. We email everyone who has a ticket.",
+      "timing": "Refunds can take 5 to 10 working days to show on your statement.",
+      "find": "Check my order"
+    }
+  },
+  "seo": {
+    "event": {
+      "cancelledTitle": "Cancelled: {title}, {date} · Lykpass",
+      "cancelledDescription": "{title} on {date} was cancelled by the organizer. Paid tickets are refunded in full."
+    }
+  },
+  "order": {
+    "off": {
+      "free": "Your ticket was free, so there's nothing to refund and nothing for you to do.",
+      "refunding": "You get all your money back: {amount}, fees included, to the way you paid. You don't have to do anything. We'll email {email} when it's sent.",
+      "refunded": "We sent back all your money: {amount}, fees included, to the way you paid.",
+      "sent": "Sent on {date}. It can take 5 to 10 working days to show on your statement.",
+      "pending": "Please don't pay for this order any more. If a payment already went through, you get all of it back automatically.",
+      "freeRefund": "The organizer cancelled this order. It was free, so there's nothing to refund."
+    }
+  }
+}

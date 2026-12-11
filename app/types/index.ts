@@ -63,6 +63,8 @@ export interface LykEvent {
   timezone: string
   visibility: EventVisibility
   publishedAt: string | null
+  /** When the organizer called it off; null unless cancelled. */
+  cancelledAt?: string | null
   /** The cover to show: the uploaded one, else one of our own pictures, else the default. */
   image: string
   /** True when `image` is a file the organizer uploaded. */

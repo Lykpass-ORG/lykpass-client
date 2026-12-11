@@ -57,6 +57,7 @@ export function toLykEvent(a: ApiEvent): LykEvent {
     timezone: a.timezone || 'UTC',
     visibility: a.visibility === 'UNLISTED' ? 'unlisted' : 'public',
     publishedAt: a.published_at ?? null,
+    cancelledAt: a.cancelled_at ?? null,
     image: a.image_url || DEFAULT_COVER,
     hasUploadedCover: !!a.has_uploaded_cover,
     faqs: a.faqs ?? [],

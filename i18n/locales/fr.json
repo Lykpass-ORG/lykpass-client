@@ -1371,6 +1371,14 @@
       "afterInstall": "Après l’installation, vous revenez directement à cet événement.",
       "browser": "Regarder dans le navigateur",
       "fallback": "Lykluk indisponible ? Le lien de secours de l’organisateur s’affiche ici pour les détenteurs de billets."
+    },
+    "off": {
+      "title": "Cet événement a été annulé",
+      "titleOn": "Cet événement a été annulé le {date}",
+      "paid": "Vous avez un billet ? Vous êtes remboursé intégralement, frais compris, sur votre moyen de paiement. Vous n’avez rien à faire, et nous écrivons à toutes les personnes qui ont un billet.",
+      "free": "Vous avez un billet ? Il était gratuit, il n’y a donc rien à rembourser. Nous écrivons à toutes les personnes qui ont un billet.",
+      "timing": "Le remboursement peut mettre 5 à 10 jours ouvrés à apparaître sur votre relevé.",
+      "find": "Voir ma commande"
     }
   },
   "guest": {
@@ -1579,6 +1587,14 @@
       "EVENT_CANCELLED": "L’événement a été annulé : toute la commande est remboursée, frais compris, sur votre moyen de paiement.",
       "ORGANIZER": "L’organisateur a remboursé cette commande en totalité, frais compris, sur votre moyen de paiement.",
       "LATE_PAYMENT": "Votre paiement est arrivé après l’épuisement des billets : il est remboursé intégralement sur votre moyen de paiement."
+    },
+    "off": {
+      "free": "Votre billet était gratuit : il n’y a rien à rembourser et vous n’avez rien à faire.",
+      "refunding": "Vous êtes remboursé intégralement : {amount}, frais compris, sur votre moyen de paiement. Vous n’avez rien à faire. Nous écrirons à {email} quand ce sera envoyé.",
+      "refunded": "Nous vous avons remboursé intégralement : {amount}, frais compris, sur votre moyen de paiement.",
+      "sent": "Envoyé le {date}. Il peut mettre 5 à 10 jours ouvrés à apparaître sur votre relevé.",
+      "pending": "Ne payez plus cette commande. Si un paiement est déjà passé, il vous est remboursé intégralement et automatiquement.",
+      "freeRefund": "L’organisateur a annulé cette commande. Elle était gratuite, il n’y a donc rien à rembourser."
     }
   },
   "org": {
@@ -2001,7 +2017,7 @@
         "text": "Arrête les ventes et transforme chaque commande payée en demande de remboursement. Un administrateur décide de chaque remboursement.",
         "button": "Annuler l’événement",
         "q": "Annuler {title} ?",
-        "dlg": "Action irréversible. Les ventes s’arrêtent et {n} commande payée sur cet appareil devient une demande de remboursement. Les remboursements sont validés par un administrateur et versés via le prestataire de paiement, selon votre politique de remboursement. Les détenteurs de billets sont prévenus par e-mail. | Action irréversible. Les ventes s’arrêtent et {n} commandes payées sur cet appareil deviennent des demandes de remboursement. Les remboursements sont validés par un administrateur et versés via le prestataire de paiement, selon votre politique de remboursement. Les détenteurs de billets sont prévenus par e-mail.",
+        "dlg": "Action irréversible. Les ventes s’arrêtent et chaque commande payée est remboursée intégralement, frais compris, automatiquement. Les détenteurs de billets sont prévenus tout de suite par e-mail.",
         "type": "Tapez {word} pour confirmer",
         "keep": "Garder l’événement",
         "confirmWord": "ANNULER"
@@ -2011,7 +2027,7 @@
         "tiers": "Billets mis à jour. Les nouveaux prix s’appliquent aux nouvelles ventes uniquement.",
         "paused": "Ventes suspendues. Les billets existants restent valables.",
         "resumed": "Ventes reprises.",
-        "cancelled": "Événement annulé. {n} commande est passée en demande de remboursement, à valider par un administrateur. | Événement annulé. {n} commandes sont passées en demande de remboursement, à valider par un administrateur."
+        "cancelled": "Événement annulé. Les détenteurs de billets sont prévenus et les commandes payées remboursées intégralement."
       }
     },
     "payouts": {
@@ -3023,7 +3039,9 @@
       "soldOut": "Complet",
       "online": "En ligne",
       "notFoundTitle": "Événement introuvable · Lykpass",
-      "notFoundDescription": "Cet événement n’est pas sur Lykpass, ou il n’est plus en ligne."
+      "notFoundDescription": "Cet événement n’est pas sur Lykpass, ou il n’est plus en ligne.",
+      "cancelledTitle": "Annulé : {title}, {date} · Lykpass",
+      "cancelledDescription": "{title}, prévu le {date}, a été annulé par l’organisateur. Les billets payés sont remboursés intégralement."
     },
     "crumbs": {
       "home": "Accueil",

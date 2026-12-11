@@ -419,7 +419,7 @@
         "text": "Detiene las ventas y convierte cada pedido pagado en una solicitud de reembolso. Un administrador decide cada reembolso.",
         "button": "Cancelar evento",
         "q": "¿Cancelar {title}?",
-        "dlg": "No se puede deshacer. Las ventas se detienen y {n} pedido pagado en este dispositivo pasa a solicitud de reembolso. Los reembolsos los aprueba un administrador y se pagan a través del proveedor de pagos, según tu política de reembolso. Quienes tienen entrada reciben un aviso por email. | No se puede deshacer. Las ventas se detienen y {n} pedidos pagados en este dispositivo pasan a solicitudes de reembolso. Los reembolsos los aprueba un administrador y se pagan a través del proveedor de pagos, según tu política de reembolso. Quienes tienen entrada reciben un aviso por email.",
+        "dlg": "No se puede deshacer. Las ventas se detienen y cada pedido pagado se reembolsa por completo, cargos incluidos, de forma automática. Quienes tienen entrada reciben un email enseguida.",
         "type": "Escribe {word} para confirmar",
         "keep": "Mantener evento",
         "confirmWord": "CANCELAR"
@@ -429,7 +429,7 @@
         "tiers": "Entradas actualizadas. Los nuevos precios solo se aplican a nuevas ventas.",
         "paused": "Ventas en pausa. Las entradas existentes siguen siendo válidas.",
         "resumed": "Ventas reanudadas.",
-        "cancelled": "Evento cancelado. {n} pedido ha pasado a solicitud de reembolso para que decida un administrador. | Evento cancelado. {n} pedidos han pasado a solicitudes de reembolso para que decida un administrador."
+        "cancelled": "Evento cancelado. Avisamos a quienes tienen entrada y reembolsamos por completo los pedidos pagados."
       }
     },
     "payouts": {

@@ -1,0 +1,28 @@
+{
+  "event": {
+    "off": {
+      "title": "Cet événement a été annulé",
+      "titleOn": "Cet événement a été annulé le {date}",
+      "paid": "Vous avez un billet ? Vous êtes remboursé intégralement, frais compris, sur votre moyen de paiement. Vous n’avez rien à faire, et nous écrivons à toutes les personnes qui ont un billet.",
+      "free": "Vous avez un billet ? Il était gratuit, il n’y a donc rien à rembourser. Nous écrivons à toutes les personnes qui ont un billet.",
+      "timing": "Le remboursement peut mettre 5 à 10 jours ouvrés à apparaître sur votre relevé.",
+      "find": "Voir ma commande"
+    }
+  },
+  "seo": {
+    "event": {
+      "cancelledTitle": "Annulé : {title}, {date} · Lykpass",
+      "cancelledDescription": "{title}, prévu le {date}, a été annulé par l’organisateur. Les billets payés sont remboursés intégralement."
+    }
+  },
+  "order": {
+    "off": {
+      "free": "Votre billet était gratuit : il n’y a rien à rembourser et vous n’avez rien à faire.",
+      "refunding": "Vous êtes remboursé intégralement : {amount}, frais compris, sur votre moyen de paiement. Vous n’avez rien à faire. Nous écrirons à {email} quand ce sera envoyé.",
+      "refunded": "Nous vous avons remboursé intégralement : {amount}, frais compris, sur votre moyen de paiement.",
+      "sent": "Envoyé le {date}. Il peut mettre 5 à 10 jours ouvrés à apparaître sur votre relevé.",
+      "pending": "Ne payez plus cette commande. Si un paiement est déjà passé, il vous est remboursé intégralement et automatiquement.",
+      "freeRefund": "L’organisateur a annulé cette commande. Elle était gratuite, il n’y a donc rien à rembourser."
+    }
+  }
+}

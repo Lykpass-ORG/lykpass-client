@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarPlus, CircleCheck, CircleX, Clock, CreditCard, Download, Loader2, LogIn, MapPin, ReceiptText, RotateCcw, Search, Sun, Ticket, UserPlus, XCircle } from 'lucide-vue-next'
+import { CalendarPlus, CalendarX2, CircleCheck, CircleX, Clock, CreditCard, Download, Loader2, LogIn, MapPin, ReceiptText, RotateCcw, Search, Sun, Ticket, UserPlus, XCircle } from 'lucide-vue-next'
 import type { ApiOrder } from '~/utils/api'
 
 /*
@@ -113,9 +113,14 @@ const directions = computed(() => {
 
 const m = (minor: number) => money(minor, order.value?.currency ?? 'EUR')
 const holdUntil = computed(() => (order.value?.payment?.expires_at ? fmtTime(order.value.payment.expires_at) : ''))
+const refundNote = useRefundNote()
+const off = computed(() => !!order.value && eventOff(order.value))
 const state = computed(() => {
   const o = order.value
   if (!o) return null
+  const note = refundNote(o)
+  // Called off: that comes first whatever became of the order, then the money.
+  if (off.value && note) return { icon: CalendarX2, tone: 'bg-bad-tint text-ink', title: t('event.off.title'), body: note.body, more: note.sent }
   switch (o.status) {
     case 'PAID': return { icon: CircleCheck, tone: 'bg-ok-tint text-ok', title: o.total ? t('order.paid.title') : t('order.paid.titleFree'), body: t('order.paid.body', { email: o.buyer_email }) }
     case 'PENDING': return cancelledReturn.value
@@ -123,8 +128,8 @@ const state = computed(() => {
       : { icon: Loader2, tone: 'bg-tint text-ink', title: t('order.pending.title'), body: t('order.pending.body') }
     case 'EXPIRED': return { icon: Clock, tone: 'bg-grp text-ink', title: t('order.expired.title'), body: t('order.expired.body') }
     case 'CANCELLED': return { icon: CircleX, tone: 'bg-grp text-ink', title: t('order.cancelled.title'), body: t('order.cancelled.body') }
-    case 'REFUNDING': return { icon: RotateCcw, tone: 'bg-warn-tint text-warn', title: t('order.refunding.title'), body: t(`order.reason.${o.refund_reason ?? 'ORGANIZER'}`) }
-    case 'REFUNDED': return { icon: RotateCcw, tone: 'bg-grp text-ink', title: t('order.refunded.title'), body: t(`order.reason.${o.refund_reason ?? 'ORGANIZER'}`) }
+    case 'REFUNDING': return { icon: RotateCcw, tone: 'bg-warn-tint text-warn', title: t('order.refunding.title'), body: note?.body ?? '' }
+    case 'REFUNDED': return { icon: RotateCcw, tone: 'bg-grp text-ink', title: t('order.refunded.title'), body: note?.body ?? '', more: note?.sent }
   }
   return null
 })
@@ -154,23 +159,25 @@ const when = computed(() => {
 
     <template v-else>
       <section class="rounded-panel p-6 text-center sm:p-8" :class="state.tone" aria-live="polite">
-        <component :is="state.icon" class="mx-auto h-10 w-10" :class="order.status === 'PENDING' && !cancelledReturn ? 'animate-spin motion-reduce:animate-none' : ''" :stroke-width="1.5" aria-hidden />
+        <component :is="state.icon" class="mx-auto h-10 w-10" :class="order.status === 'PENDING' && !cancelledReturn && !off ? 'animate-spin motion-reduce:animate-none' : ''" :stroke-width="1.5" aria-hidden />
         <h1 class="mt-3 font-display text-3xl font-semibold leading-tight [overflow-wrap:anywhere] sm:text-4xl">{{ state.title }}</h1>
         <p class="mx-auto mt-2 max-w-md text-sm opacity-90 [overflow-wrap:anywhere]">{{ state.body }}</p>
+        <p v-if="state.more" class="mx-auto mt-2 max-w-md text-sm opacity-90">{{ state.more }}</p>
         <div class="mt-5 flex flex-wrap justify-center gap-2 max-sm:[&>*]:w-full">
-          <UiAppButton v-if="order.status === 'PAID' && order.tickets.length" size="lg" @click="toTickets"><Ticket class="h-4 w-4" aria-hidden /> {{ t('order.showTickets', order.quantity) }}</UiAppButton>
+          <UiAppButton v-if="order.status === 'PAID' && order.tickets.length && !off" size="lg" @click="toTickets"><Ticket class="h-4 w-4" aria-hidden /> {{ t('order.showTickets', order.quantity) }}</UiAppButton>
           <UiAppButton v-if="hasReceipt" variant="outline" size="lg" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ fetchingReceipt ? t('guest.order.receiptPreparing') : t('guest.order.receipt') }}</UiAppButton>
-          <template v-if="order.status === 'PENDING'">
+          <template v-if="order.status === 'PENDING' && !off">
             <UiAppButton v-if="order.payment?.url && (cancelledReturn || gaveUp)" size="lg" @click="resume"><CreditCard class="h-4 w-4" aria-hidden /> {{ t('order.pending.resume') }}</UiAppButton>
             <UiAppButton v-if="gaveUp" variant="outline" size="lg" :disabled="checking" @click="checkAgain">{{ t('order.pending.checkAgain') }}</UiAppButton>
             <UiAppButton v-if="cancelledReturn || gaveUp" variant="ghost" size="lg" :disabled="cancelling" @click="cancel">{{ t('order.cancel.action') }}</UiAppButton>
           </template>
-          <UiAppButton v-if="['EXPIRED', 'CANCELLED'].includes(order.status)" :to="localePath(`/events/${order.event.slug}`)" size="lg">{{ t('order.tryAgain') }}</UiAppButton>
+          <UiAppButton v-if="off" :to="localePath('/events')" size="lg">{{ t('event.closed.next') }}</UiAppButton>
+          <UiAppButton v-else-if="['EXPIRED', 'CANCELLED'].includes(order.status)" :to="localePath(`/events/${order.event.slug}`)" size="lg">{{ t('order.tryAgain') }}</UiAppButton>
         </div>
       </section>
 
       <!-- The tickets, as at the door: here for everyone, so a buyer without an account has them too. -->
-      <section v-if="order.status === 'PAID' && order.tickets.length" id="tickets" class="mt-6 scroll-mt-24 rounded-panel bg-surface shadow-soft ring-1 ring-line md:grid md:grid-cols-[minmax(0,1fr)_17rem]" aria-labelledby="tk-h">
+      <section v-if="order.status === 'PAID' && order.tickets.length && !off" id="tickets" class="mt-6 scroll-mt-24 rounded-panel bg-surface shadow-soft ring-1 ring-line md:grid md:grid-cols-[minmax(0,1fr)_17rem]" aria-labelledby="tk-h">
         <div class="min-w-0 p-5 sm:p-6">
           <h2 id="tk-h" class="font-display text-3xl font-semibold leading-none">{{ t('guest.order.tickets', order.tickets.length) }}</h2>
           <p class="mt-3 text-sm text-mute">{{ guest ? t('guest.order.ticketsBodyGuest', { email: order.buyer_email }) : t('guest.order.ticketsBody') }}</p>
@@ -185,7 +192,7 @@ const when = computed(() => {
       </section>
 
       <!-- Bought without an account: an account keeps every ticket together; this order joins it. -->
-      <section v-if="guest && order.status === 'PAID'" class="mt-6 flex flex-col gap-4 rounded-panel bg-ink p-5 text-paper sm:flex-row sm:items-center sm:p-6" aria-labelledby="ac-h">
+      <section v-if="guest && order.status === 'PAID' && !off" class="mt-6 flex flex-col gap-4 rounded-panel bg-ink p-5 text-paper sm:flex-row sm:items-center sm:p-6" aria-labelledby="ac-h">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper/10 text-brand"><UserPlus class="h-5 w-5" aria-hidden /></span>
         <div class="min-w-0 flex-1">
           <h2 id="ac-h" class="font-display text-2xl font-semibold leading-tight">{{ t('guest.order.accountTitle') }}</h2>

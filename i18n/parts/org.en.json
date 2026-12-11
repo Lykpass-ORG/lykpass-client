@@ -419,7 +419,7 @@
         "text": "Stops sales and moves every paid order to a refund request. An admin decides each refund.",
         "button": "Cancel event",
         "q": "Cancel {title}?",
-        "dlg": "This can't be undone. Sales stop and {n} paid order on this device moves to refund requests. Refunds are approved by an admin and paid through the payment provider, per your refund policy. Ticket holders are told by email. | This can't be undone. Sales stop and {n} paid orders on this device move to refund requests. Refunds are approved by an admin and paid through the payment provider, per your refund policy. Ticket holders are told by email.",
+        "dlg": "This can't be undone. Sales stop, and every paid order is refunded in full, fees included, automatically. Ticket holders are told by email right away.",
         "type": "Type {word} to confirm",
         "keep": "Keep event",
         "confirmWord": "CANCEL"
@@ -429,7 +429,7 @@
         "tiers": "Tickets updated. New prices apply to new sales only.",
         "paused": "Sales paused. Existing tickets stay valid.",
         "resumed": "Sales resumed.",
-        "cancelled": "Event cancelled. {n} order moved to refund requests for an admin to decide. | Event cancelled. {n} orders moved to refund requests for an admin to decide."
+        "cancelled": "Event cancelled. Ticket holders are being told, and paid orders refunded in full."
       }
     },
     "payouts": {

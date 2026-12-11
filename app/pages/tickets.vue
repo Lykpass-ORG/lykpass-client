@@ -17,6 +17,7 @@ const auth = useAuth()
 const api = useTicketsApi()
 const toast = useToast()
 const { confirm } = useConfirm()
+const refundNote = useRefundNote()
 
 const ready = ref(false)
 /*
@@ -140,22 +141,22 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
               <div class="min-w-0 max-sm:col-span-2"><dt class="text-mute">{{ t('tickets.dl.paid') }}</dt><dd class="tabular mt-1 font-display text-2xl font-semibold leading-none">{{ o.total ? money(o.total, o.currency) : t('common.free') }}</dd></div>
             </dl>
 
-            <p v-if="o.status === 'REFUNDING' || o.status === 'REFUNDED'" class="mt-5 rounded-card bg-grp p-3.5 text-sm">{{ t(`order.reason.${o.refund_reason ?? 'ORGANIZER'}`) }}</p>
+            <p v-if="refundNote(o)" class="mt-5 rounded-card bg-grp p-3.5 text-sm [overflow-wrap:anywhere]">{{ refundNote(o)?.body }} {{ refundNote(o)?.sent }}</p>
             <p v-else-if="o.status === 'PENDING'" class="mt-5 rounded-card bg-warn-tint p-3.5 text-sm text-warn">{{ o.payment?.expires_at ? t('order.pending.leftBody', { time: fmtTime(o.payment.expires_at) }) : t('order.pending.leftBodyNoTime') }}</p>
 
             <div class="mt-5 flex flex-wrap gap-2 max-sm:[&>*]:flex-1 max-sm:[&>*]:whitespace-normal">
-              <template v-if="o.status === 'PENDING'">
+              <template v-if="o.status === 'PENDING' && !eventOff(o)">
                 <UiAppButton v-if="o.payment?.url" @click="pay(o)"><CreditCard class="h-4 w-4" aria-hidden /> {{ t('order.pending.resume') }}</UiAppButton>
                 <UiAppButton variant="ghost" @click="cancel(o)">{{ t('order.cancel.action') }}</UiAppButton>
               </template>
-              <template v-else-if="o.status === 'PAID' && tab === 'upcoming'">
+              <template v-else-if="o.status === 'PAID' && !eventOff(o) && tab === 'upcoming'">
                 <UiAppButton variant="outline" :to="calendarUrl(o)" target="_blank"><CalendarPlus class="h-4 w-4" aria-hidden /> {{ t('tickets.addToCalendar') }}</UiAppButton>
                 <UiAppButton v-if="directions(o)" variant="outline" :to="directions(o)" target="_blank"><MapPin class="h-4 w-4" aria-hidden /> {{ t('tickets.directions') }}</UiAppButton>
               </template>
               <UiAppButton variant="ghost" :to="localePath(`/orders/${o.id}`)"><ReceiptText class="h-4 w-4" aria-hidden /> {{ t('tickets.receipt') }}</UiAppButton>
               <UiAppButton variant="ghost" :to="localePath('/support')"><MessageCircle class="h-4 w-4" aria-hidden /> {{ t('tickets.askSupport') }}</UiAppButton>
             </div>
-            <details v-if="o.status === 'PAID'" class="mt-4 text-sm">
+            <details v-if="o.status === 'PAID' && !eventOff(o)" class="mt-4 text-sm">
               <summary class="cursor-pointer py-2 font-medium text-mute hover:text-ink">{{ t('tickets.refundPolicy') }}</summary>
               <p class="whitespace-pre-line text-mute [overflow-wrap:anywhere]">{{ o.event.refund_policy || t('checkout.refund.none') }}</p>
               <p class="mt-2 text-xs text-mute">{{ t('tickets.refundHow') }}</p>
@@ -163,7 +164,7 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
           </div>
 
           <!-- The stub: one ticket at a time, the part that is scanned at the door. -->
-          <TicketStub :order="o" :editable="tab === 'upcoming'" />
+          <TicketStub :order="o" :editable="tab === 'upcoming' && !eventOff(o)" />
         </li>
       </ul>
       <UiPager :model-value="list.page.value" :pages="list.pages.value" :per-page="PER_PAGE" :count="rows.length" :busy="list.turning.value" scroll-to="tickets-list" @update:model-value="list.go" />

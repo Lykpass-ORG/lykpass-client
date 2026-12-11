@@ -1,0 +1,28 @@
+{
+  "event": {
+    "off": {
+      "title": "Dieses Event wurde abgesagt",
+      "titleOn": "Dieses Event wurde am {date} abgesagt",
+      "paid": "Du hast ein Ticket? Du bekommst dein Geld vollständig zurück, inklusive Gebühren, auf deine Zahlungsart. Du musst nichts tun, und wir schreiben allen, die ein Ticket haben.",
+      "free": "Du hast ein Ticket? Es war kostenlos, daher gibt es nichts zu erstatten. Wir schreiben allen, die ein Ticket haben.",
+      "timing": "Es kann 5 bis 10 Werktage dauern, bis die Erstattung auf deinem Kontoauszug erscheint.",
+      "find": "Meine Bestellung ansehen"
+    }
+  },
+  "seo": {
+    "event": {
+      "cancelledTitle": "Abgesagt: {title}, {date} · Lykpass",
+      "cancelledDescription": "{title} am {date} wurde vom Veranstalter abgesagt. Bezahlte Tickets werden vollständig erstattet."
+    }
+  },
+  "order": {
+    "off": {
+      "free": "Dein Ticket war kostenlos, daher gibt es nichts zu erstatten und du musst nichts tun.",
+      "refunding": "Du bekommst dein Geld vollständig zurück: {amount}, inklusive Gebühren, auf deine Zahlungsart. Du musst nichts tun. Wir schreiben an {email}, sobald es gesendet ist.",
+      "refunded": "Wir haben dir dein Geld vollständig erstattet: {amount}, inklusive Gebühren, auf deine Zahlungsart.",
+      "sent": "Gesendet am {date}. Es kann 5 bis 10 Werktage dauern, bis es auf deinem Kontoauszug erscheint.",
+      "pending": "Bitte bezahle diese Bestellung nicht mehr. Falls schon eine Zahlung durchging, bekommst du sie automatisch vollständig zurück.",
+      "freeRefund": "Der Veranstalter hat diese Bestellung storniert. Sie war kostenlos, daher gibt es nichts zu erstatten."
+    }
+  }
+}

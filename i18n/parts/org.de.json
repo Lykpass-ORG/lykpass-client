@@ -419,7 +419,7 @@
         "text": "Stoppt den Verkauf und macht aus jeder bezahlten Bestellung einen Erstattungsantrag. Über jede Erstattung entscheidet ein Admin.",
         "button": "Event absagen",
         "q": "{title} absagen?",
-        "dlg": "Das lässt sich nicht rückgängig machen. Der Verkauf stoppt und {n} bezahlte Bestellung auf diesem Gerät wird zum Erstattungsantrag. Erstattungen gibt ein Admin frei, ausgezahlt wird über den Zahlungsanbieter gemäß deiner Erstattungsrichtlinie. Ticketinhaber werden per E-Mail informiert. | Das lässt sich nicht rückgängig machen. Der Verkauf stoppt und {n} bezahlte Bestellungen auf diesem Gerät werden zu Erstattungsanträgen. Erstattungen gibt ein Admin frei, ausgezahlt wird über den Zahlungsanbieter gemäß deiner Erstattungsrichtlinie. Ticketinhaber werden per E-Mail informiert.",
+        "dlg": "Das lässt sich nicht rückgängig machen. Der Verkauf stoppt, und jede bezahlte Bestellung wird automatisch vollständig erstattet, inklusive Gebühren. Ticketinhaber werden sofort per E-Mail informiert.",
         "type": "Tippe {word} zur Bestätigung",
         "keep": "Event behalten",
         "confirmWord": "ABSAGEN"
@@ -429,7 +429,7 @@
         "tiers": "Tickets aktualisiert. Neue Preise gelten nur für neue Verkäufe.",
         "paused": "Verkauf pausiert. Bestehende Tickets bleiben gültig.",
         "resumed": "Verkauf fortgesetzt.",
-        "cancelled": "Event abgesagt. {n} Bestellung ist jetzt ein Erstattungsantrag, über den ein Admin entscheidet. | Event abgesagt. {n} Bestellungen sind jetzt Erstattungsanträge, über die ein Admin entscheidet."
+        "cancelled": "Event abgesagt. Ticketinhaber werden informiert und bezahlte Bestellungen vollständig erstattet."
       }
     },
     "payouts": {

@@ -58,6 +58,28 @@ export function useTicketsApi() {
 
 /** An amount in minor units of `currency`, in the reader's language: "₦12,500", "12,50 €". 0 stays "0", not "Free". */
 export const money = (minor: number, currency: string) => fmtNaira(fromMinor(minor, currency), currency)
+/** The event was called off and this order hangs on it. An order the organizer refunded before that keeps its own reason. */
+export const eventOff = (o: ApiOrder) => (o.refund_reason ? o.refund_reason === 'EVENT_CANCELLED' : o.event.status === 'CANCELLED')
+/**
+ * What a buyer reads about money on an order that is refunded or whose event was called off, the same on
+ * My tickets and on the order's own page: how much comes back, how, and when. Null when there is nothing
+ * to say. A PAID order of a cancelled event is one whose refund is about to start.
+ */
+export function useRefundNote() {
+  const { t } = useI18n()
+  return (o: ApiOrder): { body: string; sent: string } | null => {
+    const off = eventOff(o)
+    const note = (body: string, sent = '') => ({ body, sent })
+    if (o.status === 'PENDING') return off ? note(t('order.off.pending')) : null
+    if (o.status === 'EXPIRED' || o.status === 'CANCELLED') return off ? note(t('order.cancelled.body')) : null
+    if (o.status === 'PAID' && !off) return null
+    if (!o.total) return note(t(off ? 'order.off.free' : 'order.off.freeRefund'))
+    const sent = o.status === 'REFUNDED' && o.refunded_at ? t('order.off.sent', { date: fmtDate(o.refunded_at, { day: 'numeric', month: 'long', year: 'numeric' }) }) : ''
+    if (!off) return note(t(`order.reason.${o.refund_reason ?? 'ORGANIZER'}`), sent)
+    const amount = money(o.total, o.currency)
+    return o.status === 'REFUNDED' ? note(t('order.off.refunded', { amount }), sent) : note(t('order.off.refunding', { amount, email: o.buyer_email }))
+  }
+}
 /** What a ticket's QR code holds. The door scanner reads the code back out of it. */
 export const ticketQrText = (code: string) => `LYK1:${code}`
 /** A code as people read it out: four groups of five. */

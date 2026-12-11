@@ -159,7 +159,7 @@ export interface ApiEventTier {
   /** LykPass's service fee per ticket (VAT included); the buyer pays price + fee. 0 for free tickets. */ fee?: number
 }
 export interface ApiEvent {
-  id: string; slug: string; status: ApiEventStatus; visibility: ApiEventVisibility; published_at: string | null
+  id: string; slug: string; status: ApiEventStatus; visibility: ApiEventVisibility; published_at: string | null; cancelled_at?: string | null
   title: string; summary: string; description: string; category: ApiEventCategory; tags: string[]; format: ApiEventFormat
   country: string; currency: string; city: string; venue: string; address: string; starts_at: string; ends_at: string
   /** Where the venue is on the map: both or neither. `place_id` is Google's. */ latitude?: number | null; longitude?: number | null; place_id?: string | null
@@ -294,6 +294,7 @@ export interface ApiQuote {
 }
 export interface ApiOrderEvent {
   id: string; slug: string; title: string; status: ApiEventStatus; format: ApiEventFormat; starts_at: string; ends_at: string; timezone: string
+  /** When the organizer called it off, if they did. */ cancelled_at?: string | null
   venue: string; city: string; address: string; country: string; image_url: string | null; organizer_id: string; organizer_name: string
   refund_policy: string; age_guidance: string
 }
@@ -308,6 +309,7 @@ export interface ApiOrder {
   /** Once paid: the number printed on the receipt (LP-2026-000123). */ receipt_number: string | null
   /** Only in the answer to placing an order without an account: the key that opens it (kept by useOrderKeys). */ access_key?: string | null
   tickets: ApiTicket[]; refund_reason: ApiRefundReason | null; created_at: string; paid_at: string | null; refunded_at: string | null
+  /** When the refund started; `refunded_at` once the money was sent. */ refund_requested_at?: string | null
 }
 /** A ticket on an event's guest list (GET /organizers/me/events/{id}/attendees). */
 export interface ApiAttendee {

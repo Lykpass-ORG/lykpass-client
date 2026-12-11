@@ -13,6 +13,8 @@ const { t } = useI18n()
 const api = useTicketsApi()
 const toast = useToast()
 
+/** Called off: no code to scan, even in the moments before the refund voids the ticket. */
+const off = computed(() => eventOff(props.order))
 const pick = ref(0)
 const current = computed<ApiTicket | undefined>(() => props.order.tickets[Math.min(pick.value, Math.max(0, props.order.tickets.length - 1))])
 const page = (d: number) => { const n = props.order.tickets.length; pick.value = (pick.value + d + n) % n }
@@ -42,14 +44,14 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
     <span class="ticket-notch ticket-notch-t -left-[8px] hidden md:block" aria-hidden="true" /><span class="ticket-notch ticket-notch-b -left-[8px] hidden md:block" aria-hidden="true" />
     <template v-if="current">
       <div class="relative h-56 w-56 max-w-full rounded-ctl bg-white p-1.5 ring-1 ring-line sm:h-48 sm:w-48">
-        <TicketQr v-if="current.code" :value="ticketQrText(current.code)" :label="t('tickets.qrFor', { name: current.holder_name })" />
-        <div v-else class="grid h-full w-full place-items-center rounded bg-grp p-4 text-center text-sm text-mute">{{ order.status === 'PENDING' ? t('tickets.qrAfterPayment') : t('tickets.qrVoid') }}</div>
+        <TicketQr v-if="current.code && !off" :value="ticketQrText(current.code)" :label="t('tickets.qrFor', { name: current.holder_name })" />
+        <div v-else class="grid h-full w-full place-items-center rounded bg-grp p-4 text-center text-sm text-mute">{{ order.status === 'PENDING' && !off ? t('tickets.qrAfterPayment') : t('tickets.qrVoid') }}</div>
         <span v-if="current.checked_in_at" class="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1.5 rounded bg-ok px-2 py-1 text-xs font-semibold text-white"><CircleCheck class="h-3.5 w-3.5" aria-hidden /> {{ t('tickets.scannedAt', { time: fmtTime(current.checked_in_at, order.event.timezone) }) }}</span>
       </div>
       <div class="w-full text-center">
         <p class="text-sm font-semibold [overflow-wrap:anywhere]">{{ current.holder_name }}</p>
         <p class="text-xs text-mute">{{ current.tier_name }}<template v-if="current.admits > 1"> · {{ t('tickets.people', current.admits) }}</template></p>
-        <p v-if="current.code" class="mt-1 font-mono text-xs tracking-wider text-mute">{{ groupCode(current.code) }}</p>
+        <p v-if="current.code && !off" class="mt-1 font-mono text-xs tracking-wider text-mute">{{ groupCode(current.code) }}</p>
         <button v-if="editable && order.status === 'PAID' && !current.checked_in_at" type="button" class="mt-1 inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-brand-ink underline-offset-4 hover:underline" @click="openRename(current)"><Pencil class="h-3.5 w-3.5" aria-hidden /> {{ t('tickets.changeHolder') }}</button>
       </div>
       <div v-if="order.tickets.length > 1" class="flex items-center gap-2">
@@ -58,7 +60,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
         <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('tickets.next')" @click="page(1)"><ChevronRight class="h-4 w-4" aria-hidden /></button>
       </div>
     </template>
-    <p v-else class="text-center text-sm text-mute">{{ t('tickets.qrAfterPayment') }}</p>
+    <p v-else class="text-center text-sm text-mute">{{ t(off ? 'tickets.qrVoid' : 'tickets.qrAfterPayment') }}</p>
 
     <Teleport to="body">
       <div v-if="editing" class="fixed inset-0 z-[70] grid place-items-end bg-night/70 backdrop-blur-sm sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="rn-h" @click.self="editing = null" @keydown.esc="editing = null">

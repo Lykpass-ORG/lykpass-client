@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, BadgeCheck, Calendar, ChevronRight, Clock, EyeOff, Globe, Heart, Languages, MapPin, Minus, Plus, Radio, RefreshCw, RotateCcw, SquareParking, Users } from 'lucide-vue-next'
+import { ArrowLeft, BadgeCheck, Calendar, CalendarX2, ChevronRight, Clock, EyeOff, Globe, Heart, Languages, MapPin, Minus, Plus, Radio, RefreshCw, RotateCcw, SquareParking, Users } from 'lucide-vue-next'
 import { getEvent, removeEvent } from '~/data/events'
 import { admitsLabel } from '~/data/tierPresets'
 import { bookingBlock, bookingBlockKind, isPublic } from '~/composables/useEventOps'
@@ -97,19 +97,23 @@ const abs = useAbsoluteUrl()
 const url = computed(() => abs(localePath(`/events/${slug}`)))
 const organizerPath = computed(() => localePath(`/organizers/${event.value?.organizer.id}`))
 
+/** What one ticket costs the buyer: its price plus LykPass's service fee (VAT included). Shown everywhere, so the price seen is the price paid. Declared before the page's SEO, which reads it at once in the browser. */
+const allIn = (x: TicketTier) => x.price + (x.fee ?? 0)
+
 usePageSeo(() => {
   const e = event.value
   if (!e) return { title: t('seo.event.notFoundTitle'), description: t('seo.event.notFoundDescription') }
+  const off = e.status === 'cancelled'
   const date = fmtDate(e.startsAt, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, e.timezone)
   const o = eventOffer(e)
   const price = o.from === null ? t('seo.event.soldOut') : o.from === 0 ? t('common.free') : t('seo.event.from', { price: fmtNaira(o.from, e.currency) })
   const physical = { '@type': 'Place', name: e.venue || e.city, address: { '@type': 'PostalAddress', streetAddress: e.address || undefined, addressLocality: e.city || undefined, addressCountry: e.country } }
   const virtual = { '@type': 'VirtualLocation', url: url.value }
-  const availability = (x: TicketTier) => ({ 'on-sale': e.salesPaused ? 'OutOfStock' : 'InStock', scheduled: 'PreOrder', 'sold-out': 'SoldOut', ended: 'Discontinued' })[tierState(x)]
+  const availability = (x: TicketTier) => ({ 'on-sale': off ? 'Discontinued' : e.salesPaused ? 'OutOfStock' : 'InStock', scheduled: 'PreOrder', 'sold-out': 'SoldOut', ended: 'Discontinued' })[tierState(x)]
   return {
-    title: t('seo.event.title', { title: e.title, date }),
+    title: t(off ? 'seo.event.cancelledTitle' : 'seo.event.title', { title: e.title, date }),
     // The date starts a sentence in the description; capitalise it (French and Spanish weekdays are lowercase).
-    description: t('seo.event.description', { summary: e.summary, date: date.charAt(0).toLocaleUpperCase() + date.slice(1), place: placeLabel(e) || t('seo.event.online'), price }).slice(0, 300),
+    description: off ? t('seo.event.cancelledDescription', { title: e.title, date }) : t('seo.event.description', { summary: e.summary, date: date.charAt(0).toLocaleUpperCase() + date.slice(1), place: placeLabel(e) || t('seo.event.online'), price }).slice(0, 300),
     image: e.image,
     imageAlt: e.title,
     jsonLd: [
@@ -178,8 +182,6 @@ const step = (r: { tier: TicketTier; min: number; max: number }, d: 1 | -1) => {
   qty[r.tier.id] = next < r.min ? (d > 0 ? Math.min(r.min, r.max) : 0) : Math.min(r.max, next)
 }
 const lines = computed(() => rows.value.filter((r) => r.state === 'on-sale' && (qty[r.tier.id] ?? 0) > 0).map((r) => ({ tier: r.tier, qty: qty[r.tier.id]! })))
-/** What one ticket costs the buyer: its price plus LykPass's service fee (VAT included). Shown everywhere, so the price seen is the price paid. */
-const allIn = (x: TicketTier) => x.price + (x.fee ?? 0)
 const total = computed(() => lines.value.reduce((s, l) => s + allIn(l.tier) * l.qty, 0))
 const count = computed(() => lines.value.reduce((s, l) => s + l.qty, 0))
 const people = computed(() => lines.value.reduce((s, l) => s + l.qty * l.tier.groupSize, 0))
@@ -189,6 +191,14 @@ const checkout = () => {
 }
 const block = computed(() => (event.value ? bookingBlock(event.value) : null))
 const blockKind = computed(() => (event.value ? bookingBlockKind(event.value) : null))
+/** Called off: what it means for someone with a ticket, said before anything else on the page. */
+const off = computed(() => {
+  const e = event.value
+  if (!e || blockKind.value !== 'cancelled') return null
+  const paid = e.tiers.some((x) => x.price > 0)
+  const date = e.cancelledAt ? fmtDate(e.cancelledAt, { day: 'numeric', month: 'long', year: 'numeric' }, e.timezone) : ''
+  return { title: date ? t('event.off.titleOn', { date }) : t('event.off.title'), body: t(paid ? 'event.off.paid' : 'event.off.free'), timing: paid ? t('event.off.timing') : '' }
+})
 const shown = computed(() => (event.value ? shownStatus(event.value) : 'scheduled'))
 const nextSale = computed(() => rows.value.filter((r) => r.state === 'scheduled' && r.tier.salesStartsAt).map((r) => r.tier.salesStartsAt!).sort()[0])
 /** Why nothing can be picked, when the event itself is open: the summary button and the phone's bar say it. */
@@ -238,7 +248,7 @@ const h2 = 'font-display text-3xl font-semibold'
         <span class="meta block">{{ offer?.state === 'on-sale' ? t('event.bar.onSale') : offer?.state === 'scheduled' ? t('event.tickets.soon') : t('event.tickets.title') }}</span>
         <span class="tabular block font-display text-2xl font-semibold leading-none">{{ priceText }}</span>
       </p>
-      <button type="button" class="absolute right-4 top-4 inline-flex min-h-11 max-w-[calc(100%-2rem)] items-center gap-2 rounded-ctl bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-transform duration-150 ease-expo active:scale-[0.98]" :aria-pressed="isSaved" @click="saved.toggle(event)"><Heart class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" :class="isSaved ? 'fill-brand text-brand' : ''" aria-hidden /> <span class="truncate">{{ isSaved ? t('event.saved') : t('common.save') }}</span></button>
+      <button v-if="!off || isSaved" type="button" class="absolute right-4 top-4 inline-flex min-h-11 max-w-[calc(100%-2rem)] items-center gap-2 rounded-ctl bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-transform duration-150 ease-expo active:scale-[0.98]" :aria-pressed="isSaved" @click="saved.toggle(event)"><Heart class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" :class="isSaved ? 'fill-brand text-brand' : ''" aria-hidden /> <span class="truncate">{{ isSaved ? t('event.saved') : t('common.save') }}</span></button>
     </div>
     <header class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
       <p class="flex items-baseline gap-3 sm:flex-col sm:items-center sm:gap-0 sm:border-r sm:border-dashed sm:border-line sm:pr-8 sm:text-center">
@@ -264,6 +274,17 @@ const h2 = 'font-display text-3xl font-semibold'
         </div>
       </div>
     </header>
+
+    <!-- Called off: the refund comes by itself, so this is all a ticket holder has to read. -->
+    <section v-if="off" class="mt-8 flex flex-col gap-4 rounded-card bg-bad-tint p-5 sm:flex-row sm:items-start sm:p-6" aria-labelledby="off-h">
+      <CalendarX2 class="h-6 w-6 shrink-0 text-bad" :stroke-width="1.5" aria-hidden />
+      <div class="min-w-0 flex-1">
+        <h2 id="off-h" class="font-display text-2xl font-semibold leading-tight text-bad [overflow-wrap:anywhere]">{{ off.title }}</h2>
+        <p class="mt-2 max-w-prose text-ink [overflow-wrap:anywhere]">{{ off.body }}</p>
+        <p v-if="off.timing" class="mt-2 max-w-prose text-sm text-ink-2">{{ off.timing }}</p>
+      </div>
+      <UiAppButton variant="outline" class="shrink-0 max-sm:w-full" :to="localePath('/tickets')">{{ t('event.off.find') }}</UiAppButton>
+    </section>
 
     <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
       <div class="min-w-0 space-y-10">
@@ -316,19 +337,20 @@ const h2 = 'font-display text-3xl font-semibold'
           <p class="mt-2 text-mute-on-ink">{{ t('event.live.body', event.stream.joinOpensMinutesBefore) }}<template v-if="event.stream.replayDays"> {{ t('event.live.replay', event.stream.replayDays) }}</template></p>
         </section>
 
-        <section v-if="event.faqs.length" aria-labelledby="faq-h">
+        <section v-if="event.faqs.length && !off" aria-labelledby="faq-h">
           <h2 id="faq-h" :class="h2">{{ t('event.faqs') }}</h2>
           <EventFaqs :faqs="event.faqs" :lang="translation?.lang" class="mt-4" />
         </section>
 
-        <section v-if="event.refundPolicy" aria-labelledby="policy-h">
+        <!-- The policy (and the questions above) are for an event that happens: they never limit the refund of a cancelled one. -->
+        <section v-if="event.refundPolicy && !off" aria-labelledby="policy-h">
           <h2 id="policy-h" :class="h2">{{ t('event.refundPolicy') }}</h2>
           <p class="mt-3 flex max-w-prose gap-3 text-ink-2"><RotateCcw class="mt-1 h-[1.125rem] w-[1.125rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /> <span :lang="translation?.lang" class="min-w-0 whitespace-pre-line [overflow-wrap:anywhere]">{{ event.refundPolicy }}</span></p>
         </section>
 
-        <EventQa :event="event" />
+        <EventQa v-if="!off" :event="event" />
 
-        <EventShare :title="event.title" :url="url" />
+        <EventShare v-if="!off" :title="event.title" :url="url" />
 
         <section class="border-t border-line pt-6" :aria-label="t('event.organizer.label')">
           <NuxtLink :to="organizerPath" class="group flex items-center gap-4 rounded-card">
@@ -361,8 +383,8 @@ const h2 = 'font-display text-3xl font-semibold'
           </template>
           <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
           <div class="p-5">
-            <p class="text-sm text-mute">{{ t('event.closed.haveTicket') }} <NuxtLink :to="localePath('/tickets')" class="font-medium text-ink underline underline-offset-4 hover:text-brand-ink">{{ t('site.nav.tickets') }}</NuxtLink></p>
-            <UiAppButton variant="outline" block class="mt-4" :to="localePath('/events')">{{ t('event.closed.next') }}</UiAppButton>
+            <p v-if="!off" class="text-sm text-mute">{{ t('event.closed.haveTicket') }} <NuxtLink :to="localePath('/tickets')" class="font-medium text-ink underline underline-offset-4 hover:text-brand-ink">{{ t('site.nav.tickets') }}</NuxtLink></p>
+            <UiAppButton variant="outline" block :class="off ? '' : 'mt-4'" :to="localePath('/events')">{{ t('event.closed.next') }}</UiAppButton>
           </div>
         </div>
         <div v-else class="relative rounded-card bg-surface shadow-soft ring-1 ring-line">
