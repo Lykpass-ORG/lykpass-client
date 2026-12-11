@@ -8,9 +8,9 @@ const a = useAccount(props.scope)
 // Organizers have a real account behind these tabs; the attendee side is still the prototype.
 const auth = useAuth()
 const email = computed(() => (props.scope === 'org' ? auth.state.value.user?.email : a.value.email))
-type Tab = 'profile' | 'security' | 'notifications'
+type Tab = 'profile' | 'security' | 'notifications' | 'activity'
 // Organizer emails belong to the organizer profile; someone who only joined a team has none to choose.
-const keys = computed<Tab[]>(() => (props.scope === 'org' && !auth.state.value.organizer ? ['profile', 'security'] : ['profile', 'security', 'notifications']))
+const keys = computed<Tab[]>(() => (props.scope === 'org' && !auth.state.value.organizer ? ['profile', 'security', 'activity'] : ['profile', 'security', 'notifications', 'activity']))
 const tabs = computed(() => keys.value.map((k) => [k, t(`settings.tabs.${k}`)] as const))
 // The open tab lives in the address (?tab=security), so a reload, the back button and shared links keep it.
 const tab = computed<Tab>({
@@ -40,11 +40,13 @@ const onKey = (e: KeyboardEvent) => {
       <template v-if="scope === 'org'">
         <template v-if="tab === 'profile'"><SettingsOrgProfile /><SettingsOrgTeams /></template>
         <SettingsOrgSecurity v-else-if="tab === 'security'" />
+        <SettingsActivity v-else-if="tab === 'activity'" />
         <SettingsOrgNotifications v-else />
       </template>
       <template v-else>
         <SettingsProfile v-if="tab === 'profile'" :scope="scope" />
         <SettingsSecurity v-else-if="tab === 'security'" :scope="scope" />
+        <SettingsActivity v-else-if="tab === 'activity'" />
         <SettingsNotifications v-else :scope="scope" />
       </template>
     </div>

@@ -197,6 +197,15 @@
       "device": "Device",
       "important": "Important",
       "reference": "Reference"
+    },
+    "personal": {
+      "intro": "Everything that happened to your account: sign-ins, devices, password and profile changes, events you saved, and attempts to sign in that failed. What you do for an organizer is in its Activity log.",
+      "signIn": "Sign in to see your account’s activity.",
+      "emptyTitle": "Nothing yet",
+      "emptyBody": "Sign-ins, password changes and events you save will show here.",
+      "end": "That’s everything since activity started being recorded.",
+      "failedHint": "Someone tried to sign in with a wrong password. If it wasn’t you, change your password now.",
+      "secure": "Go to security"
     }
   },
   "auth": {
@@ -447,7 +456,8 @@
       "label": "Settings",
       "profile": "Profile",
       "security": "Security",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "activity": "Activity"
     },
     "profile": {
       "err": {

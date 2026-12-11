@@ -89,6 +89,15 @@
       "device": "Gerät",
       "important": "Wichtig",
       "reference": "Referenz"
+    },
+    "personal": {
+      "intro": "Alles, was mit deinem Konto passiert ist: Anmeldungen, Geräte, Passwort- und Profiländerungen, gespeicherte Events und fehlgeschlagene Anmeldeversuche. Was du für einen Veranstalter tust, steht in dessen Aktivitätsprotokoll.",
+      "signIn": "Melde dich an, um die Aktivität deines Kontos zu sehen.",
+      "emptyTitle": "Noch nichts",
+      "emptyBody": "Anmeldungen, Passwortänderungen und gespeicherte Events erscheinen hier.",
+      "end": "Das ist alles, seit Aktivitäten aufgezeichnet werden.",
+      "failedHint": "Jemand hat versucht, sich mit einem falschen Passwort anzumelden. Wenn du das nicht warst, ändere jetzt dein Passwort.",
+      "secure": "Zur Sicherheit"
     }
   }
 }

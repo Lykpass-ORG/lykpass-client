@@ -6,7 +6,8 @@
       "label": "Ajustes",
       "profile": "Perfil",
       "security": "Seguridad",
-      "notifications": "Notificaciones"
+      "notifications": "Notificaciones",
+      "activity": "Actividad"
     },
     "profile": {
       "err": {

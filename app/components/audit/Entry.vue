@@ -6,9 +6,10 @@ import type { ApiAuditEntry, AuditCategory } from '~/utils/api'
  * One line of an audit trail: who, what, when, and on demand everything else (each change before →
  * after, the device, the IP address and a reference to quote to support).
  * `staff` is the LykPass admin view: real names of staff, the organizer each entry belongs to, and
- * names that narrow the trail to that person or organizer when clicked.
+ * names that narrow the trail to that person or organizer when clicked. `personal` is someone reading
+ * their own account: a failed sign-in comes with what to do if it wasn't them.
  */
-const props = defineProps<{ entry: ApiAuditEntry; open: boolean; staff?: boolean }>()
+const props = defineProps<{ entry: ApiAuditEntry; open: boolean; staff?: boolean; personal?: boolean }>()
 const emit = defineEmits<{
   toggle: []
   person: [id: string, name: string]
@@ -27,7 +28,9 @@ const id = computed(() => `ad-${e.value.id}`)
 const copyRef = async () => {
   try { await navigator.clipboard.writeText(e.value.request_id ?? e.value.id); toast.push(t('audit.copied')) } catch { /* no clipboard: the reference stays on screen */ }
 }
-const subject = computed(() => (e.value.subject?.id && e.value.subject.label ? { type: e.value.subject.type, id: e.value.subject.id, label: e.value.subject.label } : null))
+const route = useRoute()
+const failedSignIn = computed(() => props.personal && e.value.action === 'security.sign_in_failed')
+const subject = computed(() => (!props.personal && e.value.subject?.id && e.value.subject.label ? { type: e.value.subject.type, id: e.value.subject.id, label: e.value.subject.label } : null))
 </script>
 
 <template>
@@ -62,6 +65,10 @@ const subject = computed(() => (e.value.subject?.id && e.value.subject.label ? {
     <div v-if="open" :id="id" class="space-y-4 border-t border-sep bg-paper/50 px-4 py-4 sm:pl-[4.25rem]">
       <p v-if="!staff && e.actor.type !== 'USER'" class="text-sm text-mute">{{ e.actor.type === 'ADMIN' ? t('audit.staffHint') : t('audit.systemHint') }}</p>
       <p v-else-if="staff && e.actor.type === 'SYSTEM'" class="text-sm text-mute">{{ t('adminAudit.systemHint') }}</p>
+      <div v-if="failedSignIn" class="flex flex-wrap items-center justify-between gap-3 rounded-card bg-warn-tint p-3.5 text-sm" role="note">
+        <span class="min-w-0">{{ t('audit.personal.failedHint') }}</span>
+        <NuxtLink :to="{ query: { ...route.query, tab: 'security' } }" class="shrink-0 rounded-ctl bg-surface px-3 py-1.5 font-semibold ring-1 ring-line hover:bg-tint">{{ t('audit.personal.secure') }}</NuxtLink>
+      </div>
 
       <div v-if="e.changes.length">
         <h4 class="text-sm font-semibold">{{ t('audit.changed') }}</h4>

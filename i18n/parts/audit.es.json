@@ -89,6 +89,15 @@
       "device": "Dispositivo",
       "important": "Importante",
       "reference": "Referencia"
+    },
+    "personal": {
+      "intro": "Todo lo que ha pasado en tu cuenta: inicios de sesión, dispositivos, cambios de contraseña y de perfil, eventos guardados e intentos fallidos de iniciar sesión. Lo que haces para un organizador está en su registro de actividad.",
+      "signIn": "Inicia sesión para ver la actividad de tu cuenta.",
+      "emptyTitle": "Nada todavía",
+      "emptyBody": "Tus inicios de sesión, cambios de contraseña y eventos guardados aparecerán aquí.",
+      "end": "Eso es todo desde que se empezó a registrar la actividad.",
+      "failedHint": "Alguien intentó iniciar sesión con una contraseña incorrecta. Si no fuiste tú, cambia tu contraseña ahora.",
+      "secure": "Ir a seguridad"
     }
   }
 }

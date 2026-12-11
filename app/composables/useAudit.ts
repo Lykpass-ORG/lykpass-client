@@ -4,7 +4,8 @@ export interface AuditPage { items: ApiAuditEntry[]; next: string | null }
 
 /**
  * Audit trails, a page at a time (newest first); the API keeps them fast at any size.
- * `page` is the organizer's own trail (owners); `platform` is everything on LykPass (admins only).
+ * `page` is the organizer's own trail (owners); `platform` is everything on LykPass (admins only);
+ * `mine` is the person's own account.
  */
 export function useAudit() {
   const api = useApi()
@@ -21,5 +22,7 @@ export function useAudit() {
   }
   const page = (q: AuditQuery, cursor?: string | null, limit?: number) => read('/organizers/me/audit-logs', { ...q, organizer_id: undefined }, cursor, limit)
   const platform = (q: AuditQuery, cursor?: string | null, limit?: number) => read('/admin/audit-logs', q, cursor, limit)
-  return { page, platform }
+  /** The signed-in person's own account: sign-ins, devices, password, profile, saved events. */
+  const mine = (q: AuditQuery, cursor?: string | null, limit?: number) => read('/users/me/audit-logs', { category: q.category, severity: q.severity, since: q.since }, cursor, limit)
+  return { page, platform, mine }
 }

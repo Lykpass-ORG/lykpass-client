@@ -89,6 +89,15 @@
       "device": "Appareil",
       "important": "Important",
       "reference": "Référence"
+    },
+    "personal": {
+      "intro": "Tout ce qui s’est passé sur votre compte : connexions, appareils, changements de mot de passe et de profil, événements enregistrés et tentatives de connexion échouées. Ce que vous faites pour un organisateur figure dans son journal d’activité.",
+      "signIn": "Connectez-vous pour voir l’activité de votre compte.",
+      "emptyTitle": "Rien pour l’instant",
+      "emptyBody": "Vos connexions, changements de mot de passe et événements enregistrés apparaîtront ici.",
+      "end": "C’est tout depuis le début de l’enregistrement de l’activité.",
+      "failedHint": "Quelqu’un a essayé de se connecter avec un mauvais mot de passe. Si ce n’était pas vous, changez votre mot de passe maintenant.",
+      "secure": "Aller à la sécurité"
     }
   }
 }

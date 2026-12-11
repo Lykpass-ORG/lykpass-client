@@ -12,6 +12,7 @@ defineProps<{
   open: Set<string>
   filtered: boolean
   staff?: boolean
+  personal?: boolean
   emptyTitle: string
   emptyBody: string
   end: string
@@ -57,7 +58,7 @@ watch(el, (v) => (sentinel.value = v))
       <h3 :id="`day-${d.key}`" class="sticky top-0 z-[1] -mx-1 mb-2 bg-paper/90 px-1 py-1.5 text-sm font-semibold text-mute backdrop-blur">{{ d.title }}</h3>
       <ol class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
         <li v-for="(e, i) in d.items" :key="e.id" :class="i ? 'border-t border-sep' : ''">
-          <AuditEntry :entry="e" :open="open.has(e.id)" :staff="staff" @toggle="emit('toggle', e.id)" @person="(id, n) => emit('person', id, n)" @organizer="(id, n) => emit('organizer', id, n)" @subject="(ty, id, l) => emit('subject', ty, id, l)" />
+          <AuditEntry :entry="e" :open="open.has(e.id)" :staff="staff" :personal="personal" @toggle="emit('toggle', e.id)" @person="(id, n) => emit('person', id, n)" @organizer="(id, n) => emit('organizer', id, n)" @subject="(ty, id, l) => emit('subject', ty, id, l)" />
         </li>
       </ol>
     </section>
