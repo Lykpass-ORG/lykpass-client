@@ -570,7 +570,7 @@ const tierLine = (x: DraftTier) => (x.price === 0 ? t('orgEvents.tier.summaryFre
         <UiAppButton v-else size="lg" class="ml-auto !whitespace-normal max-sm:flex-1" :disabled="working" @click="publish">{{ publishing ? t('builder.footer.publishing') : t('builder.footer.publish') }}</UiAppButton>
       </div>
     </footer>
-    <OrgBorisSheet no-launcher />
+    <OrgBorisSheet />
     <OrgToaster />
     <UiConfirmHost />
   </div>

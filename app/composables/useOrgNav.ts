@@ -1,4 +1,4 @@
-import { Landmark, CalendarDays, CalendarPlus, Megaphone, Radio, Users, LayoutDashboard, LifeBuoy, Wallet, UsersRound, Inbox, Settings, History } from 'lucide-vue-next'
+import { Landmark, CalendarDays, CalendarPlus, Megaphone, Radio, Users, LayoutDashboard, MessageCircleQuestionMark, Wallet, UsersRound, Inbox, Settings, History } from 'lucide-vue-next'
 import type { Component } from 'vue'
 
 export type OrgRole = 'owner' | 'manager' | 'door'
@@ -22,7 +22,7 @@ export const orgSections: NavSection[] = [
   { title: 'org.nav.grow', links: [{ name: 'org.nav.marketing', href: '/organizer/marketing', icon: Megaphone, roles: ['owner', 'manager'] }, { name: 'org.nav.stream', href: '/organizer/stream', icon: Radio, roles: ['owner', 'manager'] }] },
   { title: 'org.nav.business', links: [{ name: 'org.nav.payouts', href: '/organizer/payouts', icon: Wallet, exact: true, roles: ['owner'] }, { name: 'org.nav.payoutAccounts', href: '/organizer/payouts/accounts', icon: Landmark, roles: ['owner'] }, { name: 'org.nav.team', href: '/organizer/team', icon: UsersRound, roles: ['owner'] }, { name: 'org.nav.activity', href: '/organizer/activity', icon: History, roles: ['owner'] }, { name: 'org.nav.settings', href: '/organizer/settings', icon: Settings }] },
 ]
-export const orgHelp: OrgLink = { name: 'org.nav.help', href: '/support', icon: LifeBuoy }
+export const orgHelp: OrgLink = { name: 'org.nav.help', href: '/support', icon: MessageCircleQuestionMark }
 
 /*
  * The organizer being worked in is part of the address: /organizer/<id>/payouts. Links and navigation
