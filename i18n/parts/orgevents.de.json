@@ -328,6 +328,11 @@
         "title": "Dieses Event löschen",
         "text": "Entfernt es endgültig. Nur möglich, solange kein Ticket verkauft ist."
       }
+    },
+    "venue": {
+      "hint": "Tippe los und wähle einen Ort, um Adresse und Stadt auszufüllen.",
+      "suggestions": "Ortsvorschläge",
+      "count": "{n} Vorschlag. Wähle mit den Pfeiltasten. | {n} Vorschläge. Wähle mit den Pfeiltasten."
     }
   }
 }

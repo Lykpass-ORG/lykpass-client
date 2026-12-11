@@ -328,6 +328,11 @@
         "title": "Delete this event",
         "text": "Removes it for good. Only possible while no ticket is sold."
       }
+    },
+    "venue": {
+      "hint": "Start typing and pick a place to fill in the address and city.",
+      "suggestions": "Venue suggestions",
+      "count": "{n} suggestion. Use the arrow keys to choose. | {n} suggestions. Use the arrow keys to choose."
     }
   }
 }

@@ -16,6 +16,7 @@ Copy `.env.example` to `.env`:
 | --- | --- |
 | `NUXT_PUBLIC_API_BASE` | The API, including `/api/v1`. Defaults to `http://localhost:8000/api/v1`. The API's `CORS_ORIGINS` must list this site's origin. |
 | `NUXT_PUBLIC_GOOGLE_CLIENT_ID` | Google OAuth web client ID for "Continue with Google" (also listed in the API's `GOOGLE_CLIENT_IDS`). Leave empty to hide the button. |
+| `NUXT_PUBLIC_GOOGLE_MAPS_KEY` | Google Maps website key for venue suggestions in the event forms (Maps JavaScript API + Places API (New), restricted by referrer). Leave empty and the venue box is a plain text field. |
 
 ## Accounts and organizer onboarding
 

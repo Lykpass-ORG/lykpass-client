@@ -38,6 +38,9 @@ export default defineNuxtConfig({
       apiBase: 'http://localhost:8000/api/v1',
       // Google sign-in: the OAuth web client ID (must also be in the API's GOOGLE_CLIENT_IDS). Empty hides the button.
       googleClientId: '',
+      // Venue suggestions in the event forms: a Google Maps website key (Maps JavaScript API + Places API (New),
+      // restricted by referrer). Empty leaves the venue box a plain text field. Set NUXT_PUBLIC_GOOGLE_MAPS_KEY.
+      googleMapsKey: '',
       // Where people write to us, e.g. to change an organizer's country (only a LykPass admin can).
       supportEmail: 'support@lykpass.com',
     },

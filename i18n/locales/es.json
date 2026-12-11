@@ -2452,6 +2452,11 @@
         "title": "Eliminar este evento",
         "text": "Lo elimina para siempre. Solo es posible mientras no se haya vendido ninguna entrada."
       }
+    },
+    "venue": {
+      "hint": "Empieza a escribir y elige un lugar para rellenar la dirección y la ciudad.",
+      "suggestions": "Sugerencias de lugares",
+      "count": "{n} sugerencia. Usa las flechas para elegir. | {n} sugerencias. Usa las flechas para elegir."
     }
   },
   "privacy": {

@@ -2452,6 +2452,11 @@
         "title": "Supprimer cet événement",
         "text": "Le supprime définitivement. Possible uniquement tant qu’aucun billet n’est vendu."
       }
+    },
+    "venue": {
+      "hint": "Commencez à écrire et choisissez un lieu pour remplir l’adresse et la ville.",
+      "suggestions": "Suggestions de lieux",
+      "count": "{n} suggestion. Utilisez les flèches pour choisir. | {n} suggestions. Utilisez les flèches pour choisir."
     }
   },
   "privacy": {

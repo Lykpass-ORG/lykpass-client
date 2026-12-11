@@ -14,6 +14,12 @@ const id = useId()
 const categoryOptions = computed(() => categories.map((c) => ({ value: c as Category, label: categoryLabel(c) })).sort((a, b) => (a.value === 'Other' ? 1 : b.value === 'Other' ? -1 : a.label.localeCompare(b.label))))
 const formatOptions = computed(() => (['in-person', 'online', 'hybrid'] as const).map((v) => ({ v, label: formatLabel(v), hint: t(`orgEvents.form.formatHint.${v === 'in-person' ? 'inPerson' : v}`) })))
 const err = (field: string) => props.errors?.[field] ?? ''
+// A place picked from the suggestions fills the rest of "where"; each box stays editable afterwards.
+function onPlace(p: { venue: string; address: string; city: string }) {
+  f.value.venue = p.venue.slice(0, EVENT_LIMITS.venue)
+  if (p.address) f.value.address = p.address.slice(0, EVENT_LIMITS.address)
+  if (p.city) f.value.city = p.city.slice(0, EVENT_LIMITS.short)
+}
 </script>
 
 <template>
@@ -51,7 +57,7 @@ const err = (field: string) => props.errors?.[field] ?? ''
     </fieldset>
 
     <div v-if="f.format !== 'online'" class="grid gap-4 sm:grid-cols-2">
-      <div class="min-w-0"><label :for="`${id}-v`" class="text-sm font-medium">{{ t('builder.fields.venue') }}</label><input :id="`${id}-v`" v-model="f.venue" :maxlength="EVENT_LIMITS.venue" :class="fieldCls"><p v-if="err('venue')" class="mt-1 text-sm text-bad" role="alert">{{ err('venue') }}</p></div>
+      <div class="min-w-0"><label :for="`${id}-v`" class="text-sm font-medium">{{ t('builder.fields.venue') }}</label><OrgEventVenueInput :id="`${id}-v`" v-model="f.venue" :maxlength="EVENT_LIMITS.venue" :input-class="fieldCls" @pick="onPlace" /><p v-if="err('venue')" class="mt-1 text-sm text-bad" role="alert">{{ err('venue') }}</p></div>
       <div class="min-w-0"><label :for="`${id}-ci`" class="text-sm font-medium">{{ t('builder.fields.city') }}</label><input :id="`${id}-ci`" v-model="f.city" :maxlength="EVENT_LIMITS.short" :class="fieldCls"><p v-if="err('city')" class="mt-1 text-sm text-bad" role="alert">{{ err('city') }}</p></div>
       <div class="min-w-0 sm:col-span-2"><label :for="`${id}-ad`" class="text-sm font-medium">{{ t('builder.fields.address') }}</label><input :id="`${id}-ad`" v-model="f.address" :maxlength="EVENT_LIMITS.address" :class="fieldCls"></div>
       <label class="flex items-start gap-3 text-sm sm:col-span-2"><input v-model="f.parking" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"><span>{{ t('orgEvents.form.parking') }}</span></label>
