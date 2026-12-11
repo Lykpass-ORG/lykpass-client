@@ -747,6 +747,26 @@
         "interest": "Fans of {categoryLc} who opted in to personalized messages",
         "groups": "Past group-ticket buyers"
       }
+    },
+    "eventPicker": {
+      "choose": "Choose an event",
+      "count": "{n} event | {n} events",
+      "search": "Search by name, venue, city or date",
+      "clear": "Clear search",
+      "results": "{n} event found | {n} events found",
+      "none": "No events match “{q}”",
+      "noneHint": "Try another word, a venue, a city or a month.",
+      "sold": "{n} sold",
+      "groups": {
+        "now": "Happening now",
+        "upcoming": "Upcoming",
+        "past": "Past"
+      },
+      "keys": {
+        "move": "to move",
+        "pick": "to choose",
+        "close": "to close"
+      }
     }
   }
 }

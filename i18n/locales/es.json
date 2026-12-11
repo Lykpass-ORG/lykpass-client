@@ -2297,6 +2297,26 @@
         "groups": "Compradores anteriores de entradas de grupo"
       }
     },
+    "eventPicker": {
+      "choose": "Elige un evento",
+      "count": "{n} evento | {n} eventos",
+      "search": "Busca por nombre, lugar, ciudad o fecha",
+      "clear": "Borrar búsqueda",
+      "results": "{n} evento encontrado | {n} eventos encontrados",
+      "none": "Ningún evento coincide con «{q}»",
+      "noneHint": "Prueba con otra palabra, un lugar, una ciudad o un mes.",
+      "sold": "{n} vendidas",
+      "groups": {
+        "now": "En curso",
+        "upcoming": "Próximos",
+        "past": "Pasados"
+      },
+      "keys": {
+        "move": "para moverte",
+        "pick": "para elegir",
+        "close": "para cerrar"
+      }
+    },
     "verify": {
       "step": "Paso 1 de 2 · Antes de los pagos",
       "stepDone": "Paso 1 de 2 · Listo",

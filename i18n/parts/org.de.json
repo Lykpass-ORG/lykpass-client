@@ -747,6 +747,26 @@
         "interest": "{category}-Fans, die personalisierten Nachrichten zugestimmt haben",
         "groups": "Bisherige Käufer von Gruppentickets"
       }
+    },
+    "eventPicker": {
+      "choose": "Veranstaltung wählen",
+      "count": "{n} Veranstaltung | {n} Veranstaltungen",
+      "search": "Nach Name, Ort, Stadt oder Datum suchen",
+      "clear": "Suche löschen",
+      "results": "{n} Veranstaltung gefunden | {n} Veranstaltungen gefunden",
+      "none": "Keine Veranstaltung passt zu „{q}“",
+      "noneHint": "Versuch es mit einem anderen Wort, einem Ort, einer Stadt oder einem Monat.",
+      "sold": "{n} verkauft",
+      "groups": {
+        "now": "Läuft gerade",
+        "upcoming": "Demnächst",
+        "past": "Vergangen"
+      },
+      "keys": {
+        "move": "zum Bewegen",
+        "pick": "zum Auswählen",
+        "close": "zum Schließen"
+      }
     }
   }
 }

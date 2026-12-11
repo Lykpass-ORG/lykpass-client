@@ -2297,6 +2297,26 @@
         "groups": "Anciens acheteurs de billets de groupe"
       }
     },
+    "eventPicker": {
+      "choose": "Choisissez un événement",
+      "count": "{n} événement | {n} événements",
+      "search": "Rechercher par nom, lieu, ville ou date",
+      "clear": "Effacer la recherche",
+      "results": "{n} événement trouvé | {n} événements trouvés",
+      "none": "Aucun événement ne correspond à « {q} »",
+      "noneHint": "Essayez un autre mot, un lieu, une ville ou un mois.",
+      "sold": "{n} vendus",
+      "groups": {
+        "now": "En cours",
+        "upcoming": "À venir",
+        "past": "Passés"
+      },
+      "keys": {
+        "move": "pour naviguer",
+        "pick": "pour choisir",
+        "close": "pour fermer"
+      }
+    },
     "verify": {
       "step": "Étape 1 sur 2 · Avant les versements",
       "stepDone": "Étape 1 sur 2 · Terminée",

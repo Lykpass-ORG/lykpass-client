@@ -24,7 +24,6 @@ const slug = ref(String(route.query.event ?? '') || list.value[0]?.slug || '')
 watch(list, (now) => { if (!now.some((e) => e.slug === slug.value)) slug.value = now[0]?.slug ?? '' }, { immediate: true })
 watch(slug, (s) => { if (s && route.query.event !== s) void router.replace({ query: { ...route.query, event: s } }) })
 const ev = computed(() => list.value.find((e) => e.slug === slug.value))
-const eventOptions = computed(() => list.value.map((e) => ({ value: e.slug, label: e.title, hint: [fmtDate(e.startsAt, undefined, e.timezone), placeLabel(e)].filter(Boolean).join(' · ') })))
 const tab = ref<'guests' | 'orders'>(route.query.tab === 'orders' ? 'orders' : 'guests')
 
 /* Counts */
@@ -202,7 +201,7 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
 
     <template v-else>
       <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-        <div><label for="evp" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><UiAppSelect id="evp" v-model="slug" :options="eventOptions" :label="t('org.attendees.event')" /></div>
+        <div class="min-w-0"><label for="evp" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evp" v-model="slug" :events="list" :label="t('org.attendees.event')" /></div>
         <dl class="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
           <div class="min-w-0 rounded-card bg-grp px-2 py-2.5 sm:px-4"><dt class="text-xs text-mute [overflow-wrap:anywhere]">{{ t('door.stats.in') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ fmtNumber(inside) }}<span class="text-sm font-normal text-mute"> / {{ fmtNumber(people) }}</span></dd></div>
           <div class="min-w-0 rounded-card bg-grp px-2 py-2.5 sm:px-4"><dt class="text-xs text-mute [overflow-wrap:anywhere]">{{ t('door.stats.tickets') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ fmtNumber(sales?.tickets ?? 0) }}</dd></div>
