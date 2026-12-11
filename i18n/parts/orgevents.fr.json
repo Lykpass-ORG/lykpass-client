@@ -123,7 +123,10 @@
         "cropUse": "Utiliser cette photo",
         "cropFit": "Afficher la photo entière",
         "cropFrame": "Cadre de la photo. Faites glisser ou utilisez les flèches pour déplacer, plus et moins pour zoomer.",
-        "cropPreview": "Son rendu sur la page de l’événement."
+        "cropPreview": "Son rendu sur la page de l’événement.",
+        "emptyHint": "Têtes d'affiche, intervenants, animateurs. Chacun peut avoir une photo.",
+        "addAnother": "Ajouter une autre personne",
+        "photoRemoveLong": "Retirer la photo"
       },
       "agenda": {
         "title": "Programme",

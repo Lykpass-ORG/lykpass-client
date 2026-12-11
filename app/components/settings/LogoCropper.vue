@@ -122,7 +122,7 @@ const pct = computed(() => Math.round((props.progress ?? 0) * 100))
     <Transition name="picker">
       <div v-if="open && image" class="fixed inset-0 z-[130] grid place-items-end p-3 sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lc-t" aria-describedby="lc-s">
         <div class="absolute inset-0 bg-night/55 backdrop-blur-sm" aria-hidden="true" @click="close" />
-        <div ref="panel" tabindex="-1" class="picker-panel relative flex max-h-full w-full min-w-0 flex-col overflow-y-auto rounded-panel bg-surface text-ink shadow-lift sm:max-w-[26rem]">
+        <div ref="panel" tabindex="-1" class="picker-panel relative flex max-h-full w-full min-w-0 flex-col overflow-y-auto overscroll-contain rounded-panel bg-surface text-ink shadow-lift sm:max-w-[26rem]">
           <div class="p-5 pb-3 sm:p-6 sm:pb-3">
             <h2 id="lc-t" class="font-display text-[1.375rem] font-semibold leading-tight sm:text-2xl">{{ title ?? t('settings.org.logo.cropTitle') }}</h2>
             <p id="lc-s" class="mt-1 text-sm text-mute">{{ sub ?? t('settings.org.logo.cropSub') }}</p>
@@ -146,15 +146,15 @@ const pct = computed(() => Math.round((props.progress ?? 0) * 100))
 
             <!-- Zoom -->
             <div class="mx-auto mt-4 flex max-w-[18rem] items-center gap-2.5">
-              <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink disabled:opacity-40" :aria-label="t('settings.org.logo.zoomOut')" :disabled="busy || zoom <= minZoom + 0.001" @click="setZoom(zoom / 1.25)"><ZoomOut class="h-[1.1rem] w-[1.1rem]" aria-hidden /></button>
+              <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink active:bg-tint disabled:opacity-40 sm:h-9 sm:w-9" :aria-label="t('settings.org.logo.zoomOut')" :disabled="busy || zoom <= minZoom + 0.001" @click="setZoom(zoom / 1.25)"><ZoomOut class="h-[1.1rem] w-[1.1rem]" aria-hidden /></button>
               <input v-model.number="slider" type="range" class="lc-range min-w-0 flex-1" :min="sliderMin" :max="Math.log(MAX_ZOOM)" step="0.01" :disabled="busy" :aria-label="t('settings.org.logo.zoom')" :aria-valuetext="`${Math.round(zoom * 100)}%`">
-              <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink disabled:opacity-40" :aria-label="t('settings.org.logo.zoomIn')" :disabled="busy || zoom >= MAX_ZOOM - 0.001" @click="setZoom(zoom * 1.25)"><ZoomIn class="h-[1.1rem] w-[1.1rem]" aria-hidden /></button>
+              <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink active:bg-tint disabled:opacity-40 sm:h-9 sm:w-9" :aria-label="t('settings.org.logo.zoomIn')" :disabled="busy || zoom >= MAX_ZOOM - 0.001" @click="setZoom(zoom * 1.25)"><ZoomIn class="h-[1.1rem] w-[1.1rem]" aria-hidden /></button>
             </div>
             <div class="mx-auto mt-2 flex max-w-[18rem] flex-wrap items-center justify-center gap-2">
-              <button v-if="!square" type="button" class="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-tint px-3.5 text-sm font-semibold hover:bg-tint-2 disabled:opacity-40" :disabled="busy" :aria-pressed="fitted" @click="fitted ? reset() : fit()">
+              <button v-if="!square" type="button" class="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-tint px-3.5 text-sm font-semibold hover:bg-tint-2 active:bg-tint-2 disabled:opacity-40 sm:min-h-9" :disabled="busy" :aria-pressed="fitted" @click="fitted ? reset() : fit()">
                 <component :is="fitted ? Maximize : Minimize" class="h-4 w-4" aria-hidden />{{ fitted ? t('settings.org.logo.fill') : (fitLabel ?? t('settings.org.logo.fit')) }}
               </button>
-              <button type="button" class="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-mute hover:bg-tint hover:text-ink disabled:opacity-40" :disabled="busy" @click="reset"><RotateCcw class="h-4 w-4" aria-hidden />{{ t('settings.org.logo.reset') }}</button>
+              <button type="button" class="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-mute hover:bg-tint hover:text-ink active:bg-tint disabled:opacity-40 sm:min-h-9" :disabled="busy" @click="reset"><RotateCcw class="h-4 w-4" aria-hidden />{{ t('settings.org.logo.reset') }}</button>
             </div>
 
             <!-- How it will look: in the menu and next to an event. -->

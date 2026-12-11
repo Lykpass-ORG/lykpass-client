@@ -12,7 +12,6 @@ const err = (field: string) => props.errors?.[field] ?? ''
 const { t } = useI18n()
 const id = useId()
 const count = (n: number) => (n ? t('orgEvents.extras.count', { n }, n) : t('orgEvents.extras.optional'))
-const addLineup = () => f.value.lineup.push({ name: '', role: '', photoKey: null, photoUrl: null })
 const addAgenda = () => f.value.agenda.push({ time: f.value.agenda.at(-1)?.time ?? f.value.start, title: '', description: '' })
 const addFaq = () => f.value.faqs.push({ question: '', answer: '' })
 const removeBtn = 'grid h-10 w-10 shrink-0 place-items-center rounded-full text-mute hover:bg-bad-tint hover:text-bad'
@@ -22,17 +21,7 @@ const removeBtn = 'grid h-10 w-10 shrink-0 place-items-center rounded-full text-
   <div class="space-y-3">
     <UiCollapse id="event-lineup" :title="t('orgEvents.extras.lineup.title')" :hint="count(f.lineup.length)" :default-open="false">
       <p class="text-sm text-mute">{{ t('orgEvents.extras.lineup.intro') }} {{ t('orgEvents.extras.lineup.photoIntro') }}</p>
-      <ul class="mt-3 space-y-3">
-        <li v-for="(p, i) in f.lineup" :key="i" class="flex min-w-0 items-center gap-3">
-          <OrgEventLineupPhoto v-model:photo-key="p.photoKey" v-model:photo-url="p.photoUrl" :name="p.name" :disabled="disabled" />
-          <div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-            <div class="min-w-0"><label :for="`${id}-ln-${i}`" class="text-xs font-medium text-mute">{{ t('orgEvents.extras.lineup.name') }}</label><input :id="`${id}-ln-${i}`" v-model="p.name" :maxlength="EVENT_LIMITS.person" :class="fieldSmCls" :placeholder="t('orgEvents.extras.lineup.namePh')"></div>
-            <div class="min-w-0"><label :for="`${id}-lr-${i}`" class="text-xs font-medium text-mute">{{ t('orgEvents.extras.lineup.role') }}</label><input :id="`${id}-lr-${i}`" v-model="p.role" :maxlength="EVENT_LIMITS.person" :class="fieldSmCls" :placeholder="t('orgEvents.extras.lineup.rolePh')"></div>
-          </div>
-          <button type="button" :class="removeBtn" :aria-label="t('orgEvents.extras.remove', { what: p.name || t('orgEvents.extras.lineup.one') })" @click="f.lineup.splice(i, 1)"><Trash2 class="h-4 w-4" aria-hidden /></button>
-        </li>
-      </ul>
-      <UiAppButton variant="soft" class="mt-3" :disabled="f.lineup.length >= EVENT_LIMITS.lineup" @click="addLineup"><Plus class="h-4 w-4" aria-hidden />{{ t('orgEvents.extras.lineup.add') }}</UiAppButton>
+      <OrgEventLineupEditor v-model="f.lineup" :disabled="disabled" class="mt-3" />
     </UiCollapse>
     <p v-if="err('lineup')" class="!mt-1.5 text-sm text-bad" role="alert">{{ err('lineup') }}</p>
 

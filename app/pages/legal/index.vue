@@ -77,12 +77,12 @@ usePageSeo(() => {
       </li>
     </ul>
 
-    <section class="mt-12 flex flex-col gap-4 rounded-panel bg-night p-6 text-white sm:flex-row sm:items-center sm:justify-between">
-      <div>
+    <section class="mt-12 flex flex-col gap-4 rounded-panel bg-night p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div class="min-w-0">
         <h2 class="font-display text-2xl font-semibold">{{ t('legal.help.title') }}</h2>
         <p class="mt-1 text-mute-on-ink">{{ t('legal.help.body') }}</p>
       </div>
-      <UiAppButton :to="localePath('/support')">{{ t('legal.help.cta') }}</UiAppButton>
+      <UiAppButton :to="localePath('/support')" class="w-full shrink-0 sm:w-auto">{{ t('legal.help.cta') }}</UiAppButton>
     </section>
   </div>
 </template>

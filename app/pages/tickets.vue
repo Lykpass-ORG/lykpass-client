@@ -57,7 +57,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
 
 <template>
   <div class="mx-auto max-w-[70rem] px-5 pt-10 sm:px-8">
-    <h1 class="border-b-2 border-ink pb-4 font-display text-5xl font-semibold sm:text-6xl">{{ t('tickets.title') }}</h1>
+    <h1 class="border-b-2 border-ink pb-4 font-display text-4xl font-semibold [overflow-wrap:anywhere] min-[380px]:text-5xl sm:text-6xl">{{ t('tickets.title') }}</h1>
     <div v-if="justBought" class="mt-6 flex items-center gap-3 rounded-card bg-ok-tint p-4 text-ok" role="status"><CheckCircle2 class="h-5 w-5 shrink-0" aria-hidden /> {{ t('tickets.paidNotice') }}</div>
 
     <div v-if="!rows.length" class="mx-auto mt-16 max-w-md text-center">
@@ -69,20 +69,20 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
 
     <ul class="mt-8 space-y-6">
       <li v-for="{ o, e } in rows" :key="o.id" class="relative rounded-card bg-surface shadow-soft ring-1 ring-line md:grid md:grid-cols-[minmax(0,1fr)_15rem]">
-        <div class="p-6 sm:p-8">
+        <div class="min-w-0 p-5 sm:p-8">
           <div class="flex flex-wrap items-center gap-2">
             <span class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="statusMap[o.status].c">{{ statusMap[o.status].l }}</span>
             <UiStatusBadge :status="shownStatus(e)" />
             <span v-if="o.groupSize > 1" class="inline-flex items-center gap-1 rounded-tag bg-night px-2.5 py-1 text-xs font-semibold text-white"><Users class="h-3 w-3" aria-hidden /> {{ t('tickets.groupPeople', { tier: o.tierName, n: o.groupSize }, o.groupSize) }}</span>
           </div>
-          <NuxtLink :to="localePath(`/events/${e.slug}`)" class="mt-3 block font-display text-4xl font-semibold leading-none underline-offset-4 hover:underline">{{ e.title }}</NuxtLink>
+          <NuxtLink :to="localePath(`/events/${e.slug}`)" class="mt-3 block font-display text-3xl font-semibold leading-none underline-offset-4 [overflow-wrap:anywhere] hover:underline sm:text-4xl">{{ e.title }}</NuxtLink>
           <p class="mt-2 text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }, e.timezone) }}, {{ fmtTime(e.startsAt, e.timezone) }} {{ zoneLabel(e.timezone, e.startsAt) }}</p>
           <p v-if="placeLabel(e)" class="text-mute">{{ placeLabel(e) }}</p>
           <p class="mt-3 flex items-center gap-2 text-sm font-medium" :aria-label="`${t('event.organizer.label')}: ${e.organizer.name}`"><UiOrgMark :src="e.organizer.logo" :name="e.organizer.name" class="h-6 w-6 rounded-md text-xs" /> <span aria-hidden="true">{{ e.organizer.name }}</span></p>
-          <dl class="mt-5 grid grid-cols-3 gap-4 border-t border-line pt-4 text-sm">
-            <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.ticket') }}</dt><dd class="mt-1 font-medium">{{ o.qty }} × {{ o.tierName }}</dd></div>
+          <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4 text-sm sm:grid-cols-3">
+            <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.ticket') }}</dt><dd class="mt-1 font-medium [overflow-wrap:anywhere]">{{ o.qty }} × {{ o.tierName }}</dd></div>
             <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.bookedBy') }}</dt><dd class="mt-1 truncate font-medium">{{ o.buyer.name }}</dd></div>
-            <div class="min-w-0"><dt class="text-mute">{{ t('tickets.dl.paid') }}</dt><dd class="tabular mt-1 font-display text-2xl font-semibold leading-none">{{ naira(o.total, e.currency) }}</dd></div>
+            <div class="min-w-0 max-sm:col-span-2"><dt class="text-mute">{{ t('tickets.dl.paid') }}</dt><dd class="tabular mt-1 font-display text-2xl font-semibold leading-none">{{ naira(o.total, e.currency) }}</dd></div>
           </dl>
 
           <div class="mt-5 border-t border-line pt-4">
@@ -92,7 +92,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
               <ul class="divide-y divide-line">
                 <li v-for="a in list" :key="a.id" class="flex flex-wrap items-center justify-between gap-2 py-2">
                   <div class="min-w-0"><p class="truncate text-sm font-semibold">{{ a.name }} <span v-if="a.email === o.buyer.email" class="ml-1 rounded-tag bg-surface px-2 py-0.5 text-xs font-medium text-mute ring-1 ring-line">{{ t('tickets.you') }}</span></p><p class="truncate text-xs text-mute">{{ a.email }}</p><p class="meta">{{ a.code }}</p></div>
-                  <button v-if="o.status === 'paid'" type="button" class="shrink-0 text-xs font-medium text-brand-ink underline-offset-4 hover:underline" @click="openTransfer(o, a)">{{ t('tickets.changeHolder') }}</button>
+                  <button v-if="o.status === 'paid'" type="button" class="inline-flex shrink-0 items-center text-xs font-medium text-brand-ink underline-offset-4 hover:underline max-sm:min-h-10 max-sm:text-sm" @click="openTransfer(o, a)">{{ t('tickets.changeHolder') }}</button>
                 </li>
               </ul>
             </div>
@@ -100,12 +100,12 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
 
           <div v-if="joinState(e, o)" class="on-ink mt-5 rounded-ctl bg-night p-4 text-white">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div><p class="flex items-center gap-2 font-semibold"><Radio class="h-4 w-4 text-brand" aria-hidden /> {{ t('tickets.online.title') }}</p><p class="text-xs text-mute-on-ink">{{ t('tickets.online.body') }}</p></div>
-              <button type="button" class="rounded-ctl px-5 py-2.5 font-semibold transition-colors" :class="joinState(e, o)!.ok ? 'bg-brand text-on-brand hover:bg-brand-deep' : 'cursor-not-allowed bg-white/10 text-white/60'" :disabled="!joinState(e, o)!.ok" @click="joinFor = o.id">{{ joinState(e, o)!.label }}</button>
+              <div class="min-w-0"><p class="flex items-center gap-2 font-semibold"><Radio class="h-4 w-4 shrink-0 text-brand" aria-hidden /> {{ t('tickets.online.title') }}</p><p class="text-xs text-mute-on-ink">{{ t('tickets.online.body') }}</p></div>
+              <button type="button" class="rounded-ctl px-5 py-2.5 font-semibold transition-colors max-sm:w-full" :class="joinState(e, o)!.ok ? 'bg-brand text-on-brand hover:bg-brand-deep' : 'cursor-not-allowed bg-white/10 text-white/60'" :disabled="!joinState(e, o)!.ok" @click="joinFor = o.id">{{ joinState(e, o)!.label }}</button>
             </div>
           </div>
 
-          <div class="mt-5 flex flex-wrap gap-2">
+          <div class="mt-5 flex flex-wrap gap-2 max-sm:[&>*]:flex-1 max-sm:[&>*]:whitespace-normal">
             <UiAppButton variant="outline" :disabled="o.status !== 'paid'" @click="dlg = { kind: 'refund', order: o }"><RotateCcw class="h-4 w-4" aria-hidden /> {{ t('tickets.requestRefund') }}</UiAppButton>
             <UiAppButton variant="ghost" :to="localePath('/support')"><MessageCircle class="h-4 w-4" aria-hidden /> {{ t('tickets.askSupport') }}</UiAppButton>
           </div>
@@ -114,8 +114,8 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
         <div class="relative flex flex-col items-center justify-center gap-3 border-t-[1.5px] border-dashed border-line p-6 md:border-l-[1.5px] md:border-t-0">
           <span class="ticket-notch ticket-notch-l -top-[8px] md:hidden" aria-hidden="true" /><span class="ticket-notch ticket-notch-r -top-[8px] md:hidden" aria-hidden="true" />
           <span class="ticket-notch ticket-notch-t -left-[8px] hidden md:block" aria-hidden="true" /><span class="ticket-notch ticket-notch-b -left-[8px] hidden md:block" aria-hidden="true" />
-          <div class="h-40 w-40 rounded-ctl bg-white p-2 ring-1 ring-line" :class="o.status !== 'paid' ? 'opacity-30' : ''"><TicketQr :seed="o.attendees[0]!.code" /></div>
-          <p class="text-center text-sm font-medium">{{ o.attendees[0]!.name }}</p>
+          <div class="h-48 w-48 rounded-ctl bg-white p-2 ring-1 ring-line sm:h-40 sm:w-40" :class="o.status !== 'paid' ? 'opacity-30' : ''"><TicketQr :seed="o.attendees[0]!.code" /></div>
+          <p class="max-w-full text-center text-sm font-medium [overflow-wrap:anywhere]">{{ o.attendees[0]!.name }}</p>
           <p class="meta">{{ o.attendees[0]!.code }}</p>
           <p class="text-center text-xs text-mute">{{ t('tickets.qrNote') }}</p>
         </div>
@@ -125,14 +125,14 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
     <JoinLiveSheet v-if="joinFor" :title="rows.find((r) => r.o.id === joinFor)?.e.title ?? ''" has-fallback @close="joinFor = null" />
 
     <div v-if="dlg" class="fixed inset-0 z-[70] grid place-items-end bg-night/70 backdrop-blur-sm sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="c-h" @click.self="dlg = null">
-      <div class="w-full max-w-md rounded-t-panel bg-surface p-6 shadow-lift sm:rounded-panel">
+      <div class="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:rounded-panel sm:p-6">
         <template v-if="dlg.kind === 'transfer'">
           <h2 id="c-h" class="font-display text-2xl font-semibold">{{ t('tickets.transfer.title') }}</h2>
           <p class="mt-2 text-sm text-mute">{{ t('tickets.transfer.body', { name: dlg.who.name }) }}</p>
           <label for="trn" class="mt-4 block text-sm font-medium">{{ t('tickets.transfer.name') }}</label>
-          <input id="trn" v-model="to.name" :class="inputCls" />
+          <input id="trn" v-model="to.name" autocomplete="off" autocapitalize="words" enterkeyhint="next" :class="inputCls" />
           <label for="tre" class="mt-3 block text-sm font-medium">{{ t('tickets.transfer.email') }}</label>
-          <input id="tre" v-model="to.email" type="email" :class="inputCls" />
+          <input id="tre" v-model="to.email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" :spellcheck="false" enterkeyhint="done" :class="inputCls" />
           <p v-if="toErr" class="mt-2 text-sm text-bad" role="alert">{{ toErr }}</p>
         </template>
         <template v-else>

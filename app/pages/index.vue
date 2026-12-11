@@ -76,9 +76,9 @@ const soon = computed(() => upcoming.value.slice(0, 6))
           <div class="hero-rise mt-8" style="animation-delay: 120ms">
             <p class="mb-2 flex items-center gap-2 text-sm font-medium text-white/90"><BrandBoris :size="24" track /> {{ t('discover.home.hero.eyebrow') }}</p>
             <AskBar @submit="go" />
-            <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-0">
               <li v-for="p in prompts" :key="p">
-                <button type="button" class="rounded-tag text-left text-sm text-white/75 underline decoration-white/30 underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white" @click="go(p)">{{ p }}</button>
+                <button type="button" class="min-h-10 rounded-tag py-2 text-left text-sm text-white/75 underline decoration-white/30 underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white" @click="go(p)">{{ p }}</button>
               </li>
             </ul>
           </div>

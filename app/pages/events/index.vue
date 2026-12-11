@@ -106,7 +106,7 @@ const chips = computed(() => {
   return out
 })
 const remove = (c: { id: string; off: Partial<DiscoverFilters> }) => { if (c.id === 'q') bar.value = ''; return set(c.off) }
-const pill = 'shrink-0 rounded-ctl px-3 py-1.5 text-sm transition-colors duration-150'
+const pill = 'min-h-10 shrink-0 rounded-ctl px-3.5 py-2 text-sm transition-colors duration-150 active:scale-[0.97]'
 const on = 'bg-pick text-on-pick'
 const off = 'bg-tint text-ink hover:bg-tint-2'
 </script>
@@ -167,7 +167,7 @@ const off = 'bg-tint text-ink hover:bg-tint-2'
         <div v-if="chips.length" class="mt-3 flex flex-wrap items-center gap-2 text-sm">
           <span v-if="understood" class="inline-flex items-center gap-2 text-mute"><BrandBoris :size="22" :thinking="pending" /> {{ pending ? t('discover.events.thinking') : t('discover.events.understood') }}</span>
           <span v-else class="sr-only">{{ t('discover.events.filters.active') }}</span>
-          <button v-for="c in chips" :key="c.id" type="button" class="inline-flex max-w-full items-center gap-1.5 rounded-tag bg-tint py-1.5 pl-3 pr-2 font-medium text-ink-2 transition-colors duration-150 hover:bg-tint-2" :aria-label="t('discover.events.filters.remove', { filter: c.label })" @click="remove(c)"><span class="truncate">{{ c.label }}</span><X class="h-3.5 w-3.5 shrink-0" aria-hidden /></button>
+          <button v-for="c in chips" :key="c.id" type="button" class="inline-flex max-w-full items-center gap-1.5 min-h-10 rounded-tag bg-tint py-2 pl-3 pr-2.5 font-medium text-ink-2 transition-colors duration-150 hover:bg-tint-2" :aria-label="t('discover.events.filters.remove', { filter: c.label })" @click="remove(c)"><span class="truncate">{{ c.label }}</span><X class="h-3.5 w-3.5 shrink-0" aria-hidden /></button>
           <button type="button" class="px-1 py-1.5 font-medium text-brand-ink underline-offset-4 hover:underline" @click="clearAll">{{ t('discover.events.filters.clearAll') }}</button>
         </div>
         <p class="mt-2 text-xs text-mute">{{ t('discover.events.sorted') }}</p>

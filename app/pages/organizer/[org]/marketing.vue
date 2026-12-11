@@ -55,7 +55,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
 
     <div class="mt-8 flex flex-wrap items-end gap-3">
       <div class="min-w-0 flex-1 basis-56"><label for="evs" class="text-sm font-medium">{{ t('org.attendees.event') }}</label><UiAppSelect id="evs" v-model="slug" :options="eventOptions" :label="t('org.attendees.event')" /></div>
-      <UiAppButton size="lg" :disabled="thinking || !ev || over" @click="gen"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('org.marketing.drafting') : t('org.marketing.draft') }}</UiAppButton>
+      <UiAppButton size="lg" class="w-full sm:w-auto" :disabled="thinking || !ev || over" @click="gen"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('org.marketing.drafting') : t('org.marketing.draft') }}</UiAppButton>
     </div>
 
     <p v-if="over" class="mt-4 flex items-start gap-2 rounded-card bg-warn-tint p-4 text-sm text-warn" role="status"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.marketing.over') }}</p>
@@ -64,27 +64,27 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
       <div>
         <p class="mb-2 text-sm font-semibold">{{ t('org.marketing.subject') }}</p>
         <UiCollapse id="mkt-subjects" :title="t('org.marketing.suggestedSubjects')" ai :hint="draft.subject">
-          <div class="space-y-2"><label v-for="s in draft.subjects" :key="s" class="flex cursor-pointer items-center gap-3 rounded-card border border-line bg-surface p-3 text-sm has-[:checked]:border-ink has-[:checked]:bg-tint"><input v-model="draft.subject" type="radio" :value="s" class="accent-[var(--brand)]" /> {{ s }}</label></div>
+          <div class="space-y-2"><label v-for="s in draft.subjects" :key="s" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-card border border-line bg-surface p-3 text-sm [overflow-wrap:anywhere] has-[:checked]:border-ink has-[:checked]:bg-tint"><input v-model="draft.subject" type="radio" :value="s" class="h-5 w-5 shrink-0 accent-[var(--brand)] sm:h-4 sm:w-4" /> <span class="min-w-0">{{ s }}</span></label></div>
         </UiCollapse>
-        <input v-model="draft.subject" :aria-label="t('org.marketing.editSubject')" :class="[inputCls, 'mt-3']" />
+        <input v-model="draft.subject" :aria-label="t('org.marketing.editSubject')" enterkeyhint="done" :class="[inputCls, 'mt-3']" />
       </div>
       <div><label for="body" class="text-sm font-medium">{{ t('org.marketing.copy') }}</label><textarea id="body" v-model="draft.body" rows="11" :class="inputCls" /></div>
       <div>
         <p class="mb-2 text-sm font-semibold">{{ t('org.marketing.audience') }}</p>
         <UiCollapse id="mkt-audience" :title="t('org.marketing.suggestedAudiences')" ai :hint="t('org.marketing.chosen', { n: chosen.length }, chosen.length)">
           <p class="mb-2 text-sm text-mute">{{ t('org.marketing.consentNote') }}</p>
-          <div class="space-y-2"><label v-for="s in draft.segments" :key="s.id" class="flex cursor-pointer items-start gap-3 rounded-card border border-line bg-surface p-3 text-sm has-[:checked]:border-ink has-[:checked]:bg-tint"><input v-model="s.on" type="checkbox" class="mt-0.5 h-5 w-5 accent-[var(--brand)]" /> {{ s.label }}</label></div>
+          <div class="space-y-2"><label v-for="s in draft.segments" :key="s.id" class="flex min-h-11 cursor-pointer items-start gap-3 rounded-card border border-line bg-surface p-3 text-sm [overflow-wrap:anywhere] has-[:checked]:border-ink has-[:checked]:bg-tint"><input v-model="s.on" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" /> <span class="min-w-0">{{ s.label }}</span></label></div>
         </UiCollapse>
       </div>
       <p v-if="sent" class="flex items-start gap-3 rounded-card bg-ok-tint p-4 text-ok" role="status"><CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0" aria-hidden /> {{ t('org.marketing.sent', { n: chosen.length }, chosen.length) }}</p>
-      <div class="flex flex-wrap items-center gap-3"><UiAppButton size="lg" :disabled="!chosen.length || !draft.subject.trim()" @click="confirm = true">{{ t('org.marketing.review') }}</UiAppButton><span v-if="!chosen.length" class="text-sm text-bad">{{ t('org.marketing.chooseOne') }}</span></div>
+      <div class="flex flex-wrap items-center gap-3"><UiAppButton size="lg" class="w-full sm:w-auto" :disabled="!chosen.length || !draft.subject.trim()" @click="confirm = true">{{ t('org.marketing.review') }}</UiAppButton><span v-if="!chosen.length" class="text-sm text-bad">{{ t('org.marketing.chooseOne') }}</span></div>
     </section>
     <p v-else class="mt-8 flex items-start gap-2 rounded-card bg-tint p-4 text-sm text-mute"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.marketing.pick') }}</p>
 
     <div v-if="confirm && draft" class="fixed inset-0 z-[70] grid place-items-end bg-night/70 backdrop-blur-sm sm:place-items-center sm:p-6" role="alertdialog" aria-modal="true" aria-labelledby="ap-h" @click.self="confirm = false">
-      <div class="w-full max-w-md rounded-t-panel bg-surface p-6 shadow-lift sm:rounded-panel">
+      <div class="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:rounded-panel sm:p-6">
         <h2 id="ap-h" class="font-display text-2xl font-semibold">{{ t('org.marketing.approveQ') }}</h2>
-        <i18n-t keypath="org.marketing.subjectIs" tag="p" scope="global" class="mt-2 text-sm text-mute"><template #subject><strong class="text-ink">{{ draft.subject }}</strong></template></i18n-t>
+        <i18n-t keypath="org.marketing.subjectIs" tag="p" scope="global" class="mt-2 text-sm text-mute"><template #subject><strong class="text-ink [overflow-wrap:anywhere]">{{ draft.subject }}</strong></template></i18n-t>
         <ul class="mt-2 list-disc pl-5 text-sm text-mute"><li v-for="s in chosen" :key="s.id">{{ s.label }}</li></ul>
         <p class="mt-3 rounded-card bg-warn-tint p-3 text-sm text-warn">{{ t('org.marketing.bulkNote') }}</p>
         <div class="mt-6 flex gap-3"><UiAppButton variant="soft" block @click="confirm = false">{{ t('common.back') }}</UiAppButton><UiAppButton block @click="approve">{{ t('org.marketing.approveSend') }}</UiAppButton></div>

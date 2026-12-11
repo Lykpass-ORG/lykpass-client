@@ -53,7 +53,7 @@ const zone = computed(() => zoneLabel(props.zone))
 const asked = ref<{ category: Category; groupSize: number } | null>(null)
 const sugg = computed(() => (asked.value ? suggestPrice(asked.value.category, asked.value.groupSize) : null))
 const suggest = () => { asked.value = { category: props.category, groupSize: tier.value.groupSize } }
-const iconBtn = 'grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink disabled:pointer-events-none disabled:opacity-35'
+const iconBtn = 'grid h-10 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink active:bg-tint disabled:pointer-events-none disabled:opacity-35 sm:h-9'
 const box = 'mt-1 flex min-w-0 items-center rounded-card border border-line bg-paper field-draw'
 </script>
 
@@ -78,7 +78,7 @@ const box = 'mt-1 flex min-w-0 items-center rounded-card border border-line bg-p
         <UiFieldLabel :for="`${id}-p`" :label="t('builder.tiers.price')" small :hint="t('orgEvents.hints.price', { currency: currency ?? '' })" />
         <div :class="box">
           <span class="shrink-0 pl-3 text-sm text-mute" aria-hidden="true">{{ currencySymbol(currency) }}</span>
-          <input :id="`${id}-p`" type="number" inputmode="decimal" min="0" step="any" :value="tier.price" :aria-describedby="`${id}-pc`" class="field-bare tabular w-full min-w-0 flex-1 bg-transparent py-2.5 pl-1.5 pr-3 text-sm" @focus="selectAll" @input="tier.price = money($event)">
+          <input :id="`${id}-p`" type="number" inputmode="decimal" min="0" step="any" :value="tier.price" :aria-describedby="`${id}-pc`" class="field-bare tabular w-full min-w-0 flex-1 bg-transparent py-2.5 pl-1.5 pr-3 text-base sm:text-sm" @focus="selectAll" @input="tier.price = money($event)">
         </div>
         <span :id="`${id}-pc`" class="sr-only">{{ currency }}</span>
       </div>
@@ -100,7 +100,7 @@ const box = 'mt-1 flex min-w-0 items-center rounded-card border border-line bg-p
     </p>
     <p v-if="sold > 0" class="mt-2 flex items-start gap-1.5 text-xs text-mute"><Lock class="mt-0.5 h-3 w-3 shrink-0" aria-hidden />{{ t('orgEvents.tier.soldRules', { n: fmtNumber(sold) }, sold) }}</p>
 
-    <button type="button" class="mt-3 inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-brand-ink underline-offset-4 hover:underline" :aria-expanded="more" :aria-controls="`${id}-more`" @click="more = !more"><ChevronDown class="h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none" :class="more ? 'rotate-180' : ''" aria-hidden />{{ more ? t('orgEvents.tier.less') : t('orgEvents.tier.more') }}</button>
+    <button type="button" class="mt-3 inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-brand-ink underline-offset-4 hover:underline" :aria-expanded="more" :aria-controls="`${id}-more`" @click="more = !more"><ChevronDown class="h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none" :class="more ? 'rotate-180' : ''" aria-hidden />{{ more ? t('orgEvents.tier.less') : t('orgEvents.tier.more') }}</button>
     <div v-show="more" :id="`${id}-more`" class="mt-2 space-y-4 rounded-card bg-grp p-4">
       <div class="min-w-0">
         <UiFieldLabel :for="`${id}-d`" :label="t('orgEvents.tier.description')" small :hint="t('orgEvents.hints.tierDescription')" />
@@ -126,7 +126,7 @@ const box = 'mt-1 flex min-w-0 items-center rounded-card border border-line bg-p
         <div class="mt-1 grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-center">
           <UiAppDatePicker :id="`${id}-ss`" v-model="tier.salesStartDate" :label="t('orgEvents.tier.salesStart')" :placeholder="t('orgEvents.tier.salesStartNow')" />
           <UiAppTimePicker v-if="tier.salesStartDate" v-model="tier.salesStartTime" :label="t('orgEvents.tier.salesStartTime')" />
-          <button v-if="tier.salesStartDate" type="button" class="justify-self-start text-sm font-medium text-mute underline-offset-4 hover:text-ink hover:underline" @click="tier.salesStartDate = ''">{{ t('orgEvents.tier.clear') }}</button>
+          <button v-if="tier.salesStartDate" type="button" class="inline-flex items-center justify-self-start text-sm font-medium text-mute underline-offset-4 hover:text-ink hover:underline max-sm:min-h-10" @click="tier.salesStartDate = ''">{{ t('orgEvents.tier.clear') }}</button>
         </div>
       </div>
       <div class="min-w-0">
@@ -134,7 +134,7 @@ const box = 'mt-1 flex min-w-0 items-center rounded-card border border-line bg-p
         <div class="mt-1 grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-center">
           <UiAppDatePicker :id="`${id}-se`" v-model="tier.salesEndDate" :min="tier.salesStartDate || today" :label="t('orgEvents.tier.salesEnd')" :placeholder="t('orgEvents.tier.salesEndEvent')" />
           <UiAppTimePicker v-if="tier.salesEndDate" v-model="tier.salesEndTime" :label="t('orgEvents.tier.salesEndTime')" />
-          <button v-if="tier.salesEndDate" type="button" class="justify-self-start text-sm font-medium text-mute underline-offset-4 hover:text-ink hover:underline" @click="tier.salesEndDate = ''">{{ t('orgEvents.tier.clear') }}</button>
+          <button v-if="tier.salesEndDate" type="button" class="inline-flex items-center justify-self-start text-sm font-medium text-mute underline-offset-4 hover:text-ink hover:underline max-sm:min-h-10" @click="tier.salesEndDate = ''">{{ t('orgEvents.tier.clear') }}</button>
         </div>
       </div>
       <div class="flex items-start gap-2">
@@ -142,7 +142,7 @@ const box = 'mt-1 flex min-w-0 items-center rounded-card border border-line bg-p
         <UiHint :text="t('orgEvents.tier.hiddenHint')" :label="t('orgEvents.tier.hidden')" />
       </div>
       <div v-if="!freeOnly" class="min-w-0">
-        <button type="button" class="inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="suggest"><Lightbulb class="h-4 w-4 shrink-0" aria-hidden /> {{ t('builder.tiers.suggest') }}</button>
+        <button type="button" class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="suggest"><Lightbulb class="h-4 w-4 shrink-0" aria-hidden /> {{ t('builder.tiers.suggest') }}</button>
         <UiCollapse v-if="sugg" id="price-suggestion" class="mt-2" :title="t('builder.tiers.suggestion')" ai :hint="sugg.price ? naira(sugg.price, currency) : t('builder.tiers.noSuggestion')">
           <div class="flex flex-wrap items-center justify-between gap-2 text-sm"><p class="flex items-center gap-2 font-semibold"><UiAiLabel /> {{ sugg.price ? naira(sugg.price, currency) : t('builder.tiers.noSuggestion') }}</p><UiAppButton v-if="sugg.price" variant="night" @click="tier.price = sugg.price">{{ t('builder.tiers.useSuggestion') }}</UiAppButton></div>
           <p class="mt-1 text-sm text-mute">{{ sugg.note }}</p>

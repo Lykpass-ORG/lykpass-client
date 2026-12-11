@@ -64,16 +64,16 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
         <!-- z-[125]: above the dialogs this field sits in (New organizer is z-[120]), below confirm/idle prompts. -->
         <div v-if="open" class="fixed inset-0 z-[125] sm:pointer-events-none">
           <div v-if="sheet" class="absolute inset-0 bg-night/40" aria-hidden="true" @click="close()" />
-          <div ref="panel" class="pop-panel pointer-events-auto flex flex-col overflow-hidden border border-line bg-surface/95 shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 h-[70vh] rounded-t-panel' : 'rounded-card'" :style="sheet ? undefined : style">
+          <div ref="panel" class="pop-panel pointer-events-auto flex flex-col overflow-hidden border border-line bg-surface/95 shadow-lift backdrop-blur-2xl" :class="sheet ? 'absolute inset-x-0 bottom-0 h-[70dvh] rounded-t-panel' : 'rounded-card'" :style="sheet ? undefined : style">
             <div v-if="sheet" class="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line" aria-hidden="true" />
             <div class="relative shrink-0 border-b border-line p-1.5">
               <Search class="pointer-events-none absolute left-4.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />
               <input ref="search" v-model="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" :aria-controls="`${uid}-list`" :aria-activedescendant="list[active] ? `${uid}-${list[active]!.code}` : undefined" :aria-label="t('auth.country.search')" :placeholder="t('auth.country.search')"
-                autocomplete="off" :spellcheck="false" class="field-bare w-full rounded-ctl bg-transparent py-2.5 pl-10 pr-3 text-[0.95rem] placeholder:text-mute/70" @keydown="onKey">
+                autocomplete="off" :spellcheck="false" enterkeyhint="search" autocapitalize="off" class="field-bare w-full rounded-ctl bg-transparent py-2.5 pl-10 pr-3 text-base placeholder:text-mute/70 sm:text-[0.95rem]" @keydown="onKey">
             </div>
-            <ul :id="`${uid}-list`" role="listbox" :aria-labelledby="`${uid}-l`" class="min-h-0 flex-1 overflow-y-auto p-1.5">
+            <ul :id="`${uid}-list`" role="listbox" :aria-labelledby="`${uid}-l`" class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5 max-sm:pb-[max(0.375rem,env(safe-area-inset-bottom))]">
               <li v-for="(c, i) in list" :id="`${uid}-${c.code}`" :key="c.code" role="option" :aria-selected="c.code === model" :data-active="i === active"
-                class="flex min-h-11 cursor-pointer items-center gap-3 rounded-ctl px-3 py-2 text-[0.95rem]" :class="[i === active ? 'bg-tint' : '', c.code === model ? 'font-medium' : '']" @mouseenter="active = i" @click="choose(c.code)">
+                class="flex min-h-11 cursor-pointer items-center gap-3 rounded-ctl px-3 py-2 text-[0.95rem] active:bg-tint" :class="[i === active ? 'bg-tint' : '', c.code === model ? 'font-medium' : '']" @mouseenter="active = i" @click="choose(c.code)">
                 <UiFlag :country="c.code" /><span class="min-w-0 flex-1 truncate">{{ c.name }}</span><Check v-if="c.code === model" class="h-4 w-4 shrink-0 text-brand-ink" :stroke-width="1.5" aria-hidden />
               </li>
               <li v-if="pending" class="px-3 py-6 text-center text-sm text-mute" role="presentation" aria-live="polite">{{ t('common.loading') }}</li>

@@ -40,8 +40,8 @@ const change = () => { step.value = 'ask' }
     <div v-if="step === 'ask'" class="flex flex-wrap items-center gap-3">
       <span :id="`${id}-q`" class="text-mute">{{ t('support.helpful.ask') }}</span>
       <div role="group" :aria-labelledby="`${id}-q`" class="flex flex-wrap gap-2">
-        <button type="button" class="inline-flex items-center gap-1.5 rounded-tag bg-tint px-3.5 py-1.5 font-semibold hover:bg-tint-2 disabled:opacity-60" :aria-pressed="mine?.helpful === true" :disabled="busy" @click="yes"><ThumbsUp class="h-3.5 w-3.5" aria-hidden /> {{ t('support.helpful.yes') }}</button>
-        <button type="button" class="inline-flex items-center gap-1.5 rounded-tag bg-tint px-3.5 py-1.5 font-semibold hover:bg-tint-2 disabled:opacity-60" :aria-pressed="mine?.helpful === false" :disabled="busy" @click="no"><ThumbsDown class="h-3.5 w-3.5" aria-hidden /> {{ t('support.helpful.no') }}</button>
+        <button type="button" class="inline-flex items-center gap-1.5 rounded-tag bg-tint px-3.5 py-1.5 font-semibold hover:bg-tint-2 active:bg-tint-2 disabled:opacity-60 max-sm:min-h-10 max-sm:px-4" :aria-pressed="mine?.helpful === true" :disabled="busy" @click="yes"><ThumbsUp class="h-3.5 w-3.5" aria-hidden /> {{ t('support.helpful.yes') }}</button>
+        <button type="button" class="inline-flex items-center gap-1.5 rounded-tag bg-tint px-3.5 py-1.5 font-semibold hover:bg-tint-2 active:bg-tint-2 disabled:opacity-60 max-sm:min-h-10 max-sm:px-4" :aria-pressed="mine?.helpful === false" :disabled="busy" @click="no"><ThumbsDown class="h-3.5 w-3.5" aria-hidden /> {{ t('support.helpful.no') }}</button>
       </div>
     </div>
 
@@ -49,7 +49,7 @@ const change = () => { step.value = 'ask' }
       <fieldset>
         <legend class="font-medium">{{ t('support.helpful.why') }}</legend>
         <div class="mt-3 flex flex-wrap gap-2">
-          <label v-for="r in props.reasons" :key="r" class="cursor-pointer rounded-tag px-3 py-1.5 ring-1 transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand" :class="reason === r ? 'bg-pick text-on-pick ring-pick' : 'bg-surface ring-line hover:bg-tint-2'">
+          <label v-for="r in props.reasons" :key="r" class="cursor-pointer rounded-tag px-3 py-1.5 ring-1 transition-colors duration-150 max-sm:inline-flex max-sm:min-h-10 max-sm:items-center has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand" :class="reason === r ? 'bg-pick text-on-pick ring-pick' : 'bg-surface ring-line hover:bg-tint-2'">
             <input v-model="reason" type="radio" :name="`${id}-r`" :value="r" class="sr-only" />{{ t(`support.helpful.reasons.${r}`) }}
           </label>
         </div>
@@ -58,15 +58,15 @@ const change = () => { step.value = 'ask' }
       <textarea :id="`${id}-c`" v-model="comment" rows="3" maxlength="1000" class="mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none" :aria-describedby="`${id}-h`" />
       <p :id="`${id}-h`" class="mt-1 text-xs text-mute">{{ t('support.helpful.commentHint') }}</p>
       <div class="mt-3 flex flex-wrap items-center gap-3">
-        <button type="submit" class="rounded-ctl bg-pick px-4 py-2 font-semibold text-on-pick disabled:opacity-60" :disabled="busy || (!reason && !comment.trim())">{{ t('support.helpful.send') }}</button>
-        <button type="button" class="font-medium text-mute underline-offset-4 hover:underline" :disabled="busy" @click="step = 'done'">{{ t('support.helpful.skip') }}</button>
+        <button type="submit" class="min-h-10 rounded-ctl bg-pick px-4 py-2 font-semibold text-on-pick disabled:opacity-60" :disabled="busy || (!reason && !comment.trim())">{{ t('support.helpful.send') }}</button>
+        <button type="button" class="inline-flex min-h-10 items-center font-medium text-mute underline-offset-4 hover:underline" :disabled="busy" @click="step = 'done'">{{ t('support.helpful.skip') }}</button>
       </div>
     </form>
 
     <div v-else class="flex flex-wrap items-center gap-x-3 gap-y-2" role="status">
       <span v-if="mine?.helpful !== false" class="text-ok">{{ t('support.helpful.glad') }}</span>
       <i18n-t v-else keypath="support.helpful.sorry" tag="span" scope="global" class="flex flex-wrap items-center gap-2 text-mute"><template #boris><button type="button" class="font-medium text-brand-ink underline underline-offset-4" @click="emit('boris')">{{ t('support.helpful.askBoris') }}</button></template><template #agent><button type="button" class="font-medium text-brand-ink underline underline-offset-4" @click="emit('agent')">{{ t('support.helpful.chatAgent') }}</button></template></i18n-t>
-      <button type="button" class="text-xs font-medium text-mute underline-offset-4 hover:underline" @click="change">{{ t('support.helpful.change') }}</button>
+      <button type="button" class="inline-flex items-center text-xs font-medium text-mute underline-offset-4 hover:underline max-sm:min-h-10 max-sm:text-sm" @click="change">{{ t('support.helpful.change') }}</button>
     </div>
 
     <p v-if="failed" class="mt-2 text-bad" role="alert">{{ t('support.helpful.failed') }}</p>

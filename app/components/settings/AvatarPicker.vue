@@ -33,7 +33,7 @@ const changed = computed(() => !!picked.value && picked.value !== (props.current
             <UiAvatar :avatar="picked" :name="name" class="h-16 w-16 text-2xl ring-4 ring-tint-2" />
             <div class="min-w-0"><h2 id="av-t" class="font-display text-[1.375rem] font-semibold leading-tight sm:text-2xl">{{ t('settings.avatar.pickTitle') }}</h2><p id="av-s" class="mt-1 text-sm text-mute">{{ t('settings.avatar.pickSub') }}</p></div>
           </div>
-          <div class="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 pb-1 sm:px-6">
+          <div class="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-1 sm:px-6">
             <section v-for="g in avatarGroups" :key="g.id" role="radiogroup" :aria-labelledby="`av-${g.id}`">
               <h3 :id="`av-${g.id}`" class="text-xs font-semibold text-mute">{{ t(`settings.avatar.${g.id}`) }}</h3>
               <div class="mt-2 grid grid-cols-5 gap-2.5 sm:grid-cols-6">
@@ -43,7 +43,7 @@ const changed = computed(() => !!picked.value && picked.value !== (props.current
                 </button>
               </div>
             </section>
-            <button type="button" class="inline-flex items-center gap-2 rounded-ctl bg-tint px-3.5 py-2 text-sm font-semibold hover:bg-tint-2" @click="shuffle"><Shuffle class="h-4 w-4" aria-hidden /> {{ t('settings.avatar.shuffle') }}</button>
+            <button type="button" class="inline-flex items-center gap-2 rounded-ctl bg-tint px-3.5 py-2 text-sm font-semibold hover:bg-tint-2 active:bg-tint-2 max-sm:min-h-10" @click="shuffle"><Shuffle class="h-4 w-4" aria-hidden /> {{ t('settings.avatar.shuffle') }}</button>
           </div>
           <div class="flex flex-col-reverse gap-2.5 p-5 pt-4 sm:flex-row sm:p-6 sm:pt-4">
             <UiAppButton variant="soft" block :disabled="busy" @click="close">{{ t('common.cancel') }}</UiAppButton>

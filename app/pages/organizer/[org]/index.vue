@@ -97,7 +97,7 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
         <div class="mb-3 px-0.5"><h2 id="dr-h" class="font-display text-3xl font-semibold">{{ t('orgEvents.dash.draftsTitle') }}</h2><p class="mt-1 text-sm text-mute">{{ t('orgEvents.dash.draftsHint') }}</p></div>
         <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
           <li v-for="(e, i) in drafts" :key="e.id" :class="i ? 'border-t border-sep' : ''">
-            <NuxtLink :to="orgPath(`/organizer/events/${e.slug}`)" class="group flex min-w-0 items-center gap-4 px-4 py-3 transition-colors hover:bg-tint/70">
+            <NuxtLink :to="orgPath(`/organizer/events/${e.slug}`)" class="group flex min-w-0 items-center gap-3 px-4 py-3 transition-colors hover:bg-tint/70 active:bg-tint/70 sm:gap-4">
               <span class="grid h-12 w-12 shrink-0 place-items-center rounded-tag bg-tint text-mute"><FilePenLine class="h-5 w-5" :stroke-width="1.5" aria-hidden /></span>
               <span class="min-w-0 flex-1"><span class="block truncate font-medium">{{ e.title }}</span><span class="block truncate text-sm text-mute">{{ e.publishBlockers?.length ? t('orgEvents.dash.needs', { list: blockerList(e.publishBlockers) }) : t('orgEvents.dash.readyToPublish') }}</span></span>
               <span class="hidden shrink-0 text-sm font-semibold text-brand-ink sm:inline">{{ t('orgEvents.dash.finish') }}</span><ChevronRight class="h-4 w-4 shrink-0 text-mute" :stroke-width="1.5" aria-hidden />
@@ -134,7 +134,7 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
         <div class="mb-3 flex items-baseline justify-between px-0.5"><h2 id="att-h" class="font-display text-3xl font-semibold">{{ t('org.dashboard.attention') }}</h2></div>
         <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
           <li v-for="(a, i) in attention" :key="a.text" :class="i ? 'border-t border-sep' : ''">
-            <NuxtLink :to="orgPath(a.to)" class="group flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-tint/70">
+            <NuxtLink :to="orgPath(a.to)" class="group flex min-h-12 items-center gap-3.5 px-4 py-3 transition-colors hover:bg-tint/70 active:bg-tint/70">
               <component :is="a.icon" class="h-[1.125rem] w-[1.125rem] shrink-0" :class="a.tone" :stroke-width="1.5" aria-hidden />
               <span class="min-w-0 flex-1 text-[0.93rem]">{{ a.text }}</span><ChevronRight class="h-4 w-4 shrink-0 text-mute" :stroke-width="1.5" aria-hidden />
             </NuxtLink>
@@ -143,10 +143,10 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
       </section>
 
       <section v-if="list.length" class="mt-10" aria-labelledby="ev-h">
-        <div class="mb-3 flex items-baseline justify-between px-0.5"><h2 id="ev-h" class="font-display text-3xl font-semibold">{{ t('org.dashboard.yourEvents') }}</h2><NuxtLink :to="orgPath('/organizer/events')" class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand-ink underline-offset-4 hover:underline">{{ t('orgEvents.dash.allEvents') }}</NuxtLink></div>
+        <div class="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 px-0.5"><h2 id="ev-h" class="font-display text-3xl font-semibold">{{ t('org.dashboard.yourEvents') }}</h2><NuxtLink :to="orgPath('/organizer/events')" class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand-ink underline-offset-4 hover:underline max-sm:min-h-10">{{ t('orgEvents.dash.allEvents') }}</NuxtLink></div>
         <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
           <li v-for="(e, i) in list" :key="e.id" :class="i ? 'border-t border-sep' : ''">
-            <button type="button" class="flex w-full items-center gap-4 px-4 py-3 text-left transition-colors" :class="sel?.id === e.id ? 'bg-tint-2/60' : 'hover:bg-tint/70'" :aria-pressed="sel?.id === e.id" @click="selectedSlug = e.slug">
+            <button type="button" class="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors active:bg-tint/70 sm:gap-4" :class="sel?.id === e.id ? 'bg-tint-2/60' : 'hover:bg-tint/70'" :aria-pressed="sel?.id === e.id" @click="selectedSlug = e.slug">
               <img :src="e.image" alt="" class="h-12 w-12 shrink-0 rounded-tag object-cover" />
               <!-- On phones the status sits under the event's details, so the title keeps the row's width. -->
               <span class="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-4">
@@ -159,7 +159,7 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
         </ul>
       </section>
 
-      <div v-if="sel" class="mt-10 flex flex-wrap items-center justify-between gap-3"><h2 class="font-display text-3xl font-semibold">{{ sel.title }}</h2><NuxtLink :to="orgPath(`/organizer/events/${sel.slug}`)" class="inline-flex items-center gap-1.5 rounded-ctl bg-grp px-4 py-2 text-sm font-semibold hover:bg-tint-2">{{ t('org.nav.manageEvent') }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink></div>
+      <div v-if="sel" class="mt-10 flex flex-wrap items-center justify-between gap-3"><h2 class="font-display text-3xl font-semibold">{{ sel.title }}</h2><NuxtLink :to="orgPath(`/organizer/events/${sel.slug}`)" class="inline-flex shrink-0 items-center gap-1.5 rounded-ctl bg-grp px-4 py-2 text-sm font-semibold hover:bg-tint-2 active:bg-tint-2 max-sm:min-h-10">{{ t('org.nav.manageEvent') }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink></div>
       <section v-if="sel" class="mt-3 grid gap-3 xl:grid-cols-2" :aria-label="t('org.dashboard.selected')">
         <div class="rounded-card bg-surface p-5 ring-1 ring-sep sm:p-6">
           <h2 class="font-display text-2xl font-semibold">{{ t('org.dashboard.byTier') }}</h2><p class="text-sm text-mute">{{ sel.title }}</p>
@@ -170,14 +170,14 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
           </ul>
         </div>
         <div class="rounded-card bg-surface p-5 ring-1 ring-sep sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="font-display text-2xl font-semibold">{{ isOver(sel) ? t('org.dashboard.finalSales') : t('org.dashboard.forecast') }}</h2><p class="text-sm text-mute">{{ sel.title }}</p></div><UiAiLabel v-if="!isOver(sel)" :text="t('org.dashboard.estimate')" /></div>
+          <div class="flex flex-wrap items-center justify-between gap-2"><div class="min-w-0"><h2 class="font-display text-2xl font-semibold">{{ isOver(sel) ? t('org.dashboard.finalSales') : t('org.dashboard.forecast') }}</h2><p class="text-sm text-mute">{{ sel.title }}</p></div><UiAiLabel v-if="!isOver(sel)" :text="t('org.dashboard.estimate')" /></div>
           <div v-if="isOver(sel)" class="mt-4 border-t border-sep pt-4 text-sm"><p class="font-semibold">{{ sel.status === 'cancelled' ? t('org.ops.block.cancelled') : t('org.ops.block.ended') }}</p><p class="mt-1 text-mute">{{ t('org.dashboard.overText', { sold: fmtNumber(soldOf(sel)), total: fmtNumber(capacityOf(sel)), gross: naira(grossOf(sel), sel.currency) }) }}</p></div>
           <template v-else-if="fc?.enough"><i18n-t keypath="org.dashboard.expected" tag="p" scope="global" class="mt-3 text-[0.93rem]"><template #range><strong class="tabular">{{ t('org.dashboard.range', { lo: fmtNumber(fc.finalLo), hi: fmtNumber(fc.finalHi) }) }}</strong></template><template #confidence><strong>{{ confidenceLabel(fc.confidence) }}</strong></template></i18n-t><div class="mt-3"><ForecastChart :f="fc" /></div></template>
           <div v-else-if="fc" class="mt-4 flex gap-3 rounded-card bg-warn-tint p-4 text-warn"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><div><p class="font-semibold">{{ t('org.dashboard.insufficient') }}</p><p class="text-sm">{{ fc.reason }} {{ t('org.dashboard.soldSoFar', { n: fmtNumber(fc.sold) }) }}</p></div></div>
         </div>
         <div v-if="!isOver(sel)" class="rounded-card bg-surface p-5 ring-1 ring-sep sm:p-6 xl:col-span-2">
           <div class="flex items-center justify-between gap-2"><h2 class="font-display text-2xl font-semibold">{{ t('org.dashboard.attendance') }}</h2><UiAiLabel :text="t('org.dashboard.estimate')" /></div>
-          <div v-if="att" class="mt-3 flex flex-wrap items-end gap-x-8 gap-y-2"><p class="tabular font-display text-6xl font-semibold leading-none">{{ att.lo }}–{{ att.hi }}%</p><p class="max-w-md pb-1 text-sm text-mute">{{ t('org.dashboard.attendanceText', { people: fmtNumber(att.people), n: att.scanners }, att.scanners) }}</p></div>
+          <div v-if="att" class="mt-3 flex flex-wrap items-end gap-x-8 gap-y-2"><p class="tabular font-display text-5xl font-semibold leading-none sm:text-6xl">{{ att.lo }}–{{ att.hi }}%</p><p class="max-w-md pb-1 text-sm text-mute">{{ t('org.dashboard.attendanceText', { people: fmtNumber(att.people), n: att.scanners }, att.scanners) }}</p></div>
           <p v-else class="mt-3 text-sm text-mute">{{ t('org.dashboard.attendanceLater') }}</p>
         </div>
       </section>

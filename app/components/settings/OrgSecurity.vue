@@ -74,14 +74,14 @@ const signOutOthers = async () => {
         <input type="email" :value="user?.email" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true" readonly>
         <UiAppField v-if="hasPassword" v-model="pw.cur" :label="t('settings.security.pw.current')" type="password" autocomplete="current-password" :error="fields.current_password" />
         <UiAppField v-model="pw.next" :label="t('settings.security.pw.new')" type="password" autocomplete="new-password" :hint="t('auth.passwordHint')" :error="fields.new_password" />
-        <UiAppButton type="submit" :disabled="busy">{{ busy ? t('auth.working') : hasPassword ? t('settings.security.pw.change') : t('settings.org.password.set') }}</UiAppButton>
+        <UiAppButton type="submit" class="w-full sm:w-auto" :disabled="busy">{{ busy ? t('auth.working') : hasPassword ? t('settings.security.pw.change') : t('settings.org.password.set') }}</UiAppButton>
       </form>
     </section>
 
     <section aria-labelledby="se-h">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h3 id="se-h" class="font-display text-xl font-semibold">{{ t('settings.security.sessions.title') }}</h3>
-        <button v-if="others.length" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline disabled:opacity-50" :disabled="!!working" @click="signOutOthers">{{ t('settings.security.sessions.signOutOthers') }}</button>
+        <button v-if="others.length" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline disabled:opacity-50 max-sm:inline-flex max-sm:min-h-10 max-sm:items-center" :disabled="!!working" @click="signOutOthers">{{ t('settings.security.sessions.signOutOthers') }}</button>
       </div>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.sessions.sub') }}</p>
       <div v-if="loadFailed" class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-card bg-surface ring-1 ring-sep p-4 text-sm" role="alert"><span>{{ t('settings.org.sessions.loadError') }}</span><UiAppButton variant="soft" @click="load"><RefreshCw class="h-4 w-4" aria-hidden /> {{ t('settings.org.retry') }}</UiAppButton></div>
@@ -89,10 +89,10 @@ const signOutOthers = async () => {
         <li v-for="(s, i) in sessions" :key="s.id" class="flex items-center gap-3 px-4 py-3.5" :class="i ? 'border-t border-sep' : ''">
           <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl bg-surface text-mute ring-1 ring-sep"><component :is="describeDevice(s.user_agent).mobile ? Smartphone : Laptop" class="h-5 w-5" aria-hidden /></span>
           <div class="min-w-0 flex-1">
-            <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold"><span>{{ name(s) }}</span><span v-if="s.is_current" class="rounded-tag bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok">{{ t('settings.security.sessions.thisDevice') }}</span></p>
+            <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold"><span class="min-w-0 [overflow-wrap:anywhere]">{{ name(s) }}</span><span v-if="s.is_current" class="rounded-tag bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok">{{ t('settings.security.sessions.thisDevice') }}</span></p>
             <p class="flex flex-wrap gap-x-1.5 text-sm text-mute"><span>{{ t('settings.org.sessions.lastActive', { date: when(s) }) }}</span><span v-if="s.ip_address" class="tabular">· {{ s.ip_address }}</span></p>
           </div>
-          <button v-if="!s.is_current" type="button" class="-mr-1.5 shrink-0 rounded-tag px-3 py-1.5 text-sm font-semibold text-bad hover:bg-bad-tint disabled:opacity-50" :disabled="!!working" @click="signOut(s)">{{ t('settings.security.sessions.signOut') }}</button>
+          <button v-if="!s.is_current" type="button" class="-mr-1.5 shrink-0 rounded-tag px-3 py-1.5 text-sm font-semibold text-bad hover:bg-bad-tint active:bg-bad-tint disabled:opacity-50 max-sm:min-h-10" :disabled="!!working" @click="signOut(s)">{{ t('settings.security.sessions.signOut') }}</button>
         </li>
       </ul>
       <ul v-else class="mt-3 overflow-hidden rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')"><li v-for="i in 2" :key="i" class="flex items-center gap-3 px-4 py-3.5" :class="i > 1 ? 'border-t border-sep' : ''"><span class="h-10 w-10 shrink-0 animate-pulse rounded-ctl bg-line" /><span class="h-4 w-40 animate-pulse rounded bg-line" /></li></ul>

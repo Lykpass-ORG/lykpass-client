@@ -31,7 +31,7 @@ const ask = (q: string) => {
     <p class="mt-2 text-sm text-mute">{{ t('event.qa.intro') }}</p>
     <div class="mt-5 space-y-3" aria-live="polite">
       <div v-for="(m, i) in msgs" :key="i" class="flex" :class="m.role === 'you' ? 'justify-end' : ''">
-        <div class="max-w-[85%] rounded-panel px-4 py-3 text-[0.95rem]" :class="m.role === 'you' ? 'bg-night text-white' : 'bg-surface ring-1 ring-line'">
+        <div class="max-w-[85%] rounded-panel px-4 py-3 text-base sm:text-[0.95rem]" :class="m.role === 'you' ? 'bg-night text-white' : 'bg-surface ring-1 ring-line'">
           <p>{{ m.text }}</p>
           <p v-if="m.source" class="mt-1.5 text-xs" :class="m.known ? 'text-mute' : 'text-warn'">{{ t('event.qa.source.label', { source: m.source }) }}</p>
         </div>
@@ -45,7 +45,7 @@ const ask = (q: string) => {
     </UiCollapse>
     <form class="mt-4 flex items-center gap-2 rounded-ctl bg-surface p-1.5 pl-4 border border-line field-draw" @submit.prevent="ask(text)">
       <label for="qa-in" class="sr-only">{{ t('event.qa.inputLabel') }}</label>
-      <input id="qa-in" v-model="text" class="field-bare min-w-0 flex-1 bg-transparent py-2 text-[0.95rem]" :placeholder="t('event.qa.placeholder')" autocomplete="off" />
+      <input id="qa-in" v-model="text" class="field-bare min-w-0 flex-1 bg-transparent py-2 text-base sm:text-[0.95rem]" :placeholder="t('event.qa.placeholder')" autocomplete="off" />
       <button type="submit" class="grid h-10 w-10 place-items-center rounded-full bg-brand text-on-brand hover:bg-brand-deep" :aria-label="t('event.qa.send')"><ArrowUp class="h-4 w-4" aria-hidden /></button>
     </form>
   </section>

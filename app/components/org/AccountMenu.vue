@@ -149,7 +149,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
 
 <template>
   <div>
-    <button ref="trigger" type="button" class="relative flex h-9 max-w-[14rem] items-center gap-2 rounded-full ring-2 ring-transparent transition-shadow hover:ring-line" :class="switcher ? 'sm:bg-grp sm:pr-2.5' : ''" :aria-label="switcher ? t('org.workspace.menu', { org: orgName }) + (elsewhere ? `. ${t('org.workspace.elsewhere', { n: elsewhere }, elsewhere)}` : '') : t('org.account.menu')" aria-haspopup="menu" :aria-expanded="open" @click="toggle">
+    <button ref="trigger" type="button" class="relative flex h-9 max-w-[14rem] items-center gap-2 rounded-full ring-2 ring-transparent transition-shadow before:absolute before:-inset-1 before:content-[''] hover:ring-line sm:before:hidden" :class="switcher ? 'sm:bg-grp sm:pr-2.5' : ''" :aria-label="switcher ? t('org.workspace.menu', { org: orgName }) + (elsewhere ? `. ${t('org.workspace.elsewhere', { n: elsewhere }, elsewhere)}` : '') : t('org.account.menu')" aria-haspopup="menu" :aria-expanded="open" @click="toggle">
       <UiAvatar :avatar="avatar" :name="initial" class="h-9 w-9 text-sm" />
       <template v-if="switcher"><span class="hidden min-w-0 truncate text-sm font-semibold sm:block">{{ orgName }}</span><ChevronsUpDown class="hidden h-3.5 w-3.5 shrink-0 text-mute sm:block" aria-hidden /></template>
       <!-- Something new in another organizer: a quiet dot; the count is inside. -->
@@ -192,7 +192,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                     </span>
                     <span class="flex shrink-0 items-center gap-0.5 text-sm font-semibold text-brand-ink">{{ spaces.length > 1 ? t('org.workspace.switch') : t('org.workspace.create.open') }}<ChevronRight class="h-4 w-4" aria-hidden /></span>
                   </button>
-                  <button v-if="elsewhere" type="button" class="mt-1.5 flex min-h-9 w-full items-center gap-2 rounded-xl px-1 text-left text-sm text-mute" @click="showOrgs">
+                  <button v-if="elsewhere" type="button" class="mt-1.5 flex min-h-10 w-full items-center gap-2 rounded-xl px-1 text-left text-sm text-mute active:bg-tint" @click="showOrgs">
                     <span class="h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true" />{{ t('org.workspace.elsewhere', { n: elsewhere }, elsewhere) }}
                   </button>
                 </template>

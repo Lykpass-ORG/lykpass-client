@@ -89,9 +89,9 @@ const statusCls: Record<string, string> = {
     <!-- Breadcrumb -->
     <nav :aria-label="t('legal.doc.breadcrumb')" class="print:hidden">
       <ol class="flex min-w-0 flex-wrap items-center gap-1 text-sm text-mute">
-        <li><NuxtLink :to="localePath('/')" class="hover:text-ink">Lykpass</NuxtLink></li>
+        <li><NuxtLink :to="localePath('/')" class="inline-flex items-center hover:text-ink max-sm:min-h-10">Lykpass</NuxtLink></li>
         <li aria-hidden><ChevronRight class="h-3.5 w-3.5" :stroke-width="1.5" /></li>
-        <li><NuxtLink :to="localePath('/legal')" class="hover:text-ink">{{ t('legal.hub.title') }}</NuxtLink></li>
+        <li><NuxtLink :to="localePath('/legal')" class="inline-flex items-center hover:text-ink max-sm:min-h-10">{{ t('legal.hub.title') }}</NuxtLink></li>
         <li aria-hidden><ChevronRight class="h-3.5 w-3.5" :stroke-width="1.5" /></li>
         <li class="min-w-0 truncate text-ink" aria-current="page">{{ doc.title }}</li>
       </ol>
@@ -117,13 +117,13 @@ const statusCls: Record<string, string> = {
         <span class="inline-flex items-center gap-1.5 text-mute print:hidden"><Clock class="h-3.5 w-3.5" :stroke-width="1.5" aria-hidden />{{ t('legal.doc.minutes', { n: minutes }, minutes) }}</span>
       </div>
       <div class="mt-5 flex flex-wrap items-end gap-3 print:hidden">
-        <label class="min-w-0">
+        <label class="min-w-0 max-sm:w-full">
           <span class="mb-1 block text-xs font-medium text-mute">{{ t('legal.doc.pickVersion') }}</span>
-          <select class="field-draw min-h-11 max-w-full rounded-ctl border border-line bg-surface py-2 pl-3 pr-9 text-[0.95rem]" :value="doc.version" @change="pick">
+          <select class="field-draw min-h-11 w-full max-w-full rounded-ctl border border-line bg-surface py-2 pl-3 pr-9 text-base sm:w-auto sm:text-[0.95rem]" :value="doc.version" @change="pick">
             <option v-for="h in doc.history" :key="h.version" :value="h.version" :selected="h.version === doc.version">{{ h.version }} · {{ t(`legal.status.${h.status}`) }}</option>
           </select>
         </label>
-        <UiAppButton variant="outline" @click="go('history')"><History class="h-4 w-4" :stroke-width="1.5" aria-hidden />{{ t('legal.doc.allVersions', { n: doc.history.length }) }}</UiAppButton>
+        <UiAppButton variant="outline" class="max-sm:flex-1 max-sm:whitespace-normal" @click="go('history')"><History class="h-4 w-4" :stroke-width="1.5" aria-hidden />{{ t('legal.doc.allVersions', { n: doc.history.length }) }}</UiAppButton>
         <UiAppButton variant="ghost" @click="printPage"><Printer class="h-4 w-4" :stroke-width="1.5" aria-hidden />{{ t('legal.doc.print') }}</UiAppButton>
       </div>
     </header>
@@ -132,15 +132,15 @@ const statusCls: Record<string, string> = {
     <div class="mt-6 space-y-3 print:hidden">
       <div v-if="doc.status === 'ARCHIVED'" role="note" class="flex flex-col gap-3 rounded-card bg-warn-tint p-4 text-warn sm:flex-row sm:items-center sm:justify-between">
         <p class="flex gap-2.5"><History class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden /><span>{{ t('legal.banner.archived') }}</span></p>
-        <UiAppButton v-if="doc.current_version" variant="night" :to="pathOf(doc.current_version)">{{ t('legal.banner.readCurrent') }}<ArrowRight class="h-4 w-4" aria-hidden /></UiAppButton>
+        <UiAppButton v-if="doc.current_version" variant="night" class="w-full shrink-0 sm:w-auto" :to="pathOf(doc.current_version)">{{ t('legal.banner.readCurrent') }}<ArrowRight class="h-4 w-4" aria-hidden /></UiAppButton>
       </div>
       <div v-else-if="doc.status === 'UPCOMING'" role="note" class="flex flex-col gap-3 rounded-card bg-info-tint p-4 text-info sm:flex-row sm:items-center sm:justify-between">
         <p class="flex gap-2.5"><CalendarClock class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden /><span>{{ t('legal.banner.upcoming', { date: long(doc.effective_at) }) }}</span></p>
-        <UiAppButton v-if="doc.current_version" variant="night" :to="pathOf(doc.current_version)">{{ t('legal.banner.readCurrent') }}<ArrowRight class="h-4 w-4" aria-hidden /></UiAppButton>
+        <UiAppButton v-if="doc.current_version" variant="night" class="w-full shrink-0 sm:w-auto" :to="pathOf(doc.current_version)">{{ t('legal.banner.readCurrent') }}<ArrowRight class="h-4 w-4" aria-hidden /></UiAppButton>
       </div>
       <div v-if="announced" role="note" class="flex flex-col gap-3 rounded-card bg-info-tint p-4 text-info sm:flex-row sm:items-center sm:justify-between">
         <p class="flex gap-2.5"><CalendarClock class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden /><span>{{ t('legal.banner.announced', { date: long(announced.effective_at) }) }}</span></p>
-        <UiAppButton variant="night" :to="pathOf(announced)">{{ t('legal.banner.preview') }}<ArrowRight class="h-4 w-4" aria-hidden /></UiAppButton>
+        <UiAppButton variant="night" class="w-full shrink-0 sm:w-auto" :to="pathOf(announced)">{{ t('legal.banner.preview') }}<ArrowRight class="h-4 w-4" aria-hidden /></UiAppButton>
       </div>
       <p v-if="fellBack" role="note" class="flex gap-2.5 rounded-card bg-tint p-4 text-sm">
         <Languages class="mt-0.5 h-4 w-4 shrink-0 text-mute" :stroke-width="1.5" aria-hidden />
@@ -151,7 +151,7 @@ const statusCls: Record<string, string> = {
     <div class="mt-8 grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14 print:block">
       <!-- Table of contents -->
       <aside class="print:hidden">
-        <div class="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-6">
+        <div class="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pb-6">
           <button type="button" class="flex min-h-11 w-full items-center justify-between gap-3 rounded-ctl border border-line bg-surface px-4 text-left font-medium lg:hidden" :aria-expanded="tocOpen" aria-controls="legal-toc" @click="tocOpen = !tocOpen">
             <span class="inline-flex items-center gap-2"><ListTree class="h-4 w-4 text-mute" :stroke-width="1.5" aria-hidden />{{ t('legal.doc.toc') }}</span>
             <ChevronRight class="h-4 w-4 transition-transform duration-200" :class="tocOpen ? 'rotate-90' : ''" aria-hidden />
@@ -160,13 +160,13 @@ const statusCls: Record<string, string> = {
             <p class="meta mb-3 hidden lg:block">{{ t('legal.doc.toc') }}</p>
             <ol class="space-y-0.5 border-l border-line">
               <li v-for="s in shown" :key="s.id">
-                <a :href="`#${s.id}`" class="-ml-px flex gap-2.5 border-l-2 py-1.5 pl-3.5 pr-2 text-sm leading-snug transition-colors duration-150" :class="active === s.id ? 'border-brand font-medium text-ink' : 'border-transparent text-mute hover:text-ink'" :aria-current="active === s.id ? 'location' : undefined" @click.prevent="go(s.id)">
+                <a :href="`#${s.id}`" class="-ml-px flex gap-2.5 border-l-2 py-1.5 pl-3.5 pr-2 text-sm leading-snug transition-colors duration-150 max-lg:py-2.5" :class="active === s.id ? 'border-brand font-medium text-ink' : 'border-transparent text-mute hover:text-ink'" :aria-current="active === s.id ? 'location' : undefined" @click.prevent="go(s.id)">
                   <span class="w-5 shrink-0 tabular-nums opacity-70">{{ s.n }}.</span>
                   <span class="min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">{{ s.title }}</span>
                   <span v-if="s.change" class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" :title="t(`legal.change.${s.change}`)" />
                 </a>
               </li>
-              <li><a href="#history" class="-ml-px flex gap-2.5 border-l-2 border-transparent py-1.5 pl-3.5 text-sm text-mute hover:text-ink" @click.prevent="go('history')"><History class="mt-0.5 h-3.5 w-3.5 shrink-0" :stroke-width="1.5" aria-hidden />{{ t('legal.history.title') }}</a></li>
+              <li><a href="#history" class="-ml-px flex gap-2.5 border-l-2 border-transparent py-1.5 pl-3.5 text-sm text-mute hover:text-ink max-lg:py-2.5" @click.prevent="go('history')"><History class="mt-0.5 h-3.5 w-3.5 shrink-0" :stroke-width="1.5" aria-hidden />{{ t('legal.history.title') }}</a></li>
             </ol>
           </nav>
         </div>
@@ -184,7 +184,7 @@ const statusCls: Record<string, string> = {
             <li v-if="counts.removed" class="rounded-tag bg-bad-tint px-2 py-1 text-bad">{{ t('legal.changes.removed', { n: counts.removed }, counts.removed) }}</li>
           </ul>
           <p v-if="doc.removed_sections.length" class="mt-3 text-sm text-mute">{{ t('legal.changes.removedList', { list: doc.removed_sections.map((r) => r.title).join(' · ') }) }}</p>
-          <UiAppButton v-if="changed.length" class="mt-4" :variant="onlyChanged ? 'night' : 'outline'" :aria-pressed="onlyChanged" @click="onlyChanged = !onlyChanged">
+          <UiAppButton v-if="changed.length" class="mt-4 max-sm:w-full max-sm:whitespace-normal" :variant="onlyChanged ? 'night' : 'outline'" :aria-pressed="onlyChanged" @click="onlyChanged = !onlyChanged">
             {{ onlyChanged ? t('legal.changes.showAll') : t('legal.changes.onlyChanged') }}
           </UiAppButton>
         </section>
@@ -196,7 +196,7 @@ const statusCls: Record<string, string> = {
               <h2 :id="`${s.id}-h`" class="min-w-0 flex-1 font-display text-[1.65rem] font-semibold leading-tight text-ink hyphens-auto [overflow-wrap:anywhere]">
                 <span class="mr-2 tabular-nums text-mute">{{ s.n }}.</span>{{ s.title }}
               </h2>
-              <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute opacity-60 transition-opacity duration-150 hover:bg-tint hover:text-ink hover:opacity-100 focus-visible:opacity-100 group-hover:opacity-100 print:hidden" :aria-label="t('legal.doc.copyLink', { title: s.title })" @click="copyLink(s.id)">
+              <button type="button" class="relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute opacity-60 before:absolute before:-inset-1 before:content-[''] sm:before:hidden active:bg-tint transition-opacity duration-150 hover:bg-tint hover:text-ink hover:opacity-100 focus-visible:opacity-100 group-hover:opacity-100 print:hidden" :aria-label="t('legal.doc.copyLink', { title: s.title })" @click="copyLink(s.id)">
                 <Link2 class="h-4 w-4" :stroke-width="1.5" aria-hidden />
               </button>
             </div>
@@ -231,7 +231,7 @@ const statusCls: Record<string, string> = {
                 <p v-if="h.change_summary" class="mt-1.5 text-[0.95rem] leading-relaxed text-ink-2">{{ h.change_summary }}</p>
                 <p class="mt-2 text-sm">
                   <span v-if="h.version === doc.version" class="inline-flex items-center gap-1 font-medium text-mute"><Check class="h-3.5 w-3.5" aria-hidden />{{ t('legal.history.reading') }}</span>
-                  <NuxtLink v-else :to="pathOf(h)" class="inline-flex items-center gap-1 font-medium underline decoration-ink/30 underline-offset-[3px] hover:decoration-brand">{{ t('legal.history.read') }}<ArrowRight class="h-3.5 w-3.5" aria-hidden /></NuxtLink>
+                  <NuxtLink v-else :to="pathOf(h)" class="inline-flex items-center gap-1 font-medium underline decoration-ink/30 underline-offset-[3px] hover:decoration-brand max-sm:min-h-10">{{ t('legal.history.read') }}<ArrowRight class="h-3.5 w-3.5" aria-hidden /></NuxtLink>
                 </p>
               </div>
             </li>
@@ -239,12 +239,12 @@ const statusCls: Record<string, string> = {
         </section>
 
         <!-- Questions -->
-        <section class="mt-14 flex max-w-[46rem] flex-col gap-4 rounded-panel bg-night p-6 text-white sm:flex-row sm:items-center sm:justify-between print:hidden">
-          <div>
+        <section class="mt-14 flex max-w-[46rem] flex-col gap-4 rounded-panel bg-night p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6 print:hidden">
+          <div class="min-w-0">
             <h2 class="font-display text-2xl font-semibold">{{ t('legal.help.title') }}</h2>
             <p class="mt-1 text-mute-on-ink">{{ t('legal.help.body') }}</p>
           </div>
-          <UiAppButton :to="localePath('/support')">{{ t('legal.help.cta') }}</UiAppButton>
+          <UiAppButton :to="localePath('/support')" class="w-full shrink-0 sm:w-auto">{{ t('legal.help.cta') }}</UiAppButton>
         </section>
         <p class="mt-8 hidden text-sm print:block">{{ t('legal.doc.version', { version: doc.version }) }} · {{ t('legal.doc.inForce', { date: long(doc.effective_at) }) }} · app.lykpass.com{{ pathOf(doc.version) }}</p>
       </div>

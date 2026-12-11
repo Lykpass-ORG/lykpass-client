@@ -37,11 +37,11 @@ const submit = async () => {
 <template>
   <Teleport to="body">
     <div v-if="target" class="fixed inset-0 z-[120] grid place-items-end bg-night/50 backdrop-blur-sm sm:place-items-center sm:p-6" role="alertdialog" aria-modal="true" aria-labelledby="cancel-ev-h" aria-describedby="cancel-ev-b" @click.self="close">
-      <form ref="panel" class="max-h-full w-full min-w-0 max-w-md overflow-y-auto rounded-t-panel bg-surface p-6 shadow-lift sm:rounded-panel" @submit.prevent="submit">
+      <form ref="panel" class="max-h-[92dvh] w-full min-w-0 max-w-md overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:max-h-full sm:rounded-panel sm:p-6" @submit.prevent="submit">
         <h2 id="cancel-ev-h" class="font-display text-2xl font-semibold text-bad [overflow-wrap:anywhere]">{{ t('org.event.cancel.q', { title: target.title }) }}</h2>
         <p id="cancel-ev-b" class="mt-2 text-sm text-mute">{{ t('org.event.cancel.dlg', { n: paid }, paid) }}</p>
         <label for="cancel-ev-word" class="mt-4 block text-sm font-medium">{{ t('org.event.cancel.type', { word }) }}</label>
-        <input id="cancel-ev-word" v-model="typed" data-autofocus autocomplete="off" autocapitalize="characters" :class="fieldCls">
+        <input id="cancel-ev-word" v-model="typed" data-autofocus autocomplete="off" autocapitalize="characters" autocorrect="off" :spellcheck="false" enterkeyhint="done" :class="fieldCls">
         <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
           <UiAppButton variant="soft" block :disabled="busy" @click="close">{{ t('org.event.cancel.keep') }}</UiAppButton>
           <UiAppButton type="submit" block :disabled="!matches || busy" class="!bg-bad !text-white">{{ busy ? t('auth.working') : t('org.event.cancel.button') }}</UiAppButton>

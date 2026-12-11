@@ -120,7 +120,7 @@ const send = async () => {
         <h2 class="font-display text-3xl font-semibold">{{ t('org.nav.team') }}</h2>
         <p class="mt-1 text-mute">{{ t('org.team.intro') }}</p>
       </div>
-      <UiAppButton v-if="canManageTeam" :disabled="!members || full" @click="openInvite"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.team.invite') }}</UiAppButton>
+      <UiAppButton v-if="canManageTeam" class="w-full sm:w-auto" :disabled="!members || full" @click="openInvite"><Plus class="h-4 w-4" aria-hidden /> {{ t('org.team.invite') }}</UiAppButton>
     </header>
 
     <!-- A manager or door-staff member: owners manage who is on the team. -->
@@ -160,16 +160,16 @@ const send = async () => {
             <!-- The account owner is fixed: it can't be demoted or removed, so a team never locks itself out. -->
             <div v-if="m.is_account_owner" class="w-full pl-[3.25rem] sm:w-auto sm:pl-0"><p class="inline-block rounded-ctl bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep">{{ roleLabel('owner') }}</p></div>
             <!-- Yourself: nobody changes their own role by accident. Leaving is its own, deliberate step. -->
-            <div v-else-if="m.is_you" class="flex w-full items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
+            <div v-else-if="m.is_you" class="flex w-full flex-wrap items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
               <p class="inline-block rounded-ctl bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep">{{ roleLabel(lower(m.role)) }}</p>
-              <button type="button" class="inline-flex items-center gap-1.5 rounded-ctl px-3 py-2 text-sm font-semibold text-bad hover:bg-bad-tint" aria-haspopup="dialog" @click="leave"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.team.leave') }}</button>
+              <button type="button" class="inline-flex items-center gap-1.5 rounded-ctl px-3 py-2 text-sm font-semibold text-bad hover:bg-bad-tint active:bg-bad-tint max-sm:min-h-10" aria-haspopup="dialog" @click="leave"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.team.leave') }}</button>
             </div>
             <div v-else class="flex w-full items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
               <div class="min-w-0 flex-1 sm:w-40 sm:flex-none" :class="working === m.id ? 'pointer-events-none opacity-60' : ''">
                 <UiAppSelect :model-value="m.role" :options="roleOpts" :label="t('org.team.roleFor', { name: m.name })" size="sm" @update:model-value="(v: TeamRole) => setRole(m, v)" />
               </div>
-              <button v-if="m.status !== 'ACTIVE'" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-ctl bg-surface px-3 py-2 text-sm font-semibold ring-1 ring-sep hover:bg-tint disabled:opacity-50" :disabled="!!working" :aria-label="t('org.team.resendFor', { name: m.name })" @click="resend(m)"><Send class="h-4 w-4" aria-hidden /> <span class="max-[380px]:sr-only">{{ t('org.team.resend') }}</span></button>
-              <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-mute hover:bg-bad-tint hover:text-bad disabled:opacity-50" :disabled="!!working" aria-haspopup="dialog" :aria-label="m.status === 'ACTIVE' ? t('org.team.removeMember', { name: m.name }) : t('org.team.cancelInviteFor', { name: m.name })" @click="askRemove(m)"><Trash2 class="h-4 w-4" aria-hidden /></button>
+              <button v-if="m.status !== 'ACTIVE'" type="button" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-ctl bg-surface px-3 py-2 text-sm font-semibold ring-1 ring-sep hover:bg-tint active:bg-tint disabled:opacity-50 max-sm:min-h-10 max-sm:min-w-10" :disabled="!!working" :aria-label="t('org.team.resendFor', { name: m.name })" @click="resend(m)"><Send class="h-4 w-4" aria-hidden /> <span class="max-[380px]:sr-only">{{ t('org.team.resend') }}</span></button>
+              <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-mute hover:bg-bad-tint hover:text-bad active:bg-bad-tint disabled:opacity-50 sm:h-9 sm:w-9" :disabled="!!working" aria-haspopup="dialog" :aria-label="m.status === 'ACTIVE' ? t('org.team.removeMember', { name: m.name }) : t('org.team.cancelInviteFor', { name: m.name })" @click="askRemove(m)"><Trash2 class="h-4 w-4" aria-hidden /></button>
             </div>
           </li>
           <li v-if="members.length === 1" class="border-t border-sep px-4 py-8 text-center">
@@ -189,7 +189,7 @@ const send = async () => {
         <h3 id="pv-h" class="flex items-center gap-2 font-display text-lg font-semibold"><ShieldCheck class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden /> {{ t('org.team.previewTitle') }}</h3>
         <p class="mt-1 text-sm text-mute">{{ t('org.team.previewText') }}</p>
         <div class="mt-3 flex max-w-full rounded-panel bg-surface p-1 ring-1 ring-sep sm:inline-flex" role="radiogroup" :aria-label="t('org.team.previewRole')">
-          <button v-for="r in orgRoles" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="min-w-0 flex-1 rounded-ctl px-2 py-2 text-sm sm:flex-none sm:px-4 font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="org.role === r ? 'bg-pick text-on-pick' : 'text-mute hover:text-ink'" @click="org.role = r">{{ roleLabel(r) }}</button>
+          <button v-for="r in orgRoles" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="min-w-0 flex-1 rounded-ctl px-2 py-2 text-sm [overflow-wrap:anywhere] max-sm:min-h-10 sm:flex-none sm:px-4 font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="org.role === r ? 'bg-pick text-on-pick' : 'text-mute hover:text-ink'" @click="org.role = r">{{ roleLabel(r) }}</button>
         </div>
         <p class="mt-2 text-sm">{{ roleBlurb(org.role) }}</p>
       </section>
@@ -202,10 +202,10 @@ const send = async () => {
           <div ref="sheet" tabindex="-1" class="sheet-panel absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-panel bg-surface shadow-lift sm:inset-y-3 sm:left-auto sm:right-3 sm:max-h-none sm:w-[28rem] sm:rounded-panel">
             <div class="flex items-start justify-between gap-3 p-5 pb-0 sm:p-6 sm:pb-0">
               <div class="min-w-0"><h2 id="iv-h" class="font-display text-2xl font-semibold">{{ t('org.team.inviteTitle') }}</h2><p id="iv-s" class="mt-1 text-sm text-mute">{{ t('org.team.inviteSub') }}</p></div>
-              <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('common.close')" @click="closeInvite"><X class="h-4 w-4" aria-hidden /></button>
+              <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-tint hover:bg-tint-2 active:bg-tint-2 sm:h-9 sm:w-9" :aria-label="t('common.close')" @click="closeInvite"><X class="h-4 w-4" aria-hidden /></button>
             </div>
             <form class="flex min-h-0 flex-1 flex-col" novalidate @submit.prevent="send">
-              <div class="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+              <div class="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-5 sm:p-6">
                 <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
                 <UiAppField v-model="inv.name" :label="t('org.team.name')" autocomplete="off" :maxlength="120" :error="fields.name" data-autofocus />
                 <UiAppField v-model="inv.email" :label="t('org.team.email')" type="email" inputmode="email" autocomplete="off" :maxlength="320" :error="fields.email" />
@@ -221,7 +221,7 @@ const send = async () => {
                   <p class="mt-2 text-[0.85rem] text-mute">{{ t('org.team.leadLimit', { max: 5 }) }}</p>
                 </div>
               </div>
-              <div class="flex gap-3 border-t border-sep p-5 sm:p-6">
+              <div class="flex gap-3 border-t border-sep px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:p-6">
                 <UiAppButton variant="soft" block :disabled="sending" @click="closeInvite">{{ t('common.cancel') }}</UiAppButton>
                 <UiAppButton type="submit" block :disabled="sending">{{ sending ? t('auth.working') : t('org.team.sendInvite') }}</UiAppButton>
               </div>

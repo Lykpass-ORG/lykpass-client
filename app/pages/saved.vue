@@ -65,9 +65,9 @@ const signInPath = computed(() => localePath({ path: '/auth/login', query: { as:
     <p class="mt-3 text-mute">{{ t('discover.saved.intro') }}</p>
     <div v-if="ready && !signedIn" class="mt-6 flex flex-col items-start justify-between gap-4 rounded-card bg-tint p-5 sm:flex-row sm:items-center">
       <p class="min-w-0"><span class="block font-medium">{{ t('discover.saved.offer.title') }}</span><span class="text-sm text-mute">{{ t('discover.saved.offer.body') }}</span></p>
-      <UiAppButton :to="signInPath" variant="outline" class="shrink-0">{{ t('discover.saved.offer.cta') }}</UiAppButton>
+      <UiAppButton :to="signInPath" variant="outline" class="w-full shrink-0 sm:w-auto">{{ t('discover.saved.offer.cta') }}</UiAppButton>
     </div>
-    <p v-if="!signedIn && gone.length" class="mt-4 flex flex-wrap items-center gap-3 rounded-card bg-warn-tint p-3.5 text-sm text-warn" role="status">{{ t('discover.saved.gone', gone.length) }} <button type="button" class="font-semibold underline" @click="prune">{{ t('discover.saved.clear', gone.length) }}</button></p>
+    <p v-if="!signedIn && gone.length" class="mt-4 flex flex-wrap items-center gap-3 rounded-card bg-warn-tint p-3.5 text-sm text-warn" role="status">{{ t('discover.saved.gone', gone.length) }} <button type="button" class="-my-2 inline-flex min-h-10 items-center font-semibold underline" @click="prune">{{ t('discover.saved.clear', gone.length) }}</button></p>
 
     <div v-if="pending" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true"><span class="sr-only" role="status">{{ t('common.loading') }}</span><EventCardSkeleton v-for="n in 3" :key="n" /></div>
     <div v-else-if="failed" class="mt-8 rounded-panel bg-tint p-8 text-center sm:p-10" role="alert">
@@ -81,7 +81,7 @@ const signInPath = computed(() => localePath({ path: '/auth/login', query: { as:
       <template v-if="past.length"><h2 class="mt-16 border-t-2 border-ink pt-4 font-display text-3xl font-semibold">{{ t('discover.saved.past') }}</h2><div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"><EventCard v-for="e in past" :key="e.id" :event="e" /></div></template>
       <div v-if="signedIn && (feed.hasMore.value || feed.moreFailed.value)" class="mt-10 text-center">
         <p v-if="feed.moreFailed.value" class="mb-3 text-sm text-bad" role="alert">{{ t('discover.events.moreFailed') }}</p>
-        <UiAppButton variant="outline" :disabled="feed.loadingMore.value" @click="feed.loadMore()">{{ feed.loadingMore.value ? t('common.loading') : feed.moreFailed.value ? t('common.retry') : t('discover.events.loadMore') }}</UiAppButton>
+        <UiAppButton variant="outline" class="w-full sm:w-auto" :disabled="feed.loadingMore.value" @click="feed.loadMore()">{{ feed.loadingMore.value ? t('common.loading') : feed.moreFailed.value ? t('common.retry') : t('discover.events.loadMore') }}</UiAppButton>
       </div>
     </template>
   </div>

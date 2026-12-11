@@ -94,7 +94,7 @@ const signedOut = () => navigateTo(localePath('/auth/login'), { replace: true })
           <UiCountrySelect v-model="f.country" supported :label="t('auth.onboarding.details.country')" :placeholder="t('auth.onboarding.details.countryPlaceholder')" :error="fields.country" />
           <p class="-mt-2 text-[0.85rem] text-mute">{{ t('settings.org.organizer.countryFinal') }}</p>
           <div>
-            <button type="button" class="flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink" :aria-expanded="more" aria-controls="ob-more" @click="more = !more"><ChevronDown class="h-4 w-4 transition-transform duration-300" :class="more ? 'rotate-180' : ''" aria-hidden />{{ t('auth.onboarding.details.more') }}</button>
+            <button type="button" class="flex min-h-10 items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink" :aria-expanded="more" aria-controls="ob-more" @click="more = !more"><ChevronDown class="h-4 w-4 transition-transform duration-300" :class="more ? 'rotate-180' : ''" aria-hidden />{{ t('auth.onboarding.details.more') }}</button>
             <div id="ob-more" class="grid transition-[grid-template-rows] duration-300 ease-expo" :class="more ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
               <div class="-mx-1.5 overflow-hidden px-1.5" :inert="!more">
                 <div class="space-y-4 pb-1.5 pt-4">
@@ -113,7 +113,7 @@ const signedOut = () => navigateTo(localePath('/auth/login'), { replace: true })
         </form>
       </section>
     </Transition>
-    <p class="mt-6 text-center text-[0.85rem] text-mute">{{ t('auth.onboarding.signedInAs', { email: user?.email ?? '' }) }} <button type="button" class="font-semibold hover:text-ink hover:underline" aria-haspopup="dialog" @click="confirming = true">{{ t('auth.signOut') }}</button></p>
+    <p class="mt-6 text-center text-[0.85rem] text-mute [overflow-wrap:anywhere]">{{ t('auth.onboarding.signedInAs', { email: user?.email ?? '' }) }} <button type="button" class="-my-2 inline-flex min-h-10 items-center font-semibold hover:text-ink hover:underline" aria-haspopup="dialog" @click="confirming = true">{{ t('auth.signOut') }}</button></p>
     <AuthSignOutDialog v-model:open="confirming" @done="signedOut" />
   </div>
 </template>

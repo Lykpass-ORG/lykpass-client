@@ -2440,7 +2440,10 @@
         "cropUse": "Use this picture",
         "cropFit": "Fit whole picture",
         "cropFrame": "Picture frame. Drag or use the arrow keys to move, plus and minus to zoom.",
-        "cropPreview": "How it looks on the event page."
+        "cropPreview": "How it looks on the event page.",
+        "emptyHint": "Headliners, speakers, hosts. Each can have a picture.",
+        "addAnother": "Add another person",
+        "photoRemoveLong": "Remove picture"
       },
       "agenda": {
         "title": "Agenda",

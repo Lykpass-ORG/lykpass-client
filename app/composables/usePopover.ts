@@ -35,6 +35,15 @@ export function usePopover(opts: { minWidth?: number; matchTrigger?: boolean; es
   }
   const onKey = (e: KeyboardEvent) => { if (open.value && e.key === 'Escape') { e.stopPropagation(); close(true) } }
   const onMove = () => { if (open.value) place() }
+  // As a bottom sheet (phones) the page behind must not scroll under a finger. The earlier value is put
+  // back on closing, so a dialog that already holds the page still stays held.
+  let held: string | null = null
+  const release = () => { if (held !== null) { document.documentElement.style.overflow = held; held = null } }
+  watch(open, (v) => {
+    if (!import.meta.client) return
+    if (v && sheet.value && held === null) { held = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden' }
+    else if (!v) release()
+  })
   onMounted(() => {
     document.addEventListener('mousedown', onDown)
     document.addEventListener('keydown', onKey)
@@ -42,6 +51,7 @@ export function usePopover(opts: { minWidth?: number; matchTrigger?: boolean; es
     window.addEventListener('scroll', onMove, { passive: true, capture: true })
   })
   onBeforeUnmount(() => {
+    release()
     document.removeEventListener('mousedown', onDown)
     document.removeEventListener('keydown', onKey)
     window.removeEventListener('resize', onMove)

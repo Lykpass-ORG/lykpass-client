@@ -17,8 +17,8 @@ const legal = computed(() => [['terms', '/legal/terms'], ['privacyPolicy', '/leg
       </div>
       <nav v-for="c in cols" :key="c.id" class="min-w-0" :aria-label="c.title">
         <h2 class="font-sans text-sm font-medium text-ink">{{ c.title }}</h2>
-        <ul class="mt-3 space-y-2">
-          <li v-for="l in c.links" :key="l.id"><NuxtLink :to="l.to" class="text-[0.95rem] text-mute [overflow-wrap:anywhere] transition-colors duration-150 hover:text-ink">{{ l.label }}</NuxtLink></li>
+        <ul class="mt-3 sm:space-y-2 max-sm:mt-1.5">
+          <li v-for="l in c.links" :key="l.id"><NuxtLink :to="l.to" class="text-[0.95rem] text-mute [overflow-wrap:anywhere] transition-colors duration-150 hover:text-ink max-sm:inline-block max-sm:py-2">{{ l.label }}</NuxtLink></li>
         </ul>
       </nav>
     </div>
@@ -26,8 +26,8 @@ const legal = computed(() => [['terms', '/legal/terms'], ['privacyPolicy', '/leg
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
         <p class="meta">© 2026 Lykpass</p>
         <nav :aria-label="t('site.footer.legal')">
-          <ul class="flex flex-wrap gap-x-4 gap-y-1">
-            <li v-for="l in legal" :key="l.id"><NuxtLink :to="l.to" class="text-[0.82rem] text-mute transition-colors duration-150 hover:text-ink">{{ l.label }}</NuxtLink></li>
+          <ul class="flex flex-wrap gap-x-4 gap-y-1 max-sm:gap-y-0">
+            <li v-for="l in legal" :key="l.id"><NuxtLink :to="l.to" class="text-[0.82rem] text-mute transition-colors duration-150 hover:text-ink max-sm:inline-block max-sm:py-2.5">{{ l.label }}</NuxtLink></li>
           </ul>
         </nav>
       </div>

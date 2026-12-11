@@ -19,7 +19,7 @@ const settingsHref = computed(() => orgPath('/organizer/settings'))
     <Transition name="pop">
       <div v-if="open" class="fixed inset-0 z-[120] grid place-items-end sm:place-items-center sm:p-6" role="alertdialog" aria-modal="true" aria-labelledby="su-h" @keydown.esc="done(false)">
         <div class="absolute inset-0 bg-night/55 backdrop-blur-sm" aria-hidden="true" @click="done(false)" />
-        <div ref="panel" class="pop-panel relative w-full max-w-md rounded-t-panel bg-surface p-6 shadow-lift sm:rounded-panel" tabindex="-1">
+        <div ref="panel" class="pop-panel relative max-h-[92dvh] w-full min-w-0 overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:max-h-full sm:max-w-md sm:rounded-panel sm:p-6" tabindex="-1">
           <span class="grid h-11 w-11 place-items-center rounded-full bg-tint text-ink"><ShieldCheck class="h-5 w-5" aria-hidden /></span>
           <h2 id="su-h" class="mt-3 font-display text-2xl font-semibold">{{ t('org.stepUp.title') }}</h2>
           <p class="mt-1 text-sm text-mute">{{ t('org.stepUp.reason', { action: st.reason }) }}</p>

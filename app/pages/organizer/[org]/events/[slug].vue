@@ -190,18 +190,18 @@ const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
 
   <div v-else class="max-w-4xl space-y-8">
     <div class="min-w-0">
-      <NuxtLink :to="orgPath('/organizer/events')" class="inline-flex items-center gap-1 text-sm font-medium text-brand-ink hover:opacity-70"><ChevronLeft class="h-4 w-4" aria-hidden /> {{ t('orgEvents.manage.back') }}</NuxtLink>
+      <NuxtLink :to="orgPath('/organizer/events')" class="-my-2 inline-flex min-h-10 items-center gap-1 text-sm font-medium text-brand-ink hover:opacity-70 active:opacity-70"><ChevronLeft class="h-4 w-4" aria-hidden /> {{ t('orgEvents.manage.back') }}</NuxtLink>
       <div class="mt-3 flex min-w-0 flex-wrap items-start justify-between gap-4">
         <div class="min-w-0">
           <h2 class="font-display text-3xl font-semibold [overflow-wrap:anywhere]">{{ ev.title }}</h2>
           <p class="mt-1 text-mute">{{ fmtEventWhen(ev, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) }}<template v-if="placeLabel(ev)"> · {{ placeLabel(ev) }}</template></p>
           <OrgEventStateBadge :event="ev" class="mt-2" />
         </div>
-        <div class="flex min-w-0 flex-wrap items-center gap-2">
-          <UiAppButton v-if="isDraft" :disabled="busy" @click="actions.publish(ev)"><Rocket class="h-4 w-4" aria-hidden />{{ t('orgEvents.actions.publish') }}</UiAppButton>
+        <div class="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
+          <UiAppButton v-if="isDraft" class="max-sm:w-full" :disabled="busy" @click="actions.publish(ev)"><Rocket class="h-4 w-4" aria-hidden />{{ t('orgEvents.actions.publish') }}</UiAppButton>
           <template v-else>
-            <UiAppButton variant="soft" @click="actions.copyLink(ev)"><Link2 class="h-4 w-4" aria-hidden />{{ t('orgEvents.actions.copyLink') }}</UiAppButton>
-            <UiAppButton variant="soft" :to="localePath(`/events/${ev.slug}`)"><ExternalLink class="h-4 w-4" aria-hidden />{{ t('org.event.viewPublic') }}</UiAppButton>
+            <UiAppButton variant="soft" class="max-sm:flex-1 max-sm:whitespace-normal" @click="actions.copyLink(ev)"><Link2 class="h-4 w-4" aria-hidden />{{ t('orgEvents.actions.copyLink') }}</UiAppButton>
+            <UiAppButton variant="soft" class="max-sm:flex-1 max-sm:whitespace-normal" :to="localePath(`/events/${ev.slug}`)"><ExternalLink class="h-4 w-4" aria-hidden />{{ t('org.event.viewPublic') }}</UiAppButton>
           </template>
         </div>
       </div>
@@ -212,7 +212,7 @@ const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
       <p class="mt-1 text-sm text-mute">{{ t('orgEvents.manage.draft.body') }}</p>
       <OrgEventReadiness class="mt-4" :items="ready" />
       <p v-if="unsaved" class="mt-3 text-sm text-warn">{{ t('orgEvents.manage.draft.saveFirst') }}</p>
-      <UiAppButton class="mt-4" size="lg" :disabled="busy || unsaved || !!ev.publishBlockers?.length" @click="actions.publish(ev)"><Rocket class="h-4 w-4" aria-hidden />{{ t('orgEvents.manage.draft.publish') }}</UiAppButton>
+      <UiAppButton class="mt-4 w-full sm:w-auto" size="lg" :disabled="busy || unsaved || !!ev.publishBlockers?.length" @click="actions.publish(ev)"><Rocket class="h-4 w-4" aria-hidden />{{ t('orgEvents.manage.draft.publish') }}</UiAppButton>
     </section>
     <p v-else-if="locked" class="flex items-start gap-2 rounded-card bg-surface p-4 text-sm ring-1 ring-sep"><TriangleAlert class="mt-0.5 h-4 w-4 shrink-0 text-mute" aria-hidden /> {{ t('org.event.closedCancelled') }}</p>
     <p v-else-if="state === 'ended'" class="flex items-start gap-2 rounded-card bg-surface p-4 text-sm ring-1 ring-sep"><Info class="mt-0.5 h-4 w-4 shrink-0 text-mute" aria-hidden /> {{ t('orgEvents.manage.ended') }}</p>
@@ -252,11 +252,11 @@ const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
             <template #refund-note><p v-if="sold > 0" class="mt-1 text-xs text-mute">{{ t('org.event.refundNote') }}</p></template>
           </OrgEventInfoFields>
         </div>
-        <label v-if="rescheduled && sold > 0" class="flex items-start gap-3 rounded-card bg-warn-tint p-3.5 text-sm text-warn"><input v-model="ack" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"> {{ t('org.event.rescheduleAck', { n: fmtNumber(sold) }, sold) }}</label>
+        <label v-if="rescheduled && sold > 0" class="flex items-start gap-3 rounded-card bg-warn-tint p-3.5 text-sm text-warn [overflow-wrap:anywhere]"><input v-model="ack" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"> {{ t('org.event.rescheduleAck', { n: fmtNumber(sold) }, sold) }}</label>
         <ul v-if="touched && errs.length" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><li v-for="e in errs" :key="e">{{ e }}</li></ul>
       </fieldset>
       <div class="mt-6 flex flex-wrap items-center gap-3">
-        <UiAppButton size="lg" :disabled="locked || busy || !dirty" @click="save">{{ saving ? t('orgEvents.wizard.saving') : t('org.event.saveChanges') }}</UiAppButton>
+        <UiAppButton size="lg" class="w-full sm:w-auto" :disabled="locked || busy || !dirty" @click="save">{{ saving ? t('orgEvents.wizard.saving') : t('org.event.saveChanges') }}</UiAppButton>
         <UiAppButton v-if="dirty" variant="ghost" :disabled="busy" @click="resetForm">{{ t('orgEvents.manage.discard') }}</UiAppButton>
         <p class="text-sm text-mute" aria-live="polite">{{ locked ? '' : dirty ? t('orgEvents.manage.unsaved') : t('orgEvents.manage.allSaved') }}</p>
       </div>
@@ -277,7 +277,7 @@ const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
       <p v-if="sold > 0" class="mt-4 flex items-start gap-1.5 text-xs text-mute"><Lock class="mt-0.5 h-3 w-3 shrink-0" aria-hidden />{{ t('orgEvents.manage.soldRules') }}</p>
       <ul v-if="tiersTouched && tierErrs.length" class="mt-4 rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><li v-for="e in tierErrs" :key="e">{{ e }}</li></ul>
       <div class="mt-6 flex flex-wrap items-center gap-3">
-        <UiAppButton size="lg" :disabled="locked || busy || !tiersDirty" @click="saveTiers">{{ savingTiers ? t('orgEvents.wizard.saving') : t('org.event.saveTickets') }}</UiAppButton>
+        <UiAppButton size="lg" class="w-full sm:w-auto" :disabled="locked || busy || !tiersDirty" @click="saveTiers">{{ savingTiers ? t('orgEvents.wizard.saving') : t('org.event.saveTickets') }}</UiAppButton>
         <UiAppButton v-if="tiersDirty" variant="ghost" :disabled="busy" @click="resetTiers">{{ t('orgEvents.manage.discard') }}</UiAppButton>
         <p class="text-sm text-mute" aria-live="polite">{{ locked ? '' : tiersDirty ? t('orgEvents.manage.unsaved') : t('orgEvents.manage.allSaved') }}</p>
       </div>
@@ -288,31 +288,31 @@ const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
       <div class="mt-2 divide-y divide-sep">
         <div :class="row">
           <div class="min-w-0 max-w-md"><p class="font-semibold">{{ t('orgEvents.manage.share.title') }}</p><p class="text-sm text-mute [overflow-wrap:anywhere]">{{ isDraft ? t('orgEvents.manage.share.draft') : publicUrl }}</p></div>
-          <UiAppButton variant="outline" :disabled="isDraft" @click="actions.copyLink(ev)"><Link2 class="h-4 w-4" aria-hidden /> {{ t('orgEvents.actions.copyLink') }}</UiAppButton>
+          <UiAppButton variant="outline" class="w-full sm:w-auto" :disabled="isDraft" @click="actions.copyLink(ev)"><Link2 class="h-4 w-4" aria-hidden /> {{ t('orgEvents.actions.copyLink') }}</UiAppButton>
         </div>
         <div v-if="isDraft" :class="row">
           <div class="min-w-0 max-w-md"><p class="font-semibold">{{ t('orgEvents.manage.publish.title') }}</p><p class="text-sm text-mute">{{ actions.publishBlock(ev) || (unsaved ? t('orgEvents.manage.draft.saveFirst') : t('orgEvents.manage.publish.text')) }}</p></div>
-          <UiAppButton :disabled="busy || unsaved || !!ev.publishBlockers?.length" @click="actions.publish(ev)"><Rocket class="h-4 w-4" aria-hidden /> {{ t('orgEvents.actions.publish') }}</UiAppButton>
+          <UiAppButton class="w-full sm:w-auto" :disabled="busy || unsaved || !!ev.publishBlockers?.length" @click="actions.publish(ev)"><Rocket class="h-4 w-4" aria-hidden /> {{ t('orgEvents.actions.publish') }}</UiAppButton>
         </div>
         <div v-else-if="!locked" :class="row">
           <div class="min-w-0 max-w-md"><p class="font-semibold">{{ t('orgEvents.manage.unpublish.title') }}</p><p class="text-sm text-mute">{{ actions.unpublishBlock(ev) || t('orgEvents.manage.unpublish.text') }}</p></div>
-          <UiAppButton variant="outline" :disabled="busy || !!actions.unpublishBlock(ev)" @click="actions.unpublish(ev)"><Undo2 class="h-4 w-4" aria-hidden /> {{ t('orgEvents.actions.unpublish') }}</UiAppButton>
+          <UiAppButton variant="outline" class="w-full sm:w-auto" :disabled="busy || !!actions.unpublishBlock(ev)" @click="actions.unpublish(ev)"><Undo2 class="h-4 w-4" aria-hidden /> {{ t('orgEvents.actions.unpublish') }}</UiAppButton>
         </div>
         <div :class="row">
           <div class="min-w-0 max-w-md"><p class="font-semibold">{{ ev.salesPaused ? t('org.event.pause.resumeTitle') : t('org.event.pause.pauseTitle') }}</p><p class="text-sm text-mute">{{ actions.pauseBlock(ev) || (ev.salesPaused ? t('org.event.pause.resumeText') : t('org.event.pause.pauseText')) }}</p></div>
-          <UiAppButton variant="outline" :disabled="busy || !!actions.pauseBlock(ev)" @click="actions.togglePause(ev)"><component :is="ev.salesPaused ? PlayCircle : PauseCircle" class="h-4 w-4" aria-hidden /> {{ ev.salesPaused ? t('org.event.pause.resume') : t('org.event.pause.pause') }}</UiAppButton>
+          <UiAppButton variant="outline" class="w-full sm:w-auto" :disabled="busy || !!actions.pauseBlock(ev)" @click="actions.togglePause(ev)"><component :is="ev.salesPaused ? PlayCircle : PauseCircle" class="h-4 w-4" aria-hidden /> {{ ev.salesPaused ? t('org.event.pause.resume') : t('org.event.pause.pause') }}</UiAppButton>
         </div>
         <div :class="row">
           <div class="min-w-0 max-w-md"><p class="font-semibold">{{ t('org.event.dup.title') }}</p><p class="text-sm text-mute">{{ t('orgEvents.manage.dupText') }}</p></div>
-          <UiAppButton variant="outline" :disabled="busy" @click="actions.duplicate(ev)"><Copy class="h-4 w-4" aria-hidden /> {{ t('org.event.dup.button') }}</UiAppButton>
+          <UiAppButton variant="outline" class="w-full sm:w-auto" :disabled="busy" @click="actions.duplicate(ev)"><Copy class="h-4 w-4" aria-hidden /> {{ t('org.event.dup.button') }}</UiAppButton>
         </div>
         <div :class="row">
           <div class="min-w-0 max-w-md"><p class="font-semibold text-bad">{{ t('org.event.cancel.title') }}</p><p class="text-sm text-mute">{{ actions.cancelBlock(ev) || t('org.event.cancel.text') }}</p></div>
-          <UiAppButton variant="outline" :disabled="busy || !!actions.cancelBlock(ev)" class="!text-bad" @click="actions.askCancel(ev)"><XCircle class="h-4 w-4" aria-hidden /> {{ t('org.event.cancel.button') }}</UiAppButton>
+          <UiAppButton variant="outline" class="w-full !text-bad sm:w-auto" :disabled="busy || !!actions.cancelBlock(ev)" @click="actions.askCancel(ev)"><XCircle class="h-4 w-4" aria-hidden /> {{ t('org.event.cancel.button') }}</UiAppButton>
         </div>
         <div :class="row">
           <div class="min-w-0 max-w-md"><p class="font-semibold text-bad">{{ t('orgEvents.manage.delete.title') }}</p><p class="text-sm text-mute">{{ actions.deleteBlock(ev) || t('orgEvents.manage.delete.text') }}</p></div>
-          <UiAppButton variant="outline" :disabled="busy || !!actions.deleteBlock(ev)" class="!text-bad" @click="remove"><Trash2 class="h-4 w-4" aria-hidden /> {{ t('orgEvents.actions.delete') }}</UiAppButton>
+          <UiAppButton variant="outline" class="w-full !text-bad sm:w-auto" :disabled="busy || !!actions.deleteBlock(ev)" @click="remove"><Trash2 class="h-4 w-4" aria-hidden /> {{ t('orgEvents.actions.delete') }}</UiAppButton>
         </div>
       </div>
     </section>

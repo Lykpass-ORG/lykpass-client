@@ -37,9 +37,9 @@ const point = computed(() => slide.value % points.value.length)
         <div class="flex items-center gap-1.5"><LanguageSwitcher compact /><ThemeToggle class="!h-9 !w-9" /></div>
       </header>
       <main id="main" class="mx-auto flex w-full max-w-[26rem] flex-1 flex-col justify-center py-6"><slot /></main>
-      <footer class="flex h-12 shrink-0 items-center justify-center gap-5 text-[0.82rem] text-mute">
-        <NuxtLink :to="localePath('/support')" class="hover:text-ink">{{ t('auth.footer.help') }}</NuxtLink>
-        <NuxtLink :to="localePath('/privacy')" class="hover:text-ink">{{ t('auth.footer.privacy') }}</NuxtLink>
+      <footer class="flex h-12 shrink-0 items-center justify-center gap-2 text-[0.82rem] text-mute">
+        <NuxtLink :to="localePath('/support')" class="inline-flex h-11 items-center px-2 hover:text-ink">{{ t('auth.footer.help') }}</NuxtLink>
+        <NuxtLink :to="localePath('/privacy')" class="inline-flex h-11 items-center px-2 hover:text-ink">{{ t('auth.footer.privacy') }}</NuxtLink>
       </footer>
     </div>
     <aside class="on-ink relative isolate hidden overflow-hidden bg-night text-white lg:sticky lg:top-0 lg:order-first lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:self-start lg:p-10 xl:p-12" :aria-label="t('auth.aside.label')">

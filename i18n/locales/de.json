@@ -2440,7 +2440,10 @@
         "cropUse": "Dieses Bild verwenden",
         "cropFit": "Ganzes Bild einpassen",
         "cropFrame": "Bildausschnitt. Zieh oder nutz die Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen.",
-        "cropPreview": "So sieht es auf der Eventseite aus."
+        "cropPreview": "So sieht es auf der Eventseite aus.",
+        "emptyHint": "Headliner, Speaker, Hosts. Jede Person kann ein Bild haben.",
+        "addAnother": "Weitere Person hinzufügen",
+        "photoRemoveLong": "Bild entfernen"
       },
       "agenda": {
         "title": "Ablauf",

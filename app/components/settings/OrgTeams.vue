@@ -31,9 +31,9 @@ const go = async (w: ApiWorkspace) => { busy.value = w.organizer_id; try { await
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold"><span class="min-w-0 truncate">{{ w.organizer_name }}</span><span v-if="active === w.organizer_id" class="rounded-tag bg-ok-tint px-2 py-0.5 text-[0.7rem] font-semibold text-ok">{{ t('org.workspace.current') }}</span></p>
           <p class="text-sm text-mute">{{ roleLabel(lower(w)) }}<template v-if="w.joined_at"> · {{ t('org.team.meta.joined', { date: fmtDate(w.joined_at, { day: 'numeric', month: 'short', year: 'numeric' }) }) }}</template></p>
         </div>
-        <div class="flex w-full items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
-          <button v-if="active !== w.organizer_id" type="button" class="inline-flex items-center gap-1.5 rounded-ctl bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep hover:bg-tint" @click="open(w)">{{ t('settings.teams.open') }} <ArrowRight class="h-4 w-4" aria-hidden /></button>
-          <button type="button" class="inline-flex items-center gap-1.5 rounded-ctl px-3.5 py-2 text-sm font-semibold text-bad hover:bg-bad-tint disabled:opacity-50" :disabled="!!busy" aria-haspopup="dialog" @click="go(w)"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.team.leave') }}</button>
+        <div class="flex w-full flex-wrap items-center gap-2 pl-[3.25rem] sm:w-auto sm:pl-0">
+          <button v-if="active !== w.organizer_id" type="button" class="inline-flex items-center gap-1.5 rounded-ctl bg-surface px-3.5 py-2 text-sm font-semibold ring-1 ring-sep hover:bg-tint active:bg-tint max-sm:min-h-10" @click="open(w)">{{ t('settings.teams.open') }} <ArrowRight class="h-4 w-4" aria-hidden /></button>
+          <button type="button" class="inline-flex items-center gap-1.5 rounded-ctl px-3.5 py-2 text-sm font-semibold text-bad hover:bg-bad-tint active:bg-bad-tint disabled:opacity-50 max-sm:min-h-10" :disabled="!!busy" aria-haspopup="dialog" @click="go(w)"><LogOut class="h-4 w-4" aria-hidden /> {{ t('org.team.leave') }}</button>
         </div>
       </li>
     </ul>

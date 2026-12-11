@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Camera, X } from 'lucide-vue-next'
+import { Camera } from 'lucide-vue-next'
 import { NETWORK_ERROR } from '~/utils/api'
 /**
  * The picture of one person in the line-up. Choose any image, frame it in a square (the same frame as
@@ -76,17 +76,17 @@ const use = async (crop: { cx: number; cy: number; half: number }) => {
   }
 }
 const remove = () => { photoKey.value = null; photoUrl.value = null }
+defineExpose({ choose, remove })
 </script>
 
 <template>
   <div class="relative shrink-0">
     <button type="button" class="group relative block rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-60" :disabled="disabled || busy"
       :aria-label="photoUrl ? t('orgEvents.extras.lineup.photoReplace', { name: who }) : t('orgEvents.extras.lineup.photoAdd', { name: who })" :title="photoUrl ? t('orgEvents.extras.lineup.photoReplaceShort') : t('orgEvents.extras.lineup.photoAddShort')" @click="choose">
-      <UiOrgMark v-if="photoUrl" :src="photoUrl" :name="name" class="h-14 w-14 rounded-full font-display text-xl" />
-      <span v-else class="grid h-14 w-14 place-items-center rounded-full border-2 border-dashed border-line bg-grp font-display text-xl font-semibold text-mute transition-colors group-hover:border-brand group-hover:text-brand-ink" aria-hidden="true">{{ name.trim().charAt(0).toUpperCase() }}<Camera v-if="!name.trim()" class="h-5 w-5" /></span>
-      <span class="absolute -bottom-0.5 -right-0.5 grid h-6 w-6 place-items-center rounded-full bg-surface text-ink shadow-soft ring-1 ring-sep transition-colors group-hover:bg-night group-hover:text-white" aria-hidden="true"><Camera class="h-3 w-3" /></span>
+      <UiOrgMark v-if="photoUrl" :src="photoUrl" :name="name" class="h-[4.5rem] w-[4.5rem] rounded-full font-display text-2xl" />
+      <span v-else class="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full border-2 border-dashed border-line bg-grp font-display text-2xl font-semibold text-mute transition-colors group-hover:border-brand group-hover:text-brand-ink" aria-hidden="true">{{ name.trim().charAt(0).toUpperCase() }}<Camera v-if="!name.trim()" class="h-5 w-5" /></span>
+      <span class="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full bg-surface text-ink shadow-soft ring-1 ring-sep transition-colors group-hover:bg-night group-hover:text-white" aria-hidden="true"><Camera class="h-3.5 w-3.5" /></span>
     </button>
-    <button v-if="photoUrl && !disabled" type="button" class="absolute -right-1.5 -top-1.5 grid h-6 w-6 place-items-center rounded-full bg-surface text-mute shadow-soft ring-1 ring-sep before:absolute before:-inset-2 before:content-[''] hover:bg-bad-tint hover:text-bad" :aria-label="t('orgEvents.extras.lineup.photoRemove', { name: who })" :title="t('orgEvents.extras.lineup.photoRemoveShort')" @click="remove"><X class="h-3 w-3" aria-hidden /></button>
     <input ref="input" type="file" accept="image/png,image/jpeg,image/webp,image/*" class="sr-only" tabindex="-1" aria-hidden="true" @change="picked">
     <SettingsLogoCropper v-model:open="cropping" :image="image" :name="who" :busy="busy" :progress="progress" :error="error" round
       :title="t('orgEvents.extras.lineup.cropTitle')" :sub="t('orgEvents.extras.lineup.cropSub')" :use-label="t('orgEvents.extras.lineup.cropUse')" :fit-label="t('orgEvents.extras.lineup.cropFit')" :frame-label="t('orgEvents.extras.lineup.cropFrame')" :preview-hint="t('orgEvents.extras.lineup.cropPreview')" />

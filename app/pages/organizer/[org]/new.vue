@@ -433,10 +433,10 @@ const tierLine = (x: DraftTier) => (x.price === 0 ? t('orgEvents.tier.summaryFre
         </div>
         <p class="sr-only" aria-live="polite">{{ copied ? t('orgEvents.actions.linkCopied') : '' }}</p>
         <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <UiAppButton size="lg" :to="localePath(`/events/${done.slug}`)"><ExternalLink class="h-4 w-4" aria-hidden />{{ t('orgEvents.wizard.done.view') }}</UiAppButton>
+          <UiAppButton size="lg" class="max-sm:whitespace-normal" :to="localePath(`/events/${done.slug}`)"><ExternalLink class="h-4 w-4" aria-hidden />{{ t('orgEvents.wizard.done.view') }}</UiAppButton>
           <UiAppButton size="lg" variant="soft" :to="orgPath(`/organizer/events/${done.slug}`)">{{ t('org.nav.manageEvent') }}</UiAppButton>
         </div>
-        <button type="button" class="mt-6 text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="another">{{ t('orgEvents.wizard.done.another') }}</button>
+        <button type="button" class="mt-4 inline-flex min-h-10 items-center text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="another">{{ t('orgEvents.wizard.done.another') }}</button>
       </section>
 
       <div v-else class="mx-auto grid max-w-[88rem] gap-12 px-4 pb-10 pt-6 sm:px-8 sm:pt-8 xl:grid-cols-[minmax(0,1fr)_25rem]">
@@ -454,7 +454,7 @@ const tierLine = (x: DraftTier) => (x.price === 0 ? t('orgEvents.tier.summaryFre
                 <UiCollapse id="wizard-boris" :title="t('builder.describe.title')" ai :hint="t('builder.describe.optional')" :default-open="false">
                   <div class="flex items-start gap-3"><BrandBoris :size="36" :thinking="thinking" class="shrink-0" /><p class="min-w-0 text-sm text-mute">{{ t('builder.describe.intro') }}</p></div>
                   <label for="brief" class="sr-only">{{ t('builder.describe.label') }}</label>
-                  <textarea id="brief" v-model="brief" rows="3" class="mt-3 w-full rounded-card border border-line bg-surface p-3.5 text-[0.95rem] field-draw focus:outline-none" :placeholder="t('builder.describe.placeholder')" :aria-invalid="briefTried && brief.trim().length < 12 ? 'true' : undefined" />
+                  <textarea id="brief" v-model="brief" rows="3" class="mt-3 w-full rounded-card border border-line bg-surface p-3.5 text-base field-draw focus:outline-none sm:text-[0.95rem]" :placeholder="t('builder.describe.placeholder')" :aria-invalid="briefTried && brief.trim().length < 12 ? 'true' : undefined" />
                   <p v-if="briefTried && brief.trim().length < 12" class="mt-1 text-sm text-bad" role="alert">{{ t('builder.describe.tooShort') }}</p>
                   <UiAppButton variant="night" class="mt-3" :disabled="thinking" @click="generate"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('builder.describe.drafting') : t('builder.describe.draft') }}</UiAppButton>
                   <p v-if="aiDrafted" class="mt-3 text-sm text-mute" role="status">{{ t('builder.details.aiBody') }}</p>
@@ -490,7 +490,7 @@ const tierLine = (x: DraftTier) => (x.price === 0 ? t('orgEvents.tier.summaryFre
 
               <!-- 5. Tickets -->
               <div v-else-if="part === 'tickets'" class="mt-6">
-                <p v-if="currencyChange" class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-card bg-warn-tint p-3.5 text-sm text-warn" role="status"><span class="flex min-w-0 items-start gap-2"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span class="min-w-0">{{ t('builder.where.currencyChanged', currencyChange) }}</span></span><button type="button" class="min-h-9 shrink-0 font-semibold underline underline-offset-4" @click="currencyChange = null">{{ t('builder.where.currencyOk') }}</button></p>
+                <p v-if="currencyChange" class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-card bg-warn-tint p-3.5 text-sm text-warn" role="status"><span class="flex min-w-0 items-start gap-2"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span class="min-w-0">{{ t('builder.where.currencyChanged', currencyChange) }}</span></span><button type="button" class="min-h-10 shrink-0 font-semibold underline underline-offset-4" @click="currencyChange = null">{{ t('builder.where.currencyOk') }}</button></p>
                 <TierBuilder v-model="tiers" v-model:mode="ticketMode" :category="f.category" :currency="cur" :zone="f.timezone" :touched="!!tried.tickets" :limit="venueCap ?? undefined" />
                 <p v-if="fieldErrs.tiers" class="mt-4 rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert">{{ fieldErrs.tiers }}</p>
                 <ul v-if="tried.tickets && tierErrs.length" class="mt-4 space-y-1 rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert"><li v-for="e in tierErrs" :key="e">{{ e }}</li></ul>
@@ -518,7 +518,7 @@ const tierLine = (x: DraftTier) => (x.price === 0 ? t('orgEvents.tier.summaryFre
                   </div>
                 </div>
                 <div class="rounded-panel bg-tint p-5">
-                  <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><h3 class="font-display text-lg font-semibold">{{ t('builder.review.ticketsTotal', people) }}</h3><button type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="goPart('tickets')">{{ t('common.edit') }}</button></div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><h3 class="font-display text-lg font-semibold">{{ t('builder.review.ticketsTotal', people) }}</h3><button type="button" class="-my-2 inline-flex min-h-10 items-center text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="goPart('tickets')">{{ t('common.edit') }}</button></div>
                   <ul class="mt-2 divide-y divide-line text-sm">
                     <li v-for="x in tiers" :key="x.uid" class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2"><span class="min-w-0 font-semibold [overflow-wrap:anywhere]">{{ x.name }}<span v-if="x.hidden" class="font-normal text-mute"> · {{ t('orgEvents.tier.hiddenBadge') }}</span></span><span class="tabular text-mute">{{ tierLine(x) }}</span></li>
                   </ul>
@@ -531,13 +531,13 @@ const tierLine = (x: DraftTier) => (x.price === 0 ? t('orgEvents.tier.summaryFre
                 <div v-if="toFix.length" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert">
                   <p class="font-semibold">{{ t('builder.review.toFix') }}</p>
                   <ul class="mt-2 space-y-2">
-                    <li v-for="x in toFix" :key="x.part + x.text" class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5"><span class="min-w-0">{{ x.text }}</span><button type="button" class="inline-flex shrink-0 items-center gap-1 font-semibold underline underline-offset-4" @click="goPart(x.part)">{{ t(`builder.steps.${x.part}`) }}<ArrowRight class="h-3.5 w-3.5" aria-hidden /></button></li>
+                    <li v-for="x in toFix" :key="x.part + x.text" class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5"><span class="min-w-0">{{ x.text }}</span><button type="button" class="-my-1.5 inline-flex min-h-10 shrink-0 items-center gap-1 font-semibold underline underline-offset-4" @click="goPart(x.part)">{{ t(`builder.steps.${x.part}`) }}<ArrowRight class="h-3.5 w-3.5" aria-hidden /></button></li>
                   </ul>
                 </div>
                 <!-- Getting paid is set up on its own page and never stands in the way of publishing. -->
                 <div v-if="paid" class="flex items-start gap-3 rounded-card bg-surface p-4 text-sm ring-1 ring-sep"><Wallet class="mt-0.5 h-4 w-4 shrink-0 text-mute" aria-hidden /><p class="min-w-0">{{ t('builder.review.payoutNote', { country: countryName, currency: cur }) }} <NuxtLink v-if="role === 'owner'" :to="orgPath('/organizer/payouts/accounts')" target="_blank" class="font-medium text-brand-ink underline-offset-4 hover:underline">{{ t('builder.review.payoutLink') }}</NuxtLink></p></div>
                 <div class="flex items-start gap-3 rounded-card bg-warn-tint p-4 text-sm text-warn"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('builder.review.publishNote') }}</div>
-                <label v-if="aiDrafted" class="flex items-start gap-3 text-sm"><input v-model="reviewed" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"> {{ t('builder.review.reviewedCheck') }}</label>
+                <label v-if="aiDrafted" class="flex items-start gap-3 py-1.5 text-sm"><input v-model="reviewed" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"> {{ t('builder.review.reviewedCheck') }}</label>
               </div>
             </section>
           </Transition>
@@ -562,12 +562,12 @@ const tierLine = (x: DraftTier) => (x.price === 0 ? t('orgEvents.tier.summaryFre
       </div>
     </div>
 
-    <footer v-if="!done" class="shrink-0 border-t border-sep bg-paper/90 px-4 py-3 backdrop-blur-xl sm:px-8">
+    <footer v-if="!done" class="shrink-0 border-t border-sep bg-paper/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:px-8">
       <div class="mx-auto flex min-w-0 max-w-[88rem] items-center justify-between gap-3">
         <UiAppButton v-if="step > 0" variant="soft" class="shrink-0" :disabled="working" @click="go(step - 1)">{{ t('common.back') }}</UiAppButton>
         <p class="hidden min-w-0 truncate text-sm text-mute md:block xl:hidden">{{ step < LAST ? t('builder.footer.nextUp', { name: steps[step + 1] }) : '' }}</p>
-        <UiAppButton v-if="step < LAST" size="lg" class="ml-auto" @click="next">{{ part === 'extras' && extrasEmpty ? t('builder.footer.skip') : t('common.continue') }}</UiAppButton>
-        <UiAppButton v-else size="lg" class="ml-auto !whitespace-normal" :disabled="working" @click="publish">{{ publishing ? t('builder.footer.publishing') : t('builder.footer.publish') }}</UiAppButton>
+        <UiAppButton v-if="step < LAST" size="lg" class="ml-auto max-sm:flex-1" @click="next">{{ part === 'extras' && extrasEmpty ? t('builder.footer.skip') : t('common.continue') }}</UiAppButton>
+        <UiAppButton v-else size="lg" class="ml-auto !whitespace-normal max-sm:flex-1" :disabled="working" @click="publish">{{ publishing ? t('builder.footer.publishing') : t('builder.footer.publish') }}</UiAppButton>
       </div>
     </footer>
     <OrgBorisSheet no-launcher />

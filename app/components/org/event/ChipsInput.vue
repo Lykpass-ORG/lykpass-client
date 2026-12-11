@@ -31,12 +31,12 @@ const onPaste = (e: ClipboardEvent) => {
   <div class="min-w-0">
     <UiFieldLabel :for="id" :label="label" :small="small" :hint="tip || undefined" :note="t('orgEvents.form.chipsCount', { n: items.length, max })" />
     <div class="flex min-w-0 flex-wrap items-center gap-1.5 rounded-card border border-line bg-paper px-2.5 field-draw" :class="[small ? 'mt-1 py-1.5' : 'mt-1.5 py-2', props.disabled ? 'opacity-60' : '']">
-      <span v-for="item in items" :key="item" class="inline-flex min-w-0 max-w-full items-center gap-1 rounded-tag bg-tint py-1 pl-2.5 pr-1 text-sm">
+      <span v-for="item in items" :key="item" class="inline-flex min-w-0 max-w-full items-center gap-1 rounded-tag bg-tint py-1 pl-2.5 pr-1 text-sm max-sm:gap-2 max-sm:py-1.5 max-sm:pr-2">
         <span class="truncate">{{ item }}</span>
-        <button type="button" class="grid h-5 w-5 shrink-0 place-items-center rounded-full text-mute hover:bg-tint-2 hover:text-ink" :disabled="props.disabled" :aria-label="t('orgEvents.form.removeChip', { item })" @click="remove(item)"><X class="h-3 w-3" aria-hidden /></button>
+        <button type="button" class="relative grid h-5 w-5 shrink-0 place-items-center rounded-full text-mute before:absolute before:-inset-2.5 before:content-[''] hover:bg-tint-2 hover:text-ink active:bg-tint-2 sm:before:-inset-1" :disabled="props.disabled" :aria-label="t('orgEvents.form.removeChip', { item })" @click="remove(item)"><X class="h-3 w-3" aria-hidden /></button>
       </span>
       <input :id="id" v-model="draft" type="text" :maxlength="maxLength" :disabled="props.disabled || full" autocomplete="off" enterkeyhint="done"
-        class="field-bare min-w-[6rem] flex-1 bg-transparent px-1.5 py-1.5 placeholder:text-mute/70" :class="small ? 'text-sm' : 'text-[0.95rem]'" :placeholder="full ? '' : placeholder" :aria-describedby="help ? `${id}-h` : undefined"
+        class="field-bare min-w-[6rem] flex-1 bg-transparent px-1.5 py-1.5 placeholder:text-mute/70" :class="small ? 'text-base sm:text-sm' : 'text-base sm:text-[0.95rem]'" :placeholder="full ? '' : placeholder" :aria-describedby="help ? `${id}-h` : undefined"
         @keydown="onKey" @paste="onPaste" @blur="add()">
     </div>
     <p v-if="help" :id="`${id}-h`" class="mt-1 text-xs text-mute">{{ help }}</p>

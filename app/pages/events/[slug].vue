@@ -225,7 +225,7 @@ const h2 = 'font-display text-3xl font-semibold'
   <div v-if="failed" class="mx-auto max-w-md px-5 pt-20 text-center" role="alert"><BrandBoris :size="72" class="mx-auto" /><h1 class="mt-4 font-display text-3xl font-semibold">{{ t('event.error.title') }}</h1><p class="mt-2 text-mute">{{ t('event.error.body') }}</p><UiAppButton class="mt-6" :disabled="retrying" @click="retry"><RefreshCw class="h-4 w-4" aria-hidden /> {{ retrying ? t('common.loading') : t('common.retry') }}</UiAppButton></div>
   <div v-else-if="!event" class="mx-auto max-w-md px-5 pt-20 text-center"><BrandBoris :size="72" class="mx-auto" /><h1 class="mt-4 font-display text-3xl font-semibold">{{ t('event.notFound.title') }}</h1><p class="mt-2 text-mute">{{ t('event.notFound.body') }}</p><UiAppButton :to="localePath('/events')" class="mt-6">{{ t('event.notFound.cta') }}</UiAppButton></div>
   <div v-else class="mx-auto max-w-[78rem] px-5 pt-8 sm:px-8">
-    <NuxtLink :to="localePath('/events')" class="inline-flex items-center gap-2 text-sm text-mute transition-colors duration-150 hover:text-ink"><ArrowLeft class="h-4 w-4" :stroke-width="1.5" aria-hidden /> {{ t('event.allEvents') }}</NuxtLink>
+    <NuxtLink :to="localePath('/events')" class="-my-2 inline-flex min-h-10 items-center gap-2 text-sm text-mute transition-colors duration-150 hover:text-ink"><ArrowLeft class="h-4 w-4" :stroke-width="1.5" aria-hidden /> {{ t('event.allEvents') }}</NuxtLink>
     <p v-if="event.visibility === 'unlisted'" class="mt-4 flex items-start gap-3 rounded-card bg-info-tint p-3.5 text-sm text-info" role="note"><EyeOff class="mt-0.5 h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('event.unlisted') }}</p>
     <!-- The picture stands on its own; the title sits under it beside the date stub, like the face of a ticket. -->
     <div class="relative mt-4 overflow-hidden rounded-card bg-tint">
@@ -292,8 +292,12 @@ const h2 = 'font-display text-3xl font-semibold'
 
         <section v-if="event.lineup.length" aria-labelledby="lineup-h">
           <h2 id="lineup-h" :class="h2">{{ t('event.lineup') }}</h2>
-          <ul class="mt-4 grid gap-x-8 border-t border-line sm:grid-cols-2">
-            <li v-for="(p, i) in event.lineup" :key="i" class="flex items-center gap-3 border-b border-line py-3"><UiOrgMark :src="p.photoUrl" :name="p.name" class="h-12 w-12 rounded-full font-display text-xl" /><div class="min-w-0"><p class="font-medium [overflow-wrap:anywhere]">{{ p.name }}</p><p v-if="p.role" class="text-sm text-mute [overflow-wrap:anywhere]">{{ p.role }}</p></div></li>
+          <ul class="mt-4 grid grid-cols-2 gap-3 min-[520px]:grid-cols-3 lg:grid-cols-4">
+            <li v-for="(p, i) in event.lineup" :key="i" class="flex min-w-0 flex-col items-center rounded-card bg-surface px-3 py-5 text-center ring-1 ring-sep">
+              <UiOrgMark :src="p.photoUrl" :name="p.name" class="h-20 w-20 rounded-full font-display text-3xl sm:h-24 sm:w-24" />
+              <p class="mt-3 max-w-full font-semibold leading-snug [overflow-wrap:anywhere]">{{ p.name }}</p>
+              <p v-if="p.role" class="mt-0.5 max-w-full text-sm text-mute [overflow-wrap:anywhere]">{{ p.role }}</p>
+            </li>
           </ul>
         </section>
 

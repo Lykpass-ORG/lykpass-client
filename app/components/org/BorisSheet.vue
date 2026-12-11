@@ -14,8 +14,8 @@ onMounted(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && op
 
 <template>
   <div>
-    <button v-if="!open && !drawer && !noLauncher" type="button" :class="lift ? 'bottom-[5.5rem]' : 'bottom-5'" class="fixed right-4 z-40 inline-flex items-center gap-2.5 rounded-ctl bg-surface py-2 pl-2 pr-5 text-[0.95rem] font-semibold shadow-lift ring-1 ring-sep transition-transform active:scale-95 sm:right-6" aria-haspopup="dialog" @click="open = true">
-      <span class="grid h-10 w-10 place-items-center rounded-full bg-tint"><BrandBoris :size="30" /></span> {{ t('org.boris.ask') }}
+    <button v-if="!open && !drawer && !noLauncher" type="button" :class="lift ? 'bottom-[5.5rem]' : 'bottom-5'" class="fixed right-4 z-40 inline-flex items-center gap-2.5 rounded-ctl bg-surface py-2 pl-2 pr-5 text-[0.95rem] font-semibold shadow-lift ring-1 ring-sep transition-transform active:scale-95 max-sm:rounded-full max-sm:p-1.5 sm:right-6" aria-haspopup="dialog" @click="open = true">
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-tint"><BrandBoris :size="30" /></span> <span class="max-sm:sr-only">{{ t('org.boris.ask') }}</span>
     </button>
     <Teleport to="body">
       <Transition name="sheet">

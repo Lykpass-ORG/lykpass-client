@@ -43,8 +43,8 @@ const statsOf = (key: string) => (isAdmin.value ? adminEl.value?.byKey[key] : un
       <div class="relative mt-6 flex max-w-xl items-center rounded-card bg-surface border border-line field-draw">
         <Search class="pointer-events-none absolute left-4 h-[1.125rem] w-[1.125rem] text-mute" :stroke-width="1.5" aria-hidden />
         <label for="faq-q" class="sr-only">{{ t('support.search.label') }}</label>
-        <input id="faq-q" v-model="q" type="search" autocomplete="off" :placeholder="t('support.search.placeholder')" class="field-bare w-full rounded-ctl bg-transparent py-3.5 pl-11 pr-12" />
-        <button v-if="q" type="button" class="absolute right-3 grid h-8 w-8 place-items-center rounded-full hover:bg-tint" :aria-label="t('support.search.clear')" @click="q = ''"><X class="h-4 w-4" aria-hidden /></button>
+        <input id="faq-q" v-model="q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" :placeholder="t('support.search.placeholder')" class="field-bare w-full min-w-0 rounded-ctl bg-transparent py-3.5 pl-11 pr-12 [&::-webkit-search-cancel-button]:hidden" />
+        <button v-if="q" type="button" class="absolute right-1.5 grid h-10 w-10 place-items-center rounded-full hover:bg-tint active:bg-tint sm:right-3 sm:h-8 sm:w-8" :aria-label="t('support.search.clear')" @click="q = ''"><X class="h-4 w-4" aria-hidden /></button>
       </div>
     </header>
 
@@ -60,12 +60,12 @@ const statsOf = (key: string) => (isAdmin.value ? adminEl.value?.byKey[key] : un
     </section>
 
     <section class="mt-10" aria-labelledby="faq-h">
-      <div class="flex items-end justify-between gap-4 border-t-2 border-ink pt-4"><h2 id="faq-h" class="font-display text-3xl font-semibold">{{ topic === 'all' ? t('support.faqTitle') : topics.find((x) => x.key === topic)?.label }}</h2><button v-if="topic !== 'all' || q" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="topic = 'all'; q = ''">{{ t('support.showAll') }}</button></div>
+      <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-t-2 border-ink pt-4"><h2 id="faq-h" class="min-w-0 font-display text-3xl font-semibold [overflow-wrap:anywhere]">{{ topic === 'all' ? t('support.faqTitle') : topics.find((x) => x.key === topic)?.label }}</h2><button v-if="topic !== 'all' || q" type="button" class="inline-flex shrink-0 items-center text-sm font-medium text-brand-ink underline-offset-4 hover:underline max-sm:min-h-10" @click="topic = 'all'; q = ''">{{ t('support.showAll') }}</button></div>
       <div v-if="!center && status !== 'error'" class="mt-4" aria-busy="true"><span class="sr-only">{{ t('support.load.loading') }}</span><div v-for="i in 6" :key="i" class="flex items-center justify-between gap-4 border-t border-line py-4 first:border-t-0" aria-hidden="true"><div class="h-4 animate-pulse rounded bg-tint" :style="{ width: `${45 + ((i * 17) % 40)}%` }" /><div class="h-4 w-4 rounded bg-tint" /></div></div>
-      <div v-else-if="!center" class="mt-4 rounded-panel bg-tint p-10 text-center" role="alert"><p class="font-display text-xl font-semibold">{{ t('support.load.failedTitle') }}</p><p class="mt-1 text-sm text-mute">{{ t('support.load.failedBody') }}</p><button type="button" class="mt-4 rounded-ctl bg-pick px-4 py-2 text-sm font-semibold text-on-pick" @click="refresh()">{{ t('support.load.retry') }}</button></div>
+      <div v-else-if="!center" class="mt-4 rounded-panel bg-tint p-6 text-center sm:p-10" role="alert"><p class="font-display text-xl font-semibold">{{ t('support.load.failedTitle') }}</p><p class="mt-1 text-sm text-mute">{{ t('support.load.failedBody') }}</p><button type="button" class="mt-4 min-h-10 rounded-ctl bg-pick px-4 py-2 text-sm font-semibold text-on-pick" @click="refresh()">{{ t('support.load.retry') }}</button></div>
       <ul v-else-if="shown.length" class="mt-4">
         <li v-for="(f, i) in shown" :key="f.key" :class="i ? 'border-t border-line' : ''">
-          <h3 :id="`h-${f.key}`" class="scroll-mt-24 font-sans text-base tracking-normal"><button type="button" class="flex w-full items-center justify-between gap-4 py-4 text-left font-medium transition-colors hover:text-brand-ink" :aria-expanded="openQ === f.key" :aria-controls="`a-${f.key}`" @click="openQ = openQ === f.key ? null : f.key">{{ f.question }}<ChevronDown class="h-4 w-4 shrink-0 text-mute transition-transform duration-300" :class="openQ === f.key ? 'rotate-180' : ''" aria-hidden /></button></h3>
+          <h3 :id="`h-${f.key}`" class="scroll-mt-24 font-sans text-base tracking-normal"><button type="button" class="flex min-h-12 w-full items-center justify-between gap-4 py-4 text-left font-medium transition-colors [overflow-wrap:anywhere] hover:text-brand-ink" :aria-expanded="openQ === f.key" :aria-controls="`a-${f.key}`" @click="openQ = openQ === f.key ? null : f.key">{{ f.question }}<ChevronDown class="h-4 w-4 shrink-0 text-mute transition-transform duration-300" :class="openQ === f.key ? 'rotate-180' : ''" aria-hidden /></button></h3>
           <div :id="`a-${f.key}`" class="grid transition-[grid-template-rows] duration-300 ease-expo" :class="openQ === f.key ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
             <div class="overflow-hidden" :inert="openQ !== f.key">
               <div class="pb-5"><p class="max-w-prose whitespace-pre-line leading-relaxed text-ink-2">{{ f.answer }}</p>
@@ -76,7 +76,7 @@ const statsOf = (key: string) => (isAdmin.value ? adminEl.value?.byKey[key] : un
           </div>
         </li>
       </ul>
-      <div v-else class="mt-4 rounded-panel bg-tint p-10 text-center"><p class="font-display text-xl font-semibold">{{ t('support.noMatch.title', { q }) }}</p><p class="mt-1 text-sm text-mute">{{ t('support.noMatch.body') }}</p></div>
+      <div v-else class="mt-4 rounded-panel bg-tint p-6 text-center sm:p-10"><p class="font-display text-xl font-semibold [overflow-wrap:anywhere]">{{ t('support.noMatch.title', { q }) }}</p><p class="mt-1 text-sm text-mute">{{ t('support.noMatch.body') }}</p></div>
     </section>
 
     <ClientOnly><SupportHelpAdmin v-if="isAdmin" ref="adminEl" @open="openArticle" /></ClientOnly>
@@ -87,20 +87,20 @@ const statsOf = (key: string) => (isAdmin.value ? adminEl.value?.byKey[key] : un
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         <button type="button" class="flex items-start gap-4 rounded-panel bg-surface p-5 text-left ring-1 transition-[color,background-color,border-color,opacity,transform] hover:shadow-soft" :class="chat === 'boris' ? 'ring-2 ring-brand' : 'ring-line'" @click="openChat('boris')">
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-tint"><BrandBoris :size="36" /></span>
-          <span><span class="flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-lg font-semibold">{{ t('support.more.boris.title') }} <UiAiLabel /><span v-if="!flags.support" class="rounded-tag bg-warn-tint px-2 py-0.5 text-xs font-semibold text-warn">{{ t('support.more.boris.paused') }}</span></span><span class="mt-1 block text-sm text-mute">{{ flags.support ? '' : `${t('support.more.boris.off')} ` }}{{ t('support.more.boris.body') }}</span></span>
+          <span class="min-w-0"><span class="flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-lg font-semibold">{{ t('support.more.boris.title') }} <UiAiLabel /><span v-if="!flags.support" class="rounded-tag bg-warn-tint px-2 py-0.5 text-xs font-semibold text-warn">{{ t('support.more.boris.paused') }}</span></span><span class="mt-1 block text-sm text-mute">{{ flags.support ? '' : `${t('support.more.boris.off')} ` }}{{ t('support.more.boris.body') }}</span></span>
         </button>
         <button type="button" class="flex items-start gap-4 rounded-panel bg-surface p-5 text-left ring-1 transition-[color,background-color,border-color,opacity,transform] hover:shadow-soft" :class="chat === 'agent' ? 'ring-2 ring-brand' : 'ring-line'" @click="openChat('agent')">
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-night text-white"><Headset class="h-5 w-5" aria-hidden /></span>
-          <span><span class="block font-display text-lg font-semibold">{{ t('support.more.agent.title') }}</span><span class="mt-1 block text-sm text-mute">{{ t('support.more.agent.body') }}</span></span>
+          <span class="min-w-0"><span class="block font-display text-lg font-semibold">{{ t('support.more.agent.title') }}</span><span class="mt-1 block text-sm text-mute">{{ t('support.more.agent.body') }}</span></span>
         </button>
       </div>
 
       <div ref="chatEl" class="scroll-mt-24">
         <Transition name="fwd" mode="out-in">
           <div v-if="chat" :key="chat" class="mt-6 rounded-panel bg-tint p-4 sm:p-6">
-            <div role="tablist" :aria-label="t('support.channel')" class="mb-4 inline-flex rounded-full bg-surface p-1 ring-1 ring-line">
-              <button type="button" role="tab" :aria-selected="chat === 'boris'" class="inline-flex items-center gap-2 rounded-ctl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="chat === 'boris' ? 'bg-pick text-on-pick' : 'text-mute'" @click="chat = 'boris'"><MessageCircle class="h-4 w-4" aria-hidden /> {{ t('support.tabBoris') }}</button>
-              <button type="button" role="tab" :aria-selected="chat === 'agent'" class="inline-flex items-center gap-2 rounded-ctl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform]" :class="chat === 'agent' ? 'bg-pick text-on-pick' : 'text-mute'" @click="chat = 'agent'"><Headset class="h-4 w-4" aria-hidden /> {{ t('support.tabAgent') }}</button>
+            <div role="tablist" :aria-label="t('support.channel')" class="mb-4 flex rounded-full bg-surface p-1 ring-1 ring-line sm:inline-flex">
+              <button type="button" role="tab" :aria-selected="chat === 'boris'" class="inline-flex min-h-10 min-w-0 items-center justify-center gap-2 rounded-ctl px-3 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform] max-sm:flex-1 sm:px-4" :class="chat === 'boris' ? 'bg-pick text-on-pick' : 'text-mute'" @click="chat = 'boris'"><MessageCircle class="h-4 w-4" aria-hidden /> {{ t('support.tabBoris') }}</button>
+              <button type="button" role="tab" :aria-selected="chat === 'agent'" class="inline-flex min-h-10 min-w-0 items-center justify-center gap-2 rounded-ctl px-3 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform] max-sm:flex-1 sm:px-4" :class="chat === 'agent' ? 'bg-pick text-on-pick' : 'text-mute'" @click="chat = 'agent'"><Headset class="h-4 w-4" aria-hidden /> {{ t('support.tabAgent') }}</button>
             </div>
             <SupportBorisChat v-if="chat === 'boris' && flags.support" @handoff="handoff" />
             <SupportAgentChat v-else :summary="summary" />

@@ -30,6 +30,8 @@ const rows = computed(() => {
   // What is coming up reads soonest first; everything else newest first (the store's order).
   return tab.value === 'upcoming' ? [...list].reverse() : list
 })
+/** The row of filters scrolls sideways on a phone: a tapped one that was half off the edge slides into view. */
+const pickTab = (k: Tab, e: MouseEvent) => { tab.value = k; (e.currentTarget as HTMLElement).scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }) }
 const onTabKey = (e: KeyboardEvent) => {
   const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
   if (!by) return
@@ -59,7 +61,7 @@ const menu = (e: LykEvent): RowMenuItem[] => {
   <div class="min-w-0">
     <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div class="min-w-0"><h2 class="font-display text-4xl font-semibold sm:text-5xl">{{ t('org.nav.myEvents') }}</h2><p class="mt-2 text-mute">{{ t('orgEvents.list.intro') }}</p></div>
-      <UiAppButton v-if="store.events.value.length" :to="orgPath('/organizer/new')" size="lg"><CalendarPlus class="h-4 w-4" aria-hidden />{{ t('org.nav.createEvent') }}</UiAppButton>
+      <UiAppButton v-if="store.events.value.length" :to="orgPath('/organizer/new')" size="lg" class="w-full sm:w-auto"><CalendarPlus class="h-4 w-4" aria-hidden />{{ t('org.nav.createEvent') }}</UiAppButton>
     </header>
 
     <div v-if="store.loading.value" class="space-y-3" role="status" :aria-label="t('orgEvents.list.loading')"><div class="skel h-11 w-full max-w-md rounded-card" /><div v-for="i in 4" :key="i" class="skel h-20 rounded-card" /></div>
@@ -80,10 +82,10 @@ const menu = (e: LykEvent): RowMenuItem[] => {
 
     <template v-else>
       <div class="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div class="-mx-1 min-w-0 overflow-x-auto px-1 py-1" role="tablist" :aria-label="t('orgEvents.list.filter')" @keydown="onTabKey">
+        <div class="hide-scrollbar -mx-4 min-w-0 overflow-x-auto overscroll-x-contain px-4 py-1 sm:-mx-1 sm:px-1" role="tablist" :aria-label="t('orgEvents.list.filter')" @keydown="onTabKey">
           <div class="flex w-max gap-1.5">
             <button v-for="k in tabs" :id="`evt-tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="evt-panel" :tabindex="tab === k ? 0 : -1"
-              class="inline-flex shrink-0 items-center gap-1.5 rounded-ctl px-3.5 py-2 text-sm font-semibold transition-colors" :class="tab === k ? 'bg-pick text-on-pick' : 'bg-grp text-ink-2 hover:bg-tint-2'" @click="tab = k">
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-ctl px-3.5 py-2 text-sm font-semibold transition-colors max-sm:min-h-10" :class="tab === k ? 'bg-pick text-on-pick' : 'bg-grp text-ink-2 hover:bg-tint-2'" @click="pickTab(k, $event)">
               {{ t(`orgEvents.list.tabs.${k}`) }}<span class="tabular rounded-full px-1.5 text-xs" :class="tab === k ? 'bg-white/20' : 'bg-surface text-mute'">{{ fmtNumber(counts[k]) }}</span>
             </button>
           </div>
@@ -91,8 +93,8 @@ const menu = (e: LykEvent): RowMenuItem[] => {
         <div class="relative min-w-0 lg:w-72 lg:shrink-0">
           <label for="evt-q" class="sr-only">{{ t('orgEvents.list.search') }}</label>
           <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />
-          <input id="evt-q" v-model="q" type="search" autocomplete="off" :placeholder="t('orgEvents.list.search')" class="w-full min-w-0 rounded-card border border-line bg-paper py-2.5 pl-10 pr-10 text-[0.95rem] field-draw focus:outline-none [&::-webkit-search-cancel-button]:hidden">
-          <button v-if="q" type="button" class="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink" :aria-label="t('orgEvents.list.clearSearch')" @click="q = ''"><X class="h-4 w-4" aria-hidden /></button>
+          <input id="evt-q" v-model="q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" :placeholder="t('orgEvents.list.search')" class="w-full min-w-0 rounded-card border border-line bg-paper py-2.5 pl-10 pr-11 text-base field-draw sm:pr-10 sm:text-[0.95rem] focus:outline-none [&::-webkit-search-cancel-button]:hidden">
+          <button v-if="q" type="button" class="absolute right-0.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink active:bg-tint sm:right-1.5 sm:h-8 sm:w-8" :aria-label="t('orgEvents.list.clearSearch')" @click="q = ''"><X class="h-4 w-4" aria-hidden /></button>
         </div>
       </div>
       <p class="sr-only" aria-live="polite">{{ t('orgEvents.list.shown', { n: rows.length }, rows.length) }}</p>

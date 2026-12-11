@@ -613,3 +613,45 @@ a {
 .ticket-notch-b { bottom: -8px; transform: rotate(-45deg); }
 .stub-day { font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 0.9; }
 .meta { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+/*
+  Touch. In the base layer, so any utility on an element still wins.
+  - No 300ms double-tap wait on anything tappable.
+  - The tap flash is the palette's ink, not the browser's grey or blue: it is the one press feedback
+    every control gets on a phone, where hover styles never show.
+  - A text control is never under 16px on a phone unless it sets a size itself (iOS zooms the page
+    into smaller ones on focus). 1em keeps a larger inherited size.
+  - A heading or section jumped to by its #id stops below the sticky bar, not under it.
+*/
+@layer base {
+  html {
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--ink) 9%, transparent);
+  }
+  a,
+  button,
+  label,
+  summary,
+  input,
+  select,
+  textarea,
+  [role='button'],
+  [role='switch'],
+  [role='tab'],
+  [role='radio'],
+  [role='option'],
+  [role='menuitem'],
+  [role='menuitemradio'] {
+    touch-action: manipulation;
+  }
+  :target,
+  :is(h1, h2, h3, section, article)[id] {
+    scroll-margin-top: 5rem;
+  }
+  @media (max-width: 639px) {
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']),
+    select,
+    textarea {
+      font-size: max(1rem, 1em);
+    }
+  }
+}
