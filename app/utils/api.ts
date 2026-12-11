@@ -242,6 +242,8 @@ export interface ApiAuditEntry {
   actor: { type: 'USER' | 'ADMIN' | 'SYSTEM'; id: string | null; name: string; email: string | null; is_you: boolean }
   subject: { type: string; id: string | null; label: string | null } | null
   changes: ApiAuditChange[]
+  /** The organizer it happened in (null: a person's own account, or LykPass itself). The name comes in the admin trail only. */
+  organizer_id: string | null; organizer_name?: string | null
   ip_address: string | null; user_agent: string | null; request_id: string | null
 }
-export interface AuditQuery { category?: AuditCategory; actor_id?: string; subject_type?: string; subject_id?: string; severity?: AuditSeverity; since?: string; until?: string }
+export interface AuditQuery { organizer_id?: string; category?: AuditCategory; actor_id?: string; subject_type?: string; subject_id?: string; severity?: AuditSeverity; since?: string; until?: string }

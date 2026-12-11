@@ -87,6 +87,26 @@
       "daysAgo": "Vor 3 Tagen"
     }
   },
+  "adminAudit": {
+    "eyebrow": "LykPass-Admin",
+    "title": "Plattform-Aktivität",
+    "intro": "Alles, was auf LykPass passiert, über alle Veranstalter und Konten hinweg: wer es getan hat, was sich geändert hat und wann. Hier kann nichts bearbeitet oder gelöscht werden.",
+    "organizer": "Veranstalter",
+    "noOrganizer": "Persönliches Konto",
+    "unknownOrganizer": "Gelöschter Veranstalter",
+    "staffBadge": "LykPass-Team",
+    "systemHint": "Eine automatische Aktualisierung durch LykPass, zum Beispiel von einem Zahlungsanbieter.",
+    "byPerson": "Nur was {name} getan hat",
+    "byOrganizer": "Nur {name}",
+    "emptyTitle": "Noch keine Aktivität",
+    "emptyBody": "Jede Änderung auf LykPass erscheint hier.",
+    "end": "Das ist alles, was passt.",
+    "notAdmin": {
+      "title": "Diese Seite ist für das LykPass-Team",
+      "body": "Dein Konto hat keinen Admin-Zugang. Wenn du meinst, dass es ihn haben sollte, frag einen anderen LykPass-Admin.",
+      "home": "Zur Startseite"
+    }
+  },
   "audit": {
     "intro": "Alles, was bei {org} passiert ist: wer es getan hat, was sich geändert hat und wann. Hier kann nichts bearbeitet oder gelöscht werden.",
     "export": "Als CSV herunterladen",
@@ -95,6 +115,7 @@
     "exportCap": "Die neuesten {n} Einträge wurden heruntergeladen. Grenze die Filter ein, um ältere zu bekommen.",
     "filters": {
       "label": "Aktivitätsprotokoll filtern",
+      "kind": "Art der Änderung",
       "all": "Alles",
       "anyone": "Alle Personen",
       "lykpass": "LykPass",
@@ -102,6 +123,7 @@
       "period": "Wann",
       "important": "Nur Wichtiges",
       "clear": "Filter zurücksetzen",
+      "remove": "Filter entfernen: {name}",
       "event": "Nur „{name}“"
     },
     "periods": {
@@ -117,7 +139,10 @@
       "team": "Team",
       "payouts": "Auszahlungen",
       "verification": "Identitätsprüfung",
-      "profile": "Veranstalterprofil"
+      "profile": "Veranstalterprofil",
+      "account": "Konten",
+      "security": "Anmeldungen & Sicherheit",
+      "platform": "LykPass-Einstellungen"
     },
     "today": "Heute",
     "yesterday": "Gestern",
@@ -128,6 +153,7 @@
     "systemHint": "Eine automatische Aktualisierung, zum Beispiel von einem Zahlungsanbieter.",
     "details": "Details anzeigen",
     "hideDetails": "Details ausblenden",
+    "subjectHistory": "Alles zu „{name}“",
     "changed": "Was sich geändert hat",
     "field": "Was",
     "before": "Vorher",
@@ -2788,6 +2814,7 @@
       "saved": "Gemerkt",
       "tickets": "Meine Tickets",
       "help": "Hilfe",
+      "admin": "Plattform-Aktivität",
       "createEvent": "Event erstellen",
       "openMenu": "Menü öffnen",
       "closeMenu": "Menü schließen"

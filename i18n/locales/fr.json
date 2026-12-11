@@ -87,6 +87,26 @@
       "daysAgo": "Il y a 3 jours"
     }
   },
+  "adminAudit": {
+    "eyebrow": "Administration LykPass",
+    "title": "Activité de la plateforme",
+    "intro": "Tout ce qui se passe sur LykPass, pour chaque organisateur et chaque compte : qui l’a fait, ce qui a changé et quand. Rien ici ne peut être modifié ni supprimé.",
+    "organizer": "Organisateur",
+    "noOrganizer": "Compte personnel",
+    "unknownOrganizer": "Organisateur supprimé",
+    "staffBadge": "Équipe LykPass",
+    "systemHint": "Une mise à jour automatique de LykPass, par exemple depuis un prestataire de paiement.",
+    "byPerson": "Seulement ce qu’a fait {name}",
+    "byOrganizer": "Seulement {name}",
+    "emptyTitle": "Aucune activité pour l’instant",
+    "emptyBody": "Chaque modification faite sur LykPass apparaît ici.",
+    "end": "C’est tout ce qui correspond.",
+    "notAdmin": {
+      "title": "Cette page est réservée à l’équipe LykPass",
+      "body": "Votre compte n’a pas d’accès administrateur. Si vous pensez qu’il devrait en avoir un, demandez à un autre administrateur LykPass.",
+      "home": "Aller à l’accueil"
+    }
+  },
   "audit": {
     "intro": "Tout ce qui s’est passé chez {org} : qui l’a fait, ce qui a changé et quand. Rien ici ne peut être modifié ni supprimé.",
     "export": "Télécharger en CSV",
@@ -95,6 +115,7 @@
     "exportCap": "Les {n} dernières entrées ont été téléchargées. Affinez les filtres pour obtenir les plus anciennes.",
     "filters": {
       "label": "Filtrer le journal d’activité",
+      "kind": "Type de modification",
       "all": "Tout",
       "anyone": "Tout le monde",
       "lykpass": "LykPass",
@@ -102,6 +123,7 @@
       "period": "Quand",
       "important": "Important uniquement",
       "clear": "Effacer les filtres",
+      "remove": "Retirer le filtre : {name}",
       "event": "Uniquement « {name} »"
     },
     "periods": {
@@ -117,7 +139,10 @@
       "team": "Équipe",
       "payouts": "Versements",
       "verification": "Vérification d’identité",
-      "profile": "Profil de l’organisateur"
+      "profile": "Profil de l’organisateur",
+      "account": "Comptes",
+      "security": "Connexions et sécurité",
+      "platform": "Paramètres LykPass"
     },
     "today": "Aujourd’hui",
     "yesterday": "Hier",
@@ -128,6 +153,7 @@
     "systemHint": "Une mise à jour automatique, par exemple d’un prestataire de paiement.",
     "details": "Voir les détails",
     "hideDetails": "Masquer les détails",
+    "subjectHistory": "Tout sur « {name} »",
     "changed": "Ce qui a changé",
     "field": "Quoi",
     "before": "Avant",
@@ -2788,6 +2814,7 @@
       "saved": "Favoris",
       "tickets": "Mes billets",
       "help": "Aide",
+      "admin": "Activité de la plateforme",
       "createEvent": "Créer un événement",
       "openMenu": "Ouvrir le menu",
       "closeMenu": "Fermer le menu"

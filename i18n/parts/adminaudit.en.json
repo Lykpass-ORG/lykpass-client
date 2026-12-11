@@ -1,0 +1,22 @@
+{
+  "adminAudit": {
+    "eyebrow": "LykPass admin",
+    "title": "Platform activity",
+    "intro": "Everything that happens on LykPass, across every organizer and account: who did it, what changed and when. Nothing here can be edited or deleted.",
+    "organizer": "Organizer",
+    "noOrganizer": "Personal account",
+    "unknownOrganizer": "Deleted organizer",
+    "staffBadge": "LykPass staff",
+    "systemHint": "An automatic update by LykPass, for example from a payment provider.",
+    "byPerson": "Only what {name} did",
+    "byOrganizer": "Only {name}",
+    "emptyTitle": "No activity yet",
+    "emptyBody": "Every change anyone makes on LykPass shows here.",
+    "end": "That’s everything that matches.",
+    "notAdmin": {
+      "title": "This page is for the LykPass team",
+      "body": "Your account doesn’t have admin access. If you think it should, ask another LykPass admin.",
+      "home": "Go to the home page"
+    }
+  }
+}

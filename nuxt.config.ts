@@ -20,8 +20,8 @@ const cssDevSourcemapCompat = (): Plugin => ({
 const localeCodes = ['en', 'fr', 'de', 'es']
 
 // Personal pages: rendered in the browser only (they read per-device prototype state) and never indexed.
-const privatePages = ['/tickets', '/checkout', '/support', '/privacy', '/saved', '/account', '/organizer', '/organizer/**', '/auth/**', '/join']
-const clientOnly = new Set(['/tickets', '/checkout', '/support', '/privacy', '/organizer', '/organizer/**', '/auth/**', '/join'])
+const privatePages = ['/tickets', '/checkout', '/support', '/privacy', '/saved', '/account', '/organizer', '/organizer/**', '/auth/**', '/join', '/admin/**']
+const clientOnly = new Set(['/tickets', '/checkout', '/support', '/privacy', '/organizer', '/organizer/**', '/auth/**', '/join', '/admin/**'])
 const noindex = { 'X-Robots-Tag': 'noindex, nofollow' }
 
 export default defineNuxtConfig({

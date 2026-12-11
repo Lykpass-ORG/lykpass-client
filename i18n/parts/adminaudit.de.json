@@ -1,0 +1,22 @@
+{
+  "adminAudit": {
+    "eyebrow": "LykPass-Admin",
+    "title": "Plattform-Aktivität",
+    "intro": "Alles, was auf LykPass passiert, über alle Veranstalter und Konten hinweg: wer es getan hat, was sich geändert hat und wann. Hier kann nichts bearbeitet oder gelöscht werden.",
+    "organizer": "Veranstalter",
+    "noOrganizer": "Persönliches Konto",
+    "unknownOrganizer": "Gelöschter Veranstalter",
+    "staffBadge": "LykPass-Team",
+    "systemHint": "Eine automatische Aktualisierung durch LykPass, zum Beispiel von einem Zahlungsanbieter.",
+    "byPerson": "Nur was {name} getan hat",
+    "byOrganizer": "Nur {name}",
+    "emptyTitle": "Noch keine Aktivität",
+    "emptyBody": "Jede Änderung auf LykPass erscheint hier.",
+    "end": "Das ist alles, was passt.",
+    "notAdmin": {
+      "title": "Diese Seite ist für das LykPass-Team",
+      "body": "Dein Konto hat keinen Admin-Zugang. Wenn du meinst, dass es ihn haben sollte, frag einen anderen LykPass-Admin.",
+      "home": "Zur Startseite"
+    }
+  }
+}

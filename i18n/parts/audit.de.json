@@ -7,6 +7,7 @@
     "exportCap": "Die neuesten {n} Einträge wurden heruntergeladen. Grenze die Filter ein, um ältere zu bekommen.",
     "filters": {
       "label": "Aktivitätsprotokoll filtern",
+      "kind": "Art der Änderung",
       "all": "Alles",
       "anyone": "Alle Personen",
       "lykpass": "LykPass",
@@ -14,6 +15,7 @@
       "period": "Wann",
       "important": "Nur Wichtiges",
       "clear": "Filter zurücksetzen",
+      "remove": "Filter entfernen: {name}",
       "event": "Nur „{name}“"
     },
     "periods": {
@@ -29,7 +31,10 @@
       "team": "Team",
       "payouts": "Auszahlungen",
       "verification": "Identitätsprüfung",
-      "profile": "Veranstalterprofil"
+      "profile": "Veranstalterprofil",
+      "account": "Konten",
+      "security": "Anmeldungen & Sicherheit",
+      "platform": "LykPass-Einstellungen"
     },
     "today": "Heute",
     "yesterday": "Gestern",
@@ -40,6 +45,7 @@
     "systemHint": "Eine automatische Aktualisierung, zum Beispiel von einem Zahlungsanbieter.",
     "details": "Details anzeigen",
     "hideDetails": "Details ausblenden",
+    "subjectHistory": "Alles zu „{name}“",
     "changed": "Was sich geändert hat",
     "field": "Was",
     "before": "Vorher",

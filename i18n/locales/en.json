@@ -87,6 +87,26 @@
       "daysAgo": "3 days ago"
     }
   },
+  "adminAudit": {
+    "eyebrow": "LykPass admin",
+    "title": "Platform activity",
+    "intro": "Everything that happens on LykPass, across every organizer and account: who did it, what changed and when. Nothing here can be edited or deleted.",
+    "organizer": "Organizer",
+    "noOrganizer": "Personal account",
+    "unknownOrganizer": "Deleted organizer",
+    "staffBadge": "LykPass staff",
+    "systemHint": "An automatic update by LykPass, for example from a payment provider.",
+    "byPerson": "Only what {name} did",
+    "byOrganizer": "Only {name}",
+    "emptyTitle": "No activity yet",
+    "emptyBody": "Every change anyone makes on LykPass shows here.",
+    "end": "That’s everything that matches.",
+    "notAdmin": {
+      "title": "This page is for the LykPass team",
+      "body": "Your account doesn’t have admin access. If you think it should, ask another LykPass admin.",
+      "home": "Go to the home page"
+    }
+  },
   "audit": {
     "intro": "Everything that happened in {org}: who did it, what changed and when. Nothing here can be edited or deleted.",
     "export": "Download CSV",
@@ -95,6 +115,7 @@
     "exportCap": "Downloaded the latest {n} entries. Narrow the filters to get older ones.",
     "filters": {
       "label": "Filter the activity log",
+      "kind": "Kind of change",
       "all": "Everything",
       "anyone": "Anyone",
       "lykpass": "LykPass",
@@ -102,6 +123,7 @@
       "period": "When",
       "important": "Important only",
       "clear": "Clear filters",
+      "remove": "Remove filter: {name}",
       "event": "Only “{name}”"
     },
     "periods": {
@@ -117,7 +139,10 @@
       "team": "Team",
       "payouts": "Payouts",
       "verification": "Identity check",
-      "profile": "Organizer profile"
+      "profile": "Organizer profile",
+      "account": "Accounts",
+      "security": "Sign-ins & security",
+      "platform": "LykPass settings"
     },
     "today": "Today",
     "yesterday": "Yesterday",
@@ -128,6 +153,7 @@
     "systemHint": "An automatic update, for example from a payment provider.",
     "details": "Show details",
     "hideDetails": "Hide details",
+    "subjectHistory": "Everything about “{name}”",
     "changed": "What changed",
     "field": "What",
     "before": "Before",
@@ -2788,6 +2814,7 @@
       "saved": "Saved",
       "tickets": "My tickets",
       "help": "Help",
+      "admin": "Platform activity",
       "createEvent": "Create event",
       "openMenu": "Open menu",
       "closeMenu": "Close menu"

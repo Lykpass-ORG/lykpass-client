@@ -10,6 +10,8 @@ const links = computed(() => [
   { id: 'saved', to: localePath('/saved'), label: t('site.nav.saved') },
   { id: 'tickets', to: localePath('/tickets'), label: t('site.nav.tickets') },
   { id: 'help', to: localePath('/support'), label: t('site.nav.help') },
+  // LykPass staff only: the platform's activity log.
+  ...(me.value && auth.isAdmin.value ? [{ id: 'admin', to: localePath('/admin/activity'), label: t('site.nav.admin') }] : []),
 ])
 // The session lives in the browser, so the header shows it only once mounted (the server always renders "Sign in").
 const auth = useAuth()
@@ -22,7 +24,7 @@ const account = computed(() => (me.value
 // The phone menu is a ticket: places to go on the body; the account and languages on the stub.
 const menuTop = computed(() => links.value.filter((l) => l.id !== 'saved' && l.id !== 'help'))
 // The desktop bar names only the two ways to browse; tickets has its own button there, and Saved and Help are in the footer.
-const barLinks = computed(() => links.value.filter((l) => l.id === 'discover' || l.id === 'online'))
+const barLinks = computed(() => links.value.filter((l) => l.id === 'discover' || l.id === 'online' || l.id === 'admin'))
 watch(() => route.fullPath, () => (open.value = false))
 // While the menu is open the page behind it must not move. The lock goes on <html>, the element that scrolls
 // (it has its own overflow rule, so one on <body> never reaches the viewport).

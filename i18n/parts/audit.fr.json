@@ -7,6 +7,7 @@
     "exportCap": "Les {n} dernières entrées ont été téléchargées. Affinez les filtres pour obtenir les plus anciennes.",
     "filters": {
       "label": "Filtrer le journal d’activité",
+      "kind": "Type de modification",
       "all": "Tout",
       "anyone": "Tout le monde",
       "lykpass": "LykPass",
@@ -14,6 +15,7 @@
       "period": "Quand",
       "important": "Important uniquement",
       "clear": "Effacer les filtres",
+      "remove": "Retirer le filtre : {name}",
       "event": "Uniquement « {name} »"
     },
     "periods": {
@@ -29,7 +31,10 @@
       "team": "Équipe",
       "payouts": "Versements",
       "verification": "Vérification d’identité",
-      "profile": "Profil de l’organisateur"
+      "profile": "Profil de l’organisateur",
+      "account": "Comptes",
+      "security": "Connexions et sécurité",
+      "platform": "Paramètres LykPass"
     },
     "today": "Aujourd’hui",
     "yesterday": "Hier",
@@ -40,6 +45,7 @@
     "systemHint": "Une mise à jour automatique, par exemple d’un prestataire de paiement.",
     "details": "Voir les détails",
     "hideDetails": "Masquer les détails",
+    "subjectHistory": "Tout sur « {name} »",
     "changed": "Ce qui a changé",
     "field": "Quoi",
     "before": "Avant",

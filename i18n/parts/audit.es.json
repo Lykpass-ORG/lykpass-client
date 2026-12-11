@@ -7,6 +7,7 @@
     "exportCap": "Se descargaron las últimas {n} entradas. Ajusta los filtros para obtener las más antiguas.",
     "filters": {
       "label": "Filtrar el registro de actividad",
+      "kind": "Tipo de cambio",
       "all": "Todo",
       "anyone": "Cualquiera",
       "lykpass": "LykPass",
@@ -14,6 +15,7 @@
       "period": "Cuándo",
       "important": "Solo lo importante",
       "clear": "Quitar filtros",
+      "remove": "Quitar filtro: {name}",
       "event": "Solo “{name}”"
     },
     "periods": {
@@ -29,7 +31,10 @@
       "team": "Equipo",
       "payouts": "Pagos",
       "verification": "Verificación de identidad",
-      "profile": "Perfil del organizador"
+      "profile": "Perfil del organizador",
+      "account": "Cuentas",
+      "security": "Inicios de sesión y seguridad",
+      "platform": "Ajustes de LykPass"
     },
     "today": "Hoy",
     "yesterday": "Ayer",
@@ -40,6 +45,7 @@
     "systemHint": "Una actualización automática, por ejemplo de un proveedor de pagos.",
     "details": "Ver detalles",
     "hideDetails": "Ocultar detalles",
+    "subjectHistory": "Todo sobre “{name}”",
     "changed": "Qué cambió",
     "field": "Qué",
     "before": "Antes",
