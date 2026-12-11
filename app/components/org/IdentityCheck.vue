@@ -14,6 +14,9 @@ const toast = useToast()
 const { can, workspace } = useOrgRole()
 const identity = useVerification()
 const { check } = identity
+const auth = useAuth()
+// An approval may fill in the registry's name and number and the proven phone: show them in Settings too.
+const approved = (s: ApiVerification) => { if (s.verified) void auth.loadOrganizer().catch(() => {}) }
 const allowed = computed(() => can('payouts.manage'))
 const failed = ref(false)
 const busy = ref(false)
@@ -28,6 +31,7 @@ const landed = async () => {
   await router.replace({ query: { ...route.query, verification: undefined, verificationSessionId: undefined, status: undefined } })
   try {
     const now = await identity.refresh()
+    approved(now)
     const tone = now.status === 'APPROVED' ? 'ok' : now.status === 'DECLINED' ? 'bad' : now.status === 'IN_REVIEW' ? 'ok' : 'warn'
     toast.push(t(`org.verify.back.${now.status}`), { tone })
   } catch { /* the card already shows the last known state */ }
@@ -103,6 +107,7 @@ const onAction = async () => {
   try {
     if (action.value === 'check') {
       const now = await identity.refresh()
+      approved(now)
       if (now.status !== 'IN_REVIEW') toast.push(t(`org.verify.back.${now.status}`), { tone: now.status === 'APPROVED' ? 'ok' : 'warn' })
     } else if (action.value === 'remind') toast.push(await identity.remind(), { tone: 'ok' })
   } catch (e) { failToast(e) } finally { busy.value = false }
