@@ -16,7 +16,6 @@
       "attendees": "Attendees",
       "organizers": "Organizers",
       "tagline": "AI chooses, ranks and explains. The database decides what is true. Every price, date and ticket you see is read from real records.",
-      "prototype": "Prototype with sample events. Prices and availability shown are sample data.",
       "links": {
         "discover": "Discover events",
         "saved": "Saved events",
