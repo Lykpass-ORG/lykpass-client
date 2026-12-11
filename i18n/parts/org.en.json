@@ -615,6 +615,7 @@
     "stream": {
       "intro": "Run online and hybrid events with Lykluk Live. Ticket holders join from their ticket, and only valid tickets get access.",
       "account": "Lykluk creator account",
+      "settings": "Stream settings",
       "linked": "Linked. You can schedule streams for your online events. You can unlink any time.",
       "notLinked": "Not linked. Link once, with your consent, to schedule streams from here.",
       "linkButton": "Link Lykluk account",

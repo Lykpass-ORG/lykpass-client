@@ -2162,6 +2162,7 @@
     "stream": {
       "intro": "Veranstalte Online- und Hybrid-Events mit Lykluk Live. Ticketinhaber steigen über ihr Ticket ein, und nur gültige Tickets bekommen Zugang.",
       "account": "Lykluk-Creator-Konto",
+      "settings": "Stream-Einstellungen",
       "linked": "Verknüpft. Du kannst Streams für deine Online-Events planen und jederzeit trennen.",
       "notLinked": "Nicht verknüpft. Verknüpf es einmal mit deiner Zustimmung, um Streams von hier aus zu planen.",
       "linkButton": "Lykluk verknüpfen",

@@ -20,10 +20,7 @@ const { role, can } = useOrgRole()
 const canManage = computed(() => role.value !== 'door')
 const canRefund = computed(() => can('orders.refund'))
 
-const slug = ref(String(route.query.event ?? '') || list.value[0]?.slug || '')
-watch(list, (now) => { if (!now.some((e) => e.slug === slug.value)) slug.value = now[0]?.slug ?? '' }, { immediate: true })
-watch(slug, (s) => { if (s && route.query.event !== s) void router.replace({ query: { ...route.query, event: s } }) })
-const ev = computed(() => list.value.find((e) => e.slug === slug.value))
+const { slug, ev } = useChosenEvent(list)
 const tab = ref<'guests' | 'orders'>(route.query.tab === 'orders' ? 'orders' : 'guests')
 
 /* Counts */

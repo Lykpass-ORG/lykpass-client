@@ -615,6 +615,7 @@
     "stream": {
       "intro": "Organisez des événements en ligne et hybrides avec Lykluk Live. Les détenteurs rejoignent le direct depuis leur billet, et seuls les billets valables y ont accès.",
       "account": "Compte créateur Lykluk",
+      "settings": "Paramètres du direct",
       "linked": "Associé. Vous pouvez programmer les streams de vos événements en ligne et dissocier le compte à tout moment.",
       "notLinked": "Non associé. Associez-le une fois, avec votre accord, pour programmer vos streams d’ici.",
       "linkButton": "Associer Lykluk",

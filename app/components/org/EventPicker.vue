@@ -72,7 +72,30 @@ const onKey = (e: KeyboardEvent) => {
   else if (e.key === 'Enter') { e.preventDefault(); const ev = flat.value[active.value]; if (ev) choose(ev.slug) }
   else if (e.key === 'Tab') close()
 }
-const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); toggle() } }
+/*
+ * A list that drops down under the field reads best. When the field sits low on a larger screen, the
+ * page first scrolls just enough for the whole list to fit below it (never past the sticky bar at the
+ * top); only when the page can't scroll further does the list open above instead.
+ */
+const ROOM = 460
+const scroller = (el: HTMLElement | null): HTMLElement => {
+  for (let n = el?.parentElement; n; n = n.parentElement) {
+    const y = getComputedStyle(n).overflowY
+    if ((y === 'auto' || y === 'scroll') && n.scrollHeight > n.clientHeight) return n
+  }
+  return (document.scrollingElement as HTMLElement) ?? document.documentElement
+}
+const openList = () => {
+  const el = trigger.value
+  if (!open.value && el && window.innerWidth >= 640) {
+    const r = el.getBoundingClientRect()
+    const short = ROOM - (window.innerHeight - r.bottom)
+    const by = Math.min(short, r.top - 72)
+    if (by > 0) scroller(el).scrollBy({ top: by, behavior: 'instant' as ScrollBehavior })
+  }
+  toggle()
+}
+const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); openList() } }
 const position = (slug: string) => flat.value.findIndex((e) => e.slug === slug)
 
 const dot: Record<Phase, string> = { now: 'bg-ok', upcoming: 'bg-info', past: 'bg-mute/50' }
@@ -83,7 +106,7 @@ const phaseText = (e: LykEvent, p: Phase) => (p === 'past' ? statusLabel(e.statu
   <div>
     <button :id="id ?? `${uid}-b`" ref="trigger" type="button" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :aria-label="current ? `${label}: ${current.title}` : label"
       class="group flex min-h-[3.75rem] w-full items-center justify-between gap-3 rounded-card border bg-surface px-2.5 py-2 text-left field-draw focus-visible:outline-none"
-      :class="open ? 'is-drawn bg-tint' : 'border-line hover:border-mute/40'" @click="toggle" @keydown="openKey">
+      :class="open ? 'is-drawn bg-tint' : 'border-line hover:border-mute/40'" @click="openList" @keydown="openKey">
       <span class="flex min-w-0 items-center gap-3">
         <img v-if="current" :src="current.image" alt="" class="aspect-[4/3] h-11 shrink-0 rounded-[0.55rem] bg-tint object-cover">
         <span v-else class="grid h-11 w-[3.65rem] shrink-0 place-items-center rounded-[0.55rem] bg-tint"><CalendarSearch class="h-5 w-5 text-mute" :stroke-width="1.5" aria-hidden /></span>

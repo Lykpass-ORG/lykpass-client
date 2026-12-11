@@ -615,6 +615,7 @@
     "stream": {
       "intro": "Organiza eventos online e híbridos con Lykluk Live. Quienes tienen entrada se unen desde ella, y solo las entradas válidas dan acceso.",
       "account": "Cuenta de creador de Lykluk",
+      "settings": "Ajustes de la transmisión",
       "linked": "Vinculada. Puedes programar streamings para tus eventos online y desvincularla cuando quieras.",
       "notLinked": "Sin vincular. Vincúlala una vez, con tu consentimiento, para programar streamings desde aquí.",
       "linkButton": "Vincular Lykluk",

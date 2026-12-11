@@ -4,10 +4,7 @@ definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
 useHead(() => ({ title: `${t('org.nav.marketing')} · Lykpass` }))
 const list = usePublicOrgEvents()
-const slug = ref(list.value[0]?.slug ?? '')
-// The list is read from the API after the page opens: pick the first event once it is there, and again if the chosen one goes.
-watch(list, (now) => { if (!now.some((e) => e.slug === slug.value)) slug.value = now[0]?.slug ?? '' })
-const ev = computed(() => list.value.find((e) => e.slug === slug.value))
+const { slug, ev } = useChosenEvent(list)
 watch(slug, () => (draft.value = null))
 const over = computed(() => !!ev.value && (['ended', 'cancelled'].includes(ev.value.status) || new Date(ev.value.endsAt) < new Date()))
 const thinking = ref(false)
@@ -40,6 +37,8 @@ const gen = () => {
       ],
     }
     thinking.value = false
+    // On a phone the draft opens below the fold: bring its top into view.
+    if (window.matchMedia('(max-width: 1023px)').matches) nextTick(() => document.getElementById('mkt-draft')?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
   }, 900)
 }
 const chosen = computed(() => draft.value?.segments.filter((s) => s.on) ?? [])
@@ -49,16 +48,17 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
 
 <template>
   <div class="max-w-3xl">
-    <h1 class="font-display text-4xl font-semibold">{{ t('org.nav.marketing') }}</h1>
+    <h1 class="font-display text-3xl font-semibold sm:text-4xl">{{ t('org.nav.marketing') }}</h1>
     <p class="mt-1 text-mute">{{ t('org.marketing.intro') }}</p>
 
-    <div class="mt-8 flex flex-wrap items-end gap-3">
-      <div class="min-w-0 flex-1 basis-56"><label for="evs" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evs" v-model="slug" :events="list" :label="t('org.attendees.event')" /></div>
+    <!-- The event and what to do with it: side by side from tablets up (same height), stacked on a phone. -->
+    <div class="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+      <div class="min-w-0"><label for="evs" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evs" v-model="slug" :events="list" :label="t('org.attendees.event')" /></div>
       <UiAppButton size="lg" class="w-full sm:min-h-[3.875rem] sm:w-auto" :disabled="thinking || !ev || over" @click="gen"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('org.marketing.drafting') : t('org.marketing.draft') }}</UiAppButton>
     </div>
 
     <p v-if="over" class="mt-4 flex items-start gap-2 rounded-card bg-warn-tint p-4 text-sm text-warn" role="status"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.marketing.over') }}</p>
-    <section v-if="draft && !over" class="mt-8 space-y-6" :aria-label="t('org.marketing.draftLabel')">
+    <section v-if="draft && !over" id="mkt-draft" class="mt-8 scroll-mt-20 space-y-6" :aria-label="t('org.marketing.draftLabel')">
       <p class="flex items-center gap-2"><UiAiLabel /> <span class="text-sm text-mute">{{ t('org.marketing.nothingSent') }}</span></p>
       <div>
         <p class="mb-2 text-sm font-semibold">{{ t('org.marketing.subject') }}</p>
