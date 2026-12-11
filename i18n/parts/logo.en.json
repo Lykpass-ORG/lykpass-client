@@ -1,0 +1,41 @@
+{
+  "settings": {
+    "org": {
+      "logo": {
+        "title": "Organizer logo",
+        "optional": "Optional",
+        "sub": "Shown on your event pages, tickets and in the organizer switcher. Without one, we show your initial.",
+        "hint": "Any image works: you frame it next. A square logo of at least 256 px looks sharpest.",
+        "upload": "Upload logo",
+        "replace": "Replace logo",
+        "remove": "Remove logo",
+        "drop": "Drop your logo here",
+        "cropTitle": "Frame your logo",
+        "cropSub": "Drag to move it and zoom to fit. Everything inside the square is shown.",
+        "frameLabel": "Logo frame. Drag or use the arrow keys to move, plus and minus to zoom.",
+        "frameRole": "image cropper",
+        "zoom": "Zoom",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "fit": "Fit whole logo",
+        "fill": "Fill the square",
+        "reset": "Reset",
+        "previewHint": "How it looks in menus and next to your events.",
+        "use": "Use this logo",
+        "uploading": "Uploading… {pct}%",
+        "saved": "Your logo is saved.",
+        "removed": "Your logo was removed.",
+        "removeTitle": "Remove your logo?",
+        "removeBody": "{org} will show its initial instead. You can upload a logo again at any time.",
+        "err": {
+          "notImage": "That file isn’t an image. Choose a PNG, JPEG, WebP or SVG.",
+          "tooBig": "That image is over {mb} MB. Choose a smaller one.",
+          "tooSmall": "That image is too small. Use one at least {px} px wide.",
+          "unreadable": "We couldn’t open that image. Try saving it as PNG or JPEG first.",
+          "rejected": "The upload was refused. Please try again.",
+          "generic": "Something went wrong. Please try again."
+        }
+      }
+    }
+  }
+}

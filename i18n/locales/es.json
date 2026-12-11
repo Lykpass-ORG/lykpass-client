@@ -238,6 +238,41 @@
       "saved": "Tu avatar se ha actualizado."
     },
     "org": {
+      "logo": {
+        "title": "Logo del organizador",
+        "optional": "Opcional",
+        "sub": "Aparece en tus páginas de eventos, en las entradas y en el selector de organizador. Sin logo, mostramos tu inicial.",
+        "hint": "Sirve cualquier imagen: la encuadras en el siguiente paso. Un logo cuadrado de al menos 256 px se ve más nítido.",
+        "upload": "Subir logo",
+        "replace": "Cambiar logo",
+        "remove": "Quitar logo",
+        "drop": "Suelta tu logo aquí",
+        "cropTitle": "Encuadra tu logo",
+        "cropSub": "Arrástralo para moverlo y haz zoom para ajustarlo. Se muestra todo lo que queda dentro del cuadrado.",
+        "frameLabel": "Marco del logo. Arrastra o usa las flechas para moverlo, más y menos para hacer zoom.",
+        "frameRole": "recortador de imagen",
+        "zoom": "Zoom",
+        "zoomIn": "Acercar",
+        "zoomOut": "Alejar",
+        "fit": "Logo completo",
+        "fill": "Llenar el cuadrado",
+        "reset": "Restablecer",
+        "previewHint": "Así se ve en los menús y junto a tus eventos.",
+        "use": "Usar este logo",
+        "uploading": "Subiendo… {pct} %",
+        "saved": "Tu logo se ha guardado.",
+        "removed": "Tu logo se ha quitado.",
+        "removeTitle": "¿Quitar tu logo?",
+        "removeBody": "{org} mostrará su inicial. Puedes volver a subir un logo cuando quieras.",
+        "err": {
+          "notImage": "Ese archivo no es una imagen. Elige un PNG, JPEG, WebP o SVG.",
+          "tooBig": "Esa imagen supera los {mb} MB. Elige una más ligera.",
+          "tooSmall": "Esa imagen es demasiado pequeña. Usa una de al menos {px} px de ancho.",
+          "unreadable": "No pudimos abrir esa imagen. Prueba a guardarla antes como PNG o JPEG.",
+          "rejected": "Se rechazó la subida. Inténtalo de nuevo.",
+          "generic": "Algo salió mal. Inténtalo de nuevo."
+        }
+      },
       "account": {
         "title": "Tu cuenta",
         "sub": "Cómo inicias sesión y cómo te llamamos.",

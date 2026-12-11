@@ -1,4 +1,4 @@
-import type { ApiMembership, ApiSession, ApiWorkspace, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
+import type { ApiMembership, ApiSession, ApiUploadTicket, ApiWorkspace, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
 import { ApiError, NETWORK_ERROR } from '~/utils/api'
 
 const STORE = 'lyk-auth'
@@ -232,6 +232,27 @@ export function useAuth() {
     return res
   }
 
+  /* ---- organizer logo: the file goes straight to storage, the API only checks and keeps it ---- */
+  /** The saved profile, and its logo in the switcher too, at once. */
+  const adoptOrganizer = (p: OrganizerProfile) => {
+    state.value.organizer = p
+    state.value.workspaces = state.value.workspaces.map((w) => (w.organizer_id === p.id ? { ...w, logo_url: p.logo_url ?? null } : w))
+    save()
+  }
+  /** Ask for a signed form, send the image to storage (with progress), then make it the logo. */
+  const setOrganizerLogo = async (file: Blob, onProgress?: (fraction: number) => void, signal?: AbortSignal) => {
+    const ticket = (await api.post<ApiUploadTicket>('/organizers/me/logo/uploads', { content_type: file.type, size_bytes: file.size }, true)).data
+    await sendToStorage(ticket, file, { onProgress, signal })
+    const res = await api.put<OrganizerProfile>('/organizers/me/logo', { upload_id: ticket.upload_id })
+    adoptOrganizer(res.data)
+    return res
+  }
+  const removeOrganizerLogo = async () => {
+    const res = await api.del<OrganizerProfile>('/organizers/me/logo')
+    adoptOrganizer(res.data)
+    return res
+  }
+
   const logout = async () => {
     // Tell the API, but never keep someone signed in on this device because the call failed.
     leaving.value = true
@@ -245,6 +266,7 @@ export function useAuth() {
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
     updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,
+    setOrganizerLogo, removeOrganizerLogo,
   }
 }
 

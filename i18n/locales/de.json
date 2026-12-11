@@ -238,6 +238,41 @@
       "saved": "Dein Avatar wurde aktualisiert."
     },
     "org": {
+      "logo": {
+        "title": "Veranstalter-Logo",
+        "optional": "Optional",
+        "sub": "Erscheint auf deinen Eventseiten, Tickets und im Veranstalter-Wechsler. Ohne Logo zeigen wir deinen Anfangsbuchstaben.",
+        "hint": "Jedes Bild geht: Du richtest es im nächsten Schritt aus. Ein quadratisches Logo ab 256 px wirkt am schärfsten.",
+        "upload": "Logo hochladen",
+        "replace": "Logo ersetzen",
+        "remove": "Logo entfernen",
+        "drop": "Logo hier ablegen",
+        "cropTitle": "Logo ausrichten",
+        "cropSub": "Ziehe es an die richtige Stelle und zoome passend. Alles im Quadrat wird angezeigt.",
+        "frameLabel": "Logo-Rahmen. Ziehen oder Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen.",
+        "frameRole": "Bildzuschnitt",
+        "zoom": "Zoom",
+        "zoomIn": "Vergrößern",
+        "zoomOut": "Verkleinern",
+        "fit": "Ganzes Logo",
+        "fill": "Quadrat füllen",
+        "reset": "Zurücksetzen",
+        "previewHint": "So sieht es in Menüs und neben deinen Events aus.",
+        "use": "Dieses Logo verwenden",
+        "uploading": "Wird hochgeladen… {pct} %",
+        "saved": "Dein Logo ist gespeichert.",
+        "removed": "Dein Logo wurde entfernt.",
+        "removeTitle": "Logo entfernen?",
+        "removeBody": "{org} zeigt dann wieder den Anfangsbuchstaben. Du kannst jederzeit ein neues Logo hochladen.",
+        "err": {
+          "notImage": "Diese Datei ist kein Bild. Wähle PNG, JPEG, WebP oder SVG.",
+          "tooBig": "Das Bild ist größer als {mb} MB. Wähle ein kleineres.",
+          "tooSmall": "Das Bild ist zu klein. Nimm eines mit mindestens {px} px Breite.",
+          "unreadable": "Wir konnten das Bild nicht öffnen. Speichere es zuerst als PNG oder JPEG.",
+          "rejected": "Der Upload wurde abgelehnt. Bitte versuche es noch einmal.",
+          "generic": "Etwas ist schiefgelaufen. Bitte versuche es noch einmal."
+        }
+      },
       "account": {
         "title": "Dein Konto",
         "sub": "Wie du dich anmeldest und wie wir dich nennen.",

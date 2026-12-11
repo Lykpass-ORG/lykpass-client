@@ -238,6 +238,41 @@
       "saved": "Votre avatar a été mis à jour."
     },
     "org": {
+      "logo": {
+        "title": "Logo de l’organisateur",
+        "optional": "Facultatif",
+        "sub": "Affiché sur vos pages d’événement, vos billets et dans le sélecteur d’organisateur. Sans logo, nous affichons votre initiale.",
+        "hint": "Toute image convient : vous la cadrez ensuite. Un logo carré d’au moins 256 px est le plus net.",
+        "upload": "Ajouter un logo",
+        "replace": "Remplacer le logo",
+        "remove": "Supprimer le logo",
+        "drop": "Déposez votre logo ici",
+        "cropTitle": "Cadrez votre logo",
+        "cropSub": "Faites-le glisser pour le déplacer et zoomez pour l’ajuster. Tout ce qui est dans le carré est affiché.",
+        "frameLabel": "Cadre du logo. Faites glisser ou utilisez les flèches pour déplacer, plus et moins pour zoomer.",
+        "frameRole": "outil de recadrage",
+        "zoom": "Zoom",
+        "zoomIn": "Zoomer",
+        "zoomOut": "Dézoomer",
+        "fit": "Logo entier",
+        "fill": "Remplir le carré",
+        "reset": "Réinitialiser",
+        "previewHint": "Son apparence dans les menus et à côté de vos événements.",
+        "use": "Utiliser ce logo",
+        "uploading": "Envoi… {pct} %",
+        "saved": "Votre logo est enregistré.",
+        "removed": "Votre logo a été supprimé.",
+        "removeTitle": "Supprimer votre logo ?",
+        "removeBody": "{org} affichera son initiale à la place. Vous pouvez ajouter un logo à tout moment.",
+        "err": {
+          "notImage": "Ce fichier n’est pas une image. Choisissez un PNG, JPEG, WebP ou SVG.",
+          "tooBig": "Cette image dépasse {mb} Mo. Choisissez-en une plus légère.",
+          "tooSmall": "Cette image est trop petite. Utilisez-en une d’au moins {px} px de large.",
+          "unreadable": "Impossible d’ouvrir cette image. Essayez de l’enregistrer d’abord en PNG ou JPEG.",
+          "rejected": "L’envoi a été refusé. Veuillez réessayer.",
+          "generic": "Une erreur s’est produite. Veuillez réessayer."
+        }
+      },
       "account": {
         "title": "Votre compte",
         "sub": "Comment vous vous connectez et comment nous vous appelons.",

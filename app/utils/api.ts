@@ -30,7 +30,7 @@ export interface OrganizerProfileInput {
   phone?: string | null; legal_name?: string | null; registration_number?: string | null; website?: string | null
 }
 export interface OrganizerNotifications { sales: boolean; refunds: boolean; low_stock: boolean; stream: boolean; marketing: boolean }
-export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; /** True when the identity check proved `phone` with a code (an edit drops it). */ phone_verified?: boolean; notifications: OrganizerNotifications; created_at: string; updated_at: string }
+export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; /** True when the identity check proved `phone` with a code (an edit drops it). */ phone_verified?: boolean; /** A square image, or null to show the organizer's initial. */ logo_url?: string | null; notifications: OrganizerNotifications; created_at: string; updated_at: string }
 /** Which identity check applies: PERSON (KYC of an individual organizer's owner) or BUSINESS (KYB of a registered business). */
 export type VerificationKind = 'PERSON' | 'BUSINESS'
 export type VerificationState = 'NOT_STARTED' | 'PENDING' | 'IN_REVIEW' | 'APPROVED' | 'DECLINED' | 'EXPIRED'
@@ -101,8 +101,13 @@ export interface TeamInviteInput { email: string; name: string; role: TeamRole }
 export interface ApiMembership { organizer_id: string; organizer_name: string; role: TeamRole; joined_at: string | null }
 /** An organizer the signed-in person can work in: their own account, or a team they joined. */
 /** An organizer this person can work in: one they own (an account may own several), or a team they joined. */
-export interface ApiWorkspace { organizer_id: string; organizer_name: string; role: TeamRole; is_account_owner: boolean; permissions: string[]; joined_at: string | null; country?: string | null }
+export interface ApiWorkspace { organizer_id: string; organizer_name: string; role: TeamRole; is_account_owner: boolean; permissions: string[]; joined_at: string | null; country?: string | null; logo_url?: string | null }
 export interface InvitationPreview { organizer_name: string; role: TeamRole; invited_by: string | null; email_hint: string; expires_at: string }
+/**
+ * A signed form for sending a file straight to storage (POST /…/uploads). Post every `fields` entry, then the
+ * file last as `file`, to `url`; then confirm `upload_id` with the API. Valid until `expires_at`.
+ */
+export interface ApiUploadTicket { upload_id: string; method: 'POST'; url: string; fields: Record<string, string>; max_bytes: number; expires_at: string }
 /** A device signed in to the account. */
 export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean }
 

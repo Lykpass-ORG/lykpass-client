@@ -26,7 +26,7 @@ const go = async (w: ApiWorkspace) => { busy.value = w.organizer_id; try { await
     <p class="mt-1 text-sm text-mute">{{ t('settings.teams.sub') }}</p>
     <ul class="mt-3 overflow-hidden rounded-card bg-surface ring-1 ring-sep">
       <li v-for="(w, i) in teams" :key="w.organizer_id" class="flex flex-wrap items-center gap-3 px-4 py-3.5" :class="i ? 'border-t border-sep' : ''">
-        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-tint-2 text-sm font-semibold text-brand-ink" aria-hidden="true">{{ w.organizer_name.slice(0, 1).toUpperCase() }}</span>
+        <UiOrgMark :src="w.logo_url" :name="w.organizer_name" class="h-10 w-10 rounded-xl text-sm" />
         <div class="min-w-0 flex-1 basis-40">
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold"><span class="min-w-0 truncate">{{ w.organizer_name }}</span><span v-if="active === w.organizer_id" class="rounded-tag bg-ok-tint px-2 py-0.5 text-[0.7rem] font-semibold text-ok">{{ t('org.workspace.current') }}</span></p>
           <p class="text-sm text-mute">{{ roleLabel(lower(w)) }}<template v-if="w.joined_at"> · {{ t('org.team.meta.joined', { date: fmtDate(w.joined_at, { day: 'numeric', month: 'short', year: 'numeric' }) }) }}</template></p>

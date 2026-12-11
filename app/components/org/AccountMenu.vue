@@ -185,7 +185,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                 <template v-if="switcher">
                   <p class="px-1 pb-1.5 text-xs font-semibold text-mute">{{ t('org.workspace.workingIn') }}</p>
                   <button type="button" role="menuitem" class="flex w-full items-center gap-3.5 rounded-card bg-grp p-3.5 text-left active:bg-tint-2" aria-haspopup="menu" @click="showOrgs">
-                    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-pick text-base font-semibold text-on-pick" aria-hidden="true">{{ orgName.slice(0, 1).toUpperCase() }}</span>
+                    <UiOrgMark :src="workspace?.logo_url" :name="orgName" active class="h-11 w-11 rounded-xl text-base" />
                     <span class="min-w-0 flex-1">
                       <span class="block truncate font-semibold">{{ orgName }}</span>
                       <span class="flex min-w-0 items-center gap-1.5 text-sm text-mute"><UiFlag v-if="workspace?.country" :country="workspace.country" class="!h-[11px] !w-[15px]" /><span class="truncate">{{ workspace ? roleOf(workspace) : t('org.workspace.owner') }}</span></span>
@@ -224,7 +224,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                     <p class="sticky top-0 z-[1] bg-surface px-1 pb-1.5 pt-2.5 text-xs font-semibold text-mute">{{ g.label }} <span class="font-normal">· {{ g.items.length }}</span></p>
                     <div class="overflow-hidden rounded-card bg-grp">
                       <button v-for="(w, i) in g.items" :key="w.organizer_id" type="button" role="menuitemradio" :aria-checked="isActive(w)" :class="[row, 'min-h-[3.75rem]', i ? 'border-t border-sep' : '']" @click="switchTo(w)">
-                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-semibold" :class="isActive(w) ? 'bg-pick text-on-pick' : 'bg-tint-2 text-ink'" aria-hidden="true">{{ w.organizer_name.slice(0, 1).toUpperCase() }}</span>
+                        <UiOrgMark :src="w.logo_url" :name="w.organizer_name" :active="isActive(w)" class="h-10 w-10 rounded-xl text-sm" />
                         <span class="min-w-0 flex-1">
                           <span class="block truncate font-semibold"><template v-for="(p, k) in parts(w.organizer_name)" :key="k"><mark v-if="p.hit" class="rounded-sm bg-brand/20 text-inherit">{{ p.text }}</mark><template v-else>{{ p.text }}</template></template></span>
                           <span class="flex min-w-0 items-center gap-1.5 text-sm text-mute"><UiFlag v-if="w.country" :country="w.country" class="!h-[11px] !w-[15px]" /><span class="truncate">{{ roleOf(w) }}</span></span>
@@ -267,7 +267,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                   <div v-for="g in groups" :key="g.id" role="group" :aria-label="g.label">
                     <p class="px-3 pb-1 pt-1.5 text-xs font-semibold text-mute" :class="many ? 'sticky top-0 z-[1] bg-surface' : ''">{{ g.label }}<span v-if="many" class="font-normal"> · {{ g.items.length }}</span></p>
                     <button v-for="w in g.items" :key="w.organizer_id" type="button" role="menuitemradio" :aria-checked="isActive(w)" :class="[item, isActive(w) ? 'bg-tint/60' : '']" @click="switchTo(w)">
-                      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-semibold" :class="isActive(w) ? 'bg-pick text-on-pick' : 'bg-tint-2 text-ink'" aria-hidden="true">{{ w.organizer_name.slice(0, 1).toUpperCase() }}</span>
+                      <UiOrgMark :src="w.logo_url" :name="w.organizer_name" :active="isActive(w)" class="h-8 w-8 rounded-lg text-xs" />
                       <span class="min-w-0 flex-1"><span class="block truncate font-semibold"><template v-for="(p, k) in parts(w.organizer_name)" :key="k"><mark v-if="p.hit" class="rounded-sm bg-brand/20 text-inherit">{{ p.text }}</mark><template v-else>{{ p.text }}</template></template></span><span class="flex min-w-0 items-center gap-1.5 text-xs text-mute"><UiFlag v-if="w.country" :country="w.country" class="!h-[11px] !w-[15px]" /><span class="truncate">{{ roleOf(w) }}</span></span></span>
                       <span v-if="unread(w)" class="min-w-5 shrink-0 rounded-full bg-brand px-1.5 py-px text-center text-[0.7rem] font-semibold tabular-nums leading-[1.125rem] text-on-brand"><span aria-hidden="true">{{ badge(unread(w)!) }}</span><span class="sr-only">{{ t('org.workspace.unread', { n: badge(unread(w)!) }) }}</span></span>
                       <Check v-if="isActive(w)" class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />

@@ -108,6 +108,7 @@ const saveOrganizer = async () => {
     <section v-if="profile" aria-labelledby="so-h">
       <h3 id="so-h" class="font-display text-xl font-semibold">{{ t('settings.org.organizer.title') }}</h3>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.organizer.sub') }}</p>
+      <SettingsOrgLogo class="mt-4" />
       <form class="mt-4 space-y-4" novalidate @submit.prevent="saveOrganizer">
         <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
         <div>
