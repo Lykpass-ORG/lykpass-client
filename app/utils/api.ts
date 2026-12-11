@@ -71,6 +71,30 @@ export interface ApiPayoutSetup {
   establishment_confirmation_required: boolean
   status_reason: string | null; requirements_deadline: string | null; terms: ApiPayoutTerms; synced_at: string | null
 }
+/*
+ * Ticket revenue owed to the organizer and paid out (lykpass-api app/modules/payouts/earnings.py).
+ * Money is in minor units of `currency`; each country is paid in its own currency, never mixed.
+ */
+/** One event's revenue not payable yet. `release_at` is null while the event is cancelled (refunded to buyers). */
+export interface ApiUpcomingEarning { event_id: string; title: string; ends_at: string; release_at: string | null; cancelled: boolean; amount: number; orders: number }
+export interface ApiPayoutBalance {
+  country: string; currency: string
+  /** Goes out with the next daily payout once `account_status` is ACTIVE. Negative: refunds after a payout, taken off the next. */
+  available: number
+  upcoming: number; on_hold: number; in_transit: number; paid_out: number
+  next_release_at: string | null; account_status: PayoutSetupStatus; upcoming_events: ApiUpcomingEarning[]
+}
+export interface ApiPayoutsOverview { hold_days: number; /** Per currency, the smallest payout. */ minimum: Record<string, number>; balances: ApiPayoutBalance[] }
+/** PENDING: being sent · PROCESSING: the provider is moving it · PAID: arrived · FAILED: back in the balance. */
+export type PayoutStatus = 'PENDING' | 'PROCESSING' | 'PAID' | 'FAILED'
+export interface ApiPayout {
+  id: string; country: string; currency: string; amount: number; status: PayoutStatus
+  destination: { provider: PayoutProvider; bank_name: string | null; bank_account_last4: string | null }
+  created_at: string; sent_at: string | null; paid_at: string | null; failed_at: string | null
+}
+/** Per event: `refunds` (negative) are of orders an earlier payout paid; no event: an earlier failed payout paid again. */
+export interface ApiPayoutLine { event_id: string | null; title: string | null; sales: number; refunds: number; returned: number; amount: number }
+export interface ApiPayoutDetail extends ApiPayout { lines: ApiPayoutLine[] }
 /** Where a Paystack payout goes: a bank account, or a mobile money wallet (Ghana). */
 export type PayoutMethod = 'BANK' | 'MOBILE_MONEY'
 /** A bank the organizer can be paid into (or, for mobile money, a network). Its logo is Lykpass's own copy: `bankLogo(code, name)`. */

@@ -1966,16 +1966,12 @@
       }
     },
     "payouts": {
-      "intro": "Les recettes de billetterie sont versées après votre événement. Une personne chez Lykpass valide chaque virement.",
+      "intro": "Les recettes de billetterie sont versées automatiquement sur votre compte de versement, quelques jours après la fin de chaque événement.",
       "account": "Compte de virement",
       "accountVerified": "Vérifié par le prestataire de paiement.",
-      "accountMissing": "Pas encore ajouté. Impossible de demander un virement sans compte.",
+      "accountMissing": "Pas encore ajouté. Il vous en faut un pour recevoir vos virements.",
       "addAccount": "Ajouter un compte",
       "verified": "Vérifié",
-      "byEvent": "Par événement",
-      "gross": "{amount} brut",
-      "request": "Demander le virement",
-      "note": "Le brut s’entend avant les frais du prestataire de paiement et ceux prévus dans votre contrat, détaillés sur chaque relevé de virement. Les cadeaux Lykluk et les ventes pendant le stream sont versés par Lykluk et n’en font pas partie.",
       "dlgTitle": "Ajouter un compte de virement",
       "dlgText": "Vous saisissez votre identité et vos coordonnées bancaires sur les pages sécurisées du prestataire de paiement. Lykpass ne les voit ni ne les conserve jamais.",
       "continue": "Continuer chez le prestataire",
@@ -2014,28 +2010,6 @@
         "providerTermsLink": "conditions générales de {provider}",
         "notSetUp": "Non configuré",
         "actionNeeded": "Action requise"
-      },
-      "st": {
-        "ready": "Prêt à demander",
-        "approved": "Validé",
-        "hold": "En attente",
-        "requested": "Demandé",
-        "nothing": "Rien à verser",
-        "after": "Après l’événement",
-        "account": "Compte requis"
-      },
-      "why": {
-        "approved": "Versé par le prestataire de paiement selon son calendrier habituel.",
-        "held": "Bloqué pour vérification par l’équipe Lykpass.",
-        "requested": "En attente de vérification par une personne chez Lykpass.",
-        "cancelled": "Annulé : les recettes reviennent aux acheteurs sous forme de remboursements.",
-        "review": "L’annonce est en cours de vérification.",
-        "after": "Disponible après la fin de l’événement, le {date}.",
-        "refunds": "{n} demande de remboursement encore ouverte. Elle est traitée en premier. | {n} demandes de remboursement encore ouvertes. Elles sont traitées en premier.",
-        "account": "Ajoutez d’abord un compte de virement."
-      },
-      "toast": {
-        "requested": "Virement demandé. Une personne chez Lykpass le vérifie ; vous ne pouvez ni l’accélérer ni le valider vous-même."
       },
       "countries": {
         "title": "Comptes de versement",
@@ -2103,7 +2077,7 @@
         "save": "Enregistrer le mobile money"
       },
       "accounts": {
-        "intro": "Là où Lykpass verse vos recettes de billetterie. Il vous faut un compte vérifié avant de demander un virement.",
+        "intro": "Là où Lykpass verse vos recettes de billetterie. Les virements commencent dès que le compte est vérifié.",
         "how": {
           "title": "Bon à savoir",
           "private": {
@@ -2115,8 +2089,8 @@
             "text": "Il confirme que le compte est à votre nom ou à celui de votre entreprise avant tout versement."
           },
           "request": {
-            "title": "Ensuite, demandez votre argent",
-            "text": "Une fois le compte vérifié, demandez les recettes de chaque événement dans Virements, après sa fin."
+            "title": "Ensuite, vous êtes payé automatiquement",
+            "text": "Une fois le compte vérifié, les recettes de chaque événement y sont versées quelques jours après sa fin."
           }
         }
       },
@@ -2124,9 +2098,51 @@
         "title": "Versé sur",
         "manage": "Gérer",
         "setupTitle": "Indiquez où vous serez payé",
-        "setupText": "Ajoutez un compte de versement pour pouvoir demander vos recettes de billetterie. Cela ne prend que quelques minutes.",
+        "setupText": "Ajoutez un compte de versement pour recevoir vos recettes de billetterie. Cela ne prend que quelques minutes.",
         "setup": "Configurer un compte de versement",
         "more": "{n} autre pays | {n} autres pays"
+      },
+      "money": {
+        "title": "Solde",
+        "loadError": "Impossible de charger votre solde.",
+        "empty": "Rien à verser pour le moment. Vos recettes apparaissent ici dès vos premières ventes et sont versées {days} jours après la fin de chaque événement.",
+        "available": "Disponible",
+        "negative": "Remboursements effectués après un virement précédent. Ce montant sera déduit de votre prochain virement.",
+        "needsAccount": "Configurez votre compte de versement pour ce pays afin de le recevoir.",
+        "setUp": "Configurer",
+        "belowMin": "Versé dès qu'il atteint {amount}.",
+        "next": "Part avec le prochain virement quotidien.",
+        "upcoming": "À venir",
+        "upcomingNext": "Prochain le {date}",
+        "inTransit": "En route",
+        "paidOut": "Versé",
+        "onHold": "{amount} d'événements annulés, conservés pour rembourser les acheteurs.",
+        "events": "D'où vient l'argent",
+        "cancelled": "Annulé",
+        "releases": "Disponible le {date}",
+        "orders": "{n} commande | {n} commandes",
+        "allEvents": "Tout afficher ({n})",
+        "how": "Les recettes correspondent au prix des billets, hors frais de service Lykpass. Elles deviennent disponibles {days} jours après la fin d'un événement, pour régler d'abord les remboursements, et sont versées une fois par jour.",
+        "ownerOnly": "Seul un propriétaire peut voir le solde et les virements."
+      },
+      "history": {
+        "title": "Virements passés",
+        "loadError": "Impossible de charger vos virements.",
+        "empty": "Aucun virement pour le moment.",
+        "more": "Afficher plus",
+        "s": {
+          "PENDING": "Envoi en cours",
+          "PROCESSING": "En route",
+          "PAID": "Versé",
+          "FAILED": "Retourné"
+        },
+        "failed": "Le prestataire de paiement n'a pas pu le verser. Le montant est revenu dans votre solde et repartira avec un prochain virement. Vérifiez votre compte de versement.",
+        "details": "Ce qu'il couvre",
+        "detailsError": "Impossible de charger le détail.",
+        "hide": "Afficher moins",
+        "sales": "Ventes {amount}",
+        "refunds": "Remboursé {amount}",
+        "returned": "Un virement précédent, renvoyé"
       }
     },
     "stream": {

@@ -3,7 +3,7 @@ import { ArrowRight, ChevronRight, Landmark, RefreshCw } from 'lucide-vue-next'
 import type { ApiPayoutSetup, PayoutSetupStatus } from '~/utils/api'
 
 // The top of Payouts: where the money goes, in one glance, with the way to the Payout accounts page.
-// Setting accounts up happens there, so this page stays about requesting money.
+// Setting accounts up happens there, so this page stays about the money itself.
 const { t, locale } = useI18n()
 const orgPath = useOrgPath()
 const { can, workspace } = useOrgRole()
@@ -24,7 +24,7 @@ const names = computed(() => new Intl.DisplayNames([locale.value], { type: 'regi
 const rank: Record<PayoutSetupStatus, number> = { REJECTED: 0, ACTION_REQUIRED: 1, IN_REVIEW: 2, ACTIVE: 3, NOT_STARTED: 4 }
 const opened = computed(() => (setups.value ?? []).filter((s) => s.status !== 'NOT_STARTED')
   .sort((a, b) => Number(b.home) - Number(a.home) || rank[a.status] - rank[b.status]))
-// This page is for requesting money: past three accounts, two rows and a "+N more" line, the rest on Payout accounts.
+// This page is about the money: past three accounts, two rows and a "+N more" line, the rest on Payout accounts.
 const MAX = 3
 const shown = computed(() => (opened.value.length > MAX ? opened.value.slice(0, MAX - 1) : opened.value))
 const rest = computed(() => opened.value.slice(shown.value.length))

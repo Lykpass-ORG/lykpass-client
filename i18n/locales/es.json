@@ -1966,16 +1966,12 @@
       }
     },
     "payouts": {
-      "intro": "Los ingresos por entradas se pagan después del evento. Una persona de Lykpass aprueba cada pago.",
+      "intro": "Los ingresos por entradas se pagan automáticamente en tu cuenta de cobro, unos días después de que termine cada evento.",
       "account": "Cuenta para pagos",
       "accountVerified": "Verificada por el proveedor de pagos.",
-      "accountMissing": "Aún no la has añadido. Sin ella no puedes solicitar un pago.",
+      "accountMissing": "Aún no la has añadido. La necesitas para recibir pagos.",
       "addAccount": "Añadir cuenta",
       "verified": "Verificada",
-      "byEvent": "Por evento",
-      "gross": "{amount} brutos",
-      "request": "Solicitar pago",
-      "note": "El bruto es antes de las comisiones del proveedor de pagos y de las que figuren en tu contrato, que aparecen en cada liquidación. Los regalos de Lykluk y las ventas durante el streaming los paga Lykluk y no se incluyen aquí.",
       "dlgTitle": "Añadir una cuenta para pagos",
       "dlgText": "Introduces tus datos de identidad y bancarios en las páginas seguras del proveedor de pagos. Lykpass nunca los ve ni los guarda.",
       "continue": "Continuar al proveedor",
@@ -2014,28 +2010,6 @@
         "providerTermsLink": "términos y condiciones de {provider}",
         "notSetUp": "Sin configurar",
         "actionNeeded": "Acción necesaria"
-      },
-      "st": {
-        "ready": "Listo para solicitar",
-        "approved": "Aprobado",
-        "hold": "Retenido",
-        "requested": "Solicitado",
-        "nothing": "Nada que pagar",
-        "after": "Tras el evento",
-        "account": "Falta la cuenta"
-      },
-      "why": {
-        "approved": "Lo paga el proveedor de pagos según su calendario habitual.",
-        "held": "Retenido para revisión por el equipo de Lykpass.",
-        "requested": "Esperando a que lo revise una persona de Lykpass.",
-        "cancelled": "Cancelado: los ingresos vuelven a los compradores como reembolsos.",
-        "review": "El anuncio está en revisión.",
-        "after": "Disponible cuando termine, el {date}.",
-        "refunds": "{n} solicitud de reembolso sigue abierta. Se decide primero. | {n} solicitudes de reembolso siguen abiertas. Se deciden primero.",
-        "account": "Añade primero una cuenta para pagos."
-      },
-      "toast": {
-        "requested": "Pago solicitado. Lo revisa una persona de Lykpass; no puedes acelerarlo ni aprobarlo tú."
       },
       "countries": {
         "title": "Cuentas de cobro",
@@ -2103,7 +2077,7 @@
         "save": "Guardar dinero móvil"
       },
       "accounts": {
-        "intro": "Donde Lykpass te paga los ingresos de tus entradas. Necesitas una cuenta verificada antes de solicitar un pago.",
+        "intro": "Donde Lykpass te paga los ingresos de tus entradas. Los pagos empiezan cuando la cuenta está verificada.",
         "how": {
           "title": "Conviene saber",
           "private": {
@@ -2115,8 +2089,8 @@
             "text": "Confirma que la cuenta está a tu nombre o al de tu empresa antes de ingresar nada en ella."
           },
           "request": {
-            "title": "Después, solicita tu dinero",
-            "text": "Cuando la cuenta esté verificada, solicita los ingresos de cada evento en Pagos cuando termine."
+            "title": "Después, cobras automáticamente",
+            "text": "Cuando la cuenta esté verificada, los ingresos de cada evento se pagan en ella unos días después de que termine."
           }
         }
       },
@@ -2124,9 +2098,51 @@
         "title": "Se paga en",
         "manage": "Gestionar",
         "setupTitle": "Configura dónde cobrar",
-        "setupText": "Añade una cuenta de cobro para poder solicitar los ingresos de tus entradas. Solo tarda unos minutos.",
+        "setupText": "Añade una cuenta de cobro para que podamos pagarte los ingresos de tus entradas. Solo tarda unos minutos.",
         "setup": "Configurar cuenta de cobro",
         "more": "{n} país más | {n} países más"
+      },
+      "money": {
+        "title": "Saldo",
+        "loadError": "No hemos podido cargar tu saldo.",
+        "empty": "Aún no hay nada que pagar. Tus ingresos aparecen aquí cuando vendas y se pagan {days} días después de que termine cada evento.",
+        "available": "Disponible",
+        "negative": "Reembolsos hechos después de un pago anterior. Se descontará de tu próximo pago.",
+        "needsAccount": "Configura tu cuenta de cobro de este país para recibirlo.",
+        "setUp": "Configurar",
+        "belowMin": "Se paga cuando llegue a {amount}.",
+        "next": "Sale con el próximo pago diario.",
+        "upcoming": "Próximamente",
+        "upcomingNext": "El siguiente, el {date}",
+        "inTransit": "En camino",
+        "paidOut": "Pagado",
+        "onHold": "{amount} de eventos cancelados, retenidos para reembolsar a los compradores.",
+        "events": "De dónde viene",
+        "cancelled": "Cancelado",
+        "releases": "Disponible el {date}",
+        "orders": "{n} pedido | {n} pedidos",
+        "allEvents": "Ver los {n}",
+        "how": "Los ingresos son el precio de las entradas sin la tarifa de servicio de Lykpass. Están disponibles {days} días después de que termine un evento, para resolver antes los reembolsos, y se pagan una vez al día.",
+        "ownerOnly": "Solo un propietario puede ver el saldo y los pagos."
+      },
+      "history": {
+        "title": "Pagos anteriores",
+        "loadError": "No hemos podido cargar tus pagos.",
+        "empty": "Aún no hay pagos.",
+        "more": "Ver más",
+        "s": {
+          "PENDING": "Enviando",
+          "PROCESSING": "En camino",
+          "PAID": "Pagado",
+          "FAILED": "Devuelto"
+        },
+        "failed": "El proveedor de pagos no pudo pagarlo. El importe ha vuelto a tu saldo y saldrá con un pago posterior. Revisa tu cuenta de cobro.",
+        "details": "Qué incluye",
+        "detailsError": "No hemos podido cargar el detalle.",
+        "hide": "Ver menos",
+        "sales": "Ventas {amount}",
+        "refunds": "Reembolsado {amount}",
+        "returned": "Un pago anterior, enviado de nuevo"
       }
     },
     "stream": {

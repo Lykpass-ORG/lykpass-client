@@ -1,4 +1,4 @@
-import type { ApiBank, ApiPayoutLink, ApiPayoutSetup, PayoutMethod } from '~/utils/api'
+import type { ApiBank, ApiPayout, ApiPayoutDetail, ApiPayoutLink, ApiPayoutSetup, ApiPayoutsOverview, PayoutMethod } from '~/utils/api'
 
 /**
  * Where the organizer's money goes: one payout account per country it sells in, each at that country's
@@ -51,5 +51,14 @@ export function usePayouts() {
     setBankAccount: async (country: string, body: { method: PayoutMethod; bank_code: string; account_number: string; accepted_terms_version?: string; confirms_establishment?: boolean }) =>
       keep((await api.put<ApiPayoutSetup>(`${base}/bank-account`, { country, ...body }, true)).data),
     clear: () => { setups.value = null },
+    /** What the organizer is owed per country: payable now, coming from events, on its way, paid out. Owners only. */
+    overview: async () => (await api.get<ApiPayoutsOverview>(`${base}/balance`, true)).data,
+    /** Past payouts, newest first, a page at a time. */
+    history: async (cursor?: string | null) => {
+      const res = await api.get<ApiPayout[]>(`${base}/history?limit=20${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
+      return { items: res.data, next: res.meta.pagination?.has_more ? res.meta.pagination.next_cursor : null }
+    },
+    /** One payout, with what it paid for per event. */
+    payout: async (id: string) => (await api.get<ApiPayoutDetail>(`${base}/history/${encodeURIComponent(id)}`, true)).data,
   }
 }

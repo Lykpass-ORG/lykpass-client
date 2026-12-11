@@ -1966,16 +1966,12 @@
       }
     },
     "payouts": {
-      "intro": "Ticket revenue is paid out after your event. A person at Lykpass approves every payout.",
+      "intro": "Ticket revenue is paid out to your payout account automatically, a few days after each event ends.",
       "account": "Payout account",
       "accountVerified": "Verified by the payment provider.",
-      "accountMissing": "Not added yet. You can't request a payout without one.",
+      "accountMissing": "Not added yet. You need one to be paid out.",
       "addAccount": "Add payout account",
       "verified": "Verified",
-      "byEvent": "By event",
-      "gross": "gross {amount}",
-      "request": "Request payout",
-      "note": "Gross is before payment provider fees and any fees in your agreement, which appear on each payout statement. Lykluk gifts and in-stream sales are paid by Lykluk and aren't part of this.",
       "dlgTitle": "Add a payout account",
       "dlgText": "You enter your identity and bank details on the payment provider's own secure pages. Lykpass never sees or stores them.",
       "continue": "Continue to provider",
@@ -2014,28 +2010,6 @@
         "providerTermsLink": "{provider} terms and conditions",
         "notSetUp": "Not set up",
         "actionNeeded": "Action needed"
-      },
-      "st": {
-        "ready": "Ready to request",
-        "approved": "Approved",
-        "hold": "On hold",
-        "requested": "Requested",
-        "nothing": "Nothing to pay out",
-        "after": "After the event",
-        "account": "Needs an account"
-      },
-      "why": {
-        "approved": "Paid out by the payment provider on its normal schedule.",
-        "held": "Held for review by Lykpass staff.",
-        "requested": "Waiting for a person at Lykpass to review.",
-        "cancelled": "Cancelled: ticket revenue goes back to buyers as refunds.",
-        "review": "The listing is under review.",
-        "after": "Opens once it ends on {date}.",
-        "refunds": "{n} refund request still open. It's decided first. | {n} refund requests still open. They're decided first.",
-        "account": "Add a payout account first."
-      },
-      "toast": {
-        "requested": "Payout requested. A person at Lykpass reviews it; you can't speed it up or approve it yourself."
       },
       "countries": {
         "title": "Payout accounts",
@@ -2103,7 +2077,7 @@
         "save": "Save mobile money"
       },
       "accounts": {
-        "intro": "Where Lykpass sends your ticket revenue. You'll need a verified account before you can request a payout.",
+        "intro": "Where Lykpass sends your ticket revenue. Payouts start once an account is verified.",
         "how": {
           "title": "Good to know",
           "private": {
@@ -2115,8 +2089,8 @@
             "text": "It confirms the account is in your name or your business's before anything is paid into it."
           },
           "request": {
-            "title": "Then request your money",
-            "text": "Once an account is verified, request each event's revenue on Payouts after it ends."
+            "title": "Then you're paid automatically",
+            "text": "Once an account is verified, each event's revenue is paid into it a few days after the event ends."
           }
         }
       },
@@ -2124,9 +2098,51 @@
         "title": "Paid to",
         "manage": "Manage",
         "setupTitle": "Set up where you get paid",
-        "setupText": "Add a payout account so you can request your ticket revenue. It only takes a few minutes.",
+        "setupText": "Add a payout account so your ticket revenue can be paid out to you. It only takes a few minutes.",
         "setup": "Set up payout account",
         "more": "{n} more country | {n} more countries"
+      },
+      "money": {
+        "title": "Balance",
+        "loadError": "We couldn't load your balance.",
+        "empty": "Nothing to pay out yet. Ticket revenue shows here once you sell, and is paid out {days} days after each event ends.",
+        "available": "Available",
+        "negative": "Refunds made after an earlier payout. This comes off your next payout.",
+        "needsAccount": "Set up your payout account for this country to receive it.",
+        "setUp": "Set up",
+        "belowMin": "Paid out once it reaches {amount}.",
+        "next": "Goes out with the next daily payout.",
+        "upcoming": "Upcoming",
+        "upcomingNext": "Next on {date}",
+        "inTransit": "On its way",
+        "paidOut": "Paid out",
+        "onHold": "{amount} from cancelled events, kept for buyers' refunds.",
+        "events": "Where it comes from",
+        "cancelled": "Cancelled",
+        "releases": "Available on {date}",
+        "orders": "{n} order | {n} orders",
+        "allEvents": "Show all {n}",
+        "how": "Revenue is ticket prices without the Lykpass service fee. It becomes available {days} days after an event ends, so refunds are settled first, and is paid out once a day.",
+        "ownerOnly": "Only an owner can see the balance and payouts."
+      },
+      "history": {
+        "title": "Past payouts",
+        "loadError": "We couldn't load your payouts.",
+        "empty": "No payouts yet.",
+        "more": "Show more",
+        "s": {
+          "PENDING": "Sending",
+          "PROCESSING": "On its way",
+          "PAID": "Paid",
+          "FAILED": "Returned"
+        },
+        "failed": "The payment provider couldn't deliver it. The amount is back in your balance and goes out with a later payout. Check your payout account.",
+        "details": "What it paid for",
+        "detailsError": "We couldn't load the details.",
+        "hide": "Show less",
+        "sales": "Sales {amount}",
+        "refunds": "Refunded {amount}",
+        "returned": "An earlier payout, sent again"
       }
     },
     "stream": {

@@ -433,16 +433,12 @@
       }
     },
     "payouts": {
-      "intro": "Ticketumsätze werden nach deinem Event ausgezahlt. Jede Auszahlung gibt ein Mensch bei Lykpass frei.",
+      "intro": "Ticketeinnahmen werden automatisch auf dein Auszahlungskonto ausgezahlt, ein paar Tage nach dem Ende jedes Events.",
       "account": "Auszahlungskonto",
       "accountVerified": "Vom Zahlungsanbieter verifiziert.",
-      "accountMissing": "Noch nicht hinzugefügt. Ohne Konto kannst du keine Auszahlung beantragen.",
+      "accountMissing": "Noch nicht hinzugefügt. Du brauchst eins, um Auszahlungen zu erhalten.",
       "addAccount": "Konto hinzufügen",
       "verified": "Verifiziert",
-      "byEvent": "Nach Event",
-      "gross": "brutto {amount}",
-      "request": "Auszahlung beantragen",
-      "note": "Brutto heißt vor Gebühren des Zahlungsanbieters und etwaigen Gebühren aus deinem Vertrag, die auf jeder Auszahlungsabrechnung stehen. Lykluk-Geschenke und Verkäufe im Stream zahlt Lykluk aus, sie gehören nicht dazu.",
       "dlgTitle": "Auszahlungskonto hinzufügen",
       "dlgText": "Deine Identitäts- und Bankdaten gibst du auf den sicheren Seiten des Zahlungsanbieters ein. Lykpass sieht oder speichert sie nie.",
       "continue": "Weiter zum Anbieter",
@@ -481,28 +477,6 @@
         "providerTermsLink": "Geschäftsbedingungen von {provider}",
         "notSetUp": "Nicht eingerichtet",
         "actionNeeded": "Handlung nötig"
-      },
-      "st": {
-        "ready": "Bereit zur Anfrage",
-        "approved": "Freigegeben",
-        "hold": "Zurückgehalten",
-        "requested": "Beantragt",
-        "nothing": "Nichts auszuzahlen",
-        "after": "Nach dem Event",
-        "account": "Konto fehlt"
-      },
-      "why": {
-        "approved": "Wird vom Zahlungsanbieter im üblichen Rhythmus ausgezahlt.",
-        "held": "Wird vom Lykpass-Team geprüft.",
-        "requested": "Wartet auf die Prüfung durch einen Menschen bei Lykpass.",
-        "cancelled": "Abgesagt: Der Ticketumsatz geht als Erstattung an die Käufer zurück.",
-        "review": "Das Inserat wird geprüft.",
-        "after": "Möglich, sobald es am {date} vorbei ist.",
-        "refunds": "{n} Erstattungsantrag ist noch offen. Er wird zuerst entschieden. | {n} Erstattungsanträge sind noch offen. Sie werden zuerst entschieden.",
-        "account": "Füg zuerst ein Auszahlungskonto hinzu."
-      },
-      "toast": {
-        "requested": "Auszahlung beantragt. Ein Mensch bei Lykpass prüft sie; du kannst sie weder beschleunigen noch selbst freigeben."
       },
       "countries": {
         "title": "Auszahlungskonten",
@@ -570,7 +544,7 @@
         "save": "Mobile Money speichern"
       },
       "accounts": {
-        "intro": "Hierhin zahlt Lykpass deine Ticketeinnahmen aus. Du brauchst ein verifiziertes Konto, bevor du eine Auszahlung anfordern kannst.",
+        "intro": "Hierhin zahlt Lykpass deine Ticketeinnahmen aus. Auszahlungen starten, sobald ein Konto verifiziert ist.",
         "how": {
           "title": "Gut zu wissen",
           "private": {
@@ -582,8 +556,8 @@
             "text": "Er bestätigt, dass das Konto auf deinen Namen oder den deines Unternehmens läuft, bevor etwas eingezahlt wird."
           },
           "request": {
-            "title": "Dann dein Geld anfordern",
-            "text": "Sobald ein Konto verifiziert ist, forderst du die Einnahmen jedes Events nach dessen Ende unter Auszahlungen an."
+            "title": "Dann wirst du automatisch bezahlt",
+            "text": "Sobald ein Konto verifiziert ist, werden die Einnahmen jedes Events ein paar Tage nach dessen Ende darauf ausgezahlt."
           }
         }
       },
@@ -591,9 +565,51 @@
         "title": "Ausgezahlt auf",
         "manage": "Verwalten",
         "setupTitle": "Leg fest, wohin du ausgezahlt wirst",
-        "setupText": "Füg ein Auszahlungskonto hinzu, damit du deine Ticketeinnahmen anfordern kannst. Das dauert nur ein paar Minuten.",
+        "setupText": "Füg ein Auszahlungskonto hinzu, damit wir dir deine Ticketeinnahmen auszahlen können. Das dauert nur ein paar Minuten.",
         "setup": "Auszahlungskonto einrichten",
         "more": "{n} weiteres Land | {n} weitere Länder"
+      },
+      "money": {
+        "title": "Guthaben",
+        "loadError": "Wir konnten dein Guthaben nicht laden.",
+        "empty": "Noch nichts auszuzahlen. Deine Einnahmen erscheinen hier, sobald du verkaufst, und werden {days} Tage nach dem Ende jedes Events ausgezahlt.",
+        "available": "Verfügbar",
+        "negative": "Erstattungen nach einer früheren Auszahlung. Der Betrag wird von deiner nächsten Auszahlung abgezogen.",
+        "needsAccount": "Richte dein Auszahlungskonto für dieses Land ein, um es zu erhalten.",
+        "setUp": "Einrichten",
+        "belowMin": "Wird ausgezahlt, sobald es {amount} erreicht.",
+        "next": "Geht mit der nächsten täglichen Auszahlung raus.",
+        "upcoming": "Demnächst",
+        "upcomingNext": "Nächste am {date}",
+        "inTransit": "Unterwegs",
+        "paidOut": "Ausgezahlt",
+        "onHold": "{amount} aus abgesagten Events, zurückbehalten für Erstattungen an Käufer.",
+        "events": "Woher es kommt",
+        "cancelled": "Abgesagt",
+        "releases": "Verfügbar am {date}",
+        "orders": "{n} Bestellung | {n} Bestellungen",
+        "allEvents": "Alle {n} anzeigen",
+        "how": "Einnahmen sind die Ticketpreise ohne die Lykpass-Servicegebühr. Sie werden {days} Tage nach dem Ende eines Events verfügbar, damit Erstattungen zuerst geklärt werden, und einmal täglich ausgezahlt.",
+        "ownerOnly": "Nur Inhaber können Guthaben und Auszahlungen sehen."
+      },
+      "history": {
+        "title": "Bisherige Auszahlungen",
+        "loadError": "Wir konnten deine Auszahlungen nicht laden.",
+        "empty": "Noch keine Auszahlungen.",
+        "more": "Mehr anzeigen",
+        "s": {
+          "PENDING": "Wird gesendet",
+          "PROCESSING": "Unterwegs",
+          "PAID": "Ausgezahlt",
+          "FAILED": "Zurückgebucht"
+        },
+        "failed": "Der Zahlungsanbieter konnte sie nicht auszahlen. Der Betrag ist zurück in deinem Guthaben und geht mit einer späteren Auszahlung raus. Prüf dein Auszahlungskonto.",
+        "details": "Wofür sie war",
+        "detailsError": "Wir konnten die Details nicht laden.",
+        "hide": "Weniger anzeigen",
+        "sales": "Verkäufe {amount}",
+        "refunds": "Erstattet {amount}",
+        "returned": "Eine frühere Auszahlung, erneut gesendet"
       }
     },
     "stream": {
