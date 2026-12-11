@@ -1820,7 +1820,7 @@
         "afternoon": "Buenas tardes, {name}",
         "evening": "Buenas noches, {name}"
       },
-      "intro": "Así van tus eventos. En este prototipo, las cifras son datos de ejemplo.",
+      "intro": "Así van tus eventos.",
       "summary": "Resumen",
       "gross": "Ventas brutas de entradas",
       "grossNote": "{tickets} en {events}, antes de las comisiones del proveedor de pagos",

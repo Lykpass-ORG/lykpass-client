@@ -1820,7 +1820,7 @@
         "afternoon": "Good afternoon, {name}",
         "evening": "Good evening, {name}"
       },
-      "intro": "Here's how your events are doing. Figures are sample data in this prototype.",
+      "intro": "Here's how your events are doing.",
       "summary": "Summary",
       "gross": "Gross ticket sales",
       "grossNote": "{tickets} across {events}, before payment provider fees",

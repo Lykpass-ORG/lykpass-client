@@ -222,7 +222,7 @@
         "afternoon": "Guten Tag, {name}",
         "evening": "Guten Abend, {name}"
       },
-      "intro": "So laufen deine Events. In diesem Prototyp sind alle Zahlen Beispieldaten.",
+      "intro": "So laufen deine Events.",
       "summary": "Zusammenfassung",
       "gross": "Brutto-Ticketumsatz",
       "grossNote": "{tickets} über {events}, vor Gebühren des Zahlungsanbieters",
