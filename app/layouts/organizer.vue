@@ -49,7 +49,8 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
       <header class="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-sep bg-paper/95 px-3 backdrop-blur sm:px-6 lg:px-8">
         <div class="flex min-w-0 flex-1 items-center gap-2">
           <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink/80 hover:bg-tint lg:hidden" :aria-label="t('org.layout.openSidebar')" @click="drawer = true"><Menu class="h-5 w-5" aria-hidden /></button>
-          <h1 class="truncate font-sans text-base font-medium max-sm:sr-only">{{ title }}</h1>
+          <!-- Only where the bar has room for it beside the search: on phones and tablets it would be cut to a letter or two. -->
+          <h1 class="truncate font-sans text-base font-medium max-xl:sr-only">{{ title }}</h1>
         </div>
         <button type="button" class="hidden w-full max-w-sm items-center gap-2.5 rounded-ctl bg-grp py-2 pl-3.5 pr-2 text-left text-sm text-mute transition-colors hover:bg-tint-2 md:flex" aria-haspopup="dialog" :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'" @click="palette = true">
           <Search class="h-4 w-4 shrink-0" aria-hidden /><span class="flex-1 truncate">{{ t('org.layout.searchOrAsk') }}</span><kbd class="rounded-tag bg-surface px-1.5 py-0.5 font-mono text-[0.7rem] ring-1 ring-sep">{{ isMac ? '⌘K' : t('org.layout.ctrlK') }}</kbd>
