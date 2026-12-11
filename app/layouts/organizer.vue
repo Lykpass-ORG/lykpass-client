@@ -47,7 +47,7 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
     <div class="relative min-w-0 flex-1 overflow-y-auto">
       <OrgNetworkBanner />
       <header class="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-sep bg-paper/95 px-3 backdrop-blur sm:px-6 lg:px-8">
-        <div class="flex min-w-0 flex-1 items-center gap-2">
+        <div class="flex min-w-0 flex-1 items-center gap-2 md:flex-none xl:flex-1">
           <button type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink/80 hover:bg-tint lg:hidden" :aria-label="t('org.layout.openSidebar')" @click="drawer = true"><Menu class="h-5 w-5" aria-hidden /></button>
           <!-- Only where the bar has room for it beside the search: on phones and tablets it would be cut to a letter or two. -->
           <h1 class="truncate font-sans text-base font-medium max-xl:sr-only">{{ title }}</h1>
