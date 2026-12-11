@@ -2421,7 +2421,16 @@
       "noLive": {
         "title": "Rien de publié pour l’instant",
         "text": "Publiez un événement : ses ventes, ses prévisions et ses participants s’afficheront ici."
-      }
+      },
+      "seeAllEvents": "Voir les {n} événements",
+      "seeAllDrafts": "Voir les {n} brouillons",
+      "bestSellers": "Meilleures ventes",
+      "noSalesYet": "Aucun billet vendu pour l’instant. Vos meilleures ventes s’afficheront ici dès la première vente.",
+      "andMore": "et {n} autre événement | et {n} autres événements",
+      "nextUp": "À venir",
+      "nextUpHint": "Vos prochains événements. Choisissez-en un pour voir ses ventes et ses prévisions ci-dessous.",
+      "latest": "Derniers événements",
+      "latestHint": "Rien n’est prévu. Voici vos événements les plus récents."
     },
     "extras": {
       "title": "Plus pour votre page d’événement",
@@ -3131,6 +3140,14 @@
     "hint": {
       "about": "En savoir plus : {label}",
       "more": "Plus d’informations"
+    },
+    "pager": {
+      "label": "Pages",
+      "showing": "{from} à {to} sur {total}",
+      "prev": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {n}",
+      "pageOf": "Page {page} sur {pages}"
     }
   }
 }

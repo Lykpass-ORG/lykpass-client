@@ -94,7 +94,16 @@
       "noLive": {
         "title": "Nothing published yet",
         "text": "Publish an event and its sales, forecast and attendees show up here."
-      }
+      },
+      "seeAllEvents": "See all {n} events",
+      "seeAllDrafts": "See all {n} drafts",
+      "bestSellers": "Best sellers",
+      "noSalesYet": "No tickets sold yet. Your best sellers show up here after the first sale.",
+      "andMore": "and {n} more event | and {n} more events",
+      "nextUp": "Next up",
+      "nextUpHint": "Your next events. Pick one to see its sales and forecast below.",
+      "latest": "Latest events",
+      "latestHint": "Nothing is coming up. These are your most recent events."
     },
     "extras": {
       "title": "More for your event page",

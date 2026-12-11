@@ -22,6 +22,14 @@
     "hint": {
       "about": "En savoir plus : {label}",
       "more": "Plus d’informations"
+    },
+    "pager": {
+      "label": "Pages",
+      "showing": "{from} à {to} sur {total}",
+      "prev": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {n}",
+      "pageOf": "Page {page} sur {pages}"
     }
   }
 }

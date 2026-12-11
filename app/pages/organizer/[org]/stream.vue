@@ -7,6 +7,7 @@ useHead(() => ({ title: `${t('org.nav.stream')} · Lykpass` }))
 const org = useOrganizer()
 const list = usePublicOrgEvents()
 const online = computed(() => list.value.filter((e) => e.format !== 'in-person'))
+const paged = usePaged(online, 5)
 const sourceOptions = computed(() => [{ value: 'lykluk' as const, label: 'Lykluk Live', hint: t('org.stream.src.lyklukHint') }, { value: 'external' as const, label: t('org.stream.src.external'), hint: t('org.stream.src.externalHint') }])
 const consent = ref(false)
 const showLink = ref(false)
@@ -30,8 +31,8 @@ const inputCls = 'mt-1 w-full min-w-0 rounded-card border border-line bg-paper p
 
     <p v-if="!online.length" class="mt-8 rounded-card bg-tint p-6 text-mute"><i18n-t keypath="org.stream.none" scope="global"><template #link><NuxtLink :to="orgPath('/organizer/new')" class="font-medium text-brand-ink underline underline-offset-4">{{ t('org.stream.noneLink') }}</NuxtLink></template></i18n-t></p>
 
-    <ul class="mt-8 space-y-6">
-      <li v-for="e in online" :key="e.id" class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6">
+    <ul id="stream-list" class="mt-8 scroll-mt-24 space-y-6">
+      <li v-for="e in paged.rows.value" :key="e.id" class="rounded-card bg-surface ring-1 ring-sep p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="min-w-0"><p class="font-display text-xl font-semibold [overflow-wrap:anywhere]">{{ e.title }}</p><p class="text-sm text-mute">{{ fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }, e.timezone) }} · {{ fmtTime(e.startsAt, e.timezone) }}–{{ fmtTime(e.endsAt, e.timezone) }} {{ zoneLabel(e.timezone, e.startsAt) }}</p></div>
           <UiStatusBadge :status="shownStatus(e)" />
@@ -54,6 +55,7 @@ const inputCls = 'mt-1 w-full min-w-0 rounded-card border border-line bg-paper p
         <p class="mt-3 text-xs text-mute">{{ t('org.stream.gifts') }}</p>
       </li>
     </ul>
+    <UiPager v-model="paged.page.value" :total="paged.total.value" :per-page="paged.perPage" scroll-to="stream-list" />
 
     <div v-if="showLink" class="fixed inset-0 z-[70] grid place-items-end bg-night/70 backdrop-blur-sm sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lk-h" @click.self="showLink = false">
       <div class="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:rounded-panel sm:p-6">

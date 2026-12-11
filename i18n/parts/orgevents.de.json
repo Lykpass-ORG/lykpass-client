@@ -94,7 +94,16 @@
       "noLive": {
         "title": "Noch nichts veröffentlicht",
         "text": "Veröffentliche ein Event, dann erscheinen hier Verkäufe, Prognose und Gäste."
-      }
+      },
+      "seeAllEvents": "Alle {n} Events ansehen",
+      "seeAllDrafts": "Alle {n} Entwürfe ansehen",
+      "bestSellers": "Meistverkauft",
+      "noSalesYet": "Noch keine Tickets verkauft. Nach dem ersten Verkauf siehst du hier deine meistverkauften Events.",
+      "andMore": "und {n} weiteres Event | und {n} weitere Events",
+      "nextUp": "Als Nächstes",
+      "nextUpHint": "Deine nächsten Events. Wähle eines aus, um unten Verkäufe und Prognose zu sehen.",
+      "latest": "Letzte Events",
+      "latestHint": "Es steht nichts an. Das sind deine letzten Events."
     },
     "extras": {
       "title": "Mehr für deine Eventseite",

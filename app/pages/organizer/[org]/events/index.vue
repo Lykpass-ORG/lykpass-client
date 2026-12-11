@@ -13,7 +13,9 @@ const actions = useEventActions()
 
 type Tab = 'all' | 'drafts' | 'upcoming' | 'past' | 'cancelled'
 const tabs: Tab[] = ['all', 'drafts', 'upcoming', 'past', 'cancelled']
-const tab = ref<Tab>('all')
+const route = useRoute()
+/** `?tab=drafts` opens on that filter (the dashboard links here that way). */
+const tab = ref<Tab>(tabs.includes(route.query.tab as Tab) ? (route.query.tab as Tab) : 'all')
 const q = ref('')
 const inTab = (e: LykEvent, which: Tab) => {
   const s = orgEventState(e)
@@ -30,6 +32,8 @@ const rows = computed(() => {
   // What is coming up reads soonest first; everything else newest first (the store's order).
   return tab.value === 'upcoming' ? [...list].reverse() : list
 })
+/** Ten at a time; the page is in the address, so a reload or the back button returns to it. */
+const paged = usePaged(rows, 10, { query: 'page', resetOn: [tab, q] })
 /** The row of filters scrolls sideways on a phone: a tapped one that was half off the edge slides into view. */
 const pickTab = (k: Tab, e: MouseEvent) => { tab.value = k; (e.currentTarget as HTMLElement).scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }) }
 const onTabKey = (e: KeyboardEvent) => {
@@ -81,7 +85,7 @@ const menu = (e: LykEvent): RowMenuItem[] => {
     </div>
 
     <template v-else>
-      <div class="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div id="evt-top" class="flex min-w-0 scroll-mt-24 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div class="hide-scrollbar -mx-4 min-w-0 overflow-x-auto overscroll-x-contain px-4 py-1 sm:-mx-1 sm:px-1" role="tablist" :aria-label="t('orgEvents.list.filter')" @keydown="onTabKey">
           <div class="flex w-max gap-1.5">
             <button v-for="k in tabs" :id="`evt-tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="evt-panel" :tabindex="tab === k ? 0 : -1"
@@ -107,7 +111,7 @@ const menu = (e: LykEvent): RowMenuItem[] => {
           <UiAppButton v-else-if="tab !== 'all'" variant="soft" class="mt-4" @click="tab = 'all'">{{ t('orgEvents.list.showAll') }}</UiAppButton>
         </div>
         <ul v-else class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
-          <li v-for="(e, i) in rows" :key="e.id" class="flex min-w-0 items-center gap-3 px-3 py-3 sm:gap-4 sm:px-4" :class="[i ? 'border-t border-sep' : '', actions.busy.value === e.id ? 'opacity-60' : '']" :aria-busy="actions.busy.value === e.id">
+          <li v-for="(e, i) in paged.rows.value" :key="e.id" class="flex min-w-0 items-center gap-3 px-3 py-3 sm:gap-4 sm:px-4" :class="[i ? 'border-t border-sep' : '', actions.busy.value === e.id ? 'opacity-60' : '']" :aria-busy="actions.busy.value === e.id">
             <NuxtLink :to="actions.managePath(e)" class="group flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
               <img :src="e.image" alt="" loading="lazy" class="aspect-video w-16 shrink-0 rounded-tag bg-tint object-cover sm:w-24">
               <span class="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row md:items-center md:gap-4">
@@ -128,6 +132,7 @@ const menu = (e: LykEvent): RowMenuItem[] => {
             <OrgEventRowMenu :items="menu(e)" :label="t('orgEvents.list.menu', { title: e.title })" :disabled="!!actions.busy.value" />
           </li>
         </ul>
+        <UiPager v-model="paged.page.value" :total="paged.total.value" :per-page="paged.perPage" scroll-to="evt-top" />
       </div>
     </template>
 

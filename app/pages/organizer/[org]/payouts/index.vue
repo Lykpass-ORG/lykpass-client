@@ -26,6 +26,7 @@ const rows = computed(() => list.value.map((e) => {
   else if (!accountReady.value) status = { tone: 'warn', label: t('org.payouts.st.account'), why: t('org.payouts.why.account'), can: false }
   return { e, status, gross: grossOf(e), open }
 }))
+const paged = usePaged(rows, 8)
 const request = (slug: string) => { org.value.payouts[slug] = { state: 'requested', at: Date.now() }; toast.push(t('org.payouts.toast.requested')) }
 const tones = { ok: 'bg-ok-tint text-ok', warn: 'bg-warn-tint text-warn', mute: 'bg-line text-mute', bad: 'bg-bad-tint text-bad' }
 </script>
@@ -36,9 +37,9 @@ const tones = { ok: 'bg-ok-tint text-ok', warn: 'bg-warn-tint text-warn', mute: 
 
     <OrgPayoutDestinations />
 
-    <section aria-labelledby="ev-h"><h3 id="ev-h" class="mb-3 px-0.5 font-display text-xl font-semibold">{{ t('org.payouts.byEvent') }}</h3>
+    <section aria-labelledby="ev-h"><h3 id="ev-h" class="mb-3 scroll-mt-24 px-0.5 font-display text-xl font-semibold">{{ t('org.payouts.byEvent') }}</h3>
       <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
-        <li v-for="(r, i) in rows" :key="r.e.id" class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-5" :class="i ? 'border-t border-sep' : ''">
+        <li v-for="(r, i) in paged.rows.value" :key="r.e.id" class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-5" :class="i ? 'border-t border-sep' : ''">
           <div class="min-w-0 flex-1"><p class="truncate font-semibold">{{ r.e.title }}</p><p class="text-sm text-mute [overflow-wrap:anywhere]">{{ fmtDate(r.e.startsAt, undefined, r.e.timezone) }} · {{ t('org.payouts.gross', { amount: naira(r.gross, r.e.currency) }) }}</p><p v-if="r.status.why" class="mt-0.5 text-sm text-mute">{{ r.status.why }}</p></div>
           <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 sm:justify-end">
             <span class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="tones[r.status.tone]">{{ r.status.label }}</span>
@@ -46,6 +47,7 @@ const tones = { ok: 'bg-ok-tint text-ok', warn: 'bg-warn-tint text-warn', mute: 
           </div>
         </li>
       </ul>
+      <UiPager v-model="paged.page.value" :total="paged.total.value" :per-page="paged.perPage" scroll-to="ev-h" />
     </section>
     <div class="flex items-start gap-3 rounded-card bg-surface ring-1 ring-sep p-4 text-sm text-mute"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><p>{{ t('org.payouts.note') }}</p></div>
   </div>
