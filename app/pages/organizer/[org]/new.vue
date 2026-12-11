@@ -377,8 +377,7 @@ const resumeDraft = async () => {
   // If it was already saved as a draft on the API, carry on with that one; if it is gone, this starts a new one.
   const fresh = () => tiers.value.forEach((x) => { delete x.id })
   if (typeof v.eventId !== 'string') { fresh(); return }
-  await store.load()
-  const saved = store.byId(v.eventId)
+  const saved = await store.refresh(v.eventId).catch(() => null)
   if (!saved || saved.status !== 'draft') { fresh(); return }
   eventId.value = saved.id
   savedCurrency.value = saved.currency

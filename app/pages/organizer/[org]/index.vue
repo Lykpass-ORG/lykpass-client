@@ -1,29 +1,67 @@
 <script setup lang="ts">
-import { AlertCircle, CalendarDays, ChevronRight, FilePenLine, Info, ListChecks, Radio, Sparkles, Ticket, TriangleAlert, Users, Wallet, RotateCcw } from 'lucide-vue-next'
+import { AlertCircle, CalendarDays, ChevronRight, FilePenLine, Info, ListChecks, Radio, Sparkles, Ticket, TriangleAlert, Users, Wallet } from 'lucide-vue-next'
 import type { Component } from 'vue'
 import { confidenceLabel } from '~/composables/useForecast'
+import { PICKABLE } from '~/composables/useChosenEvent'
+import type { LykEvent } from '~/types'
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
 const orgPath = useOrgPath()
 useHead(() => ({ title: `${t('org.nav.dashboard')} · Lykpass` }))
 const org = useOrganizer()
-const orders = useOrders()
 const store = useMyEvents()
-/** Everything below is about events people can see: drafts get their own "finish and publish" list. */
-const list = usePublicOrgEvents()
-const drafts = computed(() => store.events.value.filter((e) => e.status === 'draft'))
-const ready = computed(() => !store.loading.value)
-/** Money is shown in the currency the organizer sells in. */
-const currency = computed(() => list.value[0]?.currency)
+const orgId = store.orgId
+/*
+ * Everything here is asked of the API: the totals come added up over every event (useEventSummary), and
+ * the lists are only the few rows shown. The totals are about events people can see: drafts get their
+ * own "finish and publish" list.
+ */
+const { summary, status, load: loadSummary } = useEventSummary()
 const selectedSlug = ref('')
 const isOver = (e: { status: string; endsAt: string }) => ['ended', 'cancelled'].includes(e.status) || new Date(e.endsAt) < new Date()
 /** A dashboard is a glance, not the list: a handful of each, and a link to the rest. */
 const SHOWN = 5
 const DRAFTS_SHOWN = 3
-/** What is next, soonest first. With nothing coming up, the most recent events instead. */
-const upcoming = computed(() => list.value.filter((e) => !isOver(e)).reverse())
-const shown = computed(() => (upcoming.value.length ? upcoming.value : list.value).slice(0, SHOWN))
-const sel = computed(() => list.value.find((e) => e.slug === selectedSlug.value) ?? shown.value[0])
+/** What is next, soonest first. With nothing coming up, `latest`: the most recent events instead. */
+const upcoming = shallowRef<LykEvent[]>([])
+const latest = shallowRef<LykEvent[]>([])
+const drafts = shallowRef<LykEvent[]>([])
+const lists = ref<'loading' | 'ready' | 'error'>('loading')
+let run = 0
+const loadLists = async (fresh = false) => {
+  const mine = ++run
+  if (fresh || lists.value === 'error') lists.value = 'loading'
+  try {
+    const [next, unfinished] = await Promise.all([
+      store.readPage({ status: ['PUBLISHED'], when: 'UPCOMING', limit: SHOWN }),
+      store.readPage({ status: ['DRAFT'], limit: DRAFTS_SHOWN }),
+    ])
+    const recent = next.items.length ? [] : (await store.readPage({ status: PICKABLE, limit: SHOWN })).items
+    if (mine !== run) return
+    upcoming.value = next.items
+    latest.value = recent
+    drafts.value = unfinished.items
+    lists.value = 'ready'
+  } catch {
+    if (mine === run && lists.value !== 'ready') lists.value = 'error'
+  }
+}
+const retry = () => { void loadSummary(); void loadLists() }
+watch(orgId, (id) => { if (id) { selectedSlug.value = ''; void loadLists(true) } }, { immediate: true })
+// Coming back to the dashboard asks for the totals again; what is known stays on screen meanwhile.
+onMounted(() => { void loadSummary() })
+const failed = computed(() => status.value === 'error' || lists.value === 'error')
+const ready = computed(() => !!summary.value && lists.value === 'ready')
+const counts = computed(() => summary.value?.counts ?? { all: 0, drafts: 0, upcoming: 0, past: 0, cancelled: 0 })
+/** Events people can see. */
+const live = computed(() => counts.value.all - counts.value.drafts)
+/** Gross in the currency that sold the most; any other currency stands on its own, never added in. */
+const gross = computed(() => {
+  const [main, ...rest] = summary.value?.sales ?? []
+  return { main: fmtNaira(main?.gross ?? 0, main?.currency), others: rest.filter((x) => x.gross > 0).map((x) => fmtNaira(x.gross, x.currency)) }
+})
+const shown = computed(() => (upcoming.value.length ? upcoming.value : latest.value))
+const sel = computed(() => shown.value.find((e) => e.slug === selectedSlug.value) ?? shown.value[0])
 const fc = computed(() => (sel.value ? forecastFor(sel.value) : null))
 const att = computed(() => (sel.value && fc.value?.enough ? attendanceFor(sel.value, fc.value.finalMid) : null))
 
@@ -34,19 +72,17 @@ const hello = computed(() => t(`org.dashboard.greeting.${now.getHours() < 12 ? '
 const today = computed(() => fmtDate(now, { weekday: 'long', day: 'numeric', month: 'long' }))
 
 const totals = computed(() => {
-  const sold = list.value.reduce((s, e) => s + soldOf(e), 0)
-  const gross = list.value.reduce((s, e) => s + grossOf(e), 0)
-  const group = list.value.reduce((s, e) => s + e.tiers.filter((t) => t.groupSize > 1).reduce((a, t) => a + (t.capacity - t.remaining), 0), 0)
-  return { sold, gross, group, groupPct: sold ? Math.round((group / sold) * 100) : 0, guests: org.value.guests.length, upcoming: list.value.filter((e) => !isOver(e)).length }
+  const sold = summary.value?.ticketsSold ?? 0
+  const group = summary.value?.groupTickets ?? 0
+  return { sold, group, groupPct: sold ? Math.round((group / sold) * 100) : 0, guests: org.value.guests.length }
 })
 const palette = ['var(--brand)', 'color-mix(in srgb, var(--ink) 82%, transparent)', 'color-mix(in srgb, var(--ink) 58%, transparent)', 'color-mix(in srgb, var(--ink) 40%, transparent)', 'color-mix(in srgb, var(--ink) 26%, transparent)', 'color-mix(in srgb, var(--ink) 16%, transparent)']
 /** The events that sold the most, and how many more sold something. Nothing is listed before the first sale. */
 const bySales = computed(() => {
   const total = Math.max(1, totals.value.sold)
-  const sellers = list.value.map((e) => ({ name: e.title, sold: soldOf(e) })).filter((b) => b.sold > 0).sort((a, b) => b.sold - a.sold)
-  const top = sellers.slice(0, SHOWN).map((b, i) => ({ ...b, pct: (b.sold / total) * 100, color: palette[i % palette.length]! }))
-  const rest = sellers.slice(SHOWN)
-  return { top, more: rest.length, morePct: (rest.reduce((s, b) => s + b.sold, 0) / total) * 100 }
+  const best = summary.value?.bestSellers ?? []
+  const top = best.map((b, i) => ({ id: b.id, name: b.title, sold: b.sold, pct: (b.sold / total) * 100, color: palette[i % palette.length]! }))
+  return { top, more: Math.max(0, (summary.value?.sellers ?? 0) - top.length), morePct: Math.max(0, 100 - top.reduce((x, b) => x + b.pct, 0)) }
 })
 const tiers = computed(() => {
   const e = sel.value
@@ -59,37 +95,33 @@ const tiers = computed(() => {
 interface Att { icon: Component; tone: string; text: string; to: string }
 const attention = computed(() => {
   const out: Att[] = []
-  const online = list.value.find((e) => e.format !== 'in-person' && !isOver(e))
+  const online = summary.value?.nextOnline
   if (online && !org.value.lyklukLinked) out.push({ icon: Radio, tone: 'text-brand-ink', text: t('org.dashboard.att.stream', { title: online.title }), to: '/organizer/stream' })
-  const refunds = orders.value.filter((o) => o.status === 'refund-requested' && list.value.some((e) => e.slug === o.eventSlug)).length
-  if (refunds) out.push({ icon: RotateCcw, tone: 'text-bad', text: t('org.dashboard.att.refunds', { n: refunds }, refunds), to: '/organizer/attendees' })
-  for (const e of list.value.filter((x) => !isOver(x))) {
-    const low = e.tiers.find((t) => t.remaining > 0 && t.remaining / t.capacity <= 0.12)
-    if (low) out.push({ icon: AlertCircle, tone: 'text-warn', text: t('org.dashboard.att.low', { tier: low.name, title: e.title, n: low.remaining }, low.remaining), to: '/organizer/attendees' })
-  }
-  const noGuests = list.value.find((e) => !isOver(e) && !org.value.guests.some((g) => g.slug === e.slug))
+  for (const x of summary.value?.lowStock ?? [])
+    out.push({ icon: AlertCircle, tone: 'text-warn', text: t('org.dashboard.att.low', { tier: x.tier, title: x.title, n: x.remaining }, x.remaining), to: `/organizer/attendees?event=${x.slug}` })
+  const noGuests = upcoming.value.find((e) => !org.value.guests.some((g) => g.slug === e.slug))
   if (noGuests) out.push({ icon: ListChecks, tone: 'text-mute', text: t('org.dashboard.att.noGuests', { title: noGuests.title }), to: '/organizer/attendees?tab=guestlist' })
-  const promo = list.value.find((e) => !isOver(e))
+  const promo = upcoming.value[0]
   if (promo) out.push({ icon: Sparkles, tone: 'text-mute', text: t('org.dashboard.att.promo', { title: promo.title }), to: '/organizer/marketing' })
   return out.slice(0, 4)
 })
-const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.max(1, capacityOf(e))) * 100)
+const pctOf = (e: LykEvent) => Math.round((soldOf(e) / Math.max(1, capacityOf(e))) * 100)
 </script>
 
 <template>
   <div class="dash">
-    <template v-if="!ready">
+    <div v-if="failed && !ready" class="mx-auto mt-10 max-w-md py-6 text-center" role="alert">
+      <TriangleAlert class="mx-auto h-10 w-10 text-warn" aria-hidden />
+      <h2 class="mt-4 font-display text-2xl font-semibold">{{ t('orgEvents.list.failed') }}</h2>
+      <p class="mt-1 text-mute">{{ t('auth.err.network') }}</p>
+      <UiAppButton class="mt-6" @click="retry">{{ t('orgEvents.list.retry') }}</UiAppButton>
+    </div>
+
+    <template v-else-if="!ready">
       <div class="space-y-3" aria-busy="true" :aria-label="t('org.dashboard.loading')"><div class="skel h-4 w-40 rounded-md" /><div class="skel h-10 w-72 rounded-lg" /><div class="mt-6 grid gap-3 md:grid-cols-2"><div class="skel h-44 rounded-panel" /><div class="skel h-44 rounded-panel" /></div><div class="grid grid-cols-2 gap-3 lg:grid-cols-4"><div v-for="i in 4" :key="i" class="skel h-28 rounded-panel" /></div></div>
     </template>
 
-    <div v-else-if="store.failed.value && !store.events.value.length" class="mx-auto mt-10 max-w-md py-6 text-center" role="alert">
-      <TriangleAlert class="mx-auto h-10 w-10 text-warn" aria-hidden />
-      <h2 class="mt-4 font-display text-2xl font-semibold">{{ t('orgEvents.list.failed') }}</h2>
-      <p class="mt-1 text-mute">{{ store.error.value || t('auth.err.network') }}</p>
-      <UiAppButton class="mt-6" @click="store.load(true)">{{ t('orgEvents.list.retry') }}</UiAppButton>
-    </div>
-
-    <template v-else-if="!store.events.value.length">
+    <template v-else-if="!counts.all">
       <div class="mx-auto mt-10 max-w-md py-6 text-center">
         <BrandBoris :size="84" class="mx-auto" grounded />
         <h2 class="mt-5 font-display text-3xl font-semibold">{{ t('org.dashboard.empty.title') }}</h2>
@@ -106,7 +138,7 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
       <section v-if="drafts.length" class="mb-10" aria-labelledby="dr-h">
         <div class="mb-3 px-0.5"><h2 id="dr-h" class="font-display text-3xl font-semibold">{{ t('orgEvents.dash.draftsTitle') }}</h2><p class="mt-1 text-sm text-mute">{{ t('orgEvents.dash.draftsHint') }}</p></div>
         <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
-          <li v-for="(e, i) in drafts.slice(0, DRAFTS_SHOWN)" :key="e.id" :class="i ? 'border-t border-sep' : ''">
+          <li v-for="(e, i) in drafts" :key="e.id" :class="i ? 'border-t border-sep' : ''">
             <NuxtLink :to="orgPath(`/organizer/events/${e.slug}`)" class="group flex min-w-0 items-center gap-3 px-4 py-3 transition-colors hover:bg-tint/70 active:bg-tint/70 sm:gap-4">
               <span class="grid h-12 w-12 shrink-0 place-items-center rounded-tag bg-tint text-mute"><FilePenLine class="h-5 w-5" :stroke-width="1.5" aria-hidden /></span>
               <span class="min-w-0 flex-1"><span class="block truncate font-medium">{{ e.title }}</span><span class="block truncate text-sm text-mute">{{ e.publishBlockers?.length ? t('orgEvents.dash.needs', { list: blockerList(e.publishBlockers) }) : t('orgEvents.dash.readyToPublish') }}</span></span>
@@ -114,32 +146,33 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
             </NuxtLink>
           </li>
         </ul>
-        <NuxtLink v-if="drafts.length > DRAFTS_SHOWN" :to="orgPath({ path: '/organizer/events', query: { tab: 'drafts' } })" class="mt-3 inline-flex min-h-10 items-center gap-1 px-0.5 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline">{{ t('orgEvents.dash.seeAllDrafts', { n: fmtNumber(drafts.length) }) }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink>
+        <NuxtLink v-if="counts.drafts > drafts.length" :to="orgPath({ path: '/organizer/events', query: { tab: 'drafts' } })" class="mt-3 inline-flex min-h-10 items-center gap-1 px-0.5 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline">{{ t('orgEvents.dash.seeAllDrafts', { n: fmtNumber(counts.drafts) }) }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink>
       </section>
 
-      <div v-if="!list.length" class="rounded-card bg-surface p-6 text-center ring-1 ring-sep sm:p-10">
+      <div v-if="!live" class="rounded-card bg-surface p-6 text-center ring-1 ring-sep sm:p-10">
         <h2 class="font-display text-2xl font-semibold">{{ t('orgEvents.dash.noLive.title') }}</h2>
         <p class="mx-auto mt-2 max-w-md text-mute">{{ t('orgEvents.dash.noLive.text') }}</p>
         <UiAppButton :to="orgPath('/organizer/events')" variant="soft" class="mt-5">{{ t('orgEvents.dash.allEvents') }}</UiAppButton>
       </div>
 
-      <section v-if="list.length" :aria-label="t('org.dashboard.summary')" class="space-y-3">
+      <section v-if="live" :aria-label="t('org.dashboard.summary')" class="space-y-3">
         <div class="dash-in rounded-card bg-surface p-5 text-ink ring-1 ring-sep [container-type:inline-size] sm:p-6">
           <div class="flex items-center gap-2 text-[0.82rem] text-mute"><Wallet class="h-4 w-4" :stroke-width="1.5" aria-hidden /> {{ t('org.dashboard.gross') }}</div>
-          <p class="tabular mt-3 font-display font-semibold leading-none" :style="{ '--chars': naira(totals.gross, currency).length, fontSize: 'min(5.5rem, calc(100cqw / var(--chars) * 2.2))' }">{{ naira(totals.gross, currency) }}</p>
-          <p class="mt-1.5 text-[0.9rem] text-mute">{{ t('org.dashboard.grossNote', { tickets: t('org.count.tickets', { n: fmtNumber(totals.sold) }, totals.sold), events: t('org.count.events', { n: fmtNumber(list.length) }, list.length) }) }}</p>
+          <p class="tabular mt-3 font-display font-semibold leading-none" :style="{ '--chars': gross.main.length, fontSize: 'min(5.5rem, calc(100cqw / var(--chars) * 2.2))' }">{{ gross.main }}</p>
+          <p v-if="gross.others.length" class="tabular mt-2 font-display text-2xl font-semibold leading-tight [overflow-wrap:anywhere]">+ {{ gross.others.join(' + ') }}</p>
+          <p class="mt-1.5 text-[0.9rem] text-mute">{{ t('org.dashboard.grossNote', { tickets: t('org.count.tickets', { n: fmtNumber(totals.sold) }, totals.sold), events: t('org.count.events', { n: fmtNumber(live) }, live) }) }}</p>
           <template v-if="bySales.top.length">
-            <div class="mt-5 flex h-2.5 gap-0.5 overflow-hidden rounded-tag bg-sep" role="img" :aria-label="t('org.dashboard.byEvent', { list: bySales.top.map((b) => `${b.name} ${b.sold}`).join(', ') })"><div v-for="b in bySales.top" :key="b.name" class="h-full" :style="{ width: b.pct + '%', background: b.color }" /><div v-if="bySales.more" class="h-full bg-line" :style="{ width: bySales.morePct + '%' }" /></div>
+            <div class="mt-5 flex h-2.5 gap-0.5 overflow-hidden rounded-tag bg-sep" role="img" :aria-label="t('org.dashboard.byEvent', { list: bySales.top.map((b) => `${b.name} ${b.sold}`).join(', ') })"><div v-for="b in bySales.top" :key="b.id" class="h-full" :style="{ width: b.pct + '%', background: b.color }" /><div v-if="bySales.more" class="h-full bg-line" :style="{ width: bySales.morePct + '%' }" /></div>
             <h3 class="mt-5 text-[0.82rem] font-semibold text-mute">{{ t('orgEvents.dash.bestSellers') }}</h3>
             <ul class="mt-2.5 grid gap-x-8 gap-y-2.5 text-[0.9rem] sm:grid-cols-2">
-              <li v-for="b in bySales.top" :key="b.name" class="flex min-w-0 items-center gap-2.5"><span class="h-2.5 w-2.5 shrink-0 rounded-[2px]" :style="{ background: b.color }" /><span class="min-w-0 flex-1 truncate text-mute">{{ b.name }}</span><span class="tabular font-semibold">{{ fmtNumber(b.sold) }}</span><span class="tabular w-10 text-right text-mute">{{ Math.round(b.pct) }}%</span></li>
+              <li v-for="b in bySales.top" :key="b.id" class="flex min-w-0 items-center gap-2.5"><span class="h-2.5 w-2.5 shrink-0 rounded-[2px]" :style="{ background: b.color }" /><span class="min-w-0 flex-1 truncate text-mute">{{ b.name }}</span><span class="tabular font-semibold">{{ fmtNumber(b.sold) }}</span><span class="tabular w-10 text-right text-mute">{{ Math.round(b.pct) }}%</span></li>
             </ul>
           </template>
           <p v-else class="mt-5 border-t border-sep pt-4 text-[0.9rem] text-mute">{{ t('orgEvents.dash.noSalesYet') }}</p>
-          <NuxtLink :to="orgPath('/organizer/events')" class="mt-4 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline"><template v-if="bySales.more">{{ t('orgEvents.dash.andMore', { n: fmtNumber(bySales.more) }, bySales.more) }} · </template>{{ t('orgEvents.dash.seeAllEvents', { n: fmtNumber(store.events.value.length) }) }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink>
+          <NuxtLink :to="orgPath('/organizer/events')" class="mt-4 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline"><template v-if="bySales.more">{{ t('orgEvents.dash.andMore', { n: fmtNumber(bySales.more) }, bySales.more) }} · </template>{{ t('orgEvents.dash.seeAllEvents', { n: fmtNumber(counts.all) }) }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink>
         </div>
         <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <OrgStatTile :icon="CalendarDays" tone="blue" :label="t('org.dashboard.tiles.upcoming')" :value="fmtNumber(totals.upcoming)" :footnote="t('org.dashboard.tiles.upcomingNote')" :delay="60" />
+          <OrgStatTile :icon="CalendarDays" tone="blue" :label="t('org.dashboard.tiles.upcoming')" :value="fmtNumber(counts.upcoming)" :footnote="t('org.dashboard.tiles.upcomingNote')" :delay="60" />
           <OrgStatTile :icon="Ticket" tone="teal" :label="t('org.dashboard.tiles.sold')" :value="fmtNumber(totals.sold)" :footnote="t('org.dashboard.tiles.soldNote')" :delay="110" />
           <OrgStatTile :icon="Users" tone="indigo" :label="t('org.dashboard.tiles.group')" :value="`${totals.groupPct}%`" :footnote="t('org.dashboard.tiles.groupNote', { n: fmtNumber(totals.group) })" :delay="160" :to="orgPath('/organizer/attendees')" />
           <OrgStatTile :icon="ListChecks" tone="green" :label="t('org.dashboard.tiles.guests')" :value="fmtNumber(totals.guests)" :footnote="t('org.dashboard.tiles.guestsNote')" :delay="210" :to="orgPath('/organizer/attendees?tab=guestlist')" />
@@ -158,7 +191,7 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
         </ul>
       </section>
 
-      <section v-if="list.length" class="mt-10" aria-labelledby="ev-h">
+      <section v-if="shown.length" class="mt-10" aria-labelledby="ev-h">
         <div class="mb-3 px-0.5"><h2 id="ev-h" class="font-display text-3xl font-semibold">{{ upcoming.length ? t('orgEvents.dash.nextUp') : t('orgEvents.dash.latest') }}</h2><p class="mt-1 text-sm text-mute">{{ upcoming.length ? t('orgEvents.dash.nextUpHint') : t('orgEvents.dash.latestHint') }}</p></div>
         <ul class="overflow-hidden rounded-card bg-surface ring-1 ring-sep">
           <li v-for="(e, i) in shown" :key="e.id" :class="i ? 'border-t border-sep' : ''">
@@ -173,7 +206,7 @@ const pctOf = (e: (typeof list.value)[number]) => Math.round((soldOf(e) / Math.m
             </button>
           </li>
         </ul>
-        <NuxtLink v-if="store.events.value.length > shown.length" :to="orgPath('/organizer/events')" class="mt-3 inline-flex min-h-10 items-center gap-1 px-0.5 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline">{{ t('orgEvents.dash.seeAllEvents', { n: fmtNumber(store.events.value.length) }) }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink>
+        <NuxtLink v-if="counts.all > shown.length" :to="orgPath('/organizer/events')" class="mt-3 inline-flex min-h-10 items-center gap-1 px-0.5 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline">{{ t('orgEvents.dash.seeAllEvents', { n: fmtNumber(counts.all) }) }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink>
       </section>
 
       <div v-if="sel" class="mt-10 flex flex-wrap items-center justify-between gap-3"><h2 class="font-display text-3xl font-semibold">{{ sel.title }}</h2><NuxtLink :to="orgPath(`/organizer/events/${sel.slug}`)" class="inline-flex shrink-0 items-center gap-1.5 rounded-ctl bg-grp px-4 py-2 text-sm font-semibold hover:bg-tint-2 active:bg-tint-2 max-sm:min-h-10">{{ t('org.nav.manageEvent') }} <ChevronRight class="h-4 w-4" aria-hidden /></NuxtLink></div>

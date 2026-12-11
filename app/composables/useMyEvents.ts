@@ -3,9 +3,8 @@ import type { LykEvent } from '~/types'
 import type { ApiEnvelope, ApiEvent, ApiEventInput, ApiEventTierInput, ApiEventTierUpdate, ApiEventUpdate, ApiLineupPhoto, ApiUploadTicket } from '~/utils/api'
 import type { DraftTier } from '~/composables/useCopilot'
 
-/** `idle`: nothing asked for yet (signed out, or no organizer); `error`: the list could not be read. */
-export type MyEventsStatus = 'idle' | 'loading' | 'ready' | 'error'
-interface MyEventsState { orgId: string | null; list: LykEvent[]; status: MyEventsStatus; error: string }
+/** The events opened or changed here, in the organizer's own view. Never the whole list: see readPage. */
+interface MyEventsState { orgId: string | null; list: LykEvent[] }
 /** What a change answers: the event as the API now has it, and the API's own message (already translated) for a toast. */
 export interface EventChange { event: LykEvent; message: string }
 /** One question for the organizer's own list (GET /organizers/me/events): every filter is applied by the API. */
@@ -25,43 +24,73 @@ export interface MyEventsQuery {
 /** How many events each tab of the list holds, for the same search. */
 export interface MyEventCounts { all: number; drafts: number; upcoming: number; past: number; cancelled: number }
 
-const PAGE = 100
-/** 20 pages of 100, for the dashboard and the manage pages. Lists people search or page (My events, the event pickers) ask the API for each page instead: readPage, counts. */
-const MAX_PAGES = 20
+/** One ticket tier and the event it is for. */
+export interface TierStock { eventId: string; slug: string; title: string; tierId: string; tier: string; sold: number; remaining: number }
+/** The dashboard's totals over every event (drafts only in `counts`). `gross` is in major units, per currency: never add currencies up. */
+export interface MyEventSummary {
+  counts: MyEventCounts
+  ticketsSold: number
+  /** Of those, tickets that admit more than one person. */
+  groupTickets: number
+  /** Most tickets first. Empty for door staff, who never see money. */
+  sales: Array<{ currency: string; tickets: number; gross: number }>
+  /** How many events sold at least one ticket. */
+  sellers: number
+  bestSellers: Array<{ id: string; slug: string; title: string; sold: number }>
+  bestTier: TierStock | null
+  /** For events coming up: nearly sold out, and sold out. */
+  lowStock: TierStock[]
+  soldOut: TierStock[]
+  nextOnline: { id: string; slug: string; title: string } | null
+}
+interface ApiTierStock { event_id: string; slug: string; title: string; tier_id: string; tier: string; sold: number; remaining: number }
+interface ApiEventSummary {
+  counts: MyEventCounts; tickets_sold: number; group_tickets: number; sales: MyEventSummary['sales']; sellers: number
+  best_sellers: MyEventSummary['bestSellers']; best_tier: ApiTierStock | null; low_stock: ApiTierStock[]; sold_out: ApiTierStock[]
+  next_online: MyEventSummary['nextOnline']
+}
+const toStock = (x: ApiTierStock): TierStock => ({ eventId: x.event_id, slug: x.slug, title: x.title, tierId: x.tier_id, tier: x.tier, sold: x.sold, remaining: x.remaining })
+
 const BASE = '/organizers/me/events'
-// Only the latest read counts: switching organizer while one is in flight must not show the old one's events.
-let run = 0
-let inflight: Promise<void> | null = null
-let watching = false
 // The organizer being worked in, computed once outside any component so it stays live after the first page that asked is gone.
 let sharedOrgId: ComputedRef<string | null> | null = null
 
 /**
  * The events of the organizer being worked in, drafts included, in the organizer's own view (tickets
- * sold, hidden tiers, what is missing before publishing). Read from GET /organizers/me/events when the
- * dashboard opens and again whenever the organizer changes; every change is saved by the API first and
- * the event is then replaced with what it answers. Published, listed events are mirrored into the
- * public catalogue (data/events.ts) so the attendee pages show the change at once.
+ * sold, hidden tiers, what is missing before publishing). Nothing is downloaded up front: lists ask for
+ * the page they show (readPage, counts), totals come added up (readSummary, through useEventSummary)
+ * and a page about one event opens it (`open`). What was opened or changed here is kept, so `byId`
+ * always has its latest version. Every change is saved by the API first and the event is then replaced
+ * with what it answers. Published, listed events are mirrored into the public catalogue
+ * (data/events.ts) so the attendee pages show the change at once.
  *
- * Reads return `LykEvent`s; `events` is newest first. Changes throw the API's `ApiError` when refused.
+ * Reads return `LykEvent`s. Changes throw the API's `ApiError` when refused.
  */
 export function useMyEvents() {
   const api = useApi()
   if (import.meta.client && !sharedOrgId) effectScope(true).run(() => { sharedOrgId = useCurrentOrganizerId() })
   const orgId = sharedOrgId ?? useCurrentOrganizerId()
-  const state = useState<MyEventsState>('my-events', () => ({ orgId: null, list: [], status: 'idle', error: '' }))
+  const state = useState<MyEventsState>('my-events', () => ({ orgId: null, list: [] }))
   /** Moves on each time one of the organizer's events is changed or deleted here: lists read from the API read again. */
   const revision = useState('my-events-rev', () => 0)
 
-  const sort = (list: LykEvent[]) => [...list].sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime() || a.id.localeCompare(b.id))
   /** Keep the public catalogue in step: listed public events are in it, drafts and unlisted ones are not. */
   const mirror = (e: LykEvent) => { if (e.status === 'draft' || e.visibility === 'unlisted') removeEvent(e.id); else upsertEvent(toPublicEvent(e)) }
+  const events = computed(() => (state.value.orgId === orgId.value ? state.value.list : []))
+  const byId = (id: string) => events.value.find((e) => e.id === id)
+  /** By its link (the address of the manage page) or its id, among the events opened or changed here. */
+  const find = (slugOrId: string) => events.value.find((e) => e.slug === slugOrId || e.id === slugOrId)
+  const keep = (e: LykEvent) => {
+    const id = orgId.value
+    if (!id || e.organizer.id !== id) return
+    state.value = { orgId: id, list: [...events.value.filter((x) => x.id !== e.id), e] }
+  }
   const adopt = (a: ApiEvent): LykEvent => {
     const e = toLykEvent(a)
-    if (e.organizer.id === state.value.orgId) state.value.list = sort([...state.value.list.filter((x) => x.id !== e.id), e])
+    keep(e)
     mirror(e)
     revision.value++
-    return state.value.list.find((x) => x.id === e.id) ?? e
+    return byId(e.id) ?? e
   }
   const changed = (res: ApiEnvelope<ApiEvent>): EventChange => ({ event: adopt(res.data), message: res.message })
 
@@ -77,10 +106,17 @@ export function useMyEvents() {
     if (cursor) p.set('cursor', cursor)
     return p
   }
-  /** One page of the organizer's events, searched, filtered, ordered and paged by the API (cached there). */
-  const readPage = async (query: MyEventsQuery, cursor: string | null = null): Promise<{ items: LykEvent[]; next: string | null }> => {
+  const fetchPage = async (query: MyEventsQuery, cursor: string | null) => {
     const res = await api.get<ApiEvent[]>(`${BASE}?${search(query, cursor)}`, true)
     return { items: res.data.map(toLykEvent), next: res.meta.pagination?.has_more ? res.meta.pagination.next_cursor ?? null : null }
+  }
+  /** One page of the organizer's events, searched, filtered, ordered and paged by the API (cached there). */
+  const readPage = async (query: MyEventsQuery, cursor: string | null = null): Promise<{ items: LykEvent[]; next: string | null }> => {
+    const before = revision.value
+    const page = await fetchPage(query, cursor)
+    // An event kept from earlier is brought up to date, unless one was changed while this was read.
+    if (before === revision.value) for (const e of page.items) if (byId(e.id)) keep(e)
+    return page
   }
   /** How many events each tab holds, for the same words and format. */
   const counts = async (query: Pick<MyEventsQuery, 'q' | 'online'> = {}): Promise<MyEventCounts> => {
@@ -89,55 +125,31 @@ export function useMyEvents() {
     return (await api.get<MyEventCounts>(`${BASE}/counts?${p}`, true)).data
   }
 
-  /** Read every event of the organizer being worked in. Safe to call often: one read at a time, and none once loaded unless `force`. */
-  const load = (force = false): Promise<void> => {
-    if (!import.meta.client) return Promise.resolve()
-    const id = orgId.value
-    if (!id) { run++; state.value = { orgId: null, list: [], status: 'idle', error: '' }; return Promise.resolve() }
-    if (state.value.orgId === id && !force) {
-      if (state.value.status === 'ready') return Promise.resolve()
-      if (state.value.status === 'loading' && inflight) return inflight
+  /** The dashboard's totals, added up by the API. Pages use useEventSummary, which shares one answer. */
+  const readSummary = async (): Promise<MyEventSummary> => {
+    const a = (await api.get<ApiEventSummary>(`${BASE}/summary`, true)).data
+    return {
+      counts: a.counts, ticketsSold: a.tickets_sold, groupTickets: a.group_tickets,
+      sales: a.sales.map((x) => ({ ...x, gross: fromMinor(x.gross, x.currency) })),
+      sellers: a.sellers, bestSellers: a.best_sellers, bestTier: a.best_tier && toStock(a.best_tier),
+      lowStock: a.low_stock.map(toStock), soldOut: a.sold_out.map(toStock), nextOnline: a.next_online,
     }
-    const mine = ++run
-    const fresh = state.value.orgId !== id
-    state.value = { orgId: id, list: fresh ? [] : state.value.list, status: 'loading', error: '' }
-    inflight = (async () => {
-      try {
-        const list: LykEvent[] = []
-        let cursor: string | null = null
-        for (let page = 0; page < MAX_PAGES; page++) {
-          const res: ApiEnvelope<ApiEvent[]> = await api.get<ApiEvent[]>(`${BASE}?limit=${PAGE}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
-          if (mine !== run) return
-          list.push(...res.data.map(toLykEvent))
-          cursor = res.meta.pagination?.next_cursor ?? null
-          if (!cursor) break
-        }
-        state.value = { orgId: id, list: sort(list), status: 'ready', error: '' }
-      } catch (e) {
-        if (mine !== run) return
-        state.value = { ...state.value, status: 'error', error: isApiError(e) ? e.message : '' }
-      }
-    })()
-    return inflight
+  }
+  /**
+   * Open one event by its link: read from the API and kept. Null when this organizer has no such event.
+   * `before` is called right before the kept version is replaced, to see what was typed over it.
+   */
+  const open = async (slug: string, before?: () => void): Promise<LykEvent | null> => {
+    const was = revision.value
+    const e = (await fetchPage({ slug, limit: 1 }, null)).items[0] ?? null
+    // One was changed while this was read: what the change answered is newer.
+    if (was !== revision.value) return find(slug) ?? e
+    before?.()
+    if (e) keep(e)
+    else state.value = { ...state.value, list: state.value.list.filter((x) => x.slug !== slug) }
+    return e
   }
 
-  // One watcher for the whole app, outside any component, so it outlives the page that first asked:
-  // the list is read when the dashboard opens and again each time the organizer changes.
-  if (import.meta.client && !watching) {
-    watching = true
-    effectScope(true).run(() => watch(orgId, () => { void load() }, { immediate: true }))
-  }
-
-  const events = computed(() => (state.value.orgId === orgId.value ? state.value.list : []))
-  const status = computed<MyEventsStatus>(() => (state.value.orgId === orgId.value ? state.value.status : orgId.value ? 'loading' : 'idle'))
-  /** True until the first read for this organizer has answered: show a skeleton, not an empty state. */
-  const loading = computed(() => status.value === 'loading' && !events.value.length)
-  const failed = computed(() => status.value === 'error')
-  const error = computed(() => state.value.error)
-
-  const byId = (id: string) => events.value.find((e) => e.id === id)
-  /** By its link (the address of the manage page) or its id. */
-  const find = (slugOrId: string) => events.value.find((e) => e.slug === slugOrId || e.id === slugOrId)
   /** Read one event again from the API (GET …/{id}), e.g. to refresh what was sold. */
   const refresh = async (id: string) => adopt((await api.get<ApiEvent>(`${BASE}/${id}`, true)).data)
 
@@ -158,7 +170,7 @@ export function useMyEvents() {
   /** Delete an event nobody holds a ticket for (EVENT_HAS_SALES otherwise). Answers the API's message. */
   const remove = async (id: string) => {
     const res = await api.del<null>(`${BASE}/${id}`)
-    state.value.list = state.value.list.filter((e) => e.id !== id)
+    state.value = { ...state.value, list: state.value.list.filter((e) => e.id !== id) }
     removeEvent(id)
     revision.value++
     return res.message
@@ -217,7 +229,7 @@ export function useMyEvents() {
   }
 
   return {
-    uploadLineupPhoto, events, status, loading, failed, error, load, byId, find, refresh, readPage, counts, revision,
+    uploadLineupPhoto, orgId, byId, find, open, refresh, readPage, counts, readSummary, revision,
     create, update, publish, unpublish, duplicate, cancel, remove, setSalesPaused,
     addTier, updateTier, removeTier, reorderTiers, syncTiers, uploadCover, removeCover,
   }

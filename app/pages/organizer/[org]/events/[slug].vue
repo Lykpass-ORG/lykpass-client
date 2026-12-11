@@ -16,6 +16,19 @@ const { confirm } = useConfirm()
 const id = ref<string | null>(null)
 const ev = computed(() => (id.value ? store.byId(id.value) : store.find(String(route.params.slug))))
 watch(ev, (e) => { if (e && !id.value) id.value = e.id }, { immediate: true })
+/* Only this event is read. One opened or changed a moment ago is shown at once and read again behind it. */
+const opening = ref<'loading' | 'ready' | 'error'>('loading')
+const openEvent = async () => {
+  opening.value = 'loading'
+  try {
+    let typed = true
+    const e = await store.open(String(route.params.slug), () => { typed = unsaved.value })
+    opening.value = 'ready'
+    // Forms nobody has typed in follow what was just read; typed ones are left alone.
+    if (e && !typed && !busy.value) { resetForm(); resetTiers() }
+  } catch { opening.value = 'error' }
+}
+watch(store.orgId, (org) => { if (org) void openEvent() }, { immediate: true })
 useHead(() => ({ title: `${ev.value?.title ?? t('org.event.fallbackTitle')} · ${t('org.event.manage')} · Lykpass` }))
 
 const state = computed(() => (ev.value ? orgEventState(ev.value) : 'draft'))
@@ -179,12 +192,12 @@ const row = 'flex flex-wrap items-center justify-between gap-3 py-4'
 </script>
 
 <template>
-  <div v-if="!ev && store.loading.value" class="max-w-4xl space-y-4" role="status" :aria-label="t('orgEvents.list.loading')">
+  <div v-if="!ev && opening === 'loading'" class="max-w-4xl space-y-4" role="status" :aria-label="t('orgEvents.list.loading')">
     <div class="h-8 w-2/3 animate-pulse rounded-ctl bg-tint" /><div class="h-4 w-1/2 animate-pulse rounded-ctl bg-tint" /><div class="h-64 animate-pulse rounded-card bg-tint" />
   </div>
-  <div v-else-if="!ev && store.failed.value" class="mx-auto mt-16 max-w-md py-6 text-center" role="alert">
-    <TriangleAlert class="mx-auto h-10 w-10 text-warn" aria-hidden /><h2 class="mt-4 font-display text-2xl font-semibold">{{ t('orgEvents.list.failed') }}</h2><p class="mt-1 text-mute">{{ store.error.value || t('auth.err.network') }}</p>
-    <UiAppButton class="mt-6" @click="store.load(true)">{{ t('orgEvents.list.retry') }}</UiAppButton>
+  <div v-else-if="!ev && opening === 'error'" class="mx-auto mt-16 max-w-md py-6 text-center" role="alert">
+    <TriangleAlert class="mx-auto h-10 w-10 text-warn" aria-hidden /><h2 class="mt-4 font-display text-2xl font-semibold">{{ t('orgEvents.list.failed') }}</h2><p class="mt-1 text-mute">{{ t('auth.err.network') }}</p>
+    <UiAppButton class="mt-6" @click="openEvent">{{ t('orgEvents.list.retry') }}</UiAppButton>
   </div>
   <div v-else-if="!ev" class="mx-auto mt-16 max-w-md py-6 text-center"><BrandBoris :size="72" class="mx-auto" /><h2 class="mt-4 font-display text-2xl font-semibold">{{ t('org.event.notFound') }}</h2><p class="mt-1 text-mute">{{ t('org.event.notFoundText') }}</p><UiAppButton :to="orgPath('/organizer/events')" class="mt-6">{{ t('orgEvents.manage.back') }}</UiAppButton></div>
 

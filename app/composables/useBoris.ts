@@ -1,6 +1,7 @@
 import { forecastFor, attendanceFor, confidenceLabel } from '~/composables/useForecast'
-import { attendeeRowsFor } from '~/composables/useAttendees'
-import type { LykEvent, Order } from '~/types'
+import { PICKABLE } from '~/composables/useChosenEvent'
+import type { MyEventSummary } from '~/composables/useMyEvents'
+import type { LykEvent } from '~/types'
 import type { GuestEntry } from '~/composables/useOrganizer'
 
 /** `label` is an i18n key; `to` is a raw path, localized when Boris navigates. */
@@ -35,17 +36,63 @@ const reSoldOut = /sold out|left|remaining|épuisé|epuise|restant|ausverkauft|�
 const reRevenue = /revenue|sales|gross|made|earn|money|chiffre|ventes|recette|brut|gagn|argent|umsatz|einnahm|verkäufe|verkaeufe|verdien|geld|ingreso|ventas|ganancia|ganado|dinero|recaud/
 const reTickets = /ticket|sold|how many|how are|billet|vendu|combien|comment vont|verkauft|wie viele|wie laufen|entrada|vendid|cuánt|cuant|cómo van|como van/
 
+/** What an answer is made of, all of it read from the API for the question asked (useBorisFacts). */
+export interface BorisFacts {
+  summary: MyEventSummary
+  /** The event named in the question, else the next one coming up (or the last one over). */
+  ev: LykEvent | null
+  /** Ticket holders found, when the question is about finding someone. */
+  people: { name: string; tier: string; title: string; reference: string }[]
+}
+/** Who the question is looking for: "find Ada" -> "ada". Null when it isn't about finding someone. */
+const whoIn = (t: string) => {
+  if (!reFind.test(t)) return null
+  const q = t.replace(reFindStrip, '').replace(/[?¿!¡.]+$/, '').trim()
+  return q.length > 2 ? q : null
+}
+const longWords = (s: string) => [...new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 4))]
+/** Events whose door lists are searched for a person: the next ones coming up. */
+const SEARCHED = 5
+
+/** Reads just what a question needs: the totals always, one event or a search for a person when it is about that. */
+export function useBorisFacts() {
+  const store = useMyEvents()
+  const tickets = useTicketsApi()
+  const likely = async (limit: number) => {
+    const next = (await store.readPage({ status: ['PUBLISHED'], when: 'UPCOMING', limit })).items
+    return next.length ? next : (await store.readPage({ status: PICKABLE, when: 'PAST', limit: 1 })).items
+  }
+  /** The API finds the events each long word of the question appears in; the one whose title has it is meant. */
+  const named = async (t: string) => {
+    const words = longWords(t).sort((a, b) => b.length - a.length).slice(0, 4)
+    const found = (await Promise.all(words.map((q) => store.readPage({ status: PICKABLE, q, limit: 5 })))).flatMap((p) => p.items)
+    return found.find((e) => t.includes(e.title.toLowerCase())) ?? found.find((e) => longWords(e.title).some((w) => t.includes(w))) ?? null
+  }
+  const search = async (q: string): Promise<BorisFacts['people']> => {
+    const events = await likely(SEARCHED)
+    const pages = await Promise.all(events.map((e) => tickets.attendees(e.id, { q, limit: 4 })))
+    return pages.flatMap((p, i) => p.items.map((a) => ({ name: a.holder_name || a.buyer_name, tier: a.tier_name, title: events[i]!.title, reference: a.reference }))).slice(0, 4)
+  }
+  return async (text: string): Promise<BorisFacts> => {
+    const t = text.toLowerCase()
+    const aboutOne = [reGuest, reForecast, reAttendance, reCampaign].some((re) => re.test(t))
+    const who = whoIn(t)
+    const [summary, ev, people] = await Promise.all([
+      store.readSummary(),
+      aboutOne ? named(t).then(async (e) => e ?? (await likely(1))[0] ?? null) : null,
+      who ? search(who) : [],
+    ])
+    return { summary, ev, people }
+  }
+}
+
 /** Boris for organizers (L0 answers from your own data; anything that changes something is a link to the page where you do it). */
-export function answerOrganizer(text: string, events: LykEvent[], orders: Order[], guests: GuestEntry[]): Omit<BorisMsg, 'id' | 'role'> {
+export function answerOrganizer(text: string, { summary, ev, people }: BorisFacts, guests: GuestEntry[]): Omit<BorisMsg, 'id' | 'role'> {
   const t = text.toLowerCase()
-  const tiers = events.flatMap((e) => e.tiers.map((x) => ({ e, x, sold: x.capacity - x.remaining })))
-  const sold = tiers.reduce((s, a) => s + a.sold, 0)
-  const gross = tiers.reduce((s, a) => s + a.sold * a.x.price, 0)
-  /** Money is shown in the currency the organizer sells in. */
-  const currency = events[0]?.currency
-  const group = tiers.filter((a) => a.x.groupSize > 1).reduce((s, a) => s + a.sold, 0)
-  const named = events.find((e) => t.includes(e.title.toLowerCase()) || e.title.toLowerCase().split(' ').filter((w) => w.length > 4).some((w) => t.includes(w)))
-  const ev = named ?? events[0]
+  const sold = summary.ticketsSold
+  const group = summary.groupTickets
+  /** Each currency on its own: "₦1,200,000 + €300". */
+  const gross = summary.sales.filter((x) => x.gross > 0).map((x) => fmtNaira(x.gross, x.currency)).join(' + ') || fmtNaira(0, summary.sales[0]?.currency)
   const n = (k: string, c: number, p: Record<string, unknown> = {}) => trn(k, c, { n: fmtNumber(c), ...p })
 
   if (reGuest.test(t)) {
@@ -64,14 +111,11 @@ export function answerOrganizer(text: string, events: LykEvent[], orders: Order[
     const a = attendanceFor(ev, f.finalMid)
     return { text: n('org.boris.a.attendance', a.scanners, { lo: a.lo, hi: a.hi, title: ev.title, people: fmtNumber(a.people) }), basis: tr('org.boris.basis.attendance') }
   }
-  if (reFind.test(t)) {
-    const q = t.replace(reFindStrip, '').replace(/[?¿!¡.]+$/, '').trim()
-    if (q.length > 2) {
-      const hits = events.flatMap((e) => attendeeRowsFor(e, orders, guests).map((r) => ({ e, r }))).filter(({ r }) => r.name.toLowerCase().includes(q) || r.email.toLowerCase().includes(q)).slice(0, 4)
-      if (hits.length) return { text: hits.map(({ e, r }) => tr('org.boris.a.findHit', { name: r.name, tier: r.tierName, title: e.title, code: r.code })).join('. ') + '.', basis: tr('org.boris.basis.attendees'), actions: [{ label: 'org.boris.act.openAttendees', to: '/organizer/attendees' }] }
-      return { text: tr('org.boris.a.findNone', { q }), basis: tr('org.boris.basis.attendees') }
-    }
-  }
+  const who = whoIn(t)
+  if (who)
+    return people.length
+      ? { text: people.map((p) => tr('org.boris.a.findHit', { name: p.name, tier: p.tier, title: p.title, code: p.reference })).join('. ') + '.', basis: tr('org.boris.basis.attendees'), actions: [{ label: 'org.boris.act.openAttendees', to: '/organizer/attendees' }] }
+      : { text: tr('org.boris.a.findNone', { q: who }), basis: tr('org.boris.basis.attendees') }
   if (reCampaign.test(t))
     return { text: ev ? tr('org.boris.a.campaign', { title: ev.title }) : tr('org.boris.a.campaignAny'), actions: [{ label: 'org.boris.act.draftCampaign', to: '/organizer/marketing' }] }
   if (reStream.test(t))
@@ -81,16 +125,19 @@ export function answerOrganizer(text: string, events: LykEvent[], orders: Order[
   if (reGroup.test(t))
     return { text: tr('org.boris.a.group', { group: fmtNumber(group), sold: fmtNumber(sold), pct: sold ? Math.round((group / sold) * 100) : 0 }), basis: tr('org.boris.basis.group') }
   if (reBest.test(t)) {
-    const b = [...tiers].sort((a, c) => c.sold - a.sold)[0]
-    return b ? { text: n('org.boris.a.best', b.sold, { tier: b.x.name, title: b.e.title }), basis: tr('org.boris.basis.best') } : { text: tr('org.boris.a.noSales') }
+    const b = summary.bestTier
+    return b ? { text: n('org.boris.a.best', b.sold, { tier: b.tier, title: b.title }), basis: tr('org.boris.basis.best') } : { text: tr('org.boris.a.noSales') }
   }
   if (reSoldOut.test(t)) {
-    const so = tiers.filter((a) => a.x.remaining === 0)
-    return { text: so.length ? tr('org.boris.a.soldOut', { list: so.map((a) => tr('org.boris.a.soldOutItem', { tier: a.x.name, title: a.e.title })).join(', ') }) : tr('org.boris.a.noneSoldOut'), basis: tr('org.boris.basis.soldOut') }
+    const so = summary.soldOut
+    return { text: so.length ? tr('org.boris.a.soldOut', { list: so.map((x) => tr('org.boris.a.soldOutItem', { tier: x.tier, title: x.title })).join(', ') }) : tr('org.boris.a.noneSoldOut'), basis: tr('org.boris.basis.soldOut') }
   }
+  // Door staff are never told amounts (the API leaves them out): tickets only.
+  if ((reRevenue.test(t) || reTickets.test(t)) && sold && !summary.sales.length)
+    return { text: n('org.count.ticketsSold', sold), basis: tr('org.boris.basis.tickets') }
   if (reRevenue.test(t))
-    return { text: n('org.boris.a.revenue', sold, { gross: fmtNaira(gross, currency) }), basis: tr('org.boris.basis.revenue') }
+    return { text: n('org.boris.a.revenue', sold, { gross }), basis: tr('org.boris.basis.revenue') }
   if (reTickets.test(t))
-    return { text: tr('org.boris.a.tickets', { tickets: n('org.count.ticketsSold', sold), events: n('org.count.events', events.length), gross: fmtNaira(gross, currency) }), basis: tr('org.boris.basis.tickets') }
+    return { text: tr('org.boris.a.tickets', { tickets: n('org.count.ticketsSold', sold), events: n('org.count.events', summary.counts.all - summary.counts.drafts), gross }), basis: tr('org.boris.basis.tickets') }
   return { text: tr('org.boris.a.fallback'), basis: tr('org.boris.basis.unknown') }
 }

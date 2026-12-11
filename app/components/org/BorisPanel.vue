@@ -6,8 +6,7 @@ const orgPath = useOrgPath()
 const msgs = useBorisChat()
 const flags = useAiFlags()
 const pending = useBorisPending()
-const events = usePublicOrgEvents()
-const orders = useOrders()
+const facts = useBorisFacts()
 const org = useOrganizer()
 const route = useRoute()
 const text = ref('')
@@ -27,26 +26,23 @@ const chips = computed(() => {
 })
 const grow = () => { const el = input.value; if (!el) return; el.style.height = 'auto'; el.style.height = `${Math.min(el.scrollHeight, 130)}px` }
 const toEnd = () => nextTick(() => scroller.value?.scrollTo({ top: scroller.value.scrollHeight, behavior: 'smooth' }))
-const ask = (v: string) => {
+const ask = async (v: string) => {
   busy.value = true; failed.value = null; toEnd()
-  setTimeout(() => {
-    try {
-      // Offline or an engine error must never strand the user: say so and keep the dashboard usable.
-      if (!navigator.onLine) throw new Error('offline')
-      const r = answerOrganizer(v, events.value, orders.value, org.value.guests)
-      msgs.value.push({ id: nextMsgId(), role: 'boris', ...r })
-    } catch {
-      failed.value = v
-    }
-    busy.value = false; toEnd()
-  }, 650)
+  try {
+    // Offline or an API error must never strand the user: say so and keep the dashboard usable.
+    const [found] = await Promise.all([facts(v), new Promise((done) => setTimeout(done, 400))])
+    msgs.value.push({ id: nextMsgId(), role: 'boris', ...answerOrganizer(v, found, org.value.guests) })
+  } catch {
+    failed.value = v
+  }
+  busy.value = false; toEnd()
 }
 const send = (q: string) => {
   const v = q.trim()
   if (!v || busy.value || !flags.value.organizer) return
   msgs.value.push({ id: nextMsgId(), role: 'you', text: v })
   text.value = ''; nextTick(grow)
-  ask(v)
+  void ask(v)
 }
 const onKey = (e: KeyboardEvent) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(text.value) } }
 const clear = () => { msgs.value = [borisWelcome()]; failed.value = null }
