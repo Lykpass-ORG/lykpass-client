@@ -170,8 +170,8 @@ const mark = (s: ApiVerification | null) => (s?.verified ? BadgeCheck : s?.statu
         <p class="flex items-start gap-2 text-[0.82rem] text-mute"><Lock class="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {{ k('privacy') }}</p>
         <a href="https://didit.me" target="_blank" rel="noopener" class="inline-flex shrink-0 items-center gap-2 self-start rounded-ctl py-1 text-xs font-medium text-mute hover:text-ink sm:self-auto" :aria-label="t('org.verify.securedBy', { provider: 'Didit' })">
           <span aria-hidden="true">{{ t('org.verify.securedByShort') }}</span>
-          <img src="/brand/didit/didit-logo-black.svg" alt="" width="52" height="19" class="h-[1.1rem] w-auto dark:hidden">
-          <img src="/brand/didit/didit-logo-white.svg" alt="" width="52" height="19" class="hidden h-[1.1rem] w-auto dark:block">
+          <img src="/brand/didit/didit-logo-black.svg" alt="" width="52" height="19" class="h-[1.1rem] w-auto [[data-theme=dark]_&]:hidden">
+          <img src="/brand/didit/didit-logo-white.svg" alt="" width="52" height="19" class="hidden h-[1.1rem] w-auto [[data-theme=dark]_&]:block">
         </a>
       </footer>
     </template>
