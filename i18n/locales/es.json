@@ -74,18 +74,7 @@
     }
   },
   "account": {
-    "title": "Tu cuenta",
-    "sessions": {
-      "thisBrowser": "Este navegador",
-      "safariIphone": "Safari en iPhone",
-      "chromeWindows": "Chrome en Windows",
-      "lagos": "Lagos, Nigeria",
-      "abuja": "Abuja, Nigeria",
-      "portHarcourt": "Port Harcourt, Nigeria",
-      "activeNow": "Activa ahora",
-      "yesterday": "Ayer",
-      "daysAgo": "Hace 3 días"
-    }
+    "title": "Tu cuenta"
   },
   "adminAudit": {
     "eyebrow": "Admin de LykPass",
@@ -458,121 +447,25 @@
       "profile": "Perfil",
       "security": "Seguridad",
       "notifications": "Notificaciones",
-      "activity": "Actividad"
+      "activity": "Actividad",
+      "signIn": "Inicia sesión para ver y cambiar los datos de tu cuenta."
     },
     "profile": {
-      "err": {
-        "name": "Escribe tu nombre y apellido",
-        "email": "Escribe un correo válido",
-        "phone": "Escribe un número de teléfono válido",
-        "dob": "Escribe una fecha de nacimiento real"
-      },
-      "toast": {
-        "checkEmail": "Revisa {email}. Te enviamos un enlace para confirmar la nueva dirección (simulado). Hasta entonces, tu correo de acceso sigue siendo {current}.",
-        "saved": "Perfil guardado.",
-        "emailConfirmed": "Dirección de correo confirmada."
-      },
-      "yourName": "Tu nombre",
-      "noEmail": "Aún sin correo",
       "fullName": "Nombre completo",
-      "email": "Correo",
-      "phone": "Teléfono",
-      "optional": "(opcional)",
-      "dob": "Fecha de nacimiento",
-      "dobHint": "Solo se usa para comprobar las restricciones de edad en eventos +16, +18 y +21.",
-      "age": "Tienes {n} años.",
-      "pending": "Esperando a que confirmes {email}.",
-      "clickedLink": "He hecho clic en el enlace (prototipo)",
-      "save": "Guardar perfil"
+      "email": "Correo"
     },
     "security": {
-      "rules": {
-        "length": "Al menos 12 caracteres",
-        "case": "Mayúsculas y minúsculas",
-        "numSym": "Un número o un símbolo",
-        "notCommon": "Ni la actual, ni una contraseña común o basada en tu correo"
-      },
-      "strength": {
-        "tooWeak": "Demasiado débil",
-        "weak": "Débil",
-        "okay": "Aceptable",
-        "good": "Buena",
-        "strong": "Fuerte"
-      },
-      "pwErr": {
-        "current": "Escribe tu contraseña actual",
-        "rules": "La nueva contraseña aún no cumple todas las reglas",
-        "mismatch": "Las dos contraseñas nuevas no coinciden"
-      },
-      "code": {
-        "wrong": "Ese código no es correcto. Revisa la hora de tu teléfono y vuelve a intentarlo.",
-        "enter": "Escribe los 6 dígitos de tu app de autenticación."
-      },
-      "toast": {
-        "pwChanged": "Contraseña cambiada. Se cerró la sesión en tus otros dispositivos.",
-        "tfOn": "La verificación en dos pasos está activada. Guarda tus códigos de recuperación en un lugar seguro.",
-        "regen": "Nuevos códigos de recuperación creados. Los anteriores ya no funcionan.",
-        "tfOff": "Verificación en dos pasos desactivada.",
-        "copied": "Códigos de recuperación copiados.",
-        "copyBlocked": "El navegador bloqueó la copia. Descárgalos en su lugar.",
-        "signedOutOne": "Sesión cerrada en ese dispositivo.",
-        "signedOutOthers": "Sesión cerrada en todos los demás sitios."
-      },
-      "file": {
-        "title": "Códigos de recuperación de Lykpass",
-        "note": "Cada uno funciona una vez."
-      },
-      "download": "Descargar",
       "pw": {
         "title": "Contraseña",
-        "never": "nunca desde aquí",
-        "lastChanged": "Último cambio: {date}.",
         "current": "Contraseña actual",
         "new": "Nueva contraseña",
-        "hide": "Ocultar contraseñas",
-        "show": "Mostrar contraseñas",
-        "confirm": "Confirma la nueva contraseña",
         "change": "Cambiar contraseña"
-      },
-      "tf": {
-        "title": "Verificación en dos pasos",
-        "app": "App de autenticación",
-        "onSince": "Activada desde el {date}.",
-        "off": "Desactivada. Usa una app como Google Authenticator o 1Password para obtener un código al iniciar sesión y en acciones sensibles.",
-        "setUp": "Configurar",
-        "viewCodes": "Ver códigos de recuperación",
-        "hideCodes": "Ocultar códigos de recuperación",
-        "newCodes": "Crear códigos nuevos",
-        "turnOff": "Desactivar",
-        "codesNote": "Cada código funciona una vez si pierdes el teléfono."
       },
       "sessions": {
         "title": "Dónde tienes la sesión iniciada",
         "signOutOthers": "Cerrar sesión en los demás",
         "thisDevice": "Este dispositivo",
         "signOut": "Cerrar sesión"
-      },
-      "setup": {
-        "step": "Paso {n} de {total}",
-        "scanTitle": "Escanea este código",
-        "scanBody": "Abre tu app de autenticación y escanéalo, o escribe la clave.",
-        "sample": "Código de ejemplo en este prototipo.",
-        "codeTitle": "Escribe el código de 6 dígitos",
-        "codeBody": "De tu app de autenticación. Cambia cada 30 segundos.",
-        "codeLabel": "Código de 6 dígitos",
-        "protoNote": "Prototipo: sirve cualquier combinación de 6 dígitos excepto 000000.",
-        "saveTitle": "Guarda tus códigos de recuperación",
-        "saveBody": "Si pierdes el teléfono, cada código te permite entrar una vez. Guárdalos en un lugar seguro, lejos de tu teléfono.",
-        "saved": "He guardado estos códigos.",
-        "turnOn": "Activar dos pasos"
-      },
-      "confirm": {
-        "offTitle": "¿Desactivar la verificación en dos pasos?",
-        "regenTitle": "¿Crear nuevos códigos de recuperación?",
-        "offBody": "Tu cuenta será menos segura y se bloquearán las acciones de administración.",
-        "regenBody": "Tus códigos anteriores dejarán de funcionar.",
-        "enterCode": "Escribe un código para confirmar.",
-        "create": "Crear códigos"
       }
     },
     "notif": {
@@ -1654,7 +1547,6 @@
     "account": {
       "menu": "Menú de la cuenta",
       "label": "Cuenta",
-      "sample": "Cuenta de organizador de ejemplo",
       "previewAs": "Ver como",
       "role": {
         "owner": "Propietario",
@@ -1682,17 +1574,6 @@
       "text": "Por seguridad, cerraremos tu sesión en {n} segundo. | Por seguridad, cerraremos tu sesión en {n} segundos.",
       "stay": "Seguir conectado",
       "signedOut": "Cerramos tu sesión tras un rato de inactividad."
-    },
-    "stepUp": {
-      "title": "Confirma que eres tú",
-      "reason": "{action} necesita un código de verificación en dos pasos nuevo.",
-      "no2fa": "La verificación en dos pasos aún no está activada en esta cuenta, así que esta acción está bloqueada. Actívala en los ajustes y vuelve a intentarlo.",
-      "openSettings": "Abrir ajustes",
-      "codeLabel": "Código de 6 dígitos",
-      "hint": "Prototipo: sirve cualquier combinación de 6 dígitos excepto 000000.",
-      "confirm": "Confirmar",
-      "wrong": "Ese código no es correcto. Revisa la hora de tu móvil y vuelve a intentarlo.",
-      "enterDigits": "Introduce los 6 dígitos de tu app de autenticación."
     },
     "ring": {
       "sold": "{pct} % vendido"
@@ -1888,14 +1769,12 @@
       "allTiers": "Todos los tipos",
       "anyStatus": "Cualquier estado",
       "admits": "Para {n}",
-      "sampleNote": "Las filas marcadas como Ejemplo son asistentes inventados para que pruebes la búsqueda y los filtros. Las entradas compradas en este dispositivo y los invitados de la lista son reales en el prototipo.",
       "countMatch": "{n} persona coincide con tus filtros | {n} personas coinciden con tus filtros",
       "emptyGuests": "Aún no hay lista de invitados",
       "emptyGuestsText": "Añade personas que entran gratis. Cada una recibe su propio código de entrada.",
       "noMatch": "No hay coincidencias",
       "noMatchText": "Prueba con otro nombre, tipo de entrada o estado.",
       "bookedBy": "reservado por {name}",
-      "sample": "Ejemplo",
       "singles": "Entradas individuales e invitados",
       "refunded": "Reembolsado",
       "refundRequested": "Reembolso solicitado",
@@ -1903,7 +1782,6 @@
       "checkedInSwitch": "Check-in de {name}",
       "removed": "{name} ya no está en la lista de invitados",
       "added": "{n} persona añadida a la lista de invitados. | {n} personas añadidas a la lista de invitados.",
-      "addedNotify": "{n} persona añadida a la lista de invitados. Recibe su propia entrada por email (simulado en este prototipo). | {n} personas añadidas a la lista de invitados. Cada una recibe su propia entrada por email (simulado en este prototipo).",
       "err": {
         "name": "Escribe nombre y apellido",
         "email": "Escribe un correo válido",
@@ -2014,7 +1892,7 @@
       },
       "cancel": {
         "title": "Cancelar este evento",
-        "text": "Detiene las ventas y convierte cada pedido pagado en una solicitud de reembolso. Un administrador decide cada reembolso.",
+        "text": "Detiene las ventas, avisa por email a quienes tienen entrada y reembolsa por completo cada pedido pagado de forma automática.",
         "button": "Cancelar evento",
         "q": "¿Cancelar {title}?",
         "dlg": "No se puede deshacer. Las ventas se detienen y cada pedido pagado se reembolsa por completo, cargos incluidos, de forma automática. Quienes tienen entrada reciben un email enseguida.",
@@ -2243,7 +2121,7 @@
       "usingExternal": "Se usa tu enlace externo",
       "gifts": "Los regalos de Lykluk y las ventas durante el streaming se quedan en Lykluk y no forman parte de tus ingresos por entradas de Lykpass.",
       "dlgTitle": "Vincula tu cuenta de Lykluk",
-      "dlgText": "Lykpass solo comparte con Lykluk una referencia de usuario, el nombre visible, la validez de la entrada y los identificadores del evento. Nada de datos de pago, bancarios ni documentos de identidad. Puedes desvincularla cuando quieras. Este prototipo simula el inicio de sesión.",
+      "dlgText": "Lykpass solo comparte con Lykluk una referencia de usuario, el nombre visible, la validez de la entrada y los identificadores del evento. Nada de datos de pago, bancarios ni documentos de identidad. Puedes desvincularla cuando quieras. La conexión con Lykluk aún no está activa: por ahora tu elección solo se guarda en este dispositivo y no se comparte ni se emite nada.",
       "consent": "Acepto compartir estos datos limitados con Lykluk.",
       "linkAccount": "Vincular cuenta"
     },
@@ -2318,7 +2196,7 @@
       "suggestedAudiences": "Públicos sugeridos",
       "chosen": "{n} elegido | {n} elegidos",
       "consentNote": "Elijas el público que elijas, solo se escribe a quienes aceptaron recibir mensajes.",
-      "sent": "Aprobado por ti. En producción, el envío se pone en cola en Resend para {n} público. Este prototipo no envía nada. | Aprobado por ti. En producción, el envío se pone en cola en Resend para {n} públicos. Este prototipo no envía nada.",
+      "sent": "No se ha enviado nada: Lykpass todavía no puede enviar campañas. Copia el asunto y el texto para usarlos en tu propia herramienta de email.",
       "review": "Revisar y aprobar el envío",
       "chooseOne": "Elige al menos un público.",
       "pick": "Elige un evento y pulsa Redactar campaña.",
@@ -2966,7 +2844,7 @@
       "deleted": "Se borraron tus datos de interacción con la IA y tu perfil de intereses."
     },
     "export": {
-      "chatNote": "En el prototipo, el chat de soporte solo se guarda en esta sesión del navegador."
+      "chatNote": "El chat de soporte solo se guarda en esta sesión del navegador."
     },
     "consent": {
       "title": "Consentimiento",

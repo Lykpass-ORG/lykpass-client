@@ -73,7 +73,6 @@ watch([() => route.path, role], () => { if (import.meta.client && !routeAllowed(
     <OrgBorisSheet />
     <OrgToaster />
     <UiConfirmHost />
-    <OrgStepUpDialog />
     <OrgIdleDialog />
   </div>
 </template>

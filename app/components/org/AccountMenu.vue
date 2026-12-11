@@ -26,7 +26,7 @@ const { workspaceName, workspace } = useOrgRole()
 // The person: shown at the top of the menu. Sample accounts (name passed in) keep their initial.
 const user = computed(() => auth.state.value.user)
 const person = computed(() => props.name ?? user.value?.full_name ?? user.value?.email ?? '')
-const sub = computed(() => props.sub ?? user.value?.email ?? t('org.account.sample'))
+const sub = computed(() => props.sub ?? user.value?.email ?? '')
 const avatar = computed(() => (props.name === undefined ? user.value?.avatar : null))
 const initial = computed(() => props.initial ?? (person.value.trim().charAt(0).toUpperCase() || 'L'))
 // The organizer being worked in: shown on the button, so it's clear where you are.

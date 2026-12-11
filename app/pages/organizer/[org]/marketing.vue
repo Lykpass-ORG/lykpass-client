@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CheckCircle2, Info, Wand2 } from 'lucide-vue-next'
+import { Info, Wand2 } from 'lucide-vue-next'
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
 useHead(() => ({ title: `${t('org.nav.marketing')} · Lykpass` }))
@@ -74,7 +74,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
           <div class="space-y-2"><label v-for="s in draft.segments" :key="s.id" class="flex min-h-11 cursor-pointer items-start gap-3 rounded-card border border-line bg-surface p-3 text-sm [overflow-wrap:anywhere] has-[:checked]:border-ink has-[:checked]:bg-tint"><input v-model="s.on" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" /> <span class="min-w-0">{{ s.label }}</span></label></div>
         </UiCollapse>
       </div>
-      <p v-if="sent" class="flex items-start gap-3 rounded-card bg-ok-tint p-4 text-ok" role="status"><CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0" aria-hidden /> {{ t('org.marketing.sent', { n: chosen.length }, chosen.length) }}</p>
+      <p v-if="sent" class="flex items-start gap-3 rounded-card bg-warn-tint p-4 text-warn" role="status"><Info class="mt-0.5 h-5 w-5 shrink-0" aria-hidden /> {{ t('org.marketing.sent') }}</p>
       <div class="flex flex-wrap items-center gap-3"><UiAppButton size="lg" class="w-full sm:w-auto" :disabled="!chosen.length || !draft.subject.trim()" @click="confirm = true">{{ t('org.marketing.review') }}</UiAppButton><span v-if="!chosen.length" class="text-sm text-bad">{{ t('org.marketing.chooseOne') }}</span></div>
     </section>
     <p v-else class="mt-8 flex items-start gap-2 rounded-card bg-tint p-4 text-sm text-mute"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.marketing.pick') }}</p>

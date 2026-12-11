@@ -8,7 +8,7 @@
       "deleted": "Your AI interaction data and interest profile were deleted."
     },
     "export": {
-      "chatNote": "Support chat is kept in this browser session only in the prototype."
+      "chatNote": "Support chat is kept in this browser session only."
     },
     "consent": {
       "title": "Consent",

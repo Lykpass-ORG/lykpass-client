@@ -56,7 +56,6 @@
     "account": {
       "menu": "Account menu",
       "label": "Account",
-      "sample": "Sample organizer account",
       "previewAs": "Preview as",
       "role": {
         "owner": "Owner",
@@ -84,17 +83,6 @@
       "text": "For your security you'll be signed out in {n} second. | For your security you'll be signed out in {n} seconds.",
       "stay": "Stay signed in",
       "signedOut": "You were signed out after a period of inactivity."
-    },
-    "stepUp": {
-      "title": "Confirm it's you",
-      "reason": "{action} needs a fresh two-factor code.",
-      "no2fa": "Two-factor isn't on for this account yet, so this action is blocked. Turn it on in settings, then try again.",
-      "openSettings": "Open settings",
-      "codeLabel": "6-digit code",
-      "hint": "Prototype: any 6 digits work except 000000.",
-      "confirm": "Confirm",
-      "wrong": "That code isn't right. Check the clock on your phone and try again.",
-      "enterDigits": "Enter the 6 digits from your authenticator app."
     },
     "ring": {
       "sold": "{pct}% sold"
@@ -290,14 +278,12 @@
       "allTiers": "All tiers",
       "anyStatus": "Any status",
       "admits": "Admits {n}",
-      "sampleNote": "Rows marked Sample are made-up attendees so you can try search and filters. Tickets bought on this device and guest list entries are real in the prototype.",
       "countMatch": "{n} person matches your filters | {n} people match your filters",
       "emptyGuests": "No guest list yet",
       "emptyGuestsText": "Add people who get in free. Each gets their own ticket code.",
       "noMatch": "Nobody matches",
       "noMatchText": "Try a different name, tier or status.",
       "bookedBy": "booked by {name}",
-      "sample": "Sample",
       "singles": "Individual tickets and guest list",
       "refunded": "Refunded",
       "refundRequested": "Refund requested",
@@ -305,7 +291,6 @@
       "checkedInSwitch": "{name} checked in",
       "removed": "{name} removed from the guest list",
       "added": "{n} added to the guest list. | {n} added to the guest list.",
-      "addedNotify": "{n} added to the guest list. They get their own ticket by email (simulated in this prototype). | {n} added to the guest list. Each gets their own ticket by email (simulated in this prototype).",
       "err": {
         "name": "Enter first and last name",
         "email": "Enter a valid email",
@@ -416,7 +401,7 @@
       },
       "cancel": {
         "title": "Cancel this event",
-        "text": "Stops sales and moves every paid order to a refund request. An admin decides each refund.",
+        "text": "Stops sales, emails every ticket holder and refunds every paid order in full, automatically.",
         "button": "Cancel event",
         "q": "Cancel {title}?",
         "dlg": "This can't be undone. Sales stop, and every paid order is refunded in full, fees included, automatically. Ticket holders are told by email right away.",
@@ -645,7 +630,7 @@
       "usingExternal": "Using your external link",
       "gifts": "Lykluk gifts and in-stream sales stay in Lykluk and are not part of your Lykpass ticket revenue.",
       "dlgTitle": "Link your Lykluk account",
-      "dlgText": "Lykpass shares only a user reference, display name, ticket validity and event identifiers with Lykluk. No payment details, bank data or ID documents. You can unlink any time. This prototype simulates the sign-in.",
+      "dlgText": "Lykpass shares only a user reference, display name, ticket validity and event identifiers with Lykluk. No payment details, bank data or ID documents. You can unlink any time. The connection to Lykluk isn't live yet: for now your choice is only saved on this device, and nothing is shared or streamed.",
       "consent": "I agree to share this limited data with Lykluk.",
       "linkAccount": "Link account"
     },
@@ -718,7 +703,7 @@
       "suggestedAudiences": "Suggested audiences",
       "chosen": "{n} chosen | {n} chosen",
       "consentNote": "Only people who agreed to receive messages are emailed, whichever audience you pick.",
-      "sent": "Approved by you. In production this queues the send through Resend to {n} audience. This prototype doesn't send anything. | Approved by you. In production this queues the send through Resend to {n} audiences. This prototype doesn't send anything.",
+      "sent": "Nothing was sent: Lykpass can't send campaigns yet. Copy the subject and text to use them in your own email tool.",
       "review": "Review and approve send",
       "chooseOne": "Choose at least one audience.",
       "pick": "Pick an event and tap Draft campaign.",

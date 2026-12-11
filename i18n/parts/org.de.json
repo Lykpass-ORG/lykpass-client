@@ -56,7 +56,6 @@
     "account": {
       "menu": "Kontomenü",
       "label": "Konto",
-      "sample": "Beispielkonto für Veranstalter",
       "previewAs": "Vorschau als",
       "role": {
         "owner": "Inhaber",
@@ -84,17 +83,6 @@
       "text": "Zu deiner Sicherheit wirst du in {n} Sekunde abgemeldet. | Zu deiner Sicherheit wirst du in {n} Sekunden abgemeldet.",
       "stay": "Angemeldet bleiben",
       "signedOut": "Du wurdest nach längerer Inaktivität abgemeldet."
-    },
-    "stepUp": {
-      "title": "Bestätige, dass du es bist",
-      "reason": "{action} erfordert einen neuen Zwei-Faktor-Code.",
-      "no2fa": "Die Zwei-Faktor-Anmeldung ist für dieses Konto noch nicht aktiv, deshalb ist diese Aktion gesperrt. Aktiviere sie in den Einstellungen und versuch es dann erneut.",
-      "openSettings": "Einstellungen öffnen",
-      "codeLabel": "6-stelliger Code",
-      "hint": "Prototyp: Alle 6 Ziffern funktionieren außer 000000.",
-      "confirm": "Bestätigen",
-      "wrong": "Der Code stimmt nicht. Prüf die Uhrzeit auf deinem Handy und versuch es erneut.",
-      "enterDigits": "Gib die 6 Ziffern aus deiner Authenticator-App ein."
     },
     "ring": {
       "sold": "{pct} % verkauft"
@@ -290,14 +278,12 @@
       "allTiers": "Alle Kategorien",
       "anyStatus": "Jeder Status",
       "admits": "Für {n}",
-      "sampleNote": "Zeilen mit „Beispiel“ sind erfundene Gäste, damit du Suche und Filter ausprobieren kannst. Auf diesem Gerät gekaufte Tickets und Gästelisten-Einträge sind im Prototyp echt.",
       "countMatch": "{n} Person passt zu deinen Filtern | {n} Personen passen zu deinen Filtern",
       "emptyGuests": "Noch keine Gästeliste",
       "emptyGuestsText": "Füg Leute hinzu, die kostenlos reinkommen. Jede Person bekommt ihren eigenen Ticketcode.",
       "noMatch": "Keine Treffer",
       "noMatchText": "Versuch es mit einem anderen Namen, einer anderen Kategorie oder einem anderen Status.",
       "bookedBy": "gebucht von {name}",
-      "sample": "Beispiel",
       "singles": "Einzeltickets und Gästeliste",
       "refunded": "Erstattet",
       "refundRequested": "Erstattung beantragt",
@@ -305,7 +291,6 @@
       "checkedInSwitch": "{name} eingecheckt",
       "removed": "{name} von der Gästeliste entfernt",
       "added": "{n} Person zur Gästeliste hinzugefügt. | {n} Personen zur Gästeliste hinzugefügt.",
-      "addedNotify": "{n} Person zur Gästeliste hinzugefügt. Sie bekommt ihr eigenes Ticket per E-Mail (im Prototyp simuliert). | {n} Personen zur Gästeliste hinzugefügt. Jede bekommt ihr eigenes Ticket per E-Mail (im Prototyp simuliert).",
       "err": {
         "name": "Gib Vor- und Nachnamen ein",
         "email": "Gib eine gültige E-Mail-Adresse ein",
@@ -416,7 +401,7 @@
       },
       "cancel": {
         "title": "Event absagen",
-        "text": "Stoppt den Verkauf und macht aus jeder bezahlten Bestellung einen Erstattungsantrag. Über jede Erstattung entscheidet ein Admin.",
+        "text": "Stoppt den Verkauf, informiert alle Ticketinhaber per E-Mail und erstattet jede bezahlte Bestellung automatisch vollständig.",
         "button": "Event absagen",
         "q": "{title} absagen?",
         "dlg": "Das lässt sich nicht rückgängig machen. Der Verkauf stoppt, und jede bezahlte Bestellung wird automatisch vollständig erstattet, inklusive Gebühren. Ticketinhaber werden sofort per E-Mail informiert.",
@@ -645,7 +630,7 @@
       "usingExternal": "Dein externer Link wird genutzt",
       "gifts": "Lykluk-Geschenke und Verkäufe im Stream bleiben bei Lykluk und gehören nicht zu deinem Lykpass-Ticketumsatz.",
       "dlgTitle": "Lykluk-Konto verknüpfen",
-      "dlgText": "Lykpass teilt mit Lykluk nur eine Nutzerkennung, den Anzeigenamen, die Ticketgültigkeit und Event-Kennungen. Keine Zahlungsdaten, Bankdaten oder Ausweisdokumente. Du kannst jederzeit trennen. Dieser Prototyp simuliert die Anmeldung.",
+      "dlgText": "Lykpass teilt mit Lykluk nur eine Nutzerkennung, den Anzeigenamen, die Ticketgültigkeit und Event-Kennungen. Keine Zahlungsdaten, Bankdaten oder Ausweisdokumente. Du kannst jederzeit trennen. Die Verbindung zu Lykluk ist noch nicht aktiv: Deine Auswahl wird vorerst nur auf diesem Gerät gespeichert, es wird nichts geteilt oder gestreamt.",
       "consent": "Ich bin einverstanden, diese begrenzten Daten mit Lykluk zu teilen.",
       "linkAccount": "Konto verknüpfen"
     },
@@ -718,7 +703,7 @@
       "suggestedAudiences": "Vorgeschlagene Zielgruppen",
       "chosen": "{n} ausgewählt | {n} ausgewählt",
       "consentNote": "Egal welche Zielgruppe du wählst: Mails gehen nur an Leute, die Nachrichten zugestimmt haben.",
-      "sent": "Von dir freigegeben. Im Livebetrieb wird der Versand über Resend an {n} Zielgruppe eingereiht. Dieser Prototyp verschickt nichts. | Von dir freigegeben. Im Livebetrieb wird der Versand über Resend an {n} Zielgruppen eingereiht. Dieser Prototyp verschickt nichts.",
+      "sent": "Es wurde nichts verschickt: Lykpass kann noch keine Kampagnen versenden. Kopiere Betreff und Text, um sie in deinem eigenen E-Mail-Tool zu verwenden.",
       "review": "Prüfen und Versand freigeben",
       "chooseOne": "Wähl mindestens eine Zielgruppe.",
       "pick": "Wähl ein Event und tipp auf „Kampagne entwerfen“.",

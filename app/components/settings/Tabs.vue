@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { LogIn } from 'lucide-vue-next'
 import type { AccountScope } from '~/composables/useAccount'
 const props = defineProps<{ scope: AccountScope }>()
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
-const a = useAccount(props.scope)
-// Organizers have a real account behind these tabs; the attendee side is still the prototype.
+const localePath = useLocalePath()
+// One account behind these tabs, whichever side they are opened from. The buyer's page can be opened signed out.
 const auth = useAuth()
-const email = computed(() => (props.scope === 'org' ? auth.state.value.user?.email : a.value.email))
+const email = computed(() => auth.state.value.user?.email)
+const ready = ref(false)
+onMounted(async () => { await auth.restore(); ready.value = true })
+const signedIn = computed(() => ready.value && auth.signedIn.value)
 type Tab = 'profile' | 'security' | 'notifications' | 'activity'
 // Organizer emails belong to the organizer profile; someone who only joined a team has none to choose.
 const keys = computed<Tab[]>(() => (props.scope === 'org' && !auth.state.value.organizer ? ['profile', 'security', 'activity'] : ['profile', 'security', 'notifications', 'activity']))
@@ -44,10 +48,15 @@ const onKey = (e: KeyboardEvent) => {
         <SettingsOrgNotifications v-else />
       </template>
       <template v-else>
-        <SettingsProfile v-if="tab === 'profile'" :scope="scope" />
-        <SettingsSecurity v-else-if="tab === 'security'" :scope="scope" />
-        <SettingsActivity v-else-if="tab === 'activity'" />
-        <SettingsNotifications v-else :scope="scope" />
+        <SettingsActivity v-if="tab === 'activity'" />
+        <SettingsNotifications v-else-if="tab === 'notifications'" :scope="scope" />
+        <div v-else-if="!ready" class="h-40 animate-pulse rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')" />
+        <div v-else-if="!signedIn" class="rounded-card bg-surface p-6 text-center ring-1 ring-sep">
+          <p class="text-sm text-mute">{{ t('settings.tabs.signIn') }}</p>
+          <UiAppButton class="mt-4" variant="soft" :to="localePath({ path: '/auth/login', query: { next: route.fullPath } })"><LogIn class="h-4 w-4" aria-hidden /> {{ t('auth.nav.signIn') }}</UiAppButton>
+        </div>
+        <SettingsOrgProfile v-else-if="tab === 'profile'" personal />
+        <SettingsOrgSecurity v-else />
       </template>
     </div>
   </div>

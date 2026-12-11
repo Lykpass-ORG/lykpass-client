@@ -5,5 +5,6 @@
     <main id="main"><slot /></main>
     <SiteFooter class="print:hidden" />
     <OrgToaster />
+    <UiConfirmHost />
   </div>
 </template>

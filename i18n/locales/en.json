@@ -74,18 +74,7 @@
     }
   },
   "account": {
-    "title": "Your account",
-    "sessions": {
-      "thisBrowser": "This browser",
-      "safariIphone": "Safari on iPhone",
-      "chromeWindows": "Chrome on Windows",
-      "lagos": "Lagos, Nigeria",
-      "abuja": "Abuja, Nigeria",
-      "portHarcourt": "Port Harcourt, Nigeria",
-      "activeNow": "Active now",
-      "yesterday": "Yesterday",
-      "daysAgo": "3 days ago"
-    }
+    "title": "Your account"
   },
   "adminAudit": {
     "eyebrow": "LykPass admin",
@@ -458,121 +447,25 @@
       "profile": "Profile",
       "security": "Security",
       "notifications": "Notifications",
-      "activity": "Activity"
+      "activity": "Activity",
+      "signIn": "Sign in to see and change your account details."
     },
     "profile": {
-      "err": {
-        "name": "Enter your first and last name",
-        "email": "Enter a valid email",
-        "phone": "Enter a valid phone number",
-        "dob": "Enter a real date of birth"
-      },
-      "toast": {
-        "checkEmail": "Check {email}. We sent a link to confirm the new address (simulated). Your sign-in email stays {current} until then.",
-        "saved": "Profile saved.",
-        "emailConfirmed": "Email address confirmed."
-      },
-      "yourName": "Your name",
-      "noEmail": "No email yet",
       "fullName": "Full name",
-      "email": "Email",
-      "phone": "Phone",
-      "optional": "(optional)",
-      "dob": "Date of birth",
-      "dobHint": "Used only to check age rules on 16+, 18+ and 21+ events.",
-      "age": "You're {n}.",
-      "pending": "Waiting for you to confirm {email}.",
-      "clickedLink": "I clicked the link (prototype)",
-      "save": "Save profile"
+      "email": "Email"
     },
     "security": {
-      "rules": {
-        "length": "At least 12 characters",
-        "case": "Upper and lower case letters",
-        "numSym": "A number or a symbol",
-        "notCommon": "Not your current, a common, or an email-based password"
-      },
-      "strength": {
-        "tooWeak": "Too weak",
-        "weak": "Weak",
-        "okay": "Okay",
-        "good": "Good",
-        "strong": "Strong"
-      },
-      "pwErr": {
-        "current": "Enter your current password",
-        "rules": "The new password doesn't meet every rule yet",
-        "mismatch": "The two new passwords don't match"
-      },
-      "code": {
-        "wrong": "That code isn't right. Check the clock on your phone and try again.",
-        "enter": "Enter the 6 digits from your authenticator app."
-      },
-      "toast": {
-        "pwChanged": "Password changed. You were signed out of your other devices.",
-        "tfOn": "Two-factor is on. Keep your recovery codes somewhere safe.",
-        "regen": "New recovery codes created. The old ones no longer work.",
-        "tfOff": "Two-factor turned off.",
-        "copied": "Recovery codes copied.",
-        "copyBlocked": "Copy blocked by the browser. Download them instead.",
-        "signedOutOne": "Signed out of that device.",
-        "signedOutOthers": "Signed out everywhere else."
-      },
-      "file": {
-        "title": "Lykpass recovery codes",
-        "note": "Each works once."
-      },
-      "download": "Download",
       "pw": {
         "title": "Password",
-        "never": "never changed here",
-        "lastChanged": "Last changed: {date}.",
         "current": "Current password",
         "new": "New password",
-        "hide": "Hide passwords",
-        "show": "Show passwords",
-        "confirm": "Confirm new password",
         "change": "Change password"
-      },
-      "tf": {
-        "title": "Two-factor authentication",
-        "app": "Authenticator app",
-        "onSince": "On since {date}.",
-        "off": "Off. Use an app like Google Authenticator or 1Password for a code at sign-in and for sensitive actions.",
-        "setUp": "Set up",
-        "viewCodes": "View recovery codes",
-        "hideCodes": "Hide recovery codes",
-        "newCodes": "Create new codes",
-        "turnOff": "Turn off",
-        "codesNote": "Each code works once if you lose your phone."
       },
       "sessions": {
         "title": "Where you're signed in",
         "signOutOthers": "Sign out everywhere else",
         "thisDevice": "This device",
         "signOut": "Sign out"
-      },
-      "setup": {
-        "step": "Step {n} of {total}",
-        "scanTitle": "Scan this code",
-        "scanBody": "Open your authenticator app and scan it, or type the key.",
-        "sample": "Sample code in this prototype.",
-        "codeTitle": "Enter the 6-digit code",
-        "codeBody": "From your authenticator app. It changes every 30 seconds.",
-        "codeLabel": "6-digit code",
-        "protoNote": "Prototype: any 6 digits work except 000000.",
-        "saveTitle": "Save your recovery codes",
-        "saveBody": "If you lose your phone, each code lets you in once. Store them somewhere safe, away from your phone.",
-        "saved": "I've saved these codes.",
-        "turnOn": "Turn on two-factor"
-      },
-      "confirm": {
-        "offTitle": "Turn off two-factor?",
-        "regenTitle": "Create new recovery codes?",
-        "offBody": "Your account will be less safe, and admin actions will be blocked.",
-        "regenBody": "Your old codes stop working.",
-        "enterCode": "Enter a code to confirm.",
-        "create": "Create codes"
       }
     },
     "notif": {
@@ -1654,7 +1547,6 @@
     "account": {
       "menu": "Account menu",
       "label": "Account",
-      "sample": "Sample organizer account",
       "previewAs": "Preview as",
       "role": {
         "owner": "Owner",
@@ -1682,17 +1574,6 @@
       "text": "For your security you'll be signed out in {n} second. | For your security you'll be signed out in {n} seconds.",
       "stay": "Stay signed in",
       "signedOut": "You were signed out after a period of inactivity."
-    },
-    "stepUp": {
-      "title": "Confirm it's you",
-      "reason": "{action} needs a fresh two-factor code.",
-      "no2fa": "Two-factor isn't on for this account yet, so this action is blocked. Turn it on in settings, then try again.",
-      "openSettings": "Open settings",
-      "codeLabel": "6-digit code",
-      "hint": "Prototype: any 6 digits work except 000000.",
-      "confirm": "Confirm",
-      "wrong": "That code isn't right. Check the clock on your phone and try again.",
-      "enterDigits": "Enter the 6 digits from your authenticator app."
     },
     "ring": {
       "sold": "{pct}% sold"
@@ -1888,14 +1769,12 @@
       "allTiers": "All tiers",
       "anyStatus": "Any status",
       "admits": "Admits {n}",
-      "sampleNote": "Rows marked Sample are made-up attendees so you can try search and filters. Tickets bought on this device and guest list entries are real in the prototype.",
       "countMatch": "{n} person matches your filters | {n} people match your filters",
       "emptyGuests": "No guest list yet",
       "emptyGuestsText": "Add people who get in free. Each gets their own ticket code.",
       "noMatch": "Nobody matches",
       "noMatchText": "Try a different name, tier or status.",
       "bookedBy": "booked by {name}",
-      "sample": "Sample",
       "singles": "Individual tickets and guest list",
       "refunded": "Refunded",
       "refundRequested": "Refund requested",
@@ -1903,7 +1782,6 @@
       "checkedInSwitch": "{name} checked in",
       "removed": "{name} removed from the guest list",
       "added": "{n} added to the guest list. | {n} added to the guest list.",
-      "addedNotify": "{n} added to the guest list. They get their own ticket by email (simulated in this prototype). | {n} added to the guest list. Each gets their own ticket by email (simulated in this prototype).",
       "err": {
         "name": "Enter first and last name",
         "email": "Enter a valid email",
@@ -2014,7 +1892,7 @@
       },
       "cancel": {
         "title": "Cancel this event",
-        "text": "Stops sales and moves every paid order to a refund request. An admin decides each refund.",
+        "text": "Stops sales, emails every ticket holder and refunds every paid order in full, automatically.",
         "button": "Cancel event",
         "q": "Cancel {title}?",
         "dlg": "This can't be undone. Sales stop, and every paid order is refunded in full, fees included, automatically. Ticket holders are told by email right away.",
@@ -2243,7 +2121,7 @@
       "usingExternal": "Using your external link",
       "gifts": "Lykluk gifts and in-stream sales stay in Lykluk and are not part of your Lykpass ticket revenue.",
       "dlgTitle": "Link your Lykluk account",
-      "dlgText": "Lykpass shares only a user reference, display name, ticket validity and event identifiers with Lykluk. No payment details, bank data or ID documents. You can unlink any time. This prototype simulates the sign-in.",
+      "dlgText": "Lykpass shares only a user reference, display name, ticket validity and event identifiers with Lykluk. No payment details, bank data or ID documents. You can unlink any time. The connection to Lykluk isn't live yet: for now your choice is only saved on this device, and nothing is shared or streamed.",
       "consent": "I agree to share this limited data with Lykluk.",
       "linkAccount": "Link account"
     },
@@ -2318,7 +2196,7 @@
       "suggestedAudiences": "Suggested audiences",
       "chosen": "{n} chosen | {n} chosen",
       "consentNote": "Only people who agreed to receive messages are emailed, whichever audience you pick.",
-      "sent": "Approved by you. In production this queues the send through Resend to {n} audience. This prototype doesn't send anything. | Approved by you. In production this queues the send through Resend to {n} audiences. This prototype doesn't send anything.",
+      "sent": "Nothing was sent: Lykpass can't send campaigns yet. Copy the subject and text to use them in your own email tool.",
       "review": "Review and approve send",
       "chooseOne": "Choose at least one audience.",
       "pick": "Pick an event and tap Draft campaign.",
@@ -2966,7 +2844,7 @@
       "deleted": "Your AI interaction data and interest profile were deleted."
     },
     "export": {
-      "chatNote": "Support chat is kept in this browser session only in the prototype."
+      "chatNote": "Support chat is kept in this browser session only."
     },
     "consent": {
       "title": "Consent",

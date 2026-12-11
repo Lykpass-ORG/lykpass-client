@@ -7,136 +7,67 @@
       "profile": "Perfil",
       "security": "Seguridad",
       "notifications": "Notificaciones",
-      "activity": "Actividad"
+      "activity": "Actividad",
+      "signIn": "Inicia sesión para ver y cambiar los datos de tu cuenta."
     },
     "profile": {
-      "err": {
-        "name": "Escribe tu nombre y apellido",
-        "email": "Escribe un correo válido",
-        "phone": "Escribe un número de teléfono válido",
-        "dob": "Escribe una fecha de nacimiento real"
-      },
-      "toast": {
-        "checkEmail": "Revisa {email}. Te enviamos un enlace para confirmar la nueva dirección (simulado). Hasta entonces, tu correo de acceso sigue siendo {current}.",
-        "saved": "Perfil guardado.",
-        "emailConfirmed": "Dirección de correo confirmada."
-      },
-      "yourName": "Tu nombre",
-      "noEmail": "Aún sin correo",
       "fullName": "Nombre completo",
-      "email": "Correo",
-      "phone": "Teléfono",
-      "optional": "(opcional)",
-      "dob": "Fecha de nacimiento",
-      "dobHint": "Solo se usa para comprobar las restricciones de edad en eventos +16, +18 y +21.",
-      "age": "Tienes {n} años.",
-      "pending": "Esperando a que confirmes {email}.",
-      "clickedLink": "He hecho clic en el enlace (prototipo)",
-      "save": "Guardar perfil"
+      "email": "Correo"
     },
     "security": {
-      "rules": {
-        "length": "Al menos 12 caracteres",
-        "case": "Mayúsculas y minúsculas",
-        "numSym": "Un número o un símbolo",
-        "notCommon": "Ni la actual, ni una contraseña común o basada en tu correo"
-      },
-      "strength": {
-        "tooWeak": "Demasiado débil",
-        "weak": "Débil",
-        "okay": "Aceptable",
-        "good": "Buena",
-        "strong": "Fuerte"
-      },
-      "pwErr": {
-        "current": "Escribe tu contraseña actual",
-        "rules": "La nueva contraseña aún no cumple todas las reglas",
-        "mismatch": "Las dos contraseñas nuevas no coinciden"
-      },
-      "code": {
-        "wrong": "Ese código no es correcto. Revisa la hora de tu teléfono y vuelve a intentarlo.",
-        "enter": "Escribe los 6 dígitos de tu app de autenticación."
-      },
-      "toast": {
-        "pwChanged": "Contraseña cambiada. Se cerró la sesión en tus otros dispositivos.",
-        "tfOn": "La verificación en dos pasos está activada. Guarda tus códigos de recuperación en un lugar seguro.",
-        "regen": "Nuevos códigos de recuperación creados. Los anteriores ya no funcionan.",
-        "tfOff": "Verificación en dos pasos desactivada.",
-        "copied": "Códigos de recuperación copiados.",
-        "copyBlocked": "El navegador bloqueó la copia. Descárgalos en su lugar.",
-        "signedOutOne": "Sesión cerrada en ese dispositivo.",
-        "signedOutOthers": "Sesión cerrada en todos los demás sitios."
-      },
-      "file": {
-        "title": "Códigos de recuperación de Lykpass",
-        "note": "Cada uno funciona una vez."
-      },
-      "download": "Descargar",
       "pw": {
         "title": "Contraseña",
-        "never": "nunca desde aquí",
-        "lastChanged": "Último cambio: {date}.",
         "current": "Contraseña actual",
         "new": "Nueva contraseña",
-        "hide": "Ocultar contraseñas",
-        "show": "Mostrar contraseñas",
-        "confirm": "Confirma la nueva contraseña",
         "change": "Cambiar contraseña"
-      },
-      "tf": {
-        "title": "Verificación en dos pasos",
-        "app": "App de autenticación",
-        "onSince": "Activada desde el {date}.",
-        "off": "Desactivada. Usa una app como Google Authenticator o 1Password para obtener un código al iniciar sesión y en acciones sensibles.",
-        "setUp": "Configurar",
-        "viewCodes": "Ver códigos de recuperación",
-        "hideCodes": "Ocultar códigos de recuperación",
-        "newCodes": "Crear códigos nuevos",
-        "turnOff": "Desactivar",
-        "codesNote": "Cada código funciona una vez si pierdes el teléfono."
       },
       "sessions": {
         "title": "Dónde tienes la sesión iniciada",
         "signOutOthers": "Cerrar sesión en los demás",
         "thisDevice": "Este dispositivo",
         "signOut": "Cerrar sesión"
-      },
-      "setup": {
-        "step": "Paso {n} de {total}",
-        "scanTitle": "Escanea este código",
-        "scanBody": "Abre tu app de autenticación y escanéalo, o escribe la clave.",
-        "sample": "Código de ejemplo en este prototipo.",
-        "codeTitle": "Escribe el código de 6 dígitos",
-        "codeBody": "De tu app de autenticación. Cambia cada 30 segundos.",
-        "codeLabel": "Código de 6 dígitos",
-        "protoNote": "Prototipo: sirve cualquier combinación de 6 dígitos excepto 000000.",
-        "saveTitle": "Guarda tus códigos de recuperación",
-        "saveBody": "Si pierdes el teléfono, cada código te permite entrar una vez. Guárdalos en un lugar seguro, lejos de tu teléfono.",
-        "saved": "He guardado estos códigos.",
-        "turnOn": "Activar dos pasos"
-      },
-      "confirm": {
-        "offTitle": "¿Desactivar la verificación en dos pasos?",
-        "regenTitle": "¿Crear nuevos códigos de recuperación?",
-        "offBody": "Tu cuenta será menos segura y se bloquearán las acciones de administración.",
-        "regenBody": "Tus códigos anteriores dejarán de funcionar.",
-        "enterCode": "Escribe un código para confirmar.",
-        "create": "Crear códigos"
       }
     },
     "notif": {
       "org": {
-        "sales": { "label": "Nuevas ventas", "hint": "Un resumen cuando se venden entradas." },
-        "refunds": { "label": "Solicitudes de reembolso", "hint": "Cuando un comprador pide un reembolso." },
-        "lowStock": { "label": "Casi agotado", "hint": "Cuando una categoría está a punto de agotarse." },
-        "stream": { "label": "Problemas con el stream", "hint": "Si Lykluk no está disponible antes de un evento en directo." },
-        "marketing": { "label": "Consejos y novedades", "hint": "De vez en cuando. Nunca obligatorio." }
+        "sales": {
+          "label": "Nuevas ventas",
+          "hint": "Un resumen cuando se venden entradas."
+        },
+        "refunds": {
+          "label": "Solicitudes de reembolso",
+          "hint": "Cuando un comprador pide un reembolso."
+        },
+        "lowStock": {
+          "label": "Casi agotado",
+          "hint": "Cuando una categoría está a punto de agotarse."
+        },
+        "stream": {
+          "label": "Problemas con el stream",
+          "hint": "Si Lykluk no está disponible antes de un evento en directo."
+        },
+        "marketing": {
+          "label": "Consejos y novedades",
+          "hint": "De vez en cuando. Nunca obligatorio."
+        }
       },
       "attendee": {
-        "tickets": { "label": "Entradas y recibos", "hint": "Necesario para tus pedidos, así que siempre está activado." },
-        "reminders": { "label": "Recordatorios de eventos", "hint": "El momento se elige según el evento, dentro de tu límite de frecuencia." },
-        "live": { "label": "Avisos de «Estamos en directo»", "hint": "Para eventos online de los que tienes entrada." },
-        "news": { "label": "Sugerencias y novedades", "hint": "Solo si activaste la personalización." }
+        "tickets": {
+          "label": "Entradas y recibos",
+          "hint": "Necesario para tus pedidos, así que siempre está activado."
+        },
+        "reminders": {
+          "label": "Recordatorios de eventos",
+          "hint": "El momento se elige según el evento, dentro de tu límite de frecuencia."
+        },
+        "live": {
+          "label": "Avisos de «Estamos en directo»",
+          "hint": "Para eventos online de los que tienes entrada."
+        },
+        "news": {
+          "label": "Sugerencias y novedades",
+          "hint": "Solo si activaste la personalización."
+        }
       }
     }
   }

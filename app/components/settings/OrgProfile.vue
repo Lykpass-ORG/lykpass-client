@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { BadgeCheck, Landmark, Lock, Save, UserRound } from 'lucide-vue-next'
 import type { OrganizerAccountType } from '~/utils/api'
-// The organizer's real account: who signs in, and the profile attendees see. Both save to the API.
+// The real account: who signs in, and (in the organizer app) the profile attendees see. Both save to the API.
+defineProps<{ /** Only who signs in: the buyer's own account page. */ personal?: boolean }>()
 const { t, locale } = useI18n()
 const auth = useAuth()
 const toast = useToast()
@@ -107,7 +108,7 @@ const saveOrganizer = async () => {
     </section>
 
     <!-- Only for people with an organizer account of their own; a teammate of someone else's has no profile to edit. -->
-    <section v-if="profile" aria-labelledby="so-h">
+    <section v-if="profile && !personal" aria-labelledby="so-h">
       <h3 id="so-h" class="font-display text-xl font-semibold">{{ t('settings.org.organizer.title') }}</h3>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.organizer.sub') }}</p>
       <SettingsOrgLogo class="mt-4" />

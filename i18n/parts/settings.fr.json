@@ -7,136 +7,67 @@
       "profile": "Profil",
       "security": "Sécurité",
       "notifications": "Notifications",
-      "activity": "Activité"
+      "activity": "Activité",
+      "signIn": "Connectez-vous pour voir et modifier les informations de votre compte."
     },
     "profile": {
-      "err": {
-        "name": "Saisissez votre prénom et votre nom",
-        "email": "Saisissez un e-mail valide",
-        "phone": "Saisissez un numéro de téléphone valide",
-        "dob": "Saisissez une vraie date de naissance"
-      },
-      "toast": {
-        "checkEmail": "Consultez {email}. Nous avons envoyé un lien pour confirmer la nouvelle adresse (simulé). Votre e-mail de connexion reste {current} d’ici là.",
-        "saved": "Profil enregistré.",
-        "emailConfirmed": "Adresse e-mail confirmée."
-      },
-      "yourName": "Votre nom",
-      "noEmail": "Pas encore d’e-mail",
       "fullName": "Nom complet",
-      "email": "E-mail",
-      "phone": "Téléphone",
-      "optional": "(facultatif)",
-      "dob": "Date de naissance",
-      "dobHint": "Utilisée uniquement pour vérifier les limites d’âge des événements 16+, 18+ et 21+.",
-      "age": "Vous avez {n} ans.",
-      "pending": "En attente de votre confirmation pour {email}.",
-      "clickedLink": "J’ai cliqué sur le lien (prototype)",
-      "save": "Enregistrer le profil"
+      "email": "E-mail"
     },
     "security": {
-      "rules": {
-        "length": "Au moins 12 caractères",
-        "case": "Majuscules et minuscules",
-        "numSym": "Un chiffre ou un symbole",
-        "notCommon": "Ni l’actuel, ni un mot de passe courant ou basé sur votre e-mail"
-      },
-      "strength": {
-        "tooWeak": "Trop faible",
-        "weak": "Faible",
-        "okay": "Correct",
-        "good": "Bon",
-        "strong": "Fort"
-      },
-      "pwErr": {
-        "current": "Saisissez votre mot de passe actuel",
-        "rules": "Le nouveau mot de passe ne respecte pas encore toutes les règles",
-        "mismatch": "Les deux nouveaux mots de passe ne correspondent pas"
-      },
-      "code": {
-        "wrong": "Ce code est incorrect. Vérifiez l’heure de votre téléphone et réessayez.",
-        "enter": "Saisissez les 6 chiffres de votre application d’authentification."
-      },
-      "toast": {
-        "pwChanged": "Mot de passe modifié. Vous avez été déconnecté de vos autres appareils.",
-        "tfOn": "La double authentification est activée. Gardez vos codes de récupération en lieu sûr.",
-        "regen": "Nouveaux codes de récupération créés. Les anciens ne fonctionnent plus.",
-        "tfOff": "Double authentification désactivée.",
-        "copied": "Codes de récupération copiés.",
-        "copyBlocked": "Copie bloquée par le navigateur. Téléchargez-les plutôt.",
-        "signedOutOne": "Déconnecté de cet appareil.",
-        "signedOutOthers": "Déconnecté de tous les autres appareils."
-      },
-      "file": {
-        "title": "Codes de récupération Lykpass",
-        "note": "Chaque code ne sert qu’une fois."
-      },
-      "download": "Télécharger",
       "pw": {
         "title": "Mot de passe",
-        "never": "aucune ici",
-        "lastChanged": "Dernière modification : {date}.",
         "current": "Mot de passe actuel",
         "new": "Nouveau mot de passe",
-        "hide": "Masquer les mots de passe",
-        "show": "Afficher les mots de passe",
-        "confirm": "Confirmer le nouveau mot de passe",
         "change": "Changer le mot de passe"
-      },
-      "tf": {
-        "title": "Double authentification",
-        "app": "Application d’authentification",
-        "onSince": "Activée depuis le {date}.",
-        "off": "Désactivée. Utilisez une application comme Google Authenticator ou 1Password pour obtenir un code à la connexion et pour les actions sensibles.",
-        "setUp": "Configurer",
-        "viewCodes": "Voir les codes de récupération",
-        "hideCodes": "Masquer les codes de récupération",
-        "newCodes": "Créer de nouveaux codes",
-        "turnOff": "Désactiver",
-        "codesNote": "Chaque code fonctionne une fois si vous perdez votre téléphone."
       },
       "sessions": {
         "title": "Où vous êtes connecté",
         "signOutOthers": "Se déconnecter partout ailleurs",
         "thisDevice": "Cet appareil",
         "signOut": "Se déconnecter"
-      },
-      "setup": {
-        "step": "Étape {n} sur {total}",
-        "scanTitle": "Scannez ce code",
-        "scanBody": "Ouvrez votre application d’authentification et scannez-le, ou saisissez la clé.",
-        "sample": "Code d’exemple dans ce prototype.",
-        "codeTitle": "Saisissez le code à 6 chiffres",
-        "codeBody": "Depuis votre application d’authentification. Il change toutes les 30 secondes.",
-        "codeLabel": "Code à 6 chiffres",
-        "protoNote": "Prototype : n’importe quels 6 chiffres fonctionnent, sauf 000000.",
-        "saveTitle": "Enregistrez vos codes de récupération",
-        "saveBody": "Si vous perdez votre téléphone, chaque code vous permet de vous connecter une fois. Rangez-les en lieu sûr, loin de votre téléphone.",
-        "saved": "J’ai enregistré ces codes.",
-        "turnOn": "Activer la double authentification"
-      },
-      "confirm": {
-        "offTitle": "Désactiver la double authentification ?",
-        "regenTitle": "Créer de nouveaux codes de récupération ?",
-        "offBody": "Votre compte sera moins sûr, et les actions d’administration seront bloquées.",
-        "regenBody": "Vos anciens codes cesseront de fonctionner.",
-        "enterCode": "Saisissez un code pour confirmer.",
-        "create": "Créer les codes"
       }
     },
     "notif": {
       "org": {
-        "sales": { "label": "Nouvelles ventes", "hint": "Un résumé quand des billets se vendent." },
-        "refunds": { "label": "Demandes de remboursement", "hint": "Quand un acheteur demande un remboursement." },
-        "lowStock": { "label": "Bientôt complet", "hint": "Quand un tarif est presque épuisé." },
-        "stream": { "label": "Problèmes de diffusion", "hint": "Si Lykluk est indisponible avant un événement en direct." },
-        "marketing": { "label": "Conseils et nouveautés", "hint": "Occasionnels. Jamais obligatoires." }
+        "sales": {
+          "label": "Nouvelles ventes",
+          "hint": "Un résumé quand des billets se vendent."
+        },
+        "refunds": {
+          "label": "Demandes de remboursement",
+          "hint": "Quand un acheteur demande un remboursement."
+        },
+        "lowStock": {
+          "label": "Bientôt complet",
+          "hint": "Quand un tarif est presque épuisé."
+        },
+        "stream": {
+          "label": "Problèmes de diffusion",
+          "hint": "Si Lykluk est indisponible avant un événement en direct."
+        },
+        "marketing": {
+          "label": "Conseils et nouveautés",
+          "hint": "Occasionnels. Jamais obligatoires."
+        }
       },
       "attendee": {
-        "tickets": { "label": "Billets et reçus", "hint": "Indispensables pour vos commandes, donc toujours activés." },
-        "reminders": { "label": "Rappels d’événements", "hint": "Le moment est choisi selon l’événement, dans la limite de votre fréquence." },
-        "live": { "label": "Alertes « C’est en direct »", "hint": "Pour les événements en ligne dont vous avez un billet." },
-        "news": { "label": "Suggestions et nouveautés", "hint": "Seulement si vous avez activé la personnalisation." }
+        "tickets": {
+          "label": "Billets et reçus",
+          "hint": "Indispensables pour vos commandes, donc toujours activés."
+        },
+        "reminders": {
+          "label": "Rappels d’événements",
+          "hint": "Le moment est choisi selon l’événement, dans la limite de votre fréquence."
+        },
+        "live": {
+          "label": "Alertes « C’est en direct »",
+          "hint": "Pour les événements en ligne dont vous avez un billet."
+        },
+        "news": {
+          "label": "Suggestions et nouveautés",
+          "hint": "Seulement si vous avez activé la personnalisation."
+        }
       }
     }
   }

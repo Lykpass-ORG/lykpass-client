@@ -26,7 +26,8 @@ export default defineNuxtPlugin(() => {
   for (const sc of ['org', 'attendee'] as const) {
     const acc = useAccount(sc)
     const v = load<typeof acc.value>(localStorage, `lyk-acct-${sc}`)
-    if (v) acc.value = { ...acc.value, ...v, twoFa: v.twoFa ?? acc.value.twoFa, notif: { ...acc.value.notif, ...(v.notif ?? {}) } }
+    // Older copies also held a made-up name, devices and recovery codes: only the email choices are read, and the rest is written over.
+    if (v) { acc.value = { notif: { ...acc.value.notif, ...(v.notif ?? {}) } }; save(localStorage, `lyk-acct-${sc}`, acc.value) }
     watch(acc, (x) => save(localStorage, `lyk-acct-${sc}`, x), { deep: true })
   }
   const sv = useSaved()

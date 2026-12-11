@@ -56,7 +56,6 @@
     "account": {
       "menu": "Menú de la cuenta",
       "label": "Cuenta",
-      "sample": "Cuenta de organizador de ejemplo",
       "previewAs": "Ver como",
       "role": {
         "owner": "Propietario",
@@ -84,17 +83,6 @@
       "text": "Por seguridad, cerraremos tu sesión en {n} segundo. | Por seguridad, cerraremos tu sesión en {n} segundos.",
       "stay": "Seguir conectado",
       "signedOut": "Cerramos tu sesión tras un rato de inactividad."
-    },
-    "stepUp": {
-      "title": "Confirma que eres tú",
-      "reason": "{action} necesita un código de verificación en dos pasos nuevo.",
-      "no2fa": "La verificación en dos pasos aún no está activada en esta cuenta, así que esta acción está bloqueada. Actívala en los ajustes y vuelve a intentarlo.",
-      "openSettings": "Abrir ajustes",
-      "codeLabel": "Código de 6 dígitos",
-      "hint": "Prototipo: sirve cualquier combinación de 6 dígitos excepto 000000.",
-      "confirm": "Confirmar",
-      "wrong": "Ese código no es correcto. Revisa la hora de tu móvil y vuelve a intentarlo.",
-      "enterDigits": "Introduce los 6 dígitos de tu app de autenticación."
     },
     "ring": {
       "sold": "{pct} % vendido"
@@ -290,14 +278,12 @@
       "allTiers": "Todos los tipos",
       "anyStatus": "Cualquier estado",
       "admits": "Para {n}",
-      "sampleNote": "Las filas marcadas como Ejemplo son asistentes inventados para que pruebes la búsqueda y los filtros. Las entradas compradas en este dispositivo y los invitados de la lista son reales en el prototipo.",
       "countMatch": "{n} persona coincide con tus filtros | {n} personas coinciden con tus filtros",
       "emptyGuests": "Aún no hay lista de invitados",
       "emptyGuestsText": "Añade personas que entran gratis. Cada una recibe su propio código de entrada.",
       "noMatch": "No hay coincidencias",
       "noMatchText": "Prueba con otro nombre, tipo de entrada o estado.",
       "bookedBy": "reservado por {name}",
-      "sample": "Ejemplo",
       "singles": "Entradas individuales e invitados",
       "refunded": "Reembolsado",
       "refundRequested": "Reembolso solicitado",
@@ -305,7 +291,6 @@
       "checkedInSwitch": "Check-in de {name}",
       "removed": "{name} ya no está en la lista de invitados",
       "added": "{n} persona añadida a la lista de invitados. | {n} personas añadidas a la lista de invitados.",
-      "addedNotify": "{n} persona añadida a la lista de invitados. Recibe su propia entrada por email (simulado en este prototipo). | {n} personas añadidas a la lista de invitados. Cada una recibe su propia entrada por email (simulado en este prototipo).",
       "err": {
         "name": "Escribe nombre y apellido",
         "email": "Escribe un correo válido",
@@ -416,7 +401,7 @@
       },
       "cancel": {
         "title": "Cancelar este evento",
-        "text": "Detiene las ventas y convierte cada pedido pagado en una solicitud de reembolso. Un administrador decide cada reembolso.",
+        "text": "Detiene las ventas, avisa por email a quienes tienen entrada y reembolsa por completo cada pedido pagado de forma automática.",
         "button": "Cancelar evento",
         "q": "¿Cancelar {title}?",
         "dlg": "No se puede deshacer. Las ventas se detienen y cada pedido pagado se reembolsa por completo, cargos incluidos, de forma automática. Quienes tienen entrada reciben un email enseguida.",
@@ -645,7 +630,7 @@
       "usingExternal": "Se usa tu enlace externo",
       "gifts": "Los regalos de Lykluk y las ventas durante el streaming se quedan en Lykluk y no forman parte de tus ingresos por entradas de Lykpass.",
       "dlgTitle": "Vincula tu cuenta de Lykluk",
-      "dlgText": "Lykpass solo comparte con Lykluk una referencia de usuario, el nombre visible, la validez de la entrada y los identificadores del evento. Nada de datos de pago, bancarios ni documentos de identidad. Puedes desvincularla cuando quieras. Este prototipo simula el inicio de sesión.",
+      "dlgText": "Lykpass solo comparte con Lykluk una referencia de usuario, el nombre visible, la validez de la entrada y los identificadores del evento. Nada de datos de pago, bancarios ni documentos de identidad. Puedes desvincularla cuando quieras. La conexión con Lykluk aún no está activa: por ahora tu elección solo se guarda en este dispositivo y no se comparte ni se emite nada.",
       "consent": "Acepto compartir estos datos limitados con Lykluk.",
       "linkAccount": "Vincular cuenta"
     },
@@ -718,7 +703,7 @@
       "suggestedAudiences": "Públicos sugeridos",
       "chosen": "{n} elegido | {n} elegidos",
       "consentNote": "Elijas el público que elijas, solo se escribe a quienes aceptaron recibir mensajes.",
-      "sent": "Aprobado por ti. En producción, el envío se pone en cola en Resend para {n} público. Este prototipo no envía nada. | Aprobado por ti. En producción, el envío se pone en cola en Resend para {n} públicos. Este prototipo no envía nada.",
+      "sent": "No se ha enviado nada: Lykpass todavía no puede enviar campañas. Copia el asunto y el texto para usarlos en tu propia herramienta de email.",
       "review": "Revisar y aprobar el envío",
       "chooseOne": "Elige al menos un público.",
       "pick": "Elige un evento y pulsa Redactar campaña.",

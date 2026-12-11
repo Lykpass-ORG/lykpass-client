@@ -56,7 +56,6 @@
     "account": {
       "menu": "Menu du compte",
       "label": "Compte",
-      "sample": "Compte organisateur de démonstration",
       "previewAs": "Aperçu en tant que",
       "role": {
         "owner": "Propriétaire",
@@ -84,17 +83,6 @@
       "text": "Par sécurité, vous serez déconnecté dans {n} seconde. | Par sécurité, vous serez déconnecté dans {n} secondes.",
       "stay": "Rester connecté",
       "signedOut": "Vous avez été déconnecté après une période d’inactivité."
-    },
-    "stepUp": {
-      "title": "Confirmez votre identité",
-      "reason": "{action} nécessite un nouveau code de double authentification.",
-      "no2fa": "La double authentification n’est pas encore activée sur ce compte, cette action est donc bloquée. Activez-la dans les paramètres, puis réessayez.",
-      "openSettings": "Ouvrir les paramètres",
-      "codeLabel": "Code à 6 chiffres",
-      "hint": "Prototype : n’importe quels 6 chiffres fonctionnent, sauf 000000.",
-      "confirm": "Confirmer",
-      "wrong": "Ce code est incorrect. Vérifiez l’heure de votre téléphone et réessayez.",
-      "enterDigits": "Saisissez les 6 chiffres de votre application d’authentification."
     },
     "ring": {
       "sold": "{pct} % vendus"
@@ -290,14 +278,12 @@
       "allTiers": "Toutes les catégories",
       "anyStatus": "Tous les statuts",
       "admits": "Pour {n}",
-      "sampleNote": "Les lignes marquées Exemple sont des participants fictifs pour tester la recherche et les filtres. Les billets achetés sur cet appareil et les invités ajoutés sont réels dans le prototype.",
       "countMatch": "{n} personne correspond à vos filtres | {n} personnes correspondent à vos filtres",
       "emptyGuests": "Pas encore de liste d’invités",
       "emptyGuestsText": "Ajoutez des personnes qui entrent gratuitement. Chacune reçoit son propre code de billet.",
       "noMatch": "Aucun résultat",
       "noMatchText": "Essayez un autre nom, une autre catégorie ou un autre statut.",
       "bookedBy": "réservé par {name}",
-      "sample": "Exemple",
       "singles": "Billets individuels et invités",
       "refunded": "Remboursé",
       "refundRequested": "Remboursement demandé",
@@ -305,7 +291,6 @@
       "checkedInSwitch": "Check-in de {name}",
       "removed": "{name} a été retiré de la liste d’invités",
       "added": "{n} invité ajouté à la liste. | {n} invités ajoutés à la liste.",
-      "addedNotify": "{n} invité ajouté à la liste. Il reçoit son propre billet par e-mail (simulé dans ce prototype). | {n} invités ajoutés à la liste. Chacun reçoit son propre billet par e-mail (simulé dans ce prototype).",
       "err": {
         "name": "Saisissez le prénom et le nom",
         "email": "Saisissez un e-mail valide",
@@ -416,7 +401,7 @@
       },
       "cancel": {
         "title": "Annuler cet événement",
-        "text": "Arrête les ventes et transforme chaque commande payée en demande de remboursement. Un administrateur décide de chaque remboursement.",
+        "text": "Arrête les ventes, prévient tous les détenteurs de billets par e-mail et rembourse automatiquement et intégralement chaque commande payée.",
         "button": "Annuler l’événement",
         "q": "Annuler {title} ?",
         "dlg": "Action irréversible. Les ventes s’arrêtent et chaque commande payée est remboursée intégralement, frais compris, automatiquement. Les détenteurs de billets sont prévenus tout de suite par e-mail.",
@@ -645,7 +630,7 @@
       "usingExternal": "Votre lien externe est utilisé",
       "gifts": "Les cadeaux Lykluk et les ventes pendant le stream restent sur Lykluk et ne font pas partie de vos recettes de billetterie Lykpass.",
       "dlgTitle": "Associer votre compte Lykluk",
-      "dlgText": "Lykpass partage uniquement avec Lykluk un identifiant utilisateur, un nom d’affichage, la validité des billets et les identifiants d’événement. Aucune donnée de paiement, bancaire ou pièce d’identité. Vous pouvez dissocier le compte à tout moment. Ce prototype simule la connexion.",
+      "dlgText": "Lykpass partage uniquement avec Lykluk un identifiant utilisateur, un nom d’affichage, la validité des billets et les identifiants d’événement. Aucune donnée de paiement, bancaire ou pièce d’identité. Vous pouvez dissocier le compte à tout moment. La connexion à Lykluk n’est pas encore active : pour l’instant, votre choix est seulement enregistré sur cet appareil, et rien n’est partagé ni diffusé.",
       "consent": "J’accepte de partager ces données limitées avec Lykluk.",
       "linkAccount": "Associer le compte"
     },
@@ -718,7 +703,7 @@
       "suggestedAudiences": "Audiences suggérées",
       "chosen": "{n} choisie | {n} choisies",
       "consentNote": "Seules les personnes qui ont accepté de recevoir des messages sont contactées, quelle que soit l’audience choisie.",
-      "sent": "Validé par vous. En production, l’envoi part via Resend vers {n} audience. Ce prototype n’envoie rien. | Validé par vous. En production, l’envoi part via Resend vers {n} audiences. Ce prototype n’envoie rien.",
+      "sent": "Rien n’a été envoyé : Lykpass ne peut pas encore envoyer de campagnes. Copiez l’objet et le texte pour les utiliser dans votre propre outil d’e-mailing.",
       "review": "Relire et valider l’envoi",
       "chooseOne": "Choisissez au moins une audience.",
       "pick": "Choisissez un événement et appuyez sur Rédiger la campagne.",

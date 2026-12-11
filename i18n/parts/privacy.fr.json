@@ -8,7 +8,7 @@
       "deleted": "Vos données d’interaction avec l’IA et votre profil d’intérêts ont été supprimés."
     },
     "export": {
-      "chatNote": "Dans ce prototype, la conversation avec le support n’est conservée que dans cette session du navigateur."
+      "chatNote": "La conversation avec le support n’est conservée que dans cette session du navigateur."
     },
     "consent": {
       "title": "Consentement",
