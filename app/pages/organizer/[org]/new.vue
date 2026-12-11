@@ -10,6 +10,7 @@ const { t } = useI18n()
 const orgPath = useOrgPath()
 useHead({ title: () => t('builder.pageTitle') })
 const org = useOrganizer()
+const auth = useAuth()
 const steps = computed(() => [t('builder.steps.describe'), t('builder.steps.details'), t('builder.steps.tickets'), t('builder.steps.review')])
 const step = ref(0)
 const touched = ref(false)
@@ -142,7 +143,7 @@ const publish = async () => {
     id: `evt_${Date.now()}`, slug, title: d.title.trim(), summary: d.summary.trim() || d.title.trim(), description: d.description.trim(), category: d.category,
     tags: d.tags.split(',').map((x) => x.trim()).filter(Boolean), format: d.format, status: 'scheduled', city: d.format === 'online' ? 'Online' : d.city.trim(),
     venue: d.format === 'online' ? 'Lykluk Live' : d.venue.trim(), address: d.format === 'online' ? 'Join from your ticket' : d.address.trim(), startsAt: when.value!.toISOString(), endsAt: whenEnd.value!.toISOString(),
-    image: d.image, organizer: { name: ORG_NAME, verified: true, events: 13 }, ageGuidance: d.ageGuidance, refundPolicy: d.refund, parking: false, popularity: 40,
+    image: d.image, organizer: { name: ORG_NAME, verified: true, events: 13, logo: auth.state.value.organizer?.logo_url ?? null }, ageGuidance: d.ageGuidance, refundPolicy: d.refund, parking: false, popularity: 40,
     stream: online.value ? { source: d.streamSource, joinOpensMinutesBefore: d.joinOpens, replayDays: d.replayDays || undefined } : undefined,
     tiers: tiers.value.map((x, i) => ({ id: `t${i + 1}`, name: x.name.trim(), preset: x.preset, groupSize: x.groupSize, capacity: x.capacity, description: x.description || t(x.groupSize > 1 ? 'builder.defaults.groupTicket' : 'builder.defaults.oneEntry'), price: x.price, remaining: x.capacity, maxPerOrder: x.maxPerOrder,
       perks: x.groupSize > 1 ? [t('builder.presets.perks.entries', { n: x.groupSize })] : [t('builder.presets.perks.entry')] })),

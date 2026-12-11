@@ -35,7 +35,8 @@ export interface LykEvent {
   startsAt: string // ISO
   endsAt: string
   image: string
-  organizer: { name: string; verified: boolean; events: number }
+  /** `logo` is the organizer's logo URL (from the API's `logo_url`); without one their initial is shown. */
+  organizer: { name: string; verified: boolean; events: number; logo?: string | null }
   tiers: TicketTier[]
   ageGuidance: string
   refundPolicy: string

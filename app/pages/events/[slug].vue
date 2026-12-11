@@ -165,7 +165,7 @@ const similar = computed(() => events.filter((e) => isPublic(e) && e.id !== even
         <EventQa :event="event" />
 
         <section class="flex items-center gap-4 border-t border-line pt-6" :aria-label="t('event.organizer.label')">
-          <div class="grid h-12 w-12 place-items-center rounded-full bg-night font-display text-2xl font-semibold text-white">{{ event.organizer.name[0] }}</div>
+          <UiOrgMark :src="event.organizer.logo" :name="event.organizer.name" class="h-12 w-12 rounded-full font-display text-2xl" />
           <div>
             <p class="flex items-center gap-1.5 font-medium">{{ event.organizer.name }} <BadgeCheck v-if="event.organizer.verified" class="h-4 w-4 text-ok" :aria-label="t('event.organizer.verified')" /></p>
             <p class="text-sm text-mute">{{ t('event.organizer.events', event.organizer.events) }}</p>
