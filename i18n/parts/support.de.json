@@ -20,7 +20,21 @@
       "glad": "Freut uns, dass es geholfen hat.",
       "sorry": "Schade. {boris} oder {agent}.",
       "askBoris": "Frag Boris",
-      "chatAgent": "chatte mit dem Support"
+      "chatAgent": "chatte mit dem Support",
+      "why": "Was hat nicht gepasst?",
+      "reasons": {
+        "CONFUSING": "Es ist verwirrend oder schwer zu verstehen",
+        "INCORRECT": "Die Information ist falsch oder veraltet",
+        "MISSING_INFO": "Mir fehlen Informationen",
+        "NOT_RELEVANT": "Es beantwortet meine Frage nicht",
+        "OTHER": "Etwas anderes"
+      },
+      "commentLabel": "Erzähl uns mehr (optional)",
+      "commentHint": "Bitte gib keine persönlichen Daten wie Kartennummern oder Passwörter ein.",
+      "send": "Feedback senden",
+      "skip": "Überspringen",
+      "change": "Antwort ändern",
+      "failed": "Deine Antwort konnte nicht gespeichert werden. Bitte versuch es noch einmal."
     },
     "noMatch": {
       "title": "Keine Treffer für „{q}“",
@@ -136,6 +150,32 @@
         "wrap": "Das sehe ich auf deinem Konto: {lines} Das Ticket jeder Person geht an die E-Mail-Adresse in der Bestellung. Falls eins nicht angekommen ist, schau in den Spam-Ordner, oder ich gebe es an einen Menschen weiter."
       },
       "fallback": "Ich bin nicht sicher, ob ich das richtig verstanden habe, und bei Tickets oder Geld rate ich lieber nicht. Ich kann das mit einer Zusammenfassung unseres Chats an einen Menschen weitergeben, damit du nichts wiederholen musst."
+    },
+    "load": {
+      "loading": "Hilfeartikel werden geladen…",
+      "failedTitle": "Die Hilfeartikel konnten nicht geladen werden",
+      "failedBody": "Prüfe deine Verbindung und versuch es noch einmal, oder frag uns direkt unten.",
+      "retry": "Erneut versuchen"
+    },
+    "admin": {
+      "title": "Feedback der Leser",
+      "badge": "Nur für Admins",
+      "body": "Wie hilfreich jeder Artikel ist, laut den Antworten auf „War das hilfreich?“. Artikel, die am meisten Arbeit brauchen, stehen oben.",
+      "refresh": "Aktualisieren",
+      "failed": "Feedback konnte nicht geladen werden. Versuch es mit Aktualisieren.",
+      "overall": "{rate} % der Antworten sagen, die Artikel haben geholfen ({yes} ja, {no} nein).",
+      "noVotesAtAll": "Noch niemand hat „War das hilfreich?“ beantwortet.",
+      "counts": "{yes} ja · {no} nein",
+      "rate": "{rate} % hilfreich",
+      "noVotes": "Noch keine Stimmen",
+      "needsWork": "Überarbeiten",
+      "hidden": "Ausgeblendet",
+      "why": "Warum „Nein“:",
+      "comments": "Neueste Kommentare",
+      "noComments": "Noch keine Kommentare.",
+      "more": "Mehr laden",
+      "signedIn": "Angemeldet",
+      "visitor": "Besucher"
     }
   }
 }

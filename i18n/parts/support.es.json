@@ -20,7 +20,21 @@
       "glad": "Nos alegra que te haya servido.",
       "sorry": "Lo sentimos. {boris} o {agent}.",
       "askBoris": "Pregunta a Boris",
-      "chatAgent": "chatea con un agente"
+      "chatAgent": "chatea con un agente",
+      "why": "¿Qué ha fallado?",
+      "reasons": {
+        "CONFUSING": "Es confuso o difícil de seguir",
+        "INCORRECT": "La información es incorrecta o está desactualizada",
+        "MISSING_INFO": "Falta información que necesito",
+        "NOT_RELEVANT": "No responde a mi pregunta",
+        "OTHER": "Otra cosa"
+      },
+      "commentLabel": "Cuéntanos más (opcional)",
+      "commentHint": "No incluyas datos personales como números de tarjeta o contraseñas.",
+      "send": "Enviar comentario",
+      "skip": "Omitir",
+      "change": "Cambiar respuesta",
+      "failed": "No hemos podido guardar tu respuesta. Inténtalo de nuevo."
     },
     "noMatch": {
       "title": "No hay resultados para «{q}»",
@@ -136,6 +150,32 @@
         "wrap": "Esto es lo que veo en tu cuenta. {lines} La entrada de cada asistente se envía al correo indicado en el pedido. Si alguna no ha llegado, revisa el spam, o puedo pasárselo a una persona."
       },
       "fallback": "No estoy seguro de haberlo entendido y prefiero no adivinar cuando se trata de tus entradas o tu dinero. Puedo pasárselo a una persona con un resumen de nuestro chat para que no tengas que repetirte."
+    },
+    "load": {
+      "loading": "Cargando artículos de ayuda…",
+      "failedTitle": "No hemos podido cargar los artículos de ayuda",
+      "failedBody": "Comprueba tu conexión e inténtalo de nuevo, o escríbenos directamente abajo.",
+      "retry": "Reintentar"
+    },
+    "admin": {
+      "title": "Opiniones de los lectores",
+      "badge": "Solo admins",
+      "body": "Lo útil que es cada artículo, según las respuestas a «¿Te ha servido?». Primero aparecen los que más necesitan mejorar.",
+      "refresh": "Actualizar",
+      "failed": "No se han podido cargar las opiniones. Prueba a actualizar.",
+      "overall": "El {rate} % de las respuestas dice que los artículos ayudaron ({yes} sí, {no} no).",
+      "noVotesAtAll": "Nadie ha respondido aún a «¿Te ha servido?».",
+      "counts": "{yes} sí · {no} no",
+      "rate": "{rate} % útil",
+      "noVotes": "Sin votos",
+      "needsWork": "Mejorar",
+      "hidden": "Oculto",
+      "why": "Por qué «No»:",
+      "comments": "Últimos comentarios",
+      "noComments": "Aún no hay comentarios.",
+      "more": "Ver más",
+      "signedIn": "Con sesión",
+      "visitor": "Visitante"
     }
   }
 }

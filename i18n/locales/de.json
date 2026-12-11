@@ -1062,100 +1062,6 @@
       "fallback": "Lykluk nicht erreichbar? Hier sehen Ticketinhaber den Backup-Stream-Link des Veranstalters."
     }
   },
-  "faq": {
-    "topics": {
-      "tickets": {
-        "label": "Tickets und Bestellungen",
-        "blurb": "Ticket finden, ändern oder korrigieren"
-      },
-      "group": {
-        "label": "Gruppentickets",
-        "blurb": "Duo, Trio, 5er-Gruppe, Tisch"
-      },
-      "refunds": {
-        "label": "Erstattungen",
-        "blurb": "Richtlinien und Anträge"
-      },
-      "online": {
-        "label": "Online-Events",
-        "blurb": "Live beitreten und Replays"
-      },
-      "payments": {
-        "label": "Zahlungen",
-        "blurb": "Zahlarten und fehlgeschlagene Zahlungen"
-      },
-      "privacy": {
-        "label": "Datenschutz und KI",
-        "blurb": "Boris, Einwilligung und deine Daten"
-      }
-    },
-    "items": {
-      "findTicket": {
-        "q": "Wo finde ich mein Ticket?",
-        "a": "Öffne „Meine Tickets“. Dort findest du jedes Ticket mit QR-Code und Einlasscode. Außerdem bekommt jede Person einer Bestellung ihr eigenes Ticket an die beim Checkout angegebene E-Mail-Adresse."
-      },
-      "noEmail": {
-        "q": "Ich habe keine Ticket-E-Mail bekommen",
-        "a": "Schau zuerst in deinen Spam-Ordner und prüf dann die E-Mail-Adresse deiner Bestellung unter „Meine Tickets“. Dort ist dein Ticket immer verfügbar, auch wenn die E-Mail auf sich warten lässt. Wenn die E-Mail einer Person falsch geschrieben ist, korrigier sie über „Inhaber ändern“ oder frag Boris oder den Support."
-      },
-      "changeName": {
-        "q": "Kann ich Name oder E-Mail auf einem Ticket ändern?",
-        "a": "Ja. Wähl unter „Meine Tickets“ neben der Person „Inhaber ändern“ und gib den vollständigen Namen und die E-Mail der neuen Person ein. Das alte Ticket ist sofort ungültig, und die neue Person bekommt ihr eigenes Ticket per E-Mail."
-      },
-      "howGroup": {
-        "q": "Wie funktionieren Gruppentickets?",
-        "a": "Mit Duo, Trio, 5er-Gruppe, Tisch und eigenen Kategorien kommen mehrere Personen mit einem einzigen Kauf rein. Wer bucht, gibt den vollständigen Namen und die E-Mail aller Teilnehmenden an. Jede Person bekommt ihr eigenes Ticket und ihren eigenen Einlasscode."
-      },
-      "guestAccount": {
-        "q": "Brauchen meine Gäste ein Lykpass-Konto?",
-        "a": "Nein. Deine Gäste brauchen nur die E-Mail-Adresse, die du beim Checkout angibst. Ihr Ticket kommt per E-Mail und gilt auch für den Einlass und, bei Online-Events, für „Live beitreten“."
-      },
-      "guestSwap": {
-        "q": "Kann ein Gast später getauscht werden?",
-        "a": "Ja. Nutze „Inhaber ändern“ nur bei diesem Gast. Der Rest der Gruppe ist nicht betroffen. Erstattungsanträge gelten immer für die ganze Bestellung, nicht für einzelne Gäste."
-      },
-      "howRefund": {
-        "q": "Wie funktionieren Erstattungen?",
-        "a": "Jedes Event hat seine eigene Erstattungsrichtlinie. Sie steht auf der Event-Seite und noch einmal beim Checkout. Für eine Erstattung nutzt du „Erstattung beantragen“ unter „Meine Tickets“ oder lässt Boris den Antrag vorbereiten. Jeden Antrag prüft ein Mensch. Boris genehmigt oder zahlt nie eine Erstattung."
-      },
-      "refundTime": {
-        "q": "Wie lange dauert eine Erstattung?",
-        "a": "Nach der Genehmigung geht das Geld über deinen Zahlungsanbieter zurück. Wie lange es dann dauert, hängt von deiner Bank oder Karte ab. Ein Datum können wir nicht versprechen, aber deine Bestellung zeigt jede Statusänderung an."
-      },
-      "cancelled": {
-        "q": "Was passiert, wenn ein Event abgesagt wird?",
-        "a": "Event-Seite und Ticket zeigen „Abgesagt“, der Zugang zu einem Stream endet, und es gilt die Absage- und Erstattungsrichtlinie des Veranstalters. Den Status deiner Bestellung siehst du unter „Meine Tickets“."
-      },
-      "join": {
-        "q": "Wie trete ich einem Online-Event bei?",
-        "a": "Auf deinem Ticket öffnet sich der Button „Live beitreten“ vor der vom Veranstalter festgelegten Startzeit. Er öffnet den Stream in der Lykluk-App oder schickt dich zuerst zu Google Play oder in den App Store und dann zurück zum Event. Wenn der Veranstalter es erlaubt, kannst du auch im Browser zuschauen. Für den Ticketkauf brauchst du kein Lykluk-Konto."
-      },
-      "cantEnter": {
-        "q": "Ich komme nicht in den Stream",
-        "a": "Prüf, ob dein Ticket gültig ist (nicht erstattet oder übertragen) und ob das Beitrittsfenster offen ist. Standardmäßig ist nur ein aktiver Stream pro Ticket erlaubt, schließ ihn also auf anderen Geräten. Boris kann dein Ticket und deinen Beitrittsstatus prüfen, oder du chattest mit dem Support."
-      },
-      "replay": {
-        "q": "Gibt es ein Replay?",
-        "a": "Nur wenn der Veranstalter es aktiviert hat. Dann können Ticketinhaber es für den festgelegten Zeitraum ansehen. Wie lange, steht auf der Event-Seite."
-      },
-      "methods": {
-        "q": "Welche Zahlarten kann ich nutzen?",
-        "a": "Karte, Banküberweisung und USSD, abgewickelt über den Zahlungsanbieter. Karten- und Bankdaten gibst du auf der Seite des Anbieters ein. Lykpass sieht oder speichert sie nie."
-      },
-      "chargedNoTicket": {
-        "q": "Mir wurde Geld abgebucht, aber ich habe kein Ticket",
-        "a": "Heb deine Zahlungsreferenz auf und melde dich bei uns. Boris oder der Support kann deine Bestellung nachschlagen. Zahl nicht ein zweites Mal, bevor das geprüft ist."
-      },
-      "madeUp": {
-        "q": "Erfindet Boris Dinge?",
-        "a": "Boris wählt aus, sortiert und erklärt. Preise, Termine, Verfügbarkeit sowie Ticket- und Erstattungsstatus kommen aus den Event- und Bestelldaten, nicht von der KI. Wenn Boris unsicher ist, sagt er das und bietet Suchergebnisse oder einen Menschen an."
-      },
-      "turnOff": {
-        "q": "Wie schalte ich die Personalisierung aus oder lösche meine Daten?",
-        "a": "Öffne „Datenschutz und KI-Daten“. Dort kannst du die Personalisierung ausschalten, deine Interessen bearbeiten oder zurücksetzen, deine Daten exportieren und deine KI-Interaktionsdaten löschen. Suche und Buchung funktionieren so oder so gleich."
-      }
-    }
-  },
   "join": {
     "head": "Team-Einladung",
     "loading": "Deine Einladung wird geprüft…",
@@ -2375,7 +2281,21 @@
       "glad": "Freut uns, dass es geholfen hat.",
       "sorry": "Schade. {boris} oder {agent}.",
       "askBoris": "Frag Boris",
-      "chatAgent": "chatte mit dem Support"
+      "chatAgent": "chatte mit dem Support",
+      "why": "Was hat nicht gepasst?",
+      "reasons": {
+        "CONFUSING": "Es ist verwirrend oder schwer zu verstehen",
+        "INCORRECT": "Die Information ist falsch oder veraltet",
+        "MISSING_INFO": "Mir fehlen Informationen",
+        "NOT_RELEVANT": "Es beantwortet meine Frage nicht",
+        "OTHER": "Etwas anderes"
+      },
+      "commentLabel": "Erzähl uns mehr (optional)",
+      "commentHint": "Bitte gib keine persönlichen Daten wie Kartennummern oder Passwörter ein.",
+      "send": "Feedback senden",
+      "skip": "Überspringen",
+      "change": "Antwort ändern",
+      "failed": "Deine Antwort konnte nicht gespeichert werden. Bitte versuch es noch einmal."
     },
     "noMatch": {
       "title": "Keine Treffer für „{q}“",
@@ -2491,6 +2411,32 @@
         "wrap": "Das sehe ich auf deinem Konto: {lines} Das Ticket jeder Person geht an die E-Mail-Adresse in der Bestellung. Falls eins nicht angekommen ist, schau in den Spam-Ordner, oder ich gebe es an einen Menschen weiter."
       },
       "fallback": "Ich bin nicht sicher, ob ich das richtig verstanden habe, und bei Tickets oder Geld rate ich lieber nicht. Ich kann das mit einer Zusammenfassung unseres Chats an einen Menschen weitergeben, damit du nichts wiederholen musst."
+    },
+    "load": {
+      "loading": "Hilfeartikel werden geladen…",
+      "failedTitle": "Die Hilfeartikel konnten nicht geladen werden",
+      "failedBody": "Prüfe deine Verbindung und versuch es noch einmal, oder frag uns direkt unten.",
+      "retry": "Erneut versuchen"
+    },
+    "admin": {
+      "title": "Feedback der Leser",
+      "badge": "Nur für Admins",
+      "body": "Wie hilfreich jeder Artikel ist, laut den Antworten auf „War das hilfreich?“. Artikel, die am meisten Arbeit brauchen, stehen oben.",
+      "refresh": "Aktualisieren",
+      "failed": "Feedback konnte nicht geladen werden. Versuch es mit Aktualisieren.",
+      "overall": "{rate} % der Antworten sagen, die Artikel haben geholfen ({yes} ja, {no} nein).",
+      "noVotesAtAll": "Noch niemand hat „War das hilfreich?“ beantwortet.",
+      "counts": "{yes} ja · {no} nein",
+      "rate": "{rate} % hilfreich",
+      "noVotes": "Noch keine Stimmen",
+      "needsWork": "Überarbeiten",
+      "hidden": "Ausgeblendet",
+      "why": "Warum „Nein“:",
+      "comments": "Neueste Kommentare",
+      "noComments": "Noch keine Kommentare.",
+      "more": "Mehr laden",
+      "signedIn": "Angemeldet",
+      "visitor": "Besucher"
     }
   },
   "tickets": {

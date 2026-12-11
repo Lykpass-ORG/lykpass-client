@@ -33,6 +33,8 @@ export function useAuth() {
 
   const signedIn = computed(() => !!state.value.user && !!session.value.tokens)
   const isOrganizer = computed(() => !!state.value.user?.roles.includes('ORGANIZER'))
+  /** A Lykpass staff member. Only decides what to show: the API checks the role on every admin call. */
+  const isAdmin = computed(() => signedIn.value && !!state.value.user?.roles.includes('ADMIN'))
   const onboarded = computed(() => !!state.value.organizer)
   /** Has somewhere to work: their own organizer profile, or a team they were invited to. */
   const hasWorkspace = computed(() => onboarded.value || state.value.workspaces.length > 0)
@@ -262,7 +264,7 @@ export function useAuth() {
   }
 
   return {
-    state, pending, signedIn, isOrganizer, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, createOrganizer, enterWorkspace, leaveWorkspace, refreshUser,
+    state, pending, signedIn, isOrganizer, isAdmin, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, createOrganizer, enterWorkspace, leaveWorkspace, refreshUser,
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
     updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,

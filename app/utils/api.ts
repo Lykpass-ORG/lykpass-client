@@ -137,3 +137,23 @@ export class ApiError extends Error {
 /** No answer from the API at all (offline, server down, blocked by CORS). */
 export const NETWORK_ERROR = 'NETWORK_ERROR'
 export const isApiError = (e: unknown): e is ApiError => e instanceof ApiError
+
+/** The help center on /support (GET /help), in the language of the request and in page order. */
+export interface ApiHelpTopic { key: string; label: string; blurb: string }
+export interface ApiHelpArticle { key: string; /** `key` of its topic. */ topic: string; question: string; answer: string }
+/** Why a reader said an article didn't help. */
+export type HelpReason = 'CONFUSING' | 'INCORRECT' | 'MISSING_INFO' | 'NOT_RELEVANT' | 'OTHER'
+export interface ApiHelpCenter { topics: ApiHelpTopic[]; articles: ApiHelpArticle[]; /** What to offer after "No", in order. */ reasons: HelpReason[] }
+/** The reader's own vote (PUT /help/articles/{key}/feedback). Totals are for admins only. */
+export interface ApiHelpVote { article: string; helpful: boolean; reason: HelpReason | null; comment: string | null; changed: boolean }
+/** Admins: how helpful one article is (GET /admin/help/articles), the ones that most need work first. */
+export interface ApiHelpArticleStats {
+  key: string; topic: string; question: string; is_active: boolean
+  helpful: number; not_helpful: number; votes: number
+  /** Share of "Yes", 0–1; null with no votes. */ helpful_rate: number | null
+  /** Lower bound of the 95% Wilson interval of the "Yes" share: a fair rank with few votes. */ score: number
+  /** At least 5 votes and fewer than 60% said "Yes". */ needs_attention: boolean
+  reasons: Record<HelpReason, number>
+}
+/** Admins: one reader's current vote (GET /admin/help/feedback, latest first). */
+export interface ApiHelpFeedback { article: string; question: string | null; helpful: boolean; reason: HelpReason | null; comment: string | null; locale: string; signed_in: boolean; created_at: string; updated_at: string }

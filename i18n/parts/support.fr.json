@@ -20,7 +20,21 @@
       "glad": "Ravi d’avoir pu aider.",
       "sorry": "Désolé. {boris} ou {agent}.",
       "askBoris": "Demandez à Boris",
-      "chatAgent": "écrivez à un agent"
+      "chatAgent": "écrivez à un agent",
+      "why": "Qu’est-ce qui n’allait pas ?",
+      "reasons": {
+        "CONFUSING": "C’est confus ou difficile à suivre",
+        "INCORRECT": "L’information est fausse ou obsolète",
+        "MISSING_INFO": "Il manque des informations dont j’ai besoin",
+        "NOT_RELEVANT": "Cela ne répond pas à ma question",
+        "OTHER": "Autre chose"
+      },
+      "commentLabel": "Dites-nous en plus (facultatif)",
+      "commentHint": "N’indiquez pas de données personnelles comme un numéro de carte ou un mot de passe.",
+      "send": "Envoyer",
+      "skip": "Passer",
+      "change": "Modifier ma réponse",
+      "failed": "Nous n’avons pas pu enregistrer votre réponse. Veuillez réessayer."
     },
     "noMatch": {
       "title": "Aucun résultat pour « {q} »",
@@ -136,6 +150,32 @@
         "wrap": "Voici ce que je vois sur votre compte. {lines} Le billet de chaque participant est envoyé à l’adresse indiquée dans la commande. S’il n’est pas arrivé, vérifiez vos spams, ou je peux transmettre à une personne."
       },
       "fallback": "Je ne suis pas sûr d’avoir compris, et je préfère ne pas deviner quand il s’agit de vos billets ou de votre argent. Je peux transmettre à une personne avec un résumé de notre conversation, pour que vous n’ayez pas à vous répéter."
+    },
+    "load": {
+      "loading": "Chargement des articles d’aide…",
+      "failedTitle": "Impossible de charger les articles d’aide",
+      "failedBody": "Vérifiez votre connexion et réessayez, ou contactez-nous directement ci-dessous.",
+      "retry": "Réessayer"
+    },
+    "admin": {
+      "title": "Avis des lecteurs",
+      "badge": "Admins uniquement",
+      "body": "L’utilité de chaque article, d’après les réponses à « Cette réponse vous a-t-elle aidé ? ». Les articles à retravailler en priorité apparaissent en premier.",
+      "refresh": "Actualiser",
+      "failed": "Impossible de charger les avis. Essayez d’actualiser.",
+      "overall": "{rate} % des réponses disent que les articles ont aidé ({yes} oui, {no} non).",
+      "noVotesAtAll": "Personne n’a encore répondu à « Cette réponse vous a-t-elle aidé ? ».",
+      "counts": "{yes} oui · {no} non",
+      "rate": "{rate} % utile",
+      "noVotes": "Aucun vote",
+      "needsWork": "À retravailler",
+      "hidden": "Masqué",
+      "why": "Pourquoi « Non » :",
+      "comments": "Derniers commentaires",
+      "noComments": "Aucun commentaire pour l’instant.",
+      "more": "Afficher plus",
+      "signedIn": "Connecté",
+      "visitor": "Visiteur"
     }
   }
 }

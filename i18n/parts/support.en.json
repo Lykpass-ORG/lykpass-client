@@ -20,7 +20,21 @@
       "glad": "Glad it helped.",
       "sorry": "Sorry. {boris} or {agent}.",
       "askBoris": "Ask Boris",
-      "chatAgent": "chat with an agent"
+      "chatAgent": "chat with an agent",
+      "why": "What went wrong?",
+      "reasons": {
+        "CONFUSING": "It's confusing or hard to follow",
+        "INCORRECT": "The information is wrong or out of date",
+        "MISSING_INFO": "It's missing information I need",
+        "NOT_RELEVANT": "It doesn't answer my question",
+        "OTHER": "Something else"
+      },
+      "commentLabel": "Tell us more (optional)",
+      "commentHint": "Please don't include personal details like card numbers or passwords.",
+      "send": "Send feedback",
+      "skip": "Skip",
+      "change": "Change answer",
+      "failed": "We couldn't save your answer. Please try again."
     },
     "noMatch": {
       "title": "Nothing matches “{q}”",
@@ -136,6 +150,32 @@
         "wrap": "Here's what I can see on your account. {lines} Each attendee's ticket is emailed to the address on the order. If one hasn't arrived, check spam, or I can pass it to a person."
       },
       "fallback": "I'm not sure I understood that, and I'd rather not guess about your tickets or money. I can pass this to a person with a summary of our chat so you don't have to repeat yourself."
+    },
+    "load": {
+      "loading": "Loading help articles…",
+      "failedTitle": "We couldn't load the help articles",
+      "failedBody": "Check your connection and try again, or ask us directly below.",
+      "retry": "Try again"
+    },
+    "admin": {
+      "title": "Reader feedback",
+      "badge": "Admins only",
+      "body": "How helpful each article is, from readers' answers to “Did this help?”. The articles that most need work come first.",
+      "refresh": "Refresh",
+      "failed": "Couldn't load the feedback. Try refreshing.",
+      "overall": "{rate}% of answers say the articles helped ({yes} yes, {no} no).",
+      "noVotesAtAll": "No one has answered “Did this help?” yet.",
+      "counts": "{yes} yes · {no} no",
+      "rate": "{rate}% helpful",
+      "noVotes": "No votes yet",
+      "needsWork": "Needs work",
+      "hidden": "Hidden",
+      "why": "Why “No”:",
+      "comments": "Latest comments",
+      "noComments": "No comments yet.",
+      "more": "Load more",
+      "signedIn": "Signed in",
+      "visitor": "Visitor"
     }
   }
 }

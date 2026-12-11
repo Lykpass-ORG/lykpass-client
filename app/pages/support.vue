@@ -1,26 +1,38 @@
 <script setup lang="ts">
-import { ChevronDown, Headset, MessageCircle, Search, ThumbsDown, ThumbsUp, X, Ticket, Users, RotateCcw, Radio, CreditCard, ShieldCheck } from 'lucide-vue-next'
-import { faqs as faqList, faqTopics as faqTopicList, type FaqTopic } from '~/data/faq'
+import { ChevronDown, CircleHelp, Headset, MessageCircle, Search, X, Ticket, Users, RotateCcw, Radio, CreditCard, ShieldCheck } from 'lucide-vue-next'
+import type { ApiHelpArticleStats } from '~/utils/api'
 
 const { t } = useI18n()
 useHead(() => ({ title: `${t('support.title')} · Lykpass` }))
-const faqs = computed(() => faqList())
-const faqTopics = computed(() => faqTopicList())
+// Topics and articles come from the API (cached there), rendered on the server for the first visit.
+const { data: center, status, refresh } = await useHelpCenter()
+const { isAdmin } = useAuth()
+const topics = computed(() => center.value?.topics ?? [])
+const articles = computed(() => center.value?.articles ?? [])
 const q = ref('')
-const topic = ref<FaqTopic | 'all'>('all')
+const topic = ref<string>('all')
 const openQ = ref<string | null>(null)
-const helpful = reactive<Record<string, 'yes' | 'no'>>({})
 const flags = useAiFlags()
 const chat = ref<'boris' | 'agent' | null>(null)
 const summary = ref('')
 const chatEl = ref<HTMLElement | null>(null)
-const icons: Record<FaqTopic, typeof Ticket> = { tickets: Ticket, group: Users, refunds: RotateCcw, online: Radio, payments: CreditCard, privacy: ShieldCheck }
+const adminEl = ref<{ byKey: Record<string, ApiHelpArticleStats> } | null>(null)
+const icons: Record<string, typeof Ticket> = { tickets: Ticket, group: Users, refunds: RotateCcw, online: Radio, payments: CreditCard, privacy: ShieldCheck }
+// Search ignores case and accents, so "evenement" finds "événement".
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const shown = computed(() => {
-  const s = q.value.trim().toLowerCase()
-  return faqs.value.filter((f) => (topic.value === 'all' || f.topic === topic.value) && (!s || f.q.toLowerCase().includes(s) || f.a.toLowerCase().includes(s)))
+  const s = norm(q.value.trim())
+  return articles.value.filter((f) => (topic.value === 'all' || f.topic === topic.value) && (!s || norm(f.question).includes(s) || norm(f.answer).includes(s)))
 })
+// A topic that is gone (switched off by an editor) shows everything instead of an empty list.
+watch(topics, (list) => { if (topic.value !== 'all' && !list.some((x) => x.key === topic.value)) topic.value = 'all' })
 const openChat = (c: 'boris' | 'agent') => { chat.value = c === 'boris' && !flags.value.support ? 'agent' : c; nextTick(() => chatEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
 const handoff = (s: string) => { summary.value = s; openChat('agent') }
+const openArticle = (key: string) => {
+  topic.value = 'all'; q.value = ''; openQ.value = key
+  nextTick(() => document.getElementById(`h-${key}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+}
+const statsOf = (key: string) => (isAdmin.value ? adminEl.value?.byKey[key] : undefined)
 </script>
 
 <template>
@@ -36,11 +48,11 @@ const handoff = (s: string) => { summary.value = s; openChat('agent') }
       </div>
     </header>
 
-    <section class="mt-10" :aria-label="t('support.topics')">
+    <section v-if="topics.length" class="mt-10" :aria-label="t('support.topics')">
       <ul class="grid gap-3 min-[26rem]:grid-cols-2 sm:grid-cols-3">
-        <li v-for="tp in faqTopics" :key="tp.key">
+        <li v-for="tp in topics" :key="tp.key">
           <button type="button" class="flex h-full w-full items-start gap-3 rounded-card p-4 text-left ring-1 transition-colors duration-150" :class="topic === tp.key ? 'bg-pick text-on-pick ring-pick' : 'bg-surface ring-line hover:bg-tint'" :aria-pressed="topic === tp.key" @click="topic = topic === tp.key ? 'all' : tp.key">
-            <component :is="icons[tp.key]" class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0" :class="topic === tp.key ? 'opacity-80' : 'text-mute'" :stroke-width="1.5" aria-hidden />
+            <component :is="icons[tp.key] ?? CircleHelp" class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0" :class="topic === tp.key ? 'opacity-80' : 'text-mute'" :stroke-width="1.5" aria-hidden />
             <span class="min-w-0 hyphens-auto break-words"><span class="block font-medium leading-tight">{{ tp.label }}</span><span class="mt-0.5 block text-xs" :class="topic === tp.key ? 'opacity-70' : 'text-mute'">{{ tp.blurb }}</span></span>
           </button>
         </li>
@@ -48,18 +60,17 @@ const handoff = (s: string) => { summary.value = s; openChat('agent') }
     </section>
 
     <section class="mt-10" aria-labelledby="faq-h">
-      <div class="flex items-end justify-between gap-4 border-t-2 border-ink pt-4"><h2 id="faq-h" class="font-display text-3xl font-semibold">{{ topic === 'all' ? t('support.faqTitle') : faqTopics.find((x) => x.key === topic)?.label }}</h2><button v-if="topic !== 'all' || q" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="topic = 'all'; q = ''">{{ t('support.showAll') }}</button></div>
-      <ul v-if="shown.length" class="mt-4">
-        <li v-for="(f, i) in shown" :key="f.id" :class="i ? 'border-t border-line' : ''">
-          <h3 class="font-sans text-base tracking-normal"><button type="button" class="flex w-full items-center justify-between gap-4 py-4 text-left font-medium transition-colors hover:text-brand-ink" :aria-expanded="openQ === f.id" :aria-controls="`a-${i}`" @click="openQ = openQ === f.id ? null : f.id">{{ f.q }}<ChevronDown class="h-4 w-4 shrink-0 text-mute transition-transform duration-300" :class="openQ === f.id ? 'rotate-180' : ''" aria-hidden /></button></h3>
-          <div :id="`a-${i}`" class="grid transition-[grid-template-rows] duration-300 ease-expo" :class="openQ === f.id ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
-            <div class="overflow-hidden" :inert="openQ !== f.id">
-              <div class="pb-5"><p class="max-w-prose leading-relaxed text-ink-2">{{ f.a }}</p>
-                <div class="mt-4 flex flex-wrap items-center gap-3 text-sm"><span class="text-mute">{{ t('support.helpful.ask') }}</span>
-                  <template v-if="!helpful[f.id]"><button type="button" class="inline-flex items-center gap-1.5 rounded-tag bg-tint px-3.5 py-1.5 font-semibold hover:bg-tint-2" @click="helpful[f.id] = 'yes'"><ThumbsUp class="h-3.5 w-3.5" aria-hidden /> {{ t('support.helpful.yes') }}</button><button type="button" class="inline-flex items-center gap-1.5 rounded-tag bg-tint px-3.5 py-1.5 font-semibold hover:bg-tint-2" @click="helpful[f.id] = 'no'"><ThumbsDown class="h-3.5 w-3.5" aria-hidden /> {{ t('support.helpful.no') }}</button></template>
-                  <span v-else-if="helpful[f.id] === 'yes'" class="text-ok">{{ t('support.helpful.glad') }}</span>
-                  <i18n-t v-else keypath="support.helpful.sorry" tag="span" scope="global" class="flex flex-wrap items-center gap-2 text-mute"><template #boris><button type="button" class="font-medium text-brand-ink underline underline-offset-4" @click="openChat('boris')">{{ t('support.helpful.askBoris') }}</button></template><template #agent><button type="button" class="font-medium text-brand-ink underline underline-offset-4" @click="openChat('agent')">{{ t('support.helpful.chatAgent') }}</button></template></i18n-t>
-                </div>
+      <div class="flex items-end justify-between gap-4 border-t-2 border-ink pt-4"><h2 id="faq-h" class="font-display text-3xl font-semibold">{{ topic === 'all' ? t('support.faqTitle') : topics.find((x) => x.key === topic)?.label }}</h2><button v-if="topic !== 'all' || q" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="topic = 'all'; q = ''">{{ t('support.showAll') }}</button></div>
+      <div v-if="!center && status !== 'error'" class="mt-4" aria-busy="true"><span class="sr-only">{{ t('support.load.loading') }}</span><div v-for="i in 6" :key="i" class="flex items-center justify-between gap-4 border-t border-line py-4 first:border-t-0" aria-hidden="true"><div class="h-4 animate-pulse rounded bg-tint" :style="{ width: `${45 + ((i * 17) % 40)}%` }" /><div class="h-4 w-4 rounded bg-tint" /></div></div>
+      <div v-else-if="!center" class="mt-4 rounded-panel bg-tint p-10 text-center" role="alert"><p class="font-display text-xl font-semibold">{{ t('support.load.failedTitle') }}</p><p class="mt-1 text-sm text-mute">{{ t('support.load.failedBody') }}</p><button type="button" class="mt-4 rounded-ctl bg-pick px-4 py-2 text-sm font-semibold text-on-pick" @click="refresh()">{{ t('support.load.retry') }}</button></div>
+      <ul v-else-if="shown.length" class="mt-4">
+        <li v-for="(f, i) in shown" :key="f.key" :class="i ? 'border-t border-line' : ''">
+          <h3 :id="`h-${f.key}`" class="scroll-mt-24 font-sans text-base tracking-normal"><button type="button" class="flex w-full items-center justify-between gap-4 py-4 text-left font-medium transition-colors hover:text-brand-ink" :aria-expanded="openQ === f.key" :aria-controls="`a-${f.key}`" @click="openQ = openQ === f.key ? null : f.key">{{ f.question }}<ChevronDown class="h-4 w-4 shrink-0 text-mute transition-transform duration-300" :class="openQ === f.key ? 'rotate-180' : ''" aria-hidden /></button></h3>
+          <div :id="`a-${f.key}`" class="grid transition-[grid-template-rows] duration-300 ease-expo" :class="openQ === f.key ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
+            <div class="overflow-hidden" :inert="openQ !== f.key">
+              <div class="pb-5"><p class="max-w-prose whitespace-pre-line leading-relaxed text-ink-2">{{ f.answer }}</p>
+                <SupportHelpFeedback :article="f.key" :reasons="center.reasons" @boris="openChat('boris')" @agent="openChat('agent')" />
+                <p v-if="statsOf(f.key)" class="mt-3 inline-flex flex-wrap items-center gap-x-2 rounded-tag bg-warn-tint px-2.5 py-1 text-xs text-warn"><span class="font-semibold">{{ t('support.admin.badge') }}</span><span class="tabular-nums">{{ statsOf(f.key)!.votes ? `${t('support.admin.counts', { yes: statsOf(f.key)!.helpful, no: statsOf(f.key)!.not_helpful })} · ${t('support.admin.rate', { rate: Math.round((statsOf(f.key)!.helpful_rate ?? 0) * 100) })}` : t('support.admin.noVotes') }}</span></p>
               </div>
             </div>
           </div>
@@ -67,6 +78,8 @@ const handoff = (s: string) => { summary.value = s; openChat('agent') }
       </ul>
       <div v-else class="mt-4 rounded-panel bg-tint p-10 text-center"><p class="font-display text-xl font-semibold">{{ t('support.noMatch.title', { q }) }}</p><p class="mt-1 text-sm text-mute">{{ t('support.noMatch.body') }}</p></div>
     </section>
+
+    <ClientOnly><SupportHelpAdmin v-if="isAdmin" ref="adminEl" @open="openArticle" /></ClientOnly>
 
     <section class="mt-12" aria-labelledby="more-h">
       <h2 id="more-h" class="px-1 font-display text-2xl font-semibold">{{ t('support.more.title') }}</h2>
