@@ -119,14 +119,15 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
       <div role="tablist" :aria-label="t('tickets.title')" class="mt-6 inline-flex max-w-full rounded-card bg-tint p-1">
         <button v-for="k in (['upcoming', 'past'] as const)" :key="k" type="button" role="tab" :aria-selected="tab === k" class="min-h-10 min-w-0 rounded-ctl px-4 py-2 text-sm font-semibold transition-colors" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ t(`tickets.tabs.${k}`) }}</button>
       </div>
-      <p v-if="tab === 'upcoming' && rows.length" class="mt-4 flex items-start gap-2 text-sm text-mute"><Sun class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('tickets.brightness') }}</p>
+      <p v-if="tab === 'upcoming' && rows.some((o) => o.status === 'PAID' && !eventOff(o))" class="mt-4 flex items-start gap-2 text-sm text-mute"><Sun class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('tickets.brightness') }}</p>
       <p v-if="!rows.length" class="mt-10 text-center text-mute">{{ tab === 'upcoming' ? t('tickets.noneUpcoming') : t('tickets.nonePast') }}</p>
 
       <ul id="tickets-list" class="mt-6 scroll-mt-24 space-y-6">
         <li v-for="o in rows" :id="`o-${o.id}`" :key="o.id" class="relative scroll-mt-24 rounded-card bg-surface shadow-soft md:grid md:grid-cols-[minmax(0,1fr)_17rem]" :class="highlight === o.id ? 'ring-2 ring-brand' : 'ring-1 ring-line'">
           <div class="min-w-0 p-5 sm:p-8">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
+              <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
+              <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
               <span v-if="o.event.status === 'CANCELLED'" class="rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
               <span class="font-mono text-xs text-mute">{{ o.reference }}</span>
             </div>
