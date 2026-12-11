@@ -688,52 +688,6 @@
       "previewText": "Cambia de rol para ver el panel como lo ve alguien del equipo. Solo tú ves esta vista previa; vuelve a Propietario cuando termines.",
       "previewRole": "Rol en vista previa"
     },
-    "marketing": {
-      "intro": "Boris redacta asuntos, textos y públicos. Tú editas y apruebas cada envío.",
-      "draft": "Redactar campaña",
-      "drafting": "Redactando…",
-      "over": "Este evento ha terminado o se ha cancelado, así que no hay nada que promocionar. Elige un evento próximo.",
-      "draftLabel": "Borrador de campaña",
-      "nothingSent": "No se envía nada hasta que lo apruebes abajo.",
-      "subject": "Asunto",
-      "suggestedSubjects": "Asuntos sugeridos",
-      "editSubject": "Editar asunto",
-      "copy": "Texto del email",
-      "audience": "Público",
-      "suggestedAudiences": "Públicos sugeridos",
-      "chosen": "{n} elegido | {n} elegidos",
-      "consentNote": "Elijas el público que elijas, solo se escribe a quienes aceptaron recibir mensajes.",
-      "sent": "No se ha enviado nada: Lykpass todavía no puede enviar campañas. Copia el asunto y el texto para usarlos en tu propia herramienta de email.",
-      "review": "Revisar y aprobar el envío",
-      "chooseOne": "Elige al menos un público.",
-      "pick": "Elige un evento y pulsa Redactar campaña.",
-      "approveQ": "¿Aprobar este envío?",
-      "subjectIs": "Asunto: {subject}",
-      "bulkNote": "Un envío masivo siempre lo decide una persona. Una vez enviado, un email no se puede recuperar.",
-      "approveSend": "Aprobar y enviar",
-      "subj": {
-        "when": "{title}: {date} en {city}",
-        "from": "Entradas desde {price}: {title}",
-        "almost": "{title} está casi agotado",
-        "crew": "Trae a tu gente: entradas {tier} para {title}",
-        "spot": "Asegura tu sitio en {title}"
-      },
-      "body": {
-        "hi": "Hola, {token}:",
-        "when": "Cuándo: {date}, {time}",
-        "where": "Dónde: {venue}, {city}",
-        "from": "Entradas desde {price}.",
-        "group": "¿Vienes con amigos? Las entradas {tier} son para {n} personas, y al pagar añades el nombre y el email de todos.",
-        "cta": "Consigue tus entradas en Lykpass.",
-        "unsubscribe": "Puedes darte de baja cuando quieras con el enlace de abajo."
-      },
-      "seg": {
-        "past": "Personas que ya fueron a tus eventos de {categoryLc}",
-        "saved": "Personas que guardaron este evento",
-        "interest": "Fans de {categoryLc} que aceptaron mensajes personalizados",
-        "groups": "Compradores anteriores de entradas de grupo"
-      }
-    },
     "eventPicker": {
       "choose": "Elige un evento",
       "count": "{n} evento | {n} eventos",

@@ -1,4 +1,4 @@
-import { Bell, CalendarCheck, PartyPopper, ShieldAlert, ShieldCheck, Ticket, UserCog, Users, Wallet } from 'lucide-vue-next'
+import { Bell, CalendarCheck, Megaphone, PartyPopper, ShieldAlert, ShieldCheck, Ticket, UserCog, Users, Wallet } from 'lucide-vue-next'
 import type { Component } from 'vue'
 import type { ApiNotification } from '~/utils/api'
 import type { OrgNotification } from '~/composables/useNotifications'
@@ -12,6 +12,7 @@ const looks: Record<string, { icon: Component; tone: string }> = {
   orders: { icon: Ticket, tone: 'bg-brand text-on-brand' },
   events: { icon: CalendarCheck, tone: 'bg-ok text-white' },
   payouts: { icon: Wallet, tone: 'bg-info text-white' },
+  marketing: { icon: Megaphone, tone: 'bg-brand text-on-brand' },
 }
 
 /**
@@ -34,6 +35,7 @@ export function useNotificationView() {
     if (n.type.startsWith('payouts.') || n.type.startsWith('verification.')) return { path: '/organizer/payouts/accounts' } // all about the account
     if (n.type === 'organizer.country_changed') return { path: '/organizer/settings' }
     if (n.type === 'events.published' && typeof n.data.event_id === 'string') return { path: `/organizer/events/${n.data.event_id}` }
+    if (n.category === 'marketing') return { path: '/organizer/marketing', query: { tab: 'sent' } }
     if (n.type === 'orders.sold') return { path: '/organizer/attendees', query: { tab: 'orders' } }
     if (n.type.startsWith('orders.')) return { path: '/tickets' } // the buyer's own tickets
     return null

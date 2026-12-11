@@ -688,52 +688,6 @@
       "previewText": "Changez de rôle pour voir le tableau de bord comme un membre de l’équipe. Vous seul voyez cet aperçu ; revenez à Propriétaire une fois terminé.",
       "previewRole": "Rôle en aperçu"
     },
-    "marketing": {
-      "intro": "Boris rédige objets, textes et audiences. Vous modifiez et validez chaque envoi.",
-      "draft": "Rédiger la campagne",
-      "drafting": "Rédaction…",
-      "over": "Cet événement est terminé ou a été annulé, il n’y a donc rien à promouvoir. Choisissez un événement à venir.",
-      "draftLabel": "Brouillon de campagne",
-      "nothingSent": "Rien n’est envoyé avant votre validation ci-dessous.",
-      "subject": "Objet",
-      "suggestedSubjects": "Objets suggérés",
-      "editSubject": "Modifier l’objet",
-      "copy": "Texte de l’e-mail",
-      "audience": "Audience",
-      "suggestedAudiences": "Audiences suggérées",
-      "chosen": "{n} choisie | {n} choisies",
-      "consentNote": "Seules les personnes qui ont accepté de recevoir des messages sont contactées, quelle que soit l’audience choisie.",
-      "sent": "Rien n’a été envoyé : Lykpass ne peut pas encore envoyer de campagnes. Copiez l’objet et le texte pour les utiliser dans votre propre outil d’e-mailing.",
-      "review": "Relire et valider l’envoi",
-      "chooseOne": "Choisissez au moins une audience.",
-      "pick": "Choisissez un événement et appuyez sur Rédiger la campagne.",
-      "approveQ": "Valider cet envoi ?",
-      "subjectIs": "Objet : {subject}",
-      "bulkNote": "Un envoi groupé est toujours une décision humaine. Une fois parti, un e-mail ne peut pas être rappelé.",
-      "approveSend": "Valider et envoyer",
-      "subj": {
-        "when": "{title} : {date} à {city}",
-        "from": "Billets dès {price} : {title}",
-        "almost": "{title} affiche presque complet",
-        "crew": "Venez en bande : billets {tier} pour {title}",
-        "spot": "Réservez votre place pour {title}"
-      },
-      "body": {
-        "hi": "Bonjour {token},",
-        "when": "Quand : {date}, {time}",
-        "where": "Où : {venue}, {city}",
-        "from": "Billets dès {price}.",
-        "group": "Vous venez entre amis ? Les billets {tier} sont valables pour {n} personnes, et vous indiquez le nom et l’e-mail de chacun au paiement.",
-        "cta": "Prenez vos billets sur Lykpass.",
-        "unsubscribe": "Désabonnez-vous à tout moment grâce au lien ci-dessous."
-      },
-      "seg": {
-        "past": "Personnes déjà venues à vos événements {categoryLc}",
-        "saved": "Personnes ayant enregistré cet événement",
-        "interest": "Amateurs de {categoryLc} ayant accepté les messages personnalisés",
-        "groups": "Anciens acheteurs de billets de groupe"
-      }
-    },
     "eventPicker": {
       "choose": "Choisissez un événement",
       "count": "{n} événement | {n} événements",

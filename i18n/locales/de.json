@@ -133,7 +133,8 @@
       "account": "Konten",
       "security": "Anmeldungen & Sicherheit",
       "platform": "LykPass-Einstellungen",
-      "coupons": "Gutscheincodes"
+      "coupons": "Gutscheincodes",
+      "marketing": "Marketing-E-Mails"
     },
     "today": "Heute",
     "yesterday": "Gestern",
@@ -1584,6 +1585,243 @@
       "retry": "Erneut versuchen"
     }
   },
+  "mkt": {
+    "intro": "Schreib den Leuten, die von dir hören wollen. Alle können sich mit einem Tippen abmelden, und du siehst, wer das getan hat.",
+    "noAccess": "Marketing-E-Mails sind Sache von Inhabern und Managern. Frag sie, wenn etwas verschickt werden soll.",
+    "loadFailed": "Diese Seite konnte nicht geladen werden",
+    "event": "Event",
+    "over": "Dieses Event ist vorbei oder wurde abgesagt, du kannst also niemanden mehr einladen. Wähl ein kommendes Event.",
+    "noEvents": {
+      "title": "Erstell zuerst ein Event",
+      "body": "Jede E-Mail dreht sich um eines deiner Events. Sobald du eines hast, kannst du hier deinen Abonnenten schreiben."
+    },
+    "tabs": {
+      "write": "Schreiben",
+      "sent": "Gesendet",
+      "people": "Personen"
+    },
+    "stats": {
+      "subscribers": "Abonnenten",
+      "new30": "{n} neu in den letzten 30 Tagen",
+      "optedOut": "Abgemeldet",
+      "out30": "{n} in den letzten 30 Tagen",
+      "today": "Heute noch möglich",
+      "todayHint": "LykPass kann {n} Marketing-E-Mails am Tag verschicken, für alle Veranstalter zusammen. Was heute nicht mehr passt, geht an den nächsten Tagen automatisch raus."
+    },
+    "write": {
+      "title": "Deine E-Mail",
+      "start": "Beginnen mit",
+      "language": "Sprache",
+      "subject": "Betreff",
+      "subjectHint": "Das sehen die Leute im Posteingang zuerst.",
+      "body": "Nachricht",
+      "bodyHint": "Einfacher Text. Eventdetails, Ticket-Button und Abmeldelink fügen wir hinzu.",
+      "noLinks": "Lass Links weg: Der Button führt schon zu deinem Event, und weitere Links lassen E-Mails wie Spam wirken.",
+      "tooShort": "Schreib mindestens {n} Zeichen.",
+      "tooLong": "Bleib unter {n} Zeichen.",
+      "replaceTitle": "Deinen Text ersetzen?",
+      "replaceBody": "Dein Betreff und deine Nachricht werden durch diese Vorlage ersetzt.",
+      "replace": "Ersetzen"
+    },
+    "audience": {
+      "title": "Wer sie bekommt",
+      "note": "Gezählt werden nur Personen, die deinen E-Mails zugestimmt haben. Wer sich abgemeldet hat, bekommt nie eine.",
+      "people": "{n} Person | {n} Personen",
+      "exclude": "Personen weglassen, die schon ein Ticket für dieses Event haben",
+      "ALL": {
+        "label": "Alle Abonnenten",
+        "hint": "Alle, die deine E-Mails wollten."
+      },
+      "PAST_BUYERS": {
+        "label": "Frühere Ticketkäufer",
+        "hint": "Abonnenten, die schon ein Ticket bei dir gekauft haben."
+      },
+      "CATEGORY": {
+        "label": "Ähnliche Events: {category}",
+        "hint": "Abonnenten, die schon ein Ticket für ein ähnliches Event von dir gekauft haben."
+      }
+    },
+    "preview": {
+      "title": "Vorschau",
+      "note": "Genau diese E-Mail kommt an.",
+      "failed": "Die Vorschau wurde nicht geladen.",
+      "more": "Ganze E-Mail zeigen",
+      "less": "Weniger zeigen"
+    },
+    "sender": {
+      "title": "Von wem sie kommt",
+      "note": "Das Gesetz verlangt in jeder Marketing-E-Mail einen echten Kontakt. Das schafft auch Vertrauen.",
+      "edit": "Bearbeiten",
+      "from": "Absender",
+      "replyTo": "Antworten gehen an",
+      "replyHint": "Wer auf „Antworten“ tippt, schreibt an diese Adresse.",
+      "address": "Postanschrift",
+      "addressHint": "Straße, Postleitzahl, Ort und Land. Sie steht unten in jeder E-Mail.",
+      "addressErr": "Gib die vollständige Anschrift mit Straße, Ort und Land ein.",
+      "confirmTitle": "Diese Angaben verwenden?",
+      "confirmBody": "Alle, die deine E-Mails bekommen, sehen diese Antwortadresse und diese Postanschrift.",
+      "saved": "Absenderangaben gespeichert"
+    },
+    "plan": {
+      "today": "Sie geht heute raus.",
+      "days": "Wir verschicken bis zu {n} E-Mails am Tag, die letzte geht also etwa am {date} raus.",
+      "late": "Einige würden diese E-Mail erst nach Beginn des Events bekommen. Wähl eine kleinere Gruppe, sonst verpassen sie es vielleicht."
+    },
+    "send": {
+      "title": "Senden",
+      "limit": "Du hast in den letzten 7 Tagen {n} E-Mails verschickt. Mehr lassen wir nicht zu, damit es den Leuten nicht zu viel wird. Die nächste kannst du am {date} senden.",
+      "nobody": "In dieser Gruppe ist niemand übrig. Wähl eine andere oder nimm Personen dazu, die schon ein Ticket haben.",
+      "needSender": "Trag oben zuerst deine Antwortadresse und deine Postanschrift ein.",
+      "review": "Prüfen und senden",
+      "test": "Test an mich senden",
+      "nothing": "Nichts geht raus, bevor du es freigibst. Du kannst diese Woche noch {left} von {n} E-Mails senden."
+    },
+    "test": {
+      "title": "Test an dich selbst senden?",
+      "body": "Er geht nur an die E-Mail-Adresse deines eigenen Kontos. Du kannst 5 Tests am Tag senden.",
+      "confirm": "Test senden"
+    },
+    "review": {
+      "title": "An {n} Person senden? | An {n} Personen senden?",
+      "event": "Event",
+      "subject": "Betreff",
+      "from": "Absender",
+      "to": "An",
+      "when": "Wann",
+      "note": "Eine verschickte E-Mail lässt sich nicht zurückholen. Was noch wartet, kannst du stoppen.",
+      "approve": "Freigeben und senden"
+    },
+    "grow": {
+      "title": "Noch keine Abonnenten",
+      "body": "Marketing-E-Mails sind nur an Personen erlaubt, die Ja gesagt haben. Deshalb kannst du keine Adressen von Hand eintragen. So kommen Leute dazu:",
+      "checkout": "Beim Bezahlen: Käufer können ein Kästchen für deine E-Mails ankreuzen.",
+      "page": "Auf deiner öffentlichen Seite: Dort können sich alle anmelden. Teil den Link auf deinen Kanälen.",
+      "copy": "Anmeldelink kopieren",
+      "copied": "Link kopiert"
+    },
+    "sent": {
+      "emptyTitle": "Noch nichts gesendet",
+      "emptyBody": "Hier siehst du jede E-Mail, die du freigibst: wie viele rausgingen und wer sich abgemeldet hat.",
+      "write": "E-Mail schreiben",
+      "status": {
+        "SENDING": "Wird gesendet",
+        "SENT": "Gesendet",
+        "STOPPED": "Gestoppt"
+      },
+      "audience": {
+        "ALL": "Alle Abonnenten",
+        "PAST_BUYERS": "Frühere Ticketkäufer",
+        "CATEGORY": "Käufer ähnlicher Events"
+      },
+      "of": "von {n} gesendet | von {n} gesendet",
+      "waiting": "{n} wartet | {n} warten",
+      "progress": "{pct} Prozent erledigt",
+      "optOuts": "{n} Abmeldung | {n} Abmeldungen",
+      "skipped": "{n} ausgelassen (inzwischen abgemeldet oder gebucht) | {n} ausgelassen (inzwischen abgemeldet oder gebucht)",
+      "failed": "{n} nicht zugestellt | {n} nicht zugestellt",
+      "complaints": "{n} Mal als Spam markiert | {n} Mal als Spam markiert",
+      "ongoing": "Der Versand läuft. Du kannst diese Seite schließen.",
+      "tomorrow": "Die {n} E-Mails für heute sind verschickt. Der Rest geht morgen automatisch raus.",
+      "stop": "Versand stoppen",
+      "stopTitle": "Diese E-Mail stoppen?",
+      "stopBody": "{n} Person bekommt sie dann nicht. Du kannst den Versand nicht wieder starten. Schon gesendet: {sent}. | {n} Personen bekommen sie dann nicht. Du kannst den Versand nicht wieder starten. Schon gesendet: {sent}.",
+      "stopped": "Gestoppt. Von dieser E-Mail geht keine weitere raus.",
+      "reason": {
+        "ORGANIZER": "Von deinem Team gestoppt.",
+        "EVENT_OVER": "Gestoppt, weil das Event begonnen hat.",
+        "EVENT_CANCELLED": "Gestoppt, weil das Event abgesagt wurde.",
+        "EVENT_UNPUBLISHED": "Gestoppt, weil das Event nicht mehr öffentlich ist.",
+        "COMPLAINTS": "Gestoppt, weil zu viele sie als Spam markiert haben. Schreib nur über das, wofür sich die Leute angemeldet haben."
+      },
+      "notSent": "{n} nicht gesendet | {n} nicht gesendet"
+    },
+    "people": {
+      "show": "Anzeigen",
+      "SUBSCRIBED": "Angemeldet",
+      "UNSUBSCRIBED": "Abgemeldet",
+      "search": "Name oder E-Mail suchen",
+      "pending": "{n} weitere Person hat ihre E-Mail noch nicht bestätigt. | {n} weitere Personen haben ihre E-Mail noch nicht bestätigt.",
+      "why": "Warum sich Leute abgemeldet haben",
+      "since": "Seit {date}",
+      "left": "Abgemeldet am {date}",
+      "noneOut": "Niemand hat sich abgemeldet",
+      "noneOutBody": "Wenn sich jemand abmeldet, siehst du das hier, mit Datum und Grund, falls die Person einen genannt hat.",
+      "remove": "Abmelden",
+      "removeLabel": "{name} abmelden",
+      "removeTitle": "{name} abmelden?",
+      "removeBody": "Die Person bekommt ab sofort keine Marketing-E-Mails mehr von dir. Nur sie selbst kann sich wieder anmelden. Ihre Tickets bleiben gültig.",
+      "rules": "Wer sich abgemeldet hat, bleibt auf dieser Liste, damit niemand aus Versehen weiter angeschrieben wird. Nur die Person selbst kann sich wieder anmelden."
+    },
+    "source": {
+      "CHECKOUT": "Kästchen beim Bezahlen angekreuzt",
+      "ORGANIZER_PAGE": "Auf deiner Seite angemeldet",
+      "ACCOUNT": "Im eigenen Konto eingeschaltet"
+    },
+    "left": {
+      "LINK": "Über den Link in einer E-Mail",
+      "ONE_CLICK": "Über die Schaltfläche im Mailprogramm",
+      "ACCOUNT": "Im eigenen Konto ausgeschaltet",
+      "ORGANIZER": "Von deinem Team abgemeldet",
+      "BOUNCE": "Die Adresse funktioniert nicht",
+      "COMPLAINT": "Eine E-Mail als Spam markiert"
+    },
+    "reasons": {
+      "TOO_MANY": "Zu viele E-Mails",
+      "NOT_RELEVANT": "Für mich nicht interessant",
+      "NEVER_ASKED": "Ich wollte sie nie",
+      "MOVED_AWAY": "Ich wohne nicht mehr in der Nähe",
+      "OTHER": "Ein anderer Grund"
+    },
+    "manage": {
+      "leaveTitle": "Keine E-Mails mehr von {name}?",
+      "leaveBody": "{email} bekommt dann keine Neuigkeiten mehr zu Events von {name}.",
+      "prefsTitle": "Deine E-Mail-Einstellungen",
+      "prefsBody": "{email} bekommt Neuigkeiten zu Events von {name}.",
+      "leave": "Abmelden",
+      "leaveAll": "Von allen {n} Veranstaltern abmelden",
+      "leaveOthers": "Auch von {n} weiteren Veranstalter abmelden | Auch von {n} weiteren Veranstaltern abmelden",
+      "ticketsStay": "Tickets, Belege und wichtige Infos zu deinen gebuchten Events bekommst du weiterhin.",
+      "doneTitle": "Du bist abgemeldet",
+      "doneBody": "{name} schickt keine Neuigkeiten mehr an {email}. Das gilt ab sofort.",
+      "doneAll": "Kein Veranstalter auf LykPass schickt mehr Neuigkeiten an {email}. Das gilt ab sofort.",
+      "undo": "Rückgängig, E-Mails behalten",
+      "comeBack": "Doch anders überlegt? Melde dich auf der Seite des Veranstalters wieder an",
+      "why": "Warum hast du dich abgemeldet?",
+      "thanks": "Danke, das hilft.",
+      "badTitle": "Dieser Link funktioniert nicht",
+      "badLink": "Er ist vielleicht unvollständig oder zu alt. Öffne noch mal den Link in deiner neuesten E-Mail.",
+      "badHelp": "Du bekommst weiter E-Mails, die du nicht willst? Wir stoppen sie für dich.",
+      "sampleTitle": "Das ist ein Beispiel",
+      "sampleBody": "Du hast einen Link aus einer Vorschau oder Test-E-Mail geöffnet. In einer echten E-Mail können sich die Leute hier mit einem Tippen abmelden."
+    },
+    "confirm": {
+      "title": "Bestätige deine E-Mail",
+      "body": "Du wolltest Neuigkeiten zu den Events eines Veranstalters. Tipp auf den Button, dann bekommst du sie. Du kannst dich jederzeit abmelden.",
+      "yes": "Ja, schickt mir die Neuigkeiten",
+      "no": "Das warst nicht du? Schließ einfach diese Seite, dann wird nichts verschickt.",
+      "doneTitle": "Du bist angemeldet",
+      "doneBody": "{email} bekommt jetzt Neuigkeiten zu Events von {name}. In jeder E-Mail gibt es einen Link zum Abmelden.",
+      "events": "Events ansehen"
+    },
+    "signup": {
+      "title": "E-Mails zu Events von {name}",
+      "body": "Erfahre als Erstes von neuen Events. Abmelden geht jederzeit mit einem Tippen.",
+      "tick": "Kreuz das Kästchen an, damit wir wissen, dass du zustimmst.",
+      "submit": "Anmelden",
+      "already": "Du bekommst diese E-Mails an {email}."
+    },
+    "checkout": {
+      "title": "Neuigkeiten von {name}",
+      "confirmLater": "Nach der Buchung schicken wir dir eine E-Mail, mit der du das bestätigst."
+    },
+    "account": {
+      "title": "Neuigkeiten von Veranstaltern",
+      "body": "Veranstalter, denen du zugestimmt hast. Schalte einen aus, und seine Neuigkeiten hören sofort auf.",
+      "none": "Kein Veranstalter schickt dir Neuigkeiten. Anmelden kannst du dich auf der Seite eines Veranstalters.",
+      "all": "Von allen abmelden",
+      "allTitle": "Von allen Veranstaltern abmelden?"
+    }
+  },
   "notifications": {
     "title": "Benachrichtigungen",
     "unread": "Benachrichtigungen, {n} ungelesen",
@@ -2361,52 +2599,6 @@
       "previewRole": "Vorschau-Rolle",
       "leave": "Team verlassen",
       "leadLimit": "Eine Person kann bis zu {max} Veranstalter besitzen oder verwalten. Einlasspersonal kann beliebig vielen beitreten."
-    },
-    "marketing": {
-      "intro": "Boris entwirft Betreffzeilen, Texte und Zielgruppen. Du bearbeitest und gibst jeden Versand frei.",
-      "draft": "Kampagne entwerfen",
-      "drafting": "Wird entworfen …",
-      "over": "Dieses Event ist vorbei oder wurde abgesagt, es gibt also nichts zu bewerben. Wähl ein kommendes Event.",
-      "draftLabel": "Kampagnenentwurf",
-      "nothingSent": "Nichts geht raus, bevor du unten freigibst.",
-      "subject": "Betreffzeile",
-      "suggestedSubjects": "Vorgeschlagene Betreffzeilen",
-      "editSubject": "Betreffzeile bearbeiten",
-      "copy": "E-Mail-Text",
-      "audience": "Zielgruppe",
-      "suggestedAudiences": "Vorgeschlagene Zielgruppen",
-      "chosen": "{n} ausgewählt | {n} ausgewählt",
-      "consentNote": "Egal welche Zielgruppe du wählst: Mails gehen nur an Leute, die Nachrichten zugestimmt haben.",
-      "sent": "Es wurde nichts verschickt: Lykpass kann noch keine Kampagnen versenden. Kopiere Betreff und Text, um sie in deinem eigenen E-Mail-Tool zu verwenden.",
-      "review": "Prüfen und Versand freigeben",
-      "chooseOne": "Wähl mindestens eine Zielgruppe.",
-      "pick": "Wähl ein Event und tipp auf „Kampagne entwerfen“.",
-      "approveQ": "Diesen Versand freigeben?",
-      "subjectIs": "Betreff: {subject}",
-      "bulkNote": "Massenversand ist immer eine menschliche Entscheidung. Einmal verschickt, lässt sich eine E-Mail nicht zurückholen.",
-      "approveSend": "Freigeben und senden",
-      "subj": {
-        "when": "{title}: {date} in {city}",
-        "from": "Tickets ab {price}: {title}",
-        "almost": "{title} ist fast ausverkauft",
-        "crew": "Bring deine Crew mit: {tier}-Tickets für {title}",
-        "spot": "Sichere dir deinen Platz bei {title}"
-      },
-      "body": {
-        "hi": "Hi {token},",
-        "when": "Wann: {date}, {time}",
-        "where": "Wo: {venue}, {city}",
-        "from": "Tickets ab {price}.",
-        "group": "Kommst du mit Freunden? {tier}-Tickets gelten für {n} Personen, und beim Bezahlen gibst du Namen und E-Mail aller an.",
-        "cta": "Hol dir deine Tickets auf Lykpass.",
-        "unsubscribe": "Über den Link unten kannst du dich jederzeit abmelden."
-      },
-      "seg": {
-        "past": "Leute, die schon bei deinen {category}-Events waren",
-        "saved": "Leute, die dieses Event gespeichert haben",
-        "interest": "{category}-Fans, die personalisierten Nachrichten zugestimmt haben",
-        "groups": "Bisherige Käufer von Gruppentickets"
-      }
     },
     "eventPicker": {
       "choose": "Veranstaltung wählen",

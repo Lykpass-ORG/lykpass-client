@@ -688,52 +688,6 @@
       "previewText": "Wechsle die Rolle, um das Dashboard so zu sehen wie ein Teammitglied. Nur du siehst diese Vorschau; wechsle danach zurück zu Inhaber.",
       "previewRole": "Vorschau-Rolle"
     },
-    "marketing": {
-      "intro": "Boris entwirft Betreffzeilen, Texte und Zielgruppen. Du bearbeitest und gibst jeden Versand frei.",
-      "draft": "Kampagne entwerfen",
-      "drafting": "Wird entworfen …",
-      "over": "Dieses Event ist vorbei oder wurde abgesagt, es gibt also nichts zu bewerben. Wähl ein kommendes Event.",
-      "draftLabel": "Kampagnenentwurf",
-      "nothingSent": "Nichts geht raus, bevor du unten freigibst.",
-      "subject": "Betreffzeile",
-      "suggestedSubjects": "Vorgeschlagene Betreffzeilen",
-      "editSubject": "Betreffzeile bearbeiten",
-      "copy": "E-Mail-Text",
-      "audience": "Zielgruppe",
-      "suggestedAudiences": "Vorgeschlagene Zielgruppen",
-      "chosen": "{n} ausgewählt | {n} ausgewählt",
-      "consentNote": "Egal welche Zielgruppe du wählst: Mails gehen nur an Leute, die Nachrichten zugestimmt haben.",
-      "sent": "Es wurde nichts verschickt: Lykpass kann noch keine Kampagnen versenden. Kopiere Betreff und Text, um sie in deinem eigenen E-Mail-Tool zu verwenden.",
-      "review": "Prüfen und Versand freigeben",
-      "chooseOne": "Wähl mindestens eine Zielgruppe.",
-      "pick": "Wähl ein Event und tipp auf „Kampagne entwerfen“.",
-      "approveQ": "Diesen Versand freigeben?",
-      "subjectIs": "Betreff: {subject}",
-      "bulkNote": "Massenversand ist immer eine menschliche Entscheidung. Einmal verschickt, lässt sich eine E-Mail nicht zurückholen.",
-      "approveSend": "Freigeben und senden",
-      "subj": {
-        "when": "{title}: {date} in {city}",
-        "from": "Tickets ab {price}: {title}",
-        "almost": "{title} ist fast ausverkauft",
-        "crew": "Bring deine Crew mit: {tier}-Tickets für {title}",
-        "spot": "Sichere dir deinen Platz bei {title}"
-      },
-      "body": {
-        "hi": "Hi {token},",
-        "when": "Wann: {date}, {time}",
-        "where": "Wo: {venue}, {city}",
-        "from": "Tickets ab {price}.",
-        "group": "Kommst du mit Freunden? {tier}-Tickets gelten für {n} Personen, und beim Bezahlen gibst du Namen und E-Mail aller an.",
-        "cta": "Hol dir deine Tickets auf Lykpass.",
-        "unsubscribe": "Über den Link unten kannst du dich jederzeit abmelden."
-      },
-      "seg": {
-        "past": "Leute, die schon bei deinen {category}-Events waren",
-        "saved": "Leute, die dieses Event gespeichert haben",
-        "interest": "{category}-Fans, die personalisierten Nachrichten zugestimmt haben",
-        "groups": "Bisherige Käufer von Gruppentickets"
-      }
-    },
     "eventPicker": {
       "choose": "Veranstaltung wählen",
       "count": "{n} Veranstaltung | {n} Veranstaltungen",

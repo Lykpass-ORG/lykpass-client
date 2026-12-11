@@ -41,7 +41,7 @@ const go = (n: number) => {
   page.value = n
   if (props.scrollTo) nextTick(() => document.getElementById(props.scrollTo!)?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
 }
-const btn = 'grid h-10 min-w-10 place-items-center rounded-ctl px-2 text-sm font-semibold transition-colors disabled:opacity-40'
+const btn = 'grid h-10 min-w-10 max-sm:h-11 max-sm:min-w-11 pointer-coarse:h-11 pointer-coarse:min-w-11 place-items-center rounded-ctl px-2 text-sm font-semibold transition-colors disabled:opacity-40'
 </script>
 
 <template>

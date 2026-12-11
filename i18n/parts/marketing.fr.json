@@ -1,0 +1,239 @@
+{
+  "mkt": {
+    "intro": "Écrivez aux personnes qui veulent avoir de vos nouvelles. Chacune peut se désabonner en un geste, et vous voyez qui l’a fait.",
+    "noAccess": "Les e-mails marketing sont réservés aux propriétaires et aux gestionnaires. Demandez-leur si vous avez un envoi à faire.",
+    "loadFailed": "Impossible de charger cette page",
+    "event": "Événement",
+    "over": "Cet événement est terminé ou annulé, il n’y a donc plus d’invitation à envoyer. Choisissez un événement à venir.",
+    "noEvents": {
+      "title": "Créez d’abord un événement",
+      "body": "Chaque e-mail porte sur l’un de vos événements. Dès que vous en aurez un, vous pourrez écrire ici à vos abonnés."
+    },
+    "tabs": {
+      "write": "Écrire",
+      "sent": "Envoyés",
+      "people": "Contacts"
+    },
+    "stats": {
+      "subscribers": "Abonnés",
+      "new30": "{n} de plus ces 30 derniers jours",
+      "optedOut": "Désabonnés",
+      "out30": "{n} ces 30 derniers jours",
+      "today": "E-mails restants aujourd’hui",
+      "todayHint": "LykPass peut envoyer {n} e-mails marketing par jour, partagés entre tous les organisateurs. Ce qui ne part pas aujourd’hui part les jours suivants, automatiquement."
+    },
+    "write": {
+      "title": "Votre e-mail",
+      "start": "Partir de",
+      "language": "Langue",
+      "subject": "Objet",
+      "subjectHint": "La première chose que l’on voit dans sa boîte de réception.",
+      "body": "Message",
+      "bodyHint": "Texte simple. Nous ajoutons les détails de l’événement, le bouton des billets et le lien de désabonnement.",
+      "noLinks": "N’ajoutez pas de lien : le bouton mène déjà à votre événement, et d’autres liens donnent à l’e-mail un air de spam.",
+      "tooShort": "Écrivez au moins {n} caractères.",
+      "tooLong": "Restez sous {n} caractères.",
+      "replaceTitle": "Remplacer votre texte ?",
+      "replaceBody": "L’objet et le message que vous avez écrits seront remplacés par ce modèle.",
+      "replace": "Remplacer"
+    },
+    "audience": {
+      "title": "Qui le reçoit",
+      "note": "Seules les personnes qui ont accepté vos e-mails sont comptées. Une personne désabonnée n’en reçoit jamais.",
+      "people": "{n} personne | {n} personnes",
+      "exclude": "Exclure les personnes qui ont déjà un billet pour cet événement",
+      "ALL": {
+        "label": "Tous les abonnés",
+        "hint": "Toutes les personnes qui ont demandé vos e-mails."
+      },
+      "PAST_BUYERS": {
+        "label": "Anciens acheteurs",
+        "hint": "Les abonnés qui vous ont déjà acheté un billet."
+      },
+      "CATEGORY": {
+        "label": "Événements similaires : {category}",
+        "hint": "Les abonnés qui ont déjà acheté un billet pour un de vos événements similaires."
+      }
+    },
+    "preview": {
+      "title": "Aperçu",
+      "note": "C’est l’e-mail que les gens recevront.",
+      "failed": "L’aperçu ne s’est pas chargé.",
+      "more": "Afficher tout l’e-mail",
+      "less": "Réduire"
+    },
+    "sender": {
+      "title": "De qui il vient",
+      "note": "La loi exige un vrai contact dans chaque e-mail marketing. C’est aussi plus rassurant pour les lecteurs.",
+      "edit": "Modifier",
+      "from": "Expéditeur",
+      "replyTo": "Réponses envoyées à",
+      "replyHint": "Les personnes qui répondent écrivent à cette adresse.",
+      "address": "Adresse postale",
+      "addressHint": "Rue, code postal, ville et pays. Elle figure au bas de chaque e-mail.",
+      "addressErr": "Saisissez l’adresse complète, avec la rue, la ville et le pays.",
+      "confirmTitle": "Utiliser ces informations ?",
+      "confirmBody": "Toutes les personnes qui reçoivent vos e-mails verront cette adresse de réponse et cette adresse postale.",
+      "saved": "Informations enregistrées"
+    },
+    "plan": {
+      "today": "Il part aujourd’hui.",
+      "days": "Nous envoyons jusqu’à {n} e-mails par jour : le dernier partira vers le {date}.",
+      "late": "Certaines personnes recevraient cet e-mail après le début de l’événement. Choisissez un groupe plus petit, sinon elles risquent de le manquer."
+    },
+    "send": {
+      "title": "Envoyer",
+      "limit": "Vous avez envoyé {n} e-mails ces 7 derniers jours. C’est le maximum, pour ne pas lasser vos abonnés. Vous pourrez envoyer le prochain le {date}.",
+      "nobody": "Il ne reste personne dans ce groupe. Choisissez-en un autre, ou incluez les personnes qui ont déjà un billet.",
+      "needSender": "Ajoutez d’abord votre adresse de réponse et votre adresse postale ci-dessus.",
+      "review": "Vérifier et envoyer",
+      "test": "M’envoyer un test",
+      "nothing": "Rien ne part sans votre accord. Il vous reste {left} e-mails sur {n} cette semaine."
+    },
+    "test": {
+      "title": "Vous envoyer un test ?",
+      "body": "Il part uniquement à l’adresse e-mail de votre propre compte. Vous pouvez envoyer 5 tests par jour.",
+      "confirm": "Envoyer le test"
+    },
+    "review": {
+      "title": "Envoyer à {n} personne ? | Envoyer à {n} personnes ?",
+      "event": "Événement",
+      "subject": "Objet",
+      "from": "Expéditeur",
+      "to": "À",
+      "when": "Quand",
+      "note": "Un e-mail parti ne peut pas être rattrapé. Vous pouvez arrêter ceux qui attendent encore.",
+      "approve": "Valider et envoyer"
+    },
+    "grow": {
+      "title": "Pas encore d’abonnés",
+      "body": "La loi n’autorise les e-mails marketing qu’aux personnes qui ont dit oui. Vous ne pouvez donc pas ajouter d’adresses à la main. Voici comment les gens s’abonnent :",
+      "checkout": "Au paiement : les acheteurs peuvent cocher une case pour recevoir vos e-mails.",
+      "page": "Sur votre page publique : tout le monde peut s’y abonner. Partagez le lien sur vos réseaux.",
+      "copy": "Copier le lien d’abonnement",
+      "copied": "Lien copié"
+    },
+    "sent": {
+      "emptyTitle": "Rien d’envoyé pour l’instant",
+      "emptyBody": "Les e-mails que vous validez apparaissent ici, avec le nombre d’envois et de désabonnements.",
+      "write": "Écrire un e-mail",
+      "status": {
+        "SENDING": "En cours d’envoi",
+        "SENT": "Envoyé",
+        "STOPPED": "Arrêté"
+      },
+      "audience": {
+        "ALL": "Tous les abonnés",
+        "PAST_BUYERS": "Anciens acheteurs",
+        "CATEGORY": "Acheteurs d’événements similaires"
+      },
+      "of": "sur {n} envoyé | sur {n} envoyés",
+      "waiting": "{n} en attente | {n} en attente",
+      "progress": "{pct} pour cent effectués",
+      "optOuts": "{n} désabonnement | {n} désabonnements",
+      "skipped": "{n} exclu (désabonné ou billet acheté entre-temps) | {n} exclus (désabonnés ou billet acheté entre-temps)",
+      "failed": "{n} non remis | {n} non remis",
+      "complaints": "{n} signalement comme spam | {n} signalements comme spam",
+      "ongoing": "L’envoi est en cours. Vous pouvez fermer cette page.",
+      "tomorrow": "Les {n} e-mails du jour sont partis. Le reste part demain, automatiquement.",
+      "stop": "Arrêter l’envoi",
+      "stopTitle": "Arrêter cet e-mail ?",
+      "stopBody": "{n} personne ne le recevra pas. L’envoi ne pourra pas reprendre. Déjà envoyés : {sent}. | {n} personnes ne le recevront pas. L’envoi ne pourra pas reprendre. Déjà envoyés : {sent}.",
+      "stopped": "Arrêté. Plus aucun de ces e-mails ne part.",
+      "reason": {
+        "ORGANIZER": "Arrêté par votre équipe.",
+        "EVENT_OVER": "Arrêté, car l’événement a commencé.",
+        "EVENT_CANCELLED": "Arrêté, car l’événement a été annulé.",
+        "EVENT_UNPUBLISHED": "Arrêté, car l’événement n’est plus public.",
+        "COMPLAINTS": "Arrêté, car trop de personnes l’ont signalé comme spam. Écrivez uniquement sur ce à quoi les gens se sont abonnés."
+      },
+      "notSent": "{n} non envoyé | {n} non envoyés"
+    },
+    "people": {
+      "show": "Afficher",
+      "SUBSCRIBED": "Abonnés",
+      "UNSUBSCRIBED": "Désabonnés",
+      "search": "Chercher nom ou e-mail",
+      "pending": "{n} autre personne n’a pas encore confirmé son e-mail. | {n} autres personnes n’ont pas encore confirmé leur e-mail.",
+      "why": "Pourquoi les gens partent",
+      "since": "Depuis le {date}",
+      "left": "Désabonnement le {date}",
+      "noneOut": "Personne ne s’est désabonné",
+      "noneOutBody": "Quand une personne se désabonne, vous la voyez ici, avec la date et sa raison si elle en a donné une.",
+      "remove": "Désabonner",
+      "removeLabel": "Désabonner {name}",
+      "removeTitle": "Désabonner {name} ?",
+      "removeBody": "Cette personne ne reçoit plus vos e-mails marketing, dès maintenant. Elle seule peut s’abonner de nouveau. Ses billets restent valables.",
+      "rules": "Les personnes désabonnées restent dans cette liste pour que personne ne leur écrive par erreur. Elles seules peuvent s’abonner de nouveau."
+    },
+    "source": {
+      "CHECKOUT": "Case cochée au paiement",
+      "ORGANIZER_PAGE": "Abonnement sur votre page",
+      "ACCOUNT": "Activé dans son compte"
+    },
+    "left": {
+      "LINK": "Via le lien d’un e-mail",
+      "ONE_CLICK": "Via le bouton de sa messagerie",
+      "ACCOUNT": "Désactivé dans son compte",
+      "ORGANIZER": "Par votre équipe",
+      "BOUNCE": "L’adresse ne fonctionne pas",
+      "COMPLAINT": "E-mail signalé comme spam"
+    },
+    "reasons": {
+      "TOO_MANY": "Trop d’e-mails",
+      "NOT_RELEVANT": "Cela ne m’intéresse pas",
+      "NEVER_ASKED": "Je n’ai jamais demandé ces e-mails",
+      "MOVED_AWAY": "Je n’habite plus à proximité",
+      "OTHER": "Une autre raison"
+    },
+    "manage": {
+      "leaveTitle": "Ne plus recevoir les e-mails de {name} ?",
+      "leaveBody": "{email} ne recevra plus de nouvelles des événements de {name}.",
+      "prefsTitle": "Vos préférences e-mail",
+      "prefsBody": "{email} reçoit des nouvelles des événements de {name}.",
+      "leave": "Me désabonner",
+      "leaveAll": "Me désabonner des {n} organisateurs",
+      "leaveOthers": "Quitter aussi {n} autre organisateur | Quitter aussi {n} autres organisateurs",
+      "ticketsStay": "Vous recevez toujours vos billets, vos reçus et les informations importantes sur les événements réservés.",
+      "doneTitle": "Vous êtes désabonné(e)",
+      "doneBody": "{name} n’envoie plus de nouvelles à {email}. C’est effectif dès maintenant.",
+      "doneAll": "Plus aucun organisateur sur LykPass n’envoie de nouvelles à {email}. C’est effectif dès maintenant.",
+      "undo": "Annuler et garder les e-mails",
+      "comeBack": "Vous avez changé d’avis ? Abonnez-vous de nouveau sur sa page",
+      "why": "Pourquoi partez-vous ?",
+      "thanks": "Merci, cela nous aide.",
+      "badTitle": "Ce lien ne fonctionne pas",
+      "badLink": "Il est peut-être incomplet ou trop ancien. Ouvrez à nouveau le lien de votre e-mail le plus récent.",
+      "badHelp": "Vous recevez encore des e-mails non souhaités ? Nous les arrêtons pour vous.",
+      "sampleTitle": "Ceci est un exemple",
+      "sampleBody": "Vous avez ouvert le lien d’un aperçu ou d’un e-mail de test. Dans un vrai e-mail, les gens peuvent se désabonner ici en un geste."
+    },
+    "confirm": {
+      "title": "Confirmez votre e-mail",
+      "body": "Vous avez demandé des nouvelles des événements d’un organisateur. Appuyez sur le bouton pour les recevoir. Vous pouvez vous désabonner à tout moment.",
+      "yes": "Oui, envoyez-moi les nouvelles",
+      "no": "Ce n’était pas vous ? Fermez simplement cette page et rien ne sera envoyé.",
+      "doneTitle": "C’est confirmé",
+      "doneBody": "{email} reçoit maintenant des nouvelles des événements de {name}. Chaque e-mail contient un lien de désabonnement.",
+      "events": "Voir ses événements"
+    },
+    "signup": {
+      "title": "Les e-mails de {name}",
+      "body": "Découvrez les nouveaux événements en premier. Désabonnez-vous à tout moment, en un geste.",
+      "tick": "Cochez la case pour nous donner votre accord.",
+      "submit": "M’abonner",
+      "already": "Vous recevez ces e-mails à l’adresse {email}."
+    },
+    "checkout": {
+      "title": "Nouvelles de {name}",
+      "confirmLater": "Après la réservation, nous vous enverrons un e-mail pour le confirmer."
+    },
+    "account": {
+      "title": "Nouvelles des organisateurs",
+      "body": "Les organisateurs à qui vous avez dit oui. Désactivez-en un et ses nouvelles s’arrêtent aussitôt.",
+      "none": "Aucun organisateur ne vous envoie de nouvelles. Vous pouvez vous abonner sur la page d’un organisateur.",
+      "all": "Me désabonner de tout",
+      "allTitle": "Vous désabonner de tous les organisateurs ?"
+    }
+  }
+}

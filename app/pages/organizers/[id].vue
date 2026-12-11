@@ -107,5 +107,7 @@ usePageSeo(() => {
         </div>
       </template>
     </section>
+
+    <EventNewsSignup :organizer-id="org.id" :name="org.name" class="mt-14" />
   </div>
 </template>

@@ -1,92 +1,111 @@
 <script setup lang="ts">
-import { Info, Wand2 } from 'lucide-vue-next'
+import { Info, Send, UserMinus, Users } from 'lucide-vue-next'
+import type { ApiMarketingOverview, ApiMarketingSender } from '~/utils/api'
+
+/*
+ * Marketing emails, from the API: write one about an event, see what went out, and who gets them or has
+ * opted out. Only people who agreed are ever emailed; the API enforces that, this page only explains it.
+ */
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
 useHead(() => ({ title: `${t('org.nav.marketing')} · Lykpass` }))
-const { slug, ev, pick } = useChosenEvent()
-watch(slug, () => (draft.value = null))
-const over = computed(() => !!ev.value && (['ended', 'cancelled'].includes(ev.value.status) || new Date(ev.value.endsAt) < new Date()))
-const thinking = ref(false)
-const draft = ref<{ subjects: string[]; subject: string; body: string; segments: { id: string; label: string; on: boolean }[] } | null>(null)
-const confirm = ref(false)
-const sent = ref(false)
-const gen = () => {
-  const e = ev.value
-  if (!e) return
-  thinking.value = true; sent.value = false
-  setTimeout(() => {
-    const date = fmtDate(e.startsAt, { weekday: 'long', day: 'numeric', month: 'long' }, e.timezone)
-    const from = priceFrom(e.tiers)
-    const grp = e.tiers.find((t) => t.groupSize > 1)
-    const subjects = [t('org.marketing.subj.when', { title: e.title, date, city: e.city }), from !== null ? t('org.marketing.subj.from', { price: naira(from, e.currency), title: e.title }) : t('org.marketing.subj.almost', { title: e.title }), grp ? t('org.marketing.subj.crew', { tier: grp.name, title: e.title }) : t('org.marketing.subj.spot', { title: e.title })]
-    draft.value = {
-      subjects, subject: subjects[0]!,
-      body: [
-        t('org.marketing.body.hi', { token: '{first_name}' }),
-        e.summary,
-        `${t('org.marketing.body.when', { date, time: `${fmtTime(e.startsAt, e.timezone)} ${zoneLabel(e.timezone, e.startsAt)}` })}\n${t('org.marketing.body.where', { venue: e.venue, city: e.city })}\n${from !== null ? t('org.marketing.body.from', { price: naira(from, e.currency) }) : ''}${grp ? ` ${t('org.marketing.body.group', { tier: grp.name, n: grp.groupSize })}` : ''}`,
-        t('org.marketing.body.cta'),
-        t('org.marketing.body.unsubscribe'),
-      ].join('\n\n'),
-      segments: [
-        { id: 'past', label: t('org.marketing.seg.past', { category: categoryLabel(e.category), categoryLc: categoryLabel(e.category).toLowerCase() }), on: true },
-        { id: 'saved', label: t('org.marketing.seg.saved'), on: true },
-        { id: 'interest', label: t('org.marketing.seg.interest', { category: categoryLabel(e.category), categoryLc: categoryLabel(e.category).toLowerCase() }), on: false },
-        { id: 'groups', label: t('org.marketing.seg.groups'), on: !!grp },
-      ],
-    }
-    thinking.value = false
-    // On a phone the draft opens below the fold: bring its top into view.
-    if (window.matchMedia('(max-width: 1023px)').matches) nextTick(() => document.getElementById('mkt-draft')?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
-  }, 900)
+const route = useRoute()
+const router = useRouter()
+const api = useMarketingApi()
+const { role } = useOrgRole()
+const orgId = useCurrentOrganizerId()
+
+type Tab = 'write' | 'sent' | 'people'
+const tabs: Tab[] = ['write', 'sent', 'people']
+const tab = computed<Tab>({
+  get: () => (tabs.includes(route.query.tab as Tab) ? (route.query.tab as Tab) : 'write'),
+  set: (k) => { void router.replace({ query: { ...route.query, tab: k === 'write' ? undefined : k, show: undefined } }) },
+})
+const onKey = (e: KeyboardEvent) => {
+  const i = tabs.indexOf(tab.value)
+  const to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null
+  if (to === null) return
+  e.preventDefault()
+  const next = tabs[(to + tabs.length) % tabs.length]!
+  tab.value = next
+  nextTick(() => document.getElementById(`mkt-tab-${next}`)?.focus())
 }
-const chosen = computed(() => draft.value?.segments.filter((s) => s.on) ?? [])
-const approve = () => { confirm.value = false; sent.value = true }
-const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3 field-draw focus:outline-none'
+
+const overview = ref<ApiMarketingOverview | null>(null)
+const failed = ref(false)
+const load = async () => {
+  failed.value = false
+  try { overview.value = await api.overview() } catch { failed.value = true }
+}
+watch(orgId, (id) => { overview.value = null; if (id && role.value !== 'door') void load() }, { immediate: true })
+const onSender = (s: ApiMarketingSender) => { if (overview.value) overview.value = { ...overview.value, sender: s } }
+const onSent = () => { tab.value = 'sent'; void load() }
+
+const { slug, ev, pick, status: chosen, retry: retryChosen } = useChosenEvent()
+const over = computed(() => !!ev.value && (ev.value.status === 'cancelled' || isOver(ev.value)))
+const people = computed(() => overview.value?.subscribers)
+const left = computed(() => overview.value?.sending.left_today)
 </script>
 
 <template>
-  <div class="max-w-3xl">
-    <h1 class="font-display text-3xl font-semibold sm:text-4xl">{{ t('org.nav.marketing') }}</h1>
-    <p class="mt-1 text-mute">{{ t('org.marketing.intro') }}</p>
+  <div class="space-y-6">
+    <header class="dash-in min-w-0">
+      <h1 class="font-display text-3xl font-semibold sm:text-4xl">{{ t('org.nav.marketing') }}</h1>
+      <p class="mt-1 max-w-2xl text-pretty text-mute">{{ t('mkt.intro') }}</p>
+    </header>
 
-    <!-- The event and what to do with it: side by side from tablets up (same height), stacked on a phone. -->
-    <div class="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-      <div class="min-w-0"><label for="evs" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evs" v-model="slug" :selected="ev" :label="t('org.attendees.event')" @pick="pick" /></div>
-      <UiAppButton size="lg" class="w-full sm:min-h-[3.875rem] sm:w-auto" :disabled="thinking || !ev || over" @click="gen"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('org.marketing.drafting') : t('org.marketing.draft') }}</UiAppButton>
+    <p v-if="role === 'door'" class="flex items-start gap-2 rounded-card bg-grp p-4 text-sm text-mute"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('mkt.noAccess') }}</p>
+    <div v-else-if="failed && !overview" class="rounded-card bg-surface p-8 text-center ring-1 ring-sep" role="alert">
+      <p class="font-display text-xl font-semibold">{{ t('mkt.loadFailed') }}</p>
+      <UiAppButton variant="soft" class="mt-4" @click="load">{{ t('common.retry') }}</UiAppButton>
     </div>
+    <div v-else-if="!overview" class="space-y-3" aria-busy="true" :aria-label="t('common.loading')"><div class="skel h-20 rounded-card" /><div class="skel h-12 rounded-card" /><div class="skel h-72 rounded-card" /></div>
 
-    <p v-if="over" class="mt-4 flex items-start gap-2 rounded-card bg-warn-tint p-4 text-sm text-warn" role="status"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.marketing.over') }}</p>
-    <section v-if="draft && !over" id="mkt-draft" class="mt-8 scroll-mt-20 space-y-6" :aria-label="t('org.marketing.draftLabel')">
-      <p class="flex items-center gap-2"><UiAiLabel /> <span class="text-sm text-mute">{{ t('org.marketing.nothingSent') }}</span></p>
-      <div>
-        <p class="mb-2 text-sm font-semibold">{{ t('org.marketing.subject') }}</p>
-        <UiCollapse id="mkt-subjects" :title="t('org.marketing.suggestedSubjects')" ai :hint="draft.subject">
-          <div class="space-y-2"><label v-for="s in draft.subjects" :key="s" class="flex min-h-11 cursor-pointer items-center gap-3 rounded-card border border-line bg-surface p-3 text-sm [overflow-wrap:anywhere] has-[:checked]:border-ink has-[:checked]:bg-tint"><input v-model="draft.subject" type="radio" :value="s" class="h-5 w-5 shrink-0 accent-[var(--brand)] sm:h-4 sm:w-4" /> <span class="min-w-0">{{ s }}</span></label></div>
-        </UiCollapse>
-        <input v-model="draft.subject" :aria-label="t('org.marketing.editSubject')" enterkeyhint="done" :class="[inputCls, 'mt-3']" />
-      </div>
-      <div><label for="body" class="text-sm font-medium">{{ t('org.marketing.copy') }}</label><textarea id="body" v-model="draft.body" rows="11" :class="inputCls" /></div>
-      <div>
-        <p class="mb-2 text-sm font-semibold">{{ t('org.marketing.audience') }}</p>
-        <UiCollapse id="mkt-audience" :title="t('org.marketing.suggestedAudiences')" ai :hint="t('org.marketing.chosen', { n: chosen.length }, chosen.length)">
-          <p class="mb-2 text-sm text-mute">{{ t('org.marketing.consentNote') }}</p>
-          <div class="space-y-2"><label v-for="s in draft.segments" :key="s.id" class="flex min-h-11 cursor-pointer items-start gap-3 rounded-card border border-line bg-surface p-3 text-sm [overflow-wrap:anywhere] has-[:checked]:border-ink has-[:checked]:bg-tint"><input v-model="s.on" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" /> <span class="min-w-0">{{ s.label }}</span></label></div>
-        </UiCollapse>
-      </div>
-      <p v-if="sent" class="flex items-start gap-3 rounded-card bg-warn-tint p-4 text-warn" role="status"><Info class="mt-0.5 h-5 w-5 shrink-0" aria-hidden /> {{ t('org.marketing.sent') }}</p>
-      <div class="flex flex-wrap items-center gap-3"><UiAppButton size="lg" class="w-full sm:w-auto" :disabled="!chosen.length || !draft.subject.trim()" @click="confirm = true">{{ t('org.marketing.review') }}</UiAppButton><span v-if="!chosen.length" class="text-sm text-bad">{{ t('org.marketing.chooseOne') }}</span></div>
-    </section>
-    <p v-else class="mt-8 flex items-start gap-2 rounded-card bg-tint p-4 text-sm text-mute"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.marketing.pick') }}</p>
+    <template v-else>
+      <dl class="grid grid-cols-2 gap-2 lg:grid-cols-3">
+        <div class="min-w-0 rounded-card bg-surface p-4 ring-1 ring-sep">
+          <dt class="flex items-center gap-2 text-sm text-mute"><Users class="h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('mkt.stats.subscribers') }}</dt>
+          <dd class="tabular mt-1 font-display text-3xl font-semibold leading-none">{{ fmtNumber(people!.subscribed) }}</dd>
+          <dd class="mt-1.5 text-sm text-mute">{{ t('mkt.stats.new30', { n: fmtNumber(people!.new_30_days) }) }}</dd>
+        </div>
+        <div class="min-w-0 rounded-card bg-surface p-4 ring-1 ring-sep">
+          <dt class="flex items-center gap-2 text-sm text-mute"><UserMinus class="h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('mkt.stats.optedOut') }}</dt>
+          <dd class="tabular mt-1 font-display text-3xl font-semibold leading-none">{{ fmtNumber(people!.opted_out) }}</dd>
+          <dd class="mt-1.5 text-sm text-mute">{{ t('mkt.stats.out30', { n: fmtNumber(people!.opted_out_30_days) }) }}</dd>
+        </div>
+        <div v-if="left != null && overview.sending.per_day" class="col-span-2 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-card bg-surface p-4 ring-1 ring-sep lg:col-span-1 lg:block">
+          <dt class="flex min-w-0 items-center gap-2 text-sm text-mute"><Send class="h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> <span class="min-w-0">{{ t('mkt.stats.today') }}</span> <UiHint :text="t('mkt.stats.todayHint', { n: fmtNumber(overview.sending.per_day) })" :label="t('mkt.stats.today')" /></dt>
+          <dd class="tabular font-display text-2xl font-semibold leading-none lg:mt-1 lg:text-3xl">{{ fmtNumber(left) }}<span class="text-lg font-normal text-mute"> / {{ fmtNumber(overview.sending.per_day) }}</span></dd>
+          <dd class="col-span-2 mt-2.5 h-1.5 overflow-hidden rounded-tag bg-sep" aria-hidden="true"><span class="block h-full bg-brand transition-[width] duration-500" :style="{ width: `${Math.min(100, (left / overview.sending.per_day) * 100)}%` }" /></dd>
+        </div>
+      </dl>
 
-    <div v-if="confirm && draft" class="fixed inset-0 z-[70] grid place-items-end bg-night/70 backdrop-blur-sm sm:place-items-center sm:p-6" role="alertdialog" aria-modal="true" aria-labelledby="ap-h" @click.self="confirm = false">
-      <div class="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:rounded-panel sm:p-6">
-        <h2 id="ap-h" class="font-display text-2xl font-semibold">{{ t('org.marketing.approveQ') }}</h2>
-        <i18n-t keypath="org.marketing.subjectIs" tag="p" scope="global" class="mt-2 text-sm text-mute"><template #subject><strong class="text-ink [overflow-wrap:anywhere]">{{ draft.subject }}</strong></template></i18n-t>
-        <ul class="mt-2 list-disc pl-5 text-sm text-mute"><li v-for="s in chosen" :key="s.id">{{ s.label }}</li></ul>
-        <p class="mt-3 rounded-card bg-warn-tint p-3 text-sm text-warn">{{ t('org.marketing.bulkNote') }}</p>
-        <div class="mt-6 flex gap-3"><UiAppButton variant="soft" block @click="confirm = false">{{ t('common.back') }}</UiAppButton><UiAppButton block @click="approve">{{ t('org.marketing.approveSend') }}</UiAppButton></div>
+      <div role="tablist" :aria-label="t('org.nav.marketing')" class="flex rounded-card bg-grp p-1 sm:inline-flex" @keydown="onKey">
+        <button v-for="k in tabs" :id="`mkt-tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="mkt-panel" :tabindex="tab === k ? 0 : -1"
+          class="min-h-11 flex-auto rounded-ctl px-2 py-2 text-sm font-semibold transition-colors sm:flex-none sm:px-5" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ t(`mkt.tabs.${k}`) }}</button>
       </div>
-    </div>
+
+      <div id="mkt-panel" role="tabpanel" :aria-labelledby="`mkt-tab-${tab}`">
+        <template v-if="tab === 'write'">
+          <div v-if="chosen === 'empty'" class="rounded-card bg-surface p-8 text-center ring-1 ring-sep">
+            <BrandBoris :size="64" class="mx-auto" />
+            <p class="mt-3 font-display text-xl font-semibold">{{ t('mkt.noEvents.title') }}</p>
+            <p class="mx-auto mt-1 max-w-sm text-sm text-mute">{{ t('mkt.noEvents.body') }}</p>
+          </div>
+          <div v-else-if="chosen === 'error'" class="rounded-card bg-surface p-8 text-center ring-1 ring-sep" role="alert">
+            <p class="font-display text-xl font-semibold">{{ t('auth.err.network') }}</p>
+            <UiAppButton variant="soft" class="mt-4" @click="retryChosen">{{ t('common.retry') }}</UiAppButton>
+          </div>
+          <template v-else>
+            <div class="max-w-2xl"><label for="mkt-ev" class="mb-1.5 block text-sm font-medium">{{ t('mkt.event') }}</label><OrgEventPicker id="mkt-ev" v-model="slug" :selected="ev" :label="t('mkt.event')" @pick="pick" /></div>
+            <p v-if="over" class="mt-4 flex max-w-2xl items-start gap-2 rounded-card bg-warn-tint p-4 text-sm text-warn" role="status"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('mkt.over') }}</p>
+            <OrgMarketingCompose v-else-if="ev" :key="ev.id" :event="ev" :overview="overview" class="mt-8" @sent="onSent" @sender="onSender" @changed="load" />
+            <div v-else class="mt-8 space-y-3" aria-busy="true"><div class="skel h-12 rounded-card" /><div class="skel h-72 rounded-card" /></div>
+          </template>
+        </template>
+        <OrgMarketingCampaigns v-else-if="tab === 'sent'" :sending="overview.sending" @write="tab = 'write'" @changed="load" />
+        <OrgMarketingPeople v-else :overview="overview" @changed="load" />
+      </div>
+    </template>
   </div>
 </template>

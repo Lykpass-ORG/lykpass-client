@@ -688,52 +688,6 @@
       "previewText": "Switch role to see the dashboard the way a teammate does. Only you see this preview; switch back to Owner when you’re done.",
       "previewRole": "Preview role"
     },
-    "marketing": {
-      "intro": "Boris drafts subject lines, copy and audiences. You edit and approve every send.",
-      "draft": "Draft campaign",
-      "drafting": "Drafting…",
-      "over": "This event has ended or was cancelled, so there is nothing to promote. Pick an upcoming event.",
-      "draftLabel": "Campaign draft",
-      "nothingSent": "Nothing is sent until you approve it below.",
-      "subject": "Subject line",
-      "suggestedSubjects": "Suggested subject lines",
-      "editSubject": "Edit subject line",
-      "copy": "Email copy",
-      "audience": "Audience",
-      "suggestedAudiences": "Suggested audiences",
-      "chosen": "{n} chosen | {n} chosen",
-      "consentNote": "Only people who agreed to receive messages are emailed, whichever audience you pick.",
-      "sent": "Nothing was sent: Lykpass can't send campaigns yet. Copy the subject and text to use them in your own email tool.",
-      "review": "Review and approve send",
-      "chooseOne": "Choose at least one audience.",
-      "pick": "Pick an event and tap Draft campaign.",
-      "approveQ": "Approve this send?",
-      "subjectIs": "Subject: {subject}",
-      "bulkNote": "Bulk sends are always a human decision. Once sent, an email can't be recalled.",
-      "approveSend": "Approve and send",
-      "subj": {
-        "when": "{title}: {date} in {city}",
-        "from": "Tickets from {price}: {title}",
-        "almost": "{title} is almost sold out",
-        "crew": "Bring your crew: {tier} tickets for {title}",
-        "spot": "Save your spot at {title}"
-      },
-      "body": {
-        "hi": "Hi {token},",
-        "when": "When: {date}, {time}",
-        "where": "Where: {venue}, {city}",
-        "from": "Tickets from {price}.",
-        "group": "Booking with friends? {tier} tickets admit {n}, and you add everyone's name and email at checkout.",
-        "cta": "Get your tickets on Lykpass.",
-        "unsubscribe": "Unsubscribe any time using the link below."
-      },
-      "seg": {
-        "past": "People who attended {categoryLc} events with you before",
-        "saved": "People who saved this event",
-        "interest": "Fans of {categoryLc} who opted in to personalized messages",
-        "groups": "Past group-ticket buyers"
-      }
-    },
     "eventPicker": {
       "choose": "Choose an event",
       "count": "{n} event | {n} events",

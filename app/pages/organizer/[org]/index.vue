@@ -102,7 +102,7 @@ const attention = computed(() => {
   const noGuests = upcoming.value.find((e) => !org.value.guests.some((g) => g.slug === e.slug))
   if (noGuests) out.push({ icon: ListChecks, tone: 'text-mute', text: t('org.dashboard.att.noGuests', { title: noGuests.title }), to: '/organizer/attendees?tab=guestlist' })
   const promo = upcoming.value[0]
-  if (promo) out.push({ icon: Sparkles, tone: 'text-mute', text: t('org.dashboard.att.promo', { title: promo.title }), to: '/organizer/marketing' })
+  if (promo) out.push({ icon: Sparkles, tone: 'text-mute', text: t('org.dashboard.att.promo', { title: promo.title }), to: `/organizer/marketing?event=${promo.slug}` })
   return out.slice(0, 4)
 })
 const pctOf = (e: LykEvent) => Math.round((soldOf(e) / Math.max(1, capacityOf(e))) * 100)

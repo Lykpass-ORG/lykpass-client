@@ -133,7 +133,8 @@
       "account": "Cuentas",
       "security": "Inicios de sesión y seguridad",
       "platform": "Ajustes de LykPass",
-      "coupons": "Cupones"
+      "coupons": "Cupones",
+      "marketing": "Correos de marketing"
     },
     "today": "Hoy",
     "yesterday": "Ayer",
@@ -1584,6 +1585,243 @@
       "retry": "Reintentar"
     }
   },
+  "mkt": {
+    "intro": "Escribe a quienes quieren saber de ti. Cualquiera puede darse de baja con un toque, y tú ves quién lo ha hecho.",
+    "noAccess": "Los correos de marketing son cosa de propietarios y gestores. Pídeselo a ellos si necesitas enviar algo.",
+    "loadFailed": "No hemos podido cargar esta página",
+    "event": "Evento",
+    "over": "Este evento ha terminado o se ha cancelado, así que ya no hay a qué invitar. Elige un evento próximo.",
+    "noEvents": {
+      "title": "Primero crea un evento",
+      "body": "Cada correo trata de uno de tus eventos. Cuando tengas uno, podrás escribir aquí a tus suscriptores."
+    },
+    "tabs": {
+      "write": "Escribir",
+      "sent": "Enviados",
+      "people": "Personas"
+    },
+    "stats": {
+      "subscribers": "Suscriptores",
+      "new30": "{n} más en los últimos 30 días",
+      "optedOut": "Dados de baja",
+      "out30": "{n} en los últimos 30 días",
+      "today": "Correos disponibles hoy",
+      "todayHint": "LykPass puede enviar {n} correos de marketing al día, compartidos entre todos los organizadores. Lo que no cabe hoy sale en los próximos días, de forma automática."
+    },
+    "write": {
+      "title": "Tu correo",
+      "start": "Empezar con",
+      "language": "Idioma",
+      "subject": "Asunto",
+      "subjectHint": "Lo primero que se ve en la bandeja de entrada.",
+      "body": "Mensaje",
+      "bodyHint": "Texto sencillo. Nosotros añadimos los datos del evento, el botón de entradas y el enlace de baja.",
+      "noLinks": "No pongas enlaces: el botón ya lleva a tu evento, y más enlaces hacen que el correo parezca spam.",
+      "tooShort": "Escribe al menos {n} caracteres.",
+      "tooLong": "No pases de {n} caracteres.",
+      "replaceTitle": "¿Reemplazar tu texto?",
+      "replaceBody": "El asunto y el mensaje que has escrito se reemplazarán por esta plantilla.",
+      "replace": "Reemplazar"
+    },
+    "audience": {
+      "title": "Quién lo recibe",
+      "note": "Solo contamos a quienes han aceptado tus correos. Quien se ha dado de baja no recibe ninguno.",
+      "people": "{n} persona | {n} personas",
+      "exclude": "No incluir a quienes ya tienen entrada para este evento",
+      "ALL": {
+        "label": "Todos los suscriptores",
+        "hint": "Todos los que han pedido tus correos."
+      },
+      "PAST_BUYERS": {
+        "label": "Compradores anteriores",
+        "hint": "Suscriptores que ya te han comprado una entrada."
+      },
+      "CATEGORY": {
+        "label": "Eventos parecidos: {category}",
+        "hint": "Suscriptores que ya han comprado una entrada para un evento tuyo parecido."
+      }
+    },
+    "preview": {
+      "title": "Vista previa",
+      "note": "Este es el correo que recibirán.",
+      "failed": "La vista previa no se ha cargado.",
+      "more": "Ver el correo completo",
+      "less": "Ver menos"
+    },
+    "sender": {
+      "title": "De quién viene",
+      "note": "La ley exige un contacto real en cada correo de marketing. Además, da confianza.",
+      "edit": "Editar",
+      "from": "Remitente",
+      "replyTo": "Las respuestas van a",
+      "replyHint": "Quien responda al correo escribirá a esta dirección.",
+      "address": "Dirección postal",
+      "addressHint": "Calle, código postal, ciudad y país. Aparece al final de cada correo.",
+      "addressErr": "Escribe la dirección completa, con calle, ciudad y país.",
+      "confirmTitle": "¿Usar estos datos?",
+      "confirmBody": "Todos los que reciban tus correos verán esta dirección de respuesta y esta dirección postal.",
+      "saved": "Datos del remitente guardados"
+    },
+    "plan": {
+      "today": "Sale hoy.",
+      "days": "Enviamos hasta {n} correos al día, así que el último saldrá hacia el {date}.",
+      "late": "Algunas personas lo recibirían cuando el evento ya haya empezado. Elige un grupo más pequeño o puede que se lo pierdan."
+    },
+    "send": {
+      "title": "Enviar",
+      "limit": "Has enviado {n} correos en los últimos 7 días. Es el máximo, para no cansar a tus suscriptores. Podrás enviar el siguiente el {date}.",
+      "nobody": "No queda nadie en este grupo. Elige otro o incluye a quienes ya tienen entrada.",
+      "needSender": "Añade primero tu dirección de respuesta y tu dirección postal, más arriba.",
+      "review": "Revisar y enviar",
+      "test": "Enviarme una prueba",
+      "nothing": "No se envía nada hasta que lo apruebes. Esta semana puedes enviar {left} de {n} correos."
+    },
+    "test": {
+      "title": "¿Enviarte una prueba?",
+      "body": "Solo llega al correo de tu propia cuenta. Puedes enviar 5 pruebas al día.",
+      "confirm": "Enviar prueba"
+    },
+    "review": {
+      "title": "¿Enviar a {n} persona? | ¿Enviar a {n} personas?",
+      "event": "Evento",
+      "subject": "Asunto",
+      "from": "Remitente",
+      "to": "Para",
+      "when": "Cuándo",
+      "note": "Un correo enviado no se puede recuperar. Sí puedes detener los que aún esperan.",
+      "approve": "Aprobar y enviar"
+    },
+    "grow": {
+      "title": "Aún no hay suscriptores",
+      "body": "La ley solo permite enviar marketing a quien ha dicho que sí, por eso no puedes añadir direcciones a mano. Así se suscribe la gente:",
+      "checkout": "Al comprar: pueden marcar una casilla para recibir tus correos.",
+      "page": "En tu página pública: cualquiera puede suscribirse allí. Comparte el enlace en tus redes.",
+      "copy": "Copiar enlace de suscripción",
+      "copied": "Enlace copiado"
+    },
+    "sent": {
+      "emptyTitle": "Aún no has enviado nada",
+      "emptyBody": "Aquí verás los correos que apruebes, con cuántos han salido y cuántas bajas ha habido.",
+      "write": "Escribir un correo",
+      "status": {
+        "SENDING": "Enviando",
+        "SENT": "Enviado",
+        "STOPPED": "Detenido"
+      },
+      "audience": {
+        "ALL": "Todos los suscriptores",
+        "PAST_BUYERS": "Compradores anteriores",
+        "CATEGORY": "Compradores de eventos parecidos"
+      },
+      "of": "de {n} enviado | de {n} enviados",
+      "waiting": "{n} en espera | {n} en espera",
+      "progress": "{pct} por ciento completado",
+      "optOuts": "{n} baja | {n} bajas",
+      "skipped": "{n} sin enviar (baja o compra entretanto) | {n} sin enviar (baja o compra entretanto)",
+      "failed": "{n} no entregado | {n} no entregados",
+      "complaints": "{n} lo marcó como spam | {n} lo marcaron como spam",
+      "ongoing": "Se está enviando. Puedes cerrar esta página.",
+      "tomorrow": "Los {n} correos de hoy ya han salido. El resto sale mañana, de forma automática.",
+      "stop": "Detener el envío",
+      "stopTitle": "¿Detener este correo?",
+      "stopBody": "{n} persona no lo recibirá. El envío no se puede reanudar. Ya enviados: {sent}. | {n} personas no lo recibirán. El envío no se puede reanudar. Ya enviados: {sent}.",
+      "stopped": "Detenido. No sale ninguno más de estos correos.",
+      "reason": {
+        "ORGANIZER": "Detenido por tu equipo.",
+        "EVENT_OVER": "Detenido porque el evento ya ha empezado.",
+        "EVENT_CANCELLED": "Detenido porque el evento se ha cancelado.",
+        "EVENT_UNPUBLISHED": "Detenido porque el evento ya no es público.",
+        "COMPLAINTS": "Detenido porque demasiadas personas lo marcaron como spam. Escribe solo sobre aquello a lo que se suscribieron."
+      },
+      "notSent": "{n} sin enviar | {n} sin enviar"
+    },
+    "people": {
+      "show": "Mostrar",
+      "SUBSCRIBED": "Suscritos",
+      "UNSUBSCRIBED": "De baja",
+      "search": "Buscar nombre o correo",
+      "pending": "{n} persona más aún no ha confirmado su correo. | {n} personas más aún no han confirmado su correo.",
+      "why": "Por qué se van",
+      "since": "Desde el {date}",
+      "left": "Baja el {date}",
+      "noneOut": "Nadie se ha dado de baja",
+      "noneOutBody": "Cuando alguien se dé de baja, lo verás aquí, con la fecha y el motivo si lo ha indicado.",
+      "remove": "Dar de baja",
+      "removeLabel": "Dar de baja a {name}",
+      "removeTitle": "¿Dar de baja a {name}?",
+      "removeBody": "Dejará de recibir tus correos de marketing al momento. Solo esa persona puede volver a suscribirse. Sus entradas siguen siendo válidas.",
+      "rules": "Quien se da de baja sigue en esta lista para que nadie le escriba por error. Solo esa persona puede volver a suscribirse."
+    },
+    "source": {
+      "CHECKOUT": "Marcó la casilla al comprar",
+      "ORGANIZER_PAGE": "Se suscribió en tu página",
+      "ACCOUNT": "Lo activó en su cuenta"
+    },
+    "left": {
+      "LINK": "Con el enlace de un correo",
+      "ONE_CLICK": "Con el botón de su app de correo",
+      "ACCOUNT": "Lo desactivó en su cuenta",
+      "ORGANIZER": "Por tu equipo",
+      "BOUNCE": "La dirección no funciona",
+      "COMPLAINT": "Marcó un correo como spam"
+    },
+    "reasons": {
+      "TOO_MANY": "Demasiados correos",
+      "NOT_RELEVANT": "No me interesa",
+      "NEVER_ASKED": "Nunca los pedí",
+      "MOVED_AWAY": "Ya no vivo cerca",
+      "OTHER": "Otro motivo"
+    },
+    "manage": {
+      "leaveTitle": "¿Dejar de recibir correos de {name}?",
+      "leaveBody": "{email} no recibirá más novedades de los eventos de {name}.",
+      "prefsTitle": "Tus preferencias de correo",
+      "prefsBody": "{email} recibe novedades de los eventos de {name}.",
+      "leave": "Darme de baja",
+      "leaveAll": "Darme de baja de los {n} organizadores",
+      "leaveOthers": "Dejar también a {n} organizador más | Dejar también a {n} organizadores más",
+      "ticketsStay": "Seguirás recibiendo tus entradas, recibos y avisos importantes de los eventos que has reservado.",
+      "doneTitle": "Te has dado de baja",
+      "doneBody": "{name} ya no envía novedades a {email}. Se aplica desde ahora mismo.",
+      "doneAll": "Ningún organizador de LykPass envía ya novedades a {email}. Se aplica desde ahora mismo.",
+      "undo": "Deshacer y seguir recibiéndolos",
+      "comeBack": "¿Has cambiado de idea? Vuelve a suscribirte en su página",
+      "why": "¿Por qué te vas?",
+      "thanks": "Gracias, nos ayuda mucho.",
+      "badTitle": "Este enlace no funciona",
+      "badLink": "Puede que esté incompleto o sea demasiado antiguo. Abre de nuevo el enlace de tu correo más reciente.",
+      "badHelp": "¿Sigues recibiendo correos que no quieres? Los detenemos por ti.",
+      "sampleTitle": "Esto es un ejemplo",
+      "sampleBody": "Has abierto el enlace de una vista previa o de un correo de prueba. En un correo real, la gente puede darse de baja aquí con un toque."
+    },
+    "confirm": {
+      "title": "Confirma tu correo",
+      "body": "Has pedido novedades de los eventos de un organizador. Pulsa el botón y las recibirás. Puedes darte de baja cuando quieras.",
+      "yes": "Sí, quiero las novedades",
+      "no": "¿No has sido tú? Cierra esta página y no se enviará nada.",
+      "doneTitle": "Suscripción confirmada",
+      "doneBody": "{email} ya recibe novedades de los eventos de {name}. Cada correo lleva un enlace para darse de baja.",
+      "events": "Ver sus eventos"
+    },
+    "signup": {
+      "title": "Correos sobre los eventos de {name}",
+      "body": "Entérate antes que nadie de los nuevos eventos. Date de baja cuando quieras, con un toque.",
+      "tick": "Marca la casilla para que sepamos que estás de acuerdo.",
+      "submit": "Suscribirme",
+      "already": "Recibes estos correos en {email}."
+    },
+    "checkout": {
+      "title": "Novedades de {name}",
+      "confirmLater": "Después de la reserva te enviaremos un correo para confirmarlo."
+    },
+    "account": {
+      "title": "Novedades de organizadores",
+      "body": "Organizadores a los que has dicho que sí. Desactiva uno y sus novedades se detienen al momento.",
+      "none": "Ningún organizador te envía novedades. Puedes suscribirte en la página de un organizador.",
+      "all": "Darme de baja de todos",
+      "allTitle": "¿Darte de baja de todos los organizadores?"
+    }
+  },
   "notifications": {
     "title": "Notificaciones",
     "unread": "Notificaciones, {n} sin leer",
@@ -2361,52 +2599,6 @@
       "previewRole": "Rol en vista previa",
       "leave": "Salir del equipo",
       "leadLimit": "Una persona puede ser propietaria o gestora de hasta {max} organizadores. El personal de acceso puede unirse a todos los que quiera."
-    },
-    "marketing": {
-      "intro": "Boris redacta asuntos, textos y públicos. Tú editas y apruebas cada envío.",
-      "draft": "Redactar campaña",
-      "drafting": "Redactando…",
-      "over": "Este evento ha terminado o se ha cancelado, así que no hay nada que promocionar. Elige un evento próximo.",
-      "draftLabel": "Borrador de campaña",
-      "nothingSent": "No se envía nada hasta que lo apruebes abajo.",
-      "subject": "Asunto",
-      "suggestedSubjects": "Asuntos sugeridos",
-      "editSubject": "Editar asunto",
-      "copy": "Texto del email",
-      "audience": "Público",
-      "suggestedAudiences": "Públicos sugeridos",
-      "chosen": "{n} elegido | {n} elegidos",
-      "consentNote": "Elijas el público que elijas, solo se escribe a quienes aceptaron recibir mensajes.",
-      "sent": "No se ha enviado nada: Lykpass todavía no puede enviar campañas. Copia el asunto y el texto para usarlos en tu propia herramienta de email.",
-      "review": "Revisar y aprobar el envío",
-      "chooseOne": "Elige al menos un público.",
-      "pick": "Elige un evento y pulsa Redactar campaña.",
-      "approveQ": "¿Aprobar este envío?",
-      "subjectIs": "Asunto: {subject}",
-      "bulkNote": "Un envío masivo siempre lo decide una persona. Una vez enviado, un email no se puede recuperar.",
-      "approveSend": "Aprobar y enviar",
-      "subj": {
-        "when": "{title}: {date} en {city}",
-        "from": "Entradas desde {price}: {title}",
-        "almost": "{title} está casi agotado",
-        "crew": "Trae a tu gente: entradas {tier} para {title}",
-        "spot": "Asegura tu sitio en {title}"
-      },
-      "body": {
-        "hi": "Hola, {token}:",
-        "when": "Cuándo: {date}, {time}",
-        "where": "Dónde: {venue}, {city}",
-        "from": "Entradas desde {price}.",
-        "group": "¿Vienes con amigos? Las entradas {tier} son para {n} personas, y al pagar añades el nombre y el email de todos.",
-        "cta": "Consigue tus entradas en Lykpass.",
-        "unsubscribe": "Puedes darte de baja cuando quieras con el enlace de abajo."
-      },
-      "seg": {
-        "past": "Personas que ya fueron a tus eventos de {categoryLc}",
-        "saved": "Personas que guardaron este evento",
-        "interest": "Fans de {categoryLc} que aceptaron mensajes personalizados",
-        "groups": "Compradores anteriores de entradas de grupo"
-      }
     },
     "eventPicker": {
       "choose": "Elige un evento",

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ArrowLeft, Clock, Lock, LogIn, ShieldCheck } from 'lucide-vue-next'
-import type { ApiEvent, ApiQuote } from '~/utils/api'
+import type { ApiEvent, ApiMarketingConsent, ApiQuote } from '~/utils/api'
 
 /*
  * Checkout. The cart (event + tiers + quantities, chosen on the event page) is priced by the API, which is
@@ -22,6 +22,7 @@ const auth = useAuth()
 const cart = useCart()
 const tickets = useTicketsApi()
 const events = useEvents()
+const marketing = useMarketingApi()
 const couponLink = useCouponLink()
 
 const ready = ref(false)
@@ -33,6 +34,11 @@ const loading = ref(true)
 const guest = computed(() => ready.value && !auth.signedIn.value)
 const items = computed(() => cart.value.lines.filter((l) => l.qty > 0).map((l) => ({ tier_id: l.tierId, quantity: l.qty })))
 
+/* The organizer's emails: asked, never assumed. The sentence is the API's, kept as proof of the yes; nothing
+   is asked of someone who gets them already, and a failed read only means there is no box. */
+const news = ref<ApiMarketingConsent | null>(null)
+const askAboutNews = async (organizerId: string) => { try { news.value = await marketing.consent(organizerId) } catch { news.value = null } }
+
 const load = async () => {
   problem.value = ''
   loading.value = true
@@ -42,6 +48,7 @@ const load = async () => {
     event.value = await events.fetchEvent(slug)
     if (!event.value) { problem.value = t('checkout.stock.unavailable'); return }
     quote.value = await tickets.quote(event.value.id, items.value, couponLink.codeFor(event.value.organizer.id))
+    void askAboutNews(event.value.organizer.id)
   } catch (e) {
     quote.value = null
     problem.value = isApiError(e) && e.message ? e.message : t('checkout.err.load')
@@ -74,7 +81,7 @@ const applyCoupon = async (code: string) => {
 
 const cur = computed(() => quote.value?.currency ?? event.value?.currency ?? 'EUR')
 const m = (minor: number) => money(minor, cur.value)
-const form = reactive({ name: '', email: '', email2: '', terms: false, age: false })
+const form = reactive({ name: '', email: '', email2: '', terms: false, age: false, news: false })
 const minAge = computed(() => Number(/(\d+)\s*\+/.exec(event.value?.age_guidance ?? '')?.[1]) || 0)
 const touched = ref(false)
 const nameErr = computed(() => (form.name.trim().split(/\s+/).filter(Boolean).length >= 2 ? '' : t('checkout.err.name')))
@@ -104,7 +111,7 @@ const submit = async () => {
     // twice (signed in, the API does this itself).
     if (guest.value) await releaseOpenCheckouts(event.value.id)
     const order = await tickets.place({
-      event_id: event.value.id, items: items.value, buyer_name: form.name.trim(), accept_terms: form.terms,
+      event_id: event.value.id, items: items.value, buyer_name: form.name.trim(), accept_terms: form.terms, marketing_opt_in: form.news && !!news.value && !news.value.subscribed,
       ...(coupon.value ? { coupon: coupon.value } : {}),
       ...(guest.value ? { buyer_email: form.email.trim().toLowerCase() } : {}),
     })
@@ -277,6 +284,14 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
                 </i18n-t>
               </label>
               <p v-if="touched && errors.terms" class="mt-1 text-sm text-bad">{{ errors.terms }}</p>
+            </div>
+            <div v-if="news && !news.subscribed" class="border-t border-line pt-4">
+              <p class="text-sm font-medium">{{ t('mkt.checkout.title', { name: news.organizer.name }) }} <span class="font-normal text-mute">{{ t('auth.optional') }}</span></p>
+              <label class="mt-1 flex items-start gap-3 py-1 text-sm">
+                <input v-model="form.news" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" aria-describedby="news-h" />
+                <span class="min-w-0 text-mute [overflow-wrap:anywhere]">{{ news.text }}</span>
+              </label>
+              <p v-if="guest && form.news" id="news-h" class="ml-8 text-xs text-mute">{{ t('mkt.checkout.confirmLater') }}</p>
             </div>
             <div class="rounded-card bg-grp p-4 text-sm">
               <p class="font-medium">{{ t('checkout.refund.title') }}</p>

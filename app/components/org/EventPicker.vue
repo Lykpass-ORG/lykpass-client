@@ -177,7 +177,7 @@ const phaseText = (e: LykEvent, p: Phase) => (p === 'past' ? statusLabel(e.statu
         <img v-if="current" :src="current.image" alt="" class="aspect-[4/3] h-11 shrink-0 rounded-[0.55rem] bg-tint object-cover">
         <span v-else class="grid h-11 w-[3.65rem] shrink-0 place-items-center rounded-[0.55rem] bg-tint"><CalendarSearch class="h-5 w-5 text-mute" :stroke-width="1.5" aria-hidden /></span>
         <span class="min-w-0">
-          <span class="block truncate font-medium" :class="current ? '' : 'text-mute/70'">{{ current?.title ?? t('org.eventPicker.choose') }}</span>
+          <span class="line-clamp-2 font-medium leading-snug [overflow-wrap:anywhere] sm:line-clamp-1" :class="current ? '' : 'text-mute/70'">{{ current?.title ?? t('org.eventPicker.choose') }}</span>
           <span v-if="current && currentPhase" class="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-mute">
             <i class="h-1.5 w-1.5 shrink-0 rounded-full" :class="[dot[currentPhase], currentPhase === 'now' ? 'animate-pulse' : '']" aria-hidden="true" />
             <span class="truncate">{{ [when(current), where(current)].filter(Boolean).join(' · ') }}</span>

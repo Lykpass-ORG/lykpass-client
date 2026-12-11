@@ -253,7 +253,7 @@ export interface ApiHelpArticleStats {
 export interface ApiHelpFeedback { article: string; question: string | null; helpful: boolean; reason: HelpReason | null; comment: string | null; locale: string; signed_in: boolean; created_at: string; updated_at: string }
 
 /** The audit trail (GET /organizers/me/audit-logs): who changed what in an organizer, and when. Owners only. */
-export type AuditCategory = 'events' | 'orders' | 'coupons' | 'team' | 'payouts' | 'verification' | 'profile' | 'account' | 'security' | 'platform'
+export type AuditCategory = 'events' | 'orders' | 'coupons' | 'team' | 'payouts' | 'verification' | 'profile' | 'account' | 'security' | 'platform' | 'marketing'
 /** INFO everyday work; NOTICE worth a look; CRITICAL money, access, and what can't be undone. */
 export type AuditSeverity = 'INFO' | 'NOTICE' | 'CRITICAL'
 /** How a changed value is shown. `money` is in minor units of `currency`; `long_text` changed, its content not kept. */
@@ -279,7 +279,7 @@ export type ApiRefundReason = 'EVENT_CANCELLED' | 'ORGANIZER' | 'LATE_PAYMENT'
 export interface ApiOrderItemInput { tier_id: string; quantity: number }
 /** POST /orders: `accept_terms` must be true; `buyer_name` left out is the account's name. */
 /** Signed out (no account), `buyer_name` and `buyer_email` are required; signed in, the account's email is used. */
-export interface ApiOrderInput { event_id: string; items: ApiOrderItemInput[]; buyer_name?: string; buyer_email?: string; accept_terms: boolean; /** An organizer's coupon code, as the quote accepted it. */ coupon?: string }
+export interface ApiOrderInput { event_id: string; items: ApiOrderItemInput[]; buyer_name?: string; buyer_email?: string; accept_terms: boolean; /** They ticked the box for the organizer's emails. */ marketing_opt_in?: boolean; /** An organizer's coupon code, as the quote accepted it. */ coupon?: string }
 /** GET /orders/{id}/receipt: the PDF, good until `expires_at` (a few minutes). */
 export interface ApiReceiptLink { url: string; filename: string; expires_at: string }
 /** One line of an order: `unit_price` is the full price, `discount` what a coupon takes off the line, `fee` the line's service fee. */
@@ -361,4 +361,41 @@ export interface ApiCoupon extends Omit<ApiCouponInput, 'event_id' | 'tier_ids' 
 export interface ApiCouponUse {
   order_id: string; reference: string; status: ApiOrderStatus; event_id: string; event_title: string; buyer_name: string; buyer_email: string
   quantity: number; currency: string; discount: number; subtotal: number; created_at: string
+}
+
+/* ── Marketing emails (lykpass-api app/modules/marketing): organizers write to people who asked for it. ── */
+export type SubscriberStatus = 'PENDING' | 'SUBSCRIBED' | 'UNSUBSCRIBED'
+export type SubscribeSource = 'CHECKOUT' | 'ORGANIZER_PAGE' | 'ACCOUNT'
+export type UnsubscribeSource = 'LINK' | 'ONE_CLICK' | 'ACCOUNT' | 'ORGANIZER' | 'BOUNCE' | 'COMPLAINT'
+export type UnsubscribeReason = 'TOO_MANY' | 'NOT_RELEVANT' | 'NEVER_ASKED' | 'MOVED_AWAY' | 'OTHER'
+export type MarketingAudience = 'ALL' | 'PAST_BUYERS' | 'CATEGORY'
+export interface ApiMarketingOrganizer { id: string; name: string; logo_url: string | null }
+/** GET /marketing/consent: `text` is shown word for word beside an unticked box (the API keeps it as proof). `subscribed` is null signed out. */
+export interface ApiMarketingConsent { organizer: ApiMarketingOrganizer; text: string; subscribed: boolean | null }
+/** What an emailed link manages. `email` is masked; `others`: how many other organizers still email this address. */
+export interface ApiEmailPreferences { email: string; organizer: ApiMarketingOrganizer; subscribed: boolean; can_undo: boolean; others: number }
+export interface ApiEmailSubscription { organizer: ApiMarketingOrganizer; subscribed: boolean; since: string }
+export interface ApiMarketingSender { from_name: string; from_email: string; legal_name: string; reply_to: string | null; postal_address: string | null; /** Both set: emails can go out. */ complete: boolean }
+/** What LykPass's email plan lets marketing send, shared by every organizer. Null: no daily limit. */
+export interface ApiMarketingSending { per_day: number | null; left_today: number | null; waiting: number; resets_at: string }
+export interface ApiMarketingOverview {
+  subscribers: { subscribed: number; opted_out: number; pending: number; new_30_days: number; opted_out_30_days: number }
+  reasons: { reason: UnsubscribeReason; count: number }[]
+  sending: ApiMarketingSending; sender: ApiMarketingSender
+  campaigns_limit: number; campaigns_left: number; next_campaign_at: string | null
+}
+export interface ApiSubscriber { id: string; email: string; name: string | null; status: SubscriberStatus; since: string; source: SubscribeSource; unsubscribe_source: UnsubscribeSource | null; unsubscribe_reason: UnsubscribeReason | null }
+export interface ApiMarketingAudience { audience: MarketingAudience; total: number; without_ticket_holders: number }
+export interface ApiMarketingDraft { key: string; label: string; subject: string; body: string }
+export interface MarketingContentInput { event_id: string; locale: string; subject: string; body: string }
+/** `request_id` is made once per approval, so a retry never sends twice. */
+export interface CampaignInput extends MarketingContentInput { request_id: string; audience: MarketingAudience; exclude_ticket_holders: boolean }
+export interface ApiEmailPreview { from_name: string; from_email: string; reply_to: string | null; subject: string; html: string }
+export type CampaignStopReason = 'ORGANIZER' | 'EVENT_CANCELLED' | 'EVENT_OVER' | 'EVENT_UNPUBLISHED' | 'COMPLAINTS'
+export interface ApiCampaign {
+  id: string; event: { id: string; slug: string; title: string; image_url: string | null }
+  status: 'SENDING' | 'SENT' | 'STOPPED'; stop_reason: CampaignStopReason | null
+  audience: MarketingAudience; category: string; exclude_ticket_holders: boolean; locale: string; subject: string; body: string
+  recipients: number; sent: number; waiting: number; skipped: number; failed: number; complaints: number; /** Left through this email. */ opt_outs: number
+  created_at: string; finished_at: string | null
 }

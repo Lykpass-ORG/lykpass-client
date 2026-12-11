@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheck, Building2, CalendarDays, History, KeyRound, Settings2, Ticket, TicketPercent, ShieldAlert, UserRound, UsersRound, Wallet, X } from 'lucide-vue-next'
+import { BadgeCheck, Building2, CalendarDays, History, KeyRound, Megaphone, Settings2, Ticket, TicketPercent, ShieldAlert, UserRound, UsersRound, Wallet, X } from 'lucide-vue-next'
 import { auditPeriods } from '~/composables/useAuditFormat'
 import type { AuditCategory } from '~/utils/api'
 
@@ -11,7 +11,7 @@ import type { AuditCategory } from '~/utils/api'
 const props = defineProps<{ categories: AuditCategory[]; people?: { value: string; label: string }[] }>()
 const { t } = useI18n()
 const q = useAuditQuery()
-const icons: Record<AuditCategory, Component> = { events: CalendarDays, orders: Ticket, coupons: TicketPercent, team: UsersRound, payouts: Wallet, verification: BadgeCheck, profile: Building2, account: UserRound, security: KeyRound, platform: Settings2 }
+const icons: Record<AuditCategory, Component> = { events: CalendarDays, orders: Ticket, coupons: TicketPercent, team: UsersRound, payouts: Wallet, verification: BadgeCheck, profile: Building2, account: UserRound, security: KeyRound, platform: Settings2, marketing: Megaphone }
 const periodOpts = computed(() => auditPeriods.map((p) => ({ value: p, label: t(`audit.periods.${p}`) })))
 const personOpts = computed(() => [{ value: '', label: t('audit.filters.anyone') }, ...(props.people ?? [])])
 interface Chip { id: string; icon: Component; label: string; clear: Record<string, null> }

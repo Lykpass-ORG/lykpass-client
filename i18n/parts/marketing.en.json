@@ -1,0 +1,239 @@
+{
+  "mkt": {
+    "intro": "Write to the people who asked to hear from you. Everyone can leave with one tap, and you can see who did.",
+    "noAccess": "Marketing emails are for owners and managers. Ask them if you need something sent.",
+    "loadFailed": "We couldn't load this page",
+    "event": "Event",
+    "over": "This event is over or cancelled, so there is nothing to invite people to. Choose an upcoming event.",
+    "noEvents": {
+      "title": "Create an event first",
+      "body": "Every email is about one of your events. Once you have one, you can write to your subscribers here."
+    },
+    "tabs": {
+      "write": "Write",
+      "sent": "Sent",
+      "people": "People"
+    },
+    "stats": {
+      "subscribers": "Subscribers",
+      "new30": "{n} new in the last 30 days",
+      "optedOut": "Opted out",
+      "out30": "{n} in the last 30 days",
+      "today": "Emails left today",
+      "todayHint": "LykPass can send {n} marketing emails a day, shared by all organizers. What doesn't fit today goes out over the next days, by itself."
+    },
+    "write": {
+      "title": "Your email",
+      "start": "Start with",
+      "language": "Language",
+      "subject": "Subject",
+      "subjectHint": "The first thing people see in their inbox.",
+      "body": "Message",
+      "bodyHint": "Plain text. We add the event details, the ticket button and the unsubscribe link.",
+      "noLinks": "Leave links out: the button already leads to your event, and extra links make emails look like spam.",
+      "tooShort": "Write at least {n} characters.",
+      "tooLong": "Keep it under {n} characters.",
+      "replaceTitle": "Replace your text?",
+      "replaceBody": "The subject and message you wrote will be replaced by this starting point.",
+      "replace": "Replace"
+    },
+    "audience": {
+      "title": "Who gets it",
+      "note": "Only people who agreed to your emails are counted. Anyone who opted out never gets one.",
+      "people": "{n} person | {n} people",
+      "exclude": "Leave out people who already have a ticket for this event",
+      "ALL": {
+        "label": "All subscribers",
+        "hint": "Everyone who asked for your emails."
+      },
+      "PAST_BUYERS": {
+        "label": "Past ticket buyers",
+        "hint": "Subscribers who have bought a ticket from you."
+      },
+      "CATEGORY": {
+        "label": "Similar events: {category}",
+        "hint": "Subscribers who have bought a ticket to a similar event of yours."
+      }
+    },
+    "preview": {
+      "title": "Preview",
+      "note": "This is the email people will get.",
+      "failed": "The preview didn't load.",
+      "more": "Show the whole email",
+      "less": "Show less"
+    },
+    "sender": {
+      "title": "Who it comes from",
+      "note": "The law requires a real contact in every marketing email. It also helps people trust it.",
+      "edit": "Edit",
+      "from": "From",
+      "replyTo": "Replies go to",
+      "replyHint": "People who press Reply write to this address.",
+      "address": "Postal address",
+      "addressHint": "Street, postcode, city and country. It's printed at the bottom of every email.",
+      "addressErr": "Enter the full address, with street, city and country.",
+      "confirmTitle": "Use these details?",
+      "confirmBody": "Everyone who gets your emails will see this reply address and postal address.",
+      "saved": "Sender details saved"
+    },
+    "plan": {
+      "today": "It goes out today.",
+      "days": "We send up to {n} emails a day, so the last one goes out around {date}.",
+      "late": "Some people would get this after the event has started. Choose a smaller group, or they may miss it."
+    },
+    "send": {
+      "title": "Send",
+      "limit": "You have sent {n} emails in the last 7 days, the most we allow so people don't get tired of them. You can send the next one on {date}.",
+      "nobody": "Nobody is left in this group. Choose another one, or include people who already have a ticket.",
+      "needSender": "Add your reply address and postal address above first.",
+      "review": "Review and send",
+      "test": "Send me a test",
+      "nothing": "Nothing is sent until you approve it. You can send {left} of {n} emails this week."
+    },
+    "test": {
+      "title": "Send yourself a test?",
+      "body": "It goes only to the email address of your own account. You can send 5 tests a day.",
+      "confirm": "Send test"
+    },
+    "review": {
+      "title": "Send this to {n} person? | Send this to {n} people?",
+      "event": "Event",
+      "subject": "Subject",
+      "from": "From",
+      "to": "To",
+      "when": "When",
+      "note": "An email can't be taken back once it has gone out. You can stop the ones still waiting.",
+      "approve": "Approve and send"
+    },
+    "grow": {
+      "title": "No subscribers yet",
+      "body": "The law only allows marketing emails to people who said yes, so addresses can't be added by hand. Here is how people join:",
+      "checkout": "At checkout: buyers can tick a box to get your emails.",
+      "page": "On your public page: anyone can sign up there. Share the link on your channels.",
+      "copy": "Copy sign-up link",
+      "copied": "Link copied"
+    },
+    "sent": {
+      "emptyTitle": "Nothing sent yet",
+      "emptyBody": "Emails you approve show up here, with how many went out and who left.",
+      "write": "Write an email",
+      "status": {
+        "SENDING": "Sending",
+        "SENT": "Sent",
+        "STOPPED": "Stopped"
+      },
+      "audience": {
+        "ALL": "All subscribers",
+        "PAST_BUYERS": "Past ticket buyers",
+        "CATEGORY": "Buyers of similar events"
+      },
+      "of": "of {n} sent | of {n} sent",
+      "waiting": "{n} waiting | {n} waiting",
+      "progress": "{pct} percent done",
+      "optOuts": "{n} opted out | {n} opted out",
+      "skipped": "{n} left out (opted out or booked meanwhile) | {n} left out (opted out or booked meanwhile)",
+      "failed": "{n} not delivered | {n} not delivered",
+      "complaints": "{n} marked it as spam | {n} marked it as spam",
+      "ongoing": "Going out now. You can close this page.",
+      "tomorrow": "Today's {n} emails are used up. The rest goes out tomorrow, by itself.",
+      "stop": "Stop sending",
+      "stopTitle": "Stop this email?",
+      "stopBody": "{n} person won't get it. It can't be started again. Already sent: {sent}. | {n} people won't get it. It can't be started again. Already sent: {sent}.",
+      "stopped": "Stopped. No more of these emails go out.",
+      "reason": {
+        "ORGANIZER": "Stopped by your team.",
+        "EVENT_OVER": "Stopped because the event has started.",
+        "EVENT_CANCELLED": "Stopped because the event was cancelled.",
+        "EVENT_UNPUBLISHED": "Stopped because the event is no longer public.",
+        "COMPLAINTS": "Stopped because too many people marked it as spam. Write only about what people signed up for."
+      },
+      "notSent": "{n} not sent | {n} not sent"
+    },
+    "people": {
+      "show": "Show",
+      "SUBSCRIBED": "Subscribed",
+      "UNSUBSCRIBED": "Opted out",
+      "search": "Search name or email",
+      "pending": "{n} more person hasn't confirmed their email yet. | {n} more people haven't confirmed their email yet.",
+      "why": "Why people left",
+      "since": "Since {date}",
+      "left": "Left on {date}",
+      "noneOut": "Nobody has opted out",
+      "noneOutBody": "When someone unsubscribes, you see them here, with the date and their reason if they gave one.",
+      "remove": "Opt out",
+      "removeLabel": "Opt {name} out",
+      "removeTitle": "Opt {name} out?",
+      "removeBody": "They stop getting your marketing emails right away. Only they can sign up again. Their tickets stay valid.",
+      "rules": "People who opted out stay on this list so nobody emails them by mistake. Only they can sign up again."
+    },
+    "source": {
+      "CHECKOUT": "Ticked the box at checkout",
+      "ORGANIZER_PAGE": "Signed up on your page",
+      "ACCOUNT": "Switched on in their account"
+    },
+    "left": {
+      "LINK": "Used the link in an email",
+      "ONE_CLICK": "Used the button in their mail app",
+      "ACCOUNT": "Switched off in their account",
+      "ORGANIZER": "Opted out by your team",
+      "BOUNCE": "The address doesn't work",
+      "COMPLAINT": "Marked an email as spam"
+    },
+    "reasons": {
+      "TOO_MANY": "Too many emails",
+      "NOT_RELEVANT": "Not interesting for me",
+      "NEVER_ASKED": "I never asked for them",
+      "MOVED_AWAY": "I no longer live nearby",
+      "OTHER": "Another reason"
+    },
+    "manage": {
+      "leaveTitle": "Stop emails from {name}?",
+      "leaveBody": "{email} won't get any more news about events by {name}.",
+      "prefsTitle": "Your email settings",
+      "prefsBody": "{email} gets news about events by {name}.",
+      "leave": "Unsubscribe",
+      "leaveAll": "Unsubscribe from all {n} organizers",
+      "leaveOthers": "Also leave {n} other organizer | Also leave {n} other organizers",
+      "ticketsStay": "You still get your tickets, receipts and important news about events you booked.",
+      "doneTitle": "You're unsubscribed",
+      "doneBody": "{name} won't send news to {email} any more. This takes effect right away.",
+      "doneAll": "No organizer on LykPass sends news to {email} any more. This takes effect right away.",
+      "undo": "Undo, keep the emails",
+      "comeBack": "Changed your mind? Sign up again on their page",
+      "why": "Why did you leave?",
+      "thanks": "Thank you, that helps.",
+      "badTitle": "This link doesn't work",
+      "badLink": "It may be incomplete or too old. Open the link in your newest email again.",
+      "badHelp": "Still getting emails you don't want? We'll stop them for you.",
+      "sampleTitle": "This is a sample",
+      "sampleBody": "You opened a link from a preview or test email. In a real email, people can unsubscribe here with one tap."
+    },
+    "confirm": {
+      "title": "Confirm your email",
+      "body": "You asked for news about an organizer's events. Press the button and you'll get it. You can unsubscribe at any time.",
+      "yes": "Yes, send me the news",
+      "no": "You didn't ask for this? Just close this page and nothing will be sent.",
+      "doneTitle": "You're signed up",
+      "doneBody": "{email} now gets news about events by {name}. Every email has a link to unsubscribe.",
+      "events": "See their events"
+    },
+    "signup": {
+      "title": "Emails about events by {name}",
+      "body": "Hear about new events first. Unsubscribe at any time with one tap.",
+      "tick": "Tick the box so we know you agree.",
+      "submit": "Sign me up",
+      "already": "You get these emails at {email}."
+    },
+    "checkout": {
+      "title": "News from {name}",
+      "confirmLater": "We'll send you one email to confirm this after you book."
+    },
+    "account": {
+      "title": "News from organizers",
+      "body": "Organizers you said yes to. Switch one off and their news stops right away.",
+      "none": "No organizer sends you news. You can sign up on an organizer's page.",
+      "all": "Unsubscribe from all",
+      "allTitle": "Unsubscribe from all organizers?"
+    }
+  }
+}
