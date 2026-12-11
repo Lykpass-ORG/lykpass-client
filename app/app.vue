@@ -17,4 +17,5 @@ useSeoMeta({ title: () => t('meta.title'), description: () => t('meta.descriptio
 
 <template>
   <NuxtLayout><NuxtPage /></NuxtLayout>
+  <ClientOnly><OfflineGate /></ClientOnly>
 </template>

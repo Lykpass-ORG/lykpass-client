@@ -2999,14 +2999,6 @@
     }
   },
   "site": {
-    "error": {
-      "notFoundTitle": "Page introuvable",
-      "notFoundBody": "Cette page n’existe pas ou a été déplacée.",
-      "title": "Une erreur est survenue",
-      "body": "Impossible de charger cette page. Vérifiez votre connexion et réessayez.",
-      "retry": "Réessayer",
-      "home": "Retour à Lykpass"
-    },
     "nav": {
       "label": "Principal",
       "discover": "Découvrir",
@@ -3060,6 +3052,64 @@
     "aiLabel": "Assisté par IA",
     "comingSoon": {
       "back": "Retour aux événements"
+    }
+  },
+  "status": {
+    "help": "Besoin d’aide ? Contactez le support",
+    "no": "N°",
+    "address": "Adresse",
+    "notFound": {
+      "meta": "Page introuvable",
+      "eyebrow": "Erreur 404 · Page introuvable",
+      "title": "Cette page n’est pas à l’affiche",
+      "body": "Le lien est peut-être ancien ou mal saisi, ou l’événement est passé. Allons quelque part qui en vaut la peine.",
+      "discover": "Découvrir des événements",
+      "home": "Retour à Lykpass",
+      "searchLabel": "Ou recherchez un événement",
+      "searchPlaceholder": "Artiste, événement ou ville",
+      "search": "Rechercher",
+      "admit": "Aucune entrée",
+      "stamp": "Annulé",
+      "event": "Événement",
+      "eventValue": "Introuvable",
+      "door": "Entrée",
+      "doorValue": "Fermée"
+    },
+    "broken": {
+      "meta": "Une erreur est survenue",
+      "eyebrow": "Erreur {code} · Une erreur est survenue",
+      "title": "Un problème est survenu de notre côté",
+      "body": "Impossible de charger cette page. Cela ne dure généralement qu’un instant : réessayez dans un moment.",
+      "retry": "Réessayer",
+      "home": "Retour à Lykpass",
+      "admit": "Entrée plus tard",
+      "stamp": "Retardé",
+      "status": "Statut",
+      "statusValue": "En attente",
+      "door": "Entrée",
+      "doorValue": "Bientôt rouverte"
+    },
+    "offline": {
+      "meta": "Vous êtes hors ligne",
+      "eyebrow": "Pas de connexion",
+      "eyebrowOk": "Connecté",
+      "title": "Vous êtes hors ligne",
+      "titleOk": "Vous êtes de nouveau en ligne",
+      "body": "Lykpass ne parvient pas à accéder à Internet pour le moment. Nous continuons à vérifier et reprendrons là où vous en étiez dès votre retour.",
+      "bodyOk": "Tout fonctionne à nouveau. Nous vous ramenons là où vous en étiez.",
+      "device": "Cet appareil",
+      "checking": "Vérification de la connexion…",
+      "checkingShort": "Vérification…",
+      "nextIn": "Toujours hors ligne. Nouvel essai dans {s} s",
+      "still": "Toujours hors ligne",
+      "restored": "Connexion rétablie",
+      "retry": "Réessayer",
+      "keep": "Garder cette page ouverte",
+      "tag": "Hors ligne",
+      "tipsLabel": "À essayer",
+      "tip1": "Vérifiez que le Wi-Fi ou les données mobiles sont activés",
+      "tip2": "Désactivez le mode avion",
+      "tip3": "Rapprochez-vous de votre routeur ou sortez d’une zone sans réseau"
     }
   },
   "support": {

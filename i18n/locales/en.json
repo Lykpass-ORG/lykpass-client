@@ -2999,14 +2999,6 @@
     }
   },
   "site": {
-    "error": {
-      "notFoundTitle": "Page not found",
-      "notFoundBody": "This page doesn't exist, or it has moved.",
-      "title": "Something went wrong",
-      "body": "We couldn't load this page. Check your connection and try again.",
-      "retry": "Try again",
-      "home": "Back to Lykpass"
-    },
     "nav": {
       "label": "Main",
       "discover": "Discover",
@@ -3060,6 +3052,64 @@
     "aiLabel": "AI-assisted",
     "comingSoon": {
       "back": "Back to events"
+    }
+  },
+  "status": {
+    "help": "Need a hand? Contact support",
+    "no": "No.",
+    "address": "Address",
+    "notFound": {
+      "meta": "Page not found",
+      "eyebrow": "Error 404 · Page not found",
+      "title": "This page isn’t on the line-up",
+      "body": "The link may be old or mistyped, or the event has moved on. Let’s get you somewhere worth going.",
+      "discover": "Discover events",
+      "home": "Back to Lykpass",
+      "searchLabel": "Or search for an event",
+      "searchPlaceholder": "Artist, event or city",
+      "search": "Search",
+      "admit": "Admit none",
+      "stamp": "Void",
+      "event": "Event",
+      "eventValue": "Not found",
+      "door": "Door",
+      "doorValue": "Closed"
+    },
+    "broken": {
+      "meta": "Something went wrong",
+      "eyebrow": "Error {code} · Something went wrong",
+      "title": "Something went wrong on our side",
+      "body": "We couldn’t load this page. It’s usually over in a moment, so try again shortly.",
+      "retry": "Try again",
+      "home": "Back to Lykpass",
+      "admit": "Admit one, later",
+      "stamp": "Delayed",
+      "status": "Status",
+      "statusValue": "Held up",
+      "door": "Door",
+      "doorValue": "Reopening soon"
+    },
+    "offline": {
+      "meta": "You’re offline",
+      "eyebrow": "No connection",
+      "eyebrowOk": "Connected",
+      "title": "You’re offline",
+      "titleOk": "You’re back online",
+      "body": "Lykpass can’t reach the internet right now. We’ll keep checking, and pick up right where you left off as soon as you’re back.",
+      "bodyOk": "Everything’s working again. Taking you back to where you were.",
+      "device": "This device",
+      "checking": "Checking your connection…",
+      "checkingShort": "Checking…",
+      "nextIn": "Still offline. Checking again in {s} s",
+      "still": "Still offline",
+      "restored": "Connection restored",
+      "retry": "Try again",
+      "keep": "Keep this page open",
+      "tag": "Offline",
+      "tipsLabel": "Things to try",
+      "tip1": "Check that Wi-Fi or mobile data is on",
+      "tip2": "Turn off flight mode",
+      "tip3": "Move closer to your router, or out of a dead zone"
     }
   },
   "support": {

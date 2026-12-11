@@ -2999,14 +2999,6 @@
     }
   },
   "site": {
-    "error": {
-      "notFoundTitle": "Página no encontrada",
-      "notFoundBody": "Esta página no existe o se ha movido.",
-      "title": "Algo ha salido mal",
-      "body": "No se pudo cargar esta página. Comprueba tu conexión e inténtalo de nuevo.",
-      "retry": "Reintentar",
-      "home": "Volver a Lykpass"
-    },
     "nav": {
       "label": "Principal",
       "discover": "Descubrir",
@@ -3060,6 +3052,64 @@
     "aiLabel": "Con ayuda de IA",
     "comingSoon": {
       "back": "Volver a los eventos"
+    }
+  },
+  "status": {
+    "help": "¿Necesitas ayuda? Contacta con soporte",
+    "no": "N.º",
+    "address": "Dirección",
+    "notFound": {
+      "meta": "Página no encontrada",
+      "eyebrow": "Error 404 · Página no encontrada",
+      "title": "Esta página no está en el cartel",
+      "body": "Puede que el enlace sea antiguo o esté mal escrito, o que el evento ya haya pasado. Vamos a llevarte a un sitio que merezca la pena.",
+      "discover": "Descubrir eventos",
+      "home": "Volver a Lykpass",
+      "searchLabel": "O busca un evento",
+      "searchPlaceholder": "Artista, evento o ciudad",
+      "search": "Buscar",
+      "admit": "Sin acceso",
+      "stamp": "Anulado",
+      "event": "Evento",
+      "eventValue": "No encontrado",
+      "door": "Acceso",
+      "doorValue": "Cerrado"
+    },
+    "broken": {
+      "meta": "Algo ha salido mal",
+      "eyebrow": "Error {code} · Algo ha salido mal",
+      "title": "Algo ha fallado por nuestra parte",
+      "body": "No se pudo cargar esta página. Suele resolverse en un momento, así que vuelve a intentarlo enseguida.",
+      "retry": "Reintentar",
+      "home": "Volver a Lykpass",
+      "admit": "Acceso más tarde",
+      "stamp": "Retrasado",
+      "status": "Estado",
+      "statusValue": "En espera",
+      "door": "Acceso",
+      "doorValue": "Abre pronto"
+    },
+    "offline": {
+      "meta": "Estás sin conexión",
+      "eyebrow": "Sin conexión",
+      "eyebrowOk": "Conectado",
+      "title": "Estás sin conexión",
+      "titleOk": "Vuelves a estar en línea",
+      "body": "Lykpass no puede acceder a internet ahora mismo. Seguiremos comprobándolo y continuarás justo donde lo dejaste en cuanto vuelvas.",
+      "bodyOk": "Todo vuelve a funcionar. Te llevamos de vuelta a donde estabas.",
+      "device": "Este dispositivo",
+      "checking": "Comprobando la conexión…",
+      "checkingShort": "Comprobando…",
+      "nextIn": "Sigues sin conexión. Nuevo intento en {s} s",
+      "still": "Sigues sin conexión",
+      "restored": "Conexión restablecida",
+      "retry": "Reintentar",
+      "keep": "Mantener esta página abierta",
+      "tag": "Sin conexión",
+      "tipsLabel": "Qué puedes probar",
+      "tip1": "Comprueba que el wifi o los datos móviles estén activados",
+      "tip2": "Desactiva el modo avión",
+      "tip3": "Acércate al router o sal de la zona sin cobertura"
     }
   },
   "support": {

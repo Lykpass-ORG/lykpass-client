@@ -1,6 +1,5 @@
 {
   "site": {
-    "error": { "notFoundTitle": "Page not found", "notFoundBody": "This page doesn't exist, or it has moved.", "title": "Something went wrong", "body": "We couldn't load this page. Check your connection and try again.", "retry": "Try again", "home": "Back to Lykpass" },
     "nav": {
       "label": "Main",
       "discover": "Discover",

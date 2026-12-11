@@ -1,6 +1,5 @@
 {
   "site": {
-    "error": { "notFoundTitle": "Seite nicht gefunden", "notFoundBody": "Diese Seite gibt es nicht, oder sie ist umgezogen.", "title": "Etwas ist schiefgelaufen", "body": "Die Seite konnte nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal.", "retry": "Noch einmal versuchen", "home": "Zurück zu Lykpass" },
     "nav": {
       "label": "Hauptmenü",
       "discover": "Entdecken",

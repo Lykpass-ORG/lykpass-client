@@ -1,0 +1,60 @@
+{
+  "status": {
+    "help": "Brauchst du Hilfe? Schreib dem Support",
+    "no": "Nr.",
+    "address": "Adresse",
+    "notFound": {
+      "meta": "Seite nicht gefunden",
+      "eyebrow": "Fehler 404 · Seite nicht gefunden",
+      "title": "Diese Seite steht nicht im Line-up",
+      "body": "Der Link ist vielleicht alt oder vertippt, oder das Event ist weitergezogen. Lass uns dich an einen Ort bringen, der sich lohnt.",
+      "discover": "Events entdecken",
+      "home": "Zurück zu Lykpass",
+      "searchLabel": "Oder such nach einem Event",
+      "searchPlaceholder": "Artist, Event oder Stadt",
+      "search": "Suchen",
+      "admit": "Kein Einlass",
+      "stamp": "Ungültig",
+      "event": "Event",
+      "eventValue": "Nicht gefunden",
+      "door": "Einlass",
+      "doorValue": "Geschlossen"
+    },
+    "broken": {
+      "meta": "Etwas ist schiefgelaufen",
+      "eyebrow": "Fehler {code} · Etwas ist schiefgelaufen",
+      "title": "Bei uns ist etwas schiefgelaufen",
+      "body": "Die Seite konnte nicht geladen werden. Meist ist das gleich wieder vorbei, versuch es also gleich noch einmal.",
+      "retry": "Noch einmal versuchen",
+      "home": "Zurück zu Lykpass",
+      "admit": "Einlass später",
+      "stamp": "Verspätet",
+      "status": "Status",
+      "statusValue": "Aufgehalten",
+      "door": "Einlass",
+      "doorValue": "Öffnet gleich wieder"
+    },
+    "offline": {
+      "meta": "Du bist offline",
+      "eyebrow": "Keine Verbindung",
+      "eyebrowOk": "Verbunden",
+      "title": "Du bist offline",
+      "titleOk": "Du bist wieder online",
+      "body": "Lykpass erreicht gerade das Internet nicht. Wir prüfen weiter und machen genau dort weiter, wo du warst, sobald du wieder online bist.",
+      "bodyOk": "Alles läuft wieder. Es geht zurück dorthin, wo du warst.",
+      "device": "Dieses Gerät",
+      "checking": "Verbindung wird geprüft …",
+      "checkingShort": "Prüfe …",
+      "nextIn": "Noch offline. Nächster Versuch in {s} s",
+      "still": "Noch offline",
+      "restored": "Verbindung wiederhergestellt",
+      "retry": "Erneut versuchen",
+      "keep": "Diese Seite offen lassen",
+      "tag": "Offline",
+      "tipsLabel": "Das kannst du versuchen",
+      "tip1": "Prüf, ob WLAN oder mobile Daten an sind",
+      "tip2": "Schalte den Flugmodus aus",
+      "tip3": "Geh näher an deinen Router oder raus aus dem Funkloch"
+    }
+  }
+}
