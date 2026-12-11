@@ -300,7 +300,7 @@ const whereLine = computed(() => (f.format === 'online' ? formatLabel('online') 
     </header>
     <div v-if="!done" class="shrink-0 px-4 pb-1 pt-3 md:hidden"><OrgWizardStepper :steps="steps" :current="step" /></div>
 
-    <div id="wiz" class="min-h-0 flex-1 overflow-y-auto" tabindex="-1">
+    <div id="wiz" class="relative min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="-1">
       <section v-if="done" class="mx-auto max-w-xl px-4 py-12 text-center sm:py-20" aria-labelledby="done-h">
         <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-ok-tint text-ok"><PartyPopper class="h-7 w-7" aria-hidden /></span>
         <h1 id="done-h" class="mt-5 font-display text-3xl font-semibold [overflow-wrap:anywhere]">{{ t('orgEvents.wizard.done.title', { title: done.title }) }}</h1>
@@ -317,7 +317,7 @@ const whereLine = computed(() => (f.format === 'online' ? formatLabel('online') 
         <button type="button" class="mt-6 text-sm font-medium text-brand-ink underline-offset-4 hover:underline" @click="another">{{ t('orgEvents.wizard.done.another') }}</button>
       </section>
 
-      <div v-else class="mx-auto grid max-w-[88rem] gap-12 px-4 py-8 sm:px-8 xl:grid-cols-[minmax(0,1fr)_25rem]">
+      <div v-else class="mx-auto grid max-w-[88rem] gap-12 px-4 pb-24 pt-8 sm:px-8 xl:grid-cols-[minmax(0,1fr)_25rem]">
         <div class="mx-auto w-full min-w-0 max-w-3xl xl:mx-0 xl:max-w-none">
           <div v-if="resume" class="flex flex-wrap items-center justify-between gap-3 rounded-card bg-grp p-4" role="status"><p class="min-w-0 text-sm [overflow-wrap:anywhere]"><span class="font-semibold">{{ t('builder.resume.saved') }}</span> {{ resume.title }} <span class="text-mute">· {{ ago(resume.at) }}</span></p><div class="flex flex-wrap gap-2"><UiAppButton @click="resumeDraft">{{ t('builder.resume.resume') }}</UiAppButton><UiAppButton variant="soft" @click="discardDraft">{{ t('builder.resume.discard') }}</UiAppButton></div></div>
 
