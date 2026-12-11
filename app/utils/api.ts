@@ -226,3 +226,22 @@ export interface ApiHelpArticleStats {
 }
 /** Admins: one reader's current vote (GET /admin/help/feedback, latest first). */
 export interface ApiHelpFeedback { article: string; question: string | null; helpful: boolean; reason: HelpReason | null; comment: string | null; locale: string; signed_in: boolean; created_at: string; updated_at: string }
+
+/** The audit trail (GET /organizers/me/audit-logs): who changed what in an organizer, and when. Owners only. */
+export type AuditCategory = 'events' | 'team' | 'payouts' | 'verification' | 'profile' | 'account' | 'security' | 'platform'
+/** INFO everyday work; NOTICE worth a look; CRITICAL money, access, and what can't be undone. */
+export type AuditSeverity = 'INFO' | 'NOTICE' | 'CRITICAL'
+/** How a changed value is shown. `money` is in minor units of `currency`; `long_text` changed, its content not kept. */
+export type AuditChangeFormat = 'text' | 'number' | 'money' | 'datetime' | 'boolean' | 'list' | 'long_text'
+export interface ApiAuditChange { field: string; /** Already translated. */ label: string; format: AuditChangeFormat; before: unknown; after: unknown; currency: string | null }
+export interface ApiAuditEntry {
+  id: string; occurred_at: string; action: string; category: AuditCategory; severity: AuditSeverity
+  /** What happened, in the reader's language, without who did it: show `actor.name` beside it. */
+  summary: string
+  /** USER someone on the team; ADMIN the LykPass support team (never named); SYSTEM LykPass itself (e.g. a payment provider's update). */
+  actor: { type: 'USER' | 'ADMIN' | 'SYSTEM'; id: string | null; name: string; email: string | null; is_you: boolean }
+  subject: { type: string; id: string | null; label: string | null } | null
+  changes: ApiAuditChange[]
+  ip_address: string | null; user_agent: string | null; request_id: string | null
+}
+export interface AuditQuery { category?: AuditCategory; actor_id?: string; subject_type?: string; subject_id?: string; severity?: AuditSeverity; since?: string; until?: string }
