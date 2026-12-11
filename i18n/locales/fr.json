@@ -1373,6 +1373,41 @@
       "fallback": "Lykluk indisponible ? Le lien de secours de l’organisateur s’affiche ici pour les détenteurs de billets."
     }
   },
+  "guest": {
+    "checkout": {
+      "body": "Aucun compte n’est nécessaire. Vos billets et votre reçu sont envoyés à cette adresse e-mail.",
+      "haveAccount": "Vous avez un compte LykPass ? Connectez-vous et les billets y seront ajoutés directement.",
+      "emailAgain": "Confirmez l’e-mail",
+      "emailMismatch": "Les deux adresses e-mail ne sont pas identiques",
+      "holders": "Vous achetez pour des amis ? Vous pourrez ensuite mettre chaque billet à leur nom depuis la page de votre commande."
+    },
+    "find": {
+      "accountBody": "Les billets achetés avec un compte y sont conservés, sur tous vos appareils.",
+      "title": "Retrouver mes billets",
+      "body": "Acheté sans compte ? Indiquez l’e-mail utilisé et nous vous enverrons un lien vers chaque commande.",
+      "send": "Recevoir mes liens",
+      "sending": "Envoi…",
+      "sentTitle": "Consultez votre boîte de réception",
+      "sentBody": "S’il existe des commandes pour {email}, leurs liens sont en route. Ils peuvent mettre une minute à arriver.",
+      "again": "Utiliser une autre adresse",
+      "failed": "L’envoi a échoué. Veuillez réessayer.",
+      "device": "Ouvertes sur cet appareil"
+    },
+    "order": {
+      "openHelp": "Ouvrez-la depuis le lien de votre e-mail de confirmation, connectez-vous ou faites-vous renvoyer les liens.",
+      "receipt": "Télécharger le reçu",
+      "receiptPreparing": "Préparation…",
+      "receiptPdf": "Reçu (PDF)",
+      "receiptNumber": "N° de reçu",
+      "receiptNote": "Votre reçu vous a été envoyé en PDF à {email}. Vous pouvez aussi le télécharger ici à tout moment.",
+      "tickets": "Votre billet | Vos {n} billets",
+      "ticketsBody": "Présentez le code à l’entrée, sur votre téléphone ou imprimé.",
+      "ticketsBodyGuest": "Présentez le code à l’entrée, sur votre téléphone ou imprimé. Ils figurent aussi dans l’e-mail envoyé à {email}.",
+      "accountTitle": "Tous vos billets au même endroit",
+      "accountBody": "Créez un compte gratuit avec {email} : dès que vous aurez confirmé votre adresse, cette commande et toutes celles passées avec elle rejoindront votre compte.",
+      "accountCta": "Créer mon compte"
+    }
+  },
   "join": {
     "head": "Invitation d’équipe",
     "loading": "Vérification de votre invitation…",
@@ -1503,7 +1538,7 @@
     "placed": "Passée le",
     "name": "Nom sur la commande",
     "total": "Total payé",
-    "receiptNote": "Un reçu avec ces informations vous a été envoyé par e-mail. Conservez-le.",
+    "receiptNote": "Un reçu vous sera envoyé par e-mail dès que la commande sera payée.",
     "cancel": {
       "title": "Annuler cette commande ?",
       "body": "Les billets réservés sont remis en vente. Rien n’a été débité.",

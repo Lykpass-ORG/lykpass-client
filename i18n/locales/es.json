@@ -1373,6 +1373,41 @@
       "fallback": "¿Lykluk no está disponible? Aquí se muestra a quienes tienen entrada el enlace de emisión alternativo del organizador."
     }
   },
+  "guest": {
+    "checkout": {
+      "body": "No necesitas cuenta. Tus entradas y tu recibo se envían a este correo.",
+      "haveAccount": "¿Tienes cuenta en LykPass? Inicia sesión y las entradas irán directamente a ella.",
+      "emailAgain": "Repite el correo",
+      "emailMismatch": "Los dos correos no coinciden",
+      "holders": "¿Compras para tus amigos? Después podrás poner cada entrada a su nombre desde la página de tu pedido."
+    },
+    "find": {
+      "accountBody": "Las entradas que compras con una cuenta se guardan en ella, en todos tus dispositivos.",
+      "title": "Buscar mis entradas",
+      "body": "¿Compraste sin cuenta? Escribe el correo que usaste y te enviaremos un enlace a cada pedido.",
+      "send": "Enviarme los enlaces",
+      "sending": "Enviando…",
+      "sentTitle": "Revisa tu bandeja de entrada",
+      "sentBody": "Si hay pedidos con {email}, sus enlaces van en camino. Pueden tardar un minuto en llegar.",
+      "again": "Usar otro correo",
+      "failed": "No pudimos enviarlo. Inténtalo de nuevo.",
+      "device": "Abiertos en este dispositivo"
+    },
+    "order": {
+      "openHelp": "Ábrelo desde el enlace de tu correo de confirmación, inicia sesión o pide que te enviemos los enlaces otra vez.",
+      "receipt": "Descargar recibo",
+      "receiptPreparing": "Preparando…",
+      "receiptPdf": "Recibo (PDF)",
+      "receiptNumber": "N.º de recibo",
+      "receiptNote": "Te enviamos el recibo en PDF a {email}. También puedes descargarlo aquí cuando quieras.",
+      "tickets": "Tu entrada | Tus {n} entradas",
+      "ticketsBody": "Muestra el código en la entrada, en el móvil o impreso.",
+      "ticketsBodyGuest": "Muestra el código en la entrada, en el móvil o impreso. También están en el correo enviado a {email}.",
+      "accountTitle": "Todas tus entradas en un solo lugar",
+      "accountBody": "Crea una cuenta gratis con {email}: en cuanto confirmes tu correo, este pedido y los demás hechos con él pasarán a tu cuenta.",
+      "accountCta": "Crear mi cuenta"
+    }
+  },
   "join": {
     "head": "Invitación al equipo",
     "loading": "Comprobando tu invitación…",
@@ -1503,7 +1538,7 @@
     "placed": "Realizado",
     "name": "Nombre en el pedido",
     "total": "Total pagado",
-    "receiptNote": "Te enviamos por correo un recibo con estos datos. Guárdalo.",
+    "receiptNote": "Te enviaremos un recibo por correo en cuanto se pague el pedido.",
     "cancel": {
       "title": "¿Cancelar este pedido?",
       "body": "Las entradas reservadas vuelven a la venta. No se ha cobrado nada.",

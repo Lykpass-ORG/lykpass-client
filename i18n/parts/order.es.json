@@ -12,7 +12,7 @@
     "placed": "Realizado",
     "name": "Nombre en el pedido",
     "total": "Total pagado",
-    "receiptNote": "Te enviamos por correo un recibo con estos datos. Guárdalo.",
+    "receiptNote": "Te enviaremos un recibo por correo en cuanto se pague el pedido.",
     "cancel": {
       "title": "¿Cancelar este pedido?",
       "body": "Las entradas reservadas vuelven a la venta. No se ha cobrado nada.",

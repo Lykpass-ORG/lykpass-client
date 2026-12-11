@@ -12,7 +12,7 @@
     "placed": "Placed",
     "name": "Name on the order",
     "total": "Total paid",
-    "receiptNote": "A receipt with these details was emailed to you. Keep it for your records.",
+    "receiptNote": "A receipt will be emailed to you once the order is paid.",
     "cancel": {
       "title": "Cancel this order?",
       "body": "The tickets you were holding go back on sale. Nothing has been charged.",

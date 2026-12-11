@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { CircleCheck, CircleX, Clock, CreditCard, Loader2, ReceiptText, RotateCcw, Ticket, XCircle } from 'lucide-vue-next'
+import { CalendarPlus, CircleCheck, CircleX, Clock, CreditCard, Download, Loader2, LogIn, MapPin, ReceiptText, RotateCcw, Search, Sun, Ticket, UserPlus, XCircle } from 'lucide-vue-next'
 import type { ApiOrder } from '~/utils/api'
 
 /*
  * Where the payment company sends the buyer back (and where a free order lands). The webhook usually
  * settles the order first; until it has, this page asks the API to check with the provider, a few
  * times, so the buyer sees their tickets without refreshing. `?cancelled=1`: they left the payment page.
+ *
+ * Opens for the signed-in owner and for whoever holds the order's key: a buyer without an account, on the
+ * device they bought on or from a link in their email (`?key=`, kept on this device, then taken out of the
+ * address). A paid order shows its tickets here too, and its PDF receipt is one tap away.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
+const router = useRouter()
 const auth = useAuth()
 const api = useTicketsApi()
 const { confirm } = useConfirm()
@@ -44,10 +49,19 @@ const load = async () => {
   } catch (e) { failed.value = isApiError(e) && e.message ? e.message : t('order.loadFailed') }
 }
 onMounted(async () => {
+  // From an emailed link: keep the key on this device, and keep it out of the address bar and history.
+  const key = typeof route.query.key === 'string' ? route.query.key : ''
+  if (key) {
+    rememberOrderKey(id, key)
+    const { key: _drop, ...query } = route.query
+    await router.replace({ query })
+  }
   await auth.restore()
-  if (!auth.signedIn.value) { await navigateTo(localePath({ path: '/auth/login', query: { next: route.fullPath } }), { replace: true }); return }
   await load()
 })
+const guest = computed(() => !auth.signedIn.value)
+const toTickets = () => document.getElementById('tickets')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+const loginTo = computed(() => localePath({ path: '/auth/login', query: { next: route.fullPath } }))
 onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
 
 const checkAgain = async () => { gaveUp.value = false; tries = 0; await poll() }
@@ -66,6 +80,36 @@ const cancel = async () => {
     try { order.value = await api.order(id) } catch { /* keep what we have */ }
   } finally { cancelling.value = false }
 }
+
+/* The PDF receipt: the API hands out a link good for a few minutes, so one is asked for on each tap. */
+const fetchingReceipt = ref(false)
+const hasReceipt = computed(() => !!order.value?.paid_at && ['PAID', 'REFUNDING', 'REFUNDED'].includes(order.value.status))
+const downloadReceipt = async () => {
+  if (!order.value || fetchingReceipt.value) return
+  fetchingReceipt.value = true
+  try {
+    const link = await api.receipt(order.value.id)
+    window.location.assign(link.url) // served as an attachment: the page stays where it is
+  } catch (e) {
+    toast.push(isApiError(e) && e.message ? e.message : t('order.loadFailed'), { tone: 'bad' })
+  } finally { fetchingReceipt.value = false }
+}
+const signupTo = computed(() => order.value
+  ? localePath({ path: '/auth/signup', query: { email: order.value.buyer_email, name: order.value.buyer_name, as: 'attendee', next: route.fullPath } })
+  : '')
+
+const FORMAT = { IN_PERSON: 'in-person', ONLINE: 'online', HYBRID: 'hybrid' } as const
+const abs = useAbsoluteUrl()
+const upcoming = computed(() => !!order.value && new Date(order.value.event.ends_at).getTime() > Date.now())
+const calendarUrl = computed(() => {
+  const o = order.value
+  if (!o) return ''
+  return googleCalendarUrl({ id: o.event.id, title: o.event.title, summary: '', status: 'scheduled', format: FORMAT[o.event.format], venue: o.event.venue, address: o.event.address, city: o.event.city, startsAt: o.event.starts_at, endsAt: o.event.ends_at, timezone: o.event.timezone }, abs(localePath(`/events/${o.event.slug}`)))
+})
+const directions = computed(() => {
+  const e = order.value?.event
+  return e && e.format !== 'ONLINE' && (e.venue || e.address || e.city) ? mapsUrl({ venue: e.venue, address: e.address, city: e.city, latitude: null, longitude: null, placeId: null }) : ''
+})
 
 const m = (minor: number) => money(minor, order.value?.currency ?? 'EUR')
 const holdUntil = computed(() => (order.value?.payment?.expires_at ? fmtTime(order.value.payment.expires_at) : ''))
@@ -96,7 +140,14 @@ const when = computed(() => {
       <BrandBoris :size="72" class="mx-auto" />
       <h1 class="mt-4 font-display text-2xl font-semibold">{{ t('order.notFound') }}</h1>
       <p class="mt-2 text-mute">{{ failed }}</p>
-      <div class="mt-6 flex flex-wrap justify-center gap-2"><UiAppButton @click="load">{{ t('common.retry') }}</UiAppButton><UiAppButton variant="outline" :to="localePath('/tickets')">{{ t('order.myTickets') }}</UiAppButton></div>
+      <p v-if="guest" class="mt-3 text-sm text-mute">{{ t('guest.order.openHelp') }}</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-2 max-sm:[&>*]:w-full">
+        <template v-if="guest">
+          <UiAppButton :to="loginTo"><LogIn class="h-4 w-4" aria-hidden /> {{ t('checkout.signIn.login') }}</UiAppButton>
+          <UiAppButton variant="outline" :to="localePath('/tickets')"><Search class="h-4 w-4" aria-hidden /> {{ t('guest.find.title') }}</UiAppButton>
+        </template>
+        <template v-else><UiAppButton @click="load">{{ t('common.retry') }}</UiAppButton><UiAppButton variant="outline" :to="localePath('/tickets')">{{ t('order.myTickets') }}</UiAppButton></template>
+      </div>
     </div>
 
     <div v-else-if="!order || !state" class="space-y-4" aria-busy="true" :aria-label="t('order.loading')"><div class="skel h-40 rounded-panel" /><div class="skel h-64 rounded-panel" /></div>
@@ -107,7 +158,8 @@ const when = computed(() => {
         <h1 class="mt-3 font-display text-3xl font-semibold leading-tight [overflow-wrap:anywhere] sm:text-4xl">{{ state.title }}</h1>
         <p class="mx-auto mt-2 max-w-md text-sm opacity-90 [overflow-wrap:anywhere]">{{ state.body }}</p>
         <div class="mt-5 flex flex-wrap justify-center gap-2 max-sm:[&>*]:w-full">
-          <UiAppButton v-if="order.status === 'PAID'" :to="localePath({ path: '/tickets', query: { order: order.id } })" size="lg"><Ticket class="h-4 w-4" aria-hidden /> {{ t('order.showTickets', order.quantity) }}</UiAppButton>
+          <UiAppButton v-if="order.status === 'PAID' && order.tickets.length" size="lg" @click="toTickets"><Ticket class="h-4 w-4" aria-hidden /> {{ t('order.showTickets', order.quantity) }}</UiAppButton>
+          <UiAppButton v-if="hasReceipt" variant="outline" size="lg" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ fetchingReceipt ? t('guest.order.receiptPreparing') : t('guest.order.receipt') }}</UiAppButton>
           <template v-if="order.status === 'PENDING'">
             <UiAppButton v-if="order.payment?.url && (cancelledReturn || gaveUp)" size="lg" @click="resume"><CreditCard class="h-4 w-4" aria-hidden /> {{ t('order.pending.resume') }}</UiAppButton>
             <UiAppButton v-if="gaveUp" variant="outline" size="lg" :disabled="checking" @click="checkAgain">{{ t('order.pending.checkAgain') }}</UiAppButton>
@@ -115,6 +167,31 @@ const when = computed(() => {
           </template>
           <UiAppButton v-if="['EXPIRED', 'CANCELLED'].includes(order.status)" :to="localePath(`/events/${order.event.slug}`)" size="lg">{{ t('order.tryAgain') }}</UiAppButton>
         </div>
+      </section>
+
+      <!-- The tickets, as at the door: here for everyone, so a buyer without an account has them too. -->
+      <section v-if="order.status === 'PAID' && order.tickets.length" id="tickets" class="mt-6 scroll-mt-24 rounded-panel bg-surface shadow-soft ring-1 ring-line md:grid md:grid-cols-[minmax(0,1fr)_17rem]" aria-labelledby="tk-h">
+        <div class="min-w-0 p-5 sm:p-6">
+          <h2 id="tk-h" class="font-display text-3xl font-semibold leading-none">{{ t('guest.order.tickets', order.tickets.length) }}</h2>
+          <p class="mt-3 text-sm text-mute">{{ guest ? t('guest.order.ticketsBodyGuest', { email: order.buyer_email }) : t('guest.order.ticketsBody') }}</p>
+          <p v-if="upcoming" class="mt-3 flex items-start gap-2 text-sm text-mute"><Sun class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('tickets.brightness') }}</p>
+          <div v-if="upcoming" class="mt-5 flex flex-wrap gap-2 max-sm:[&>*]:flex-1 max-sm:[&>*]:whitespace-normal">
+            <UiAppButton variant="outline" :to="calendarUrl" target="_blank"><CalendarPlus class="h-4 w-4" aria-hidden /> {{ t('tickets.addToCalendar') }}</UiAppButton>
+            <UiAppButton v-if="directions" variant="outline" :to="directions" target="_blank"><MapPin class="h-4 w-4" aria-hidden /> {{ t('tickets.directions') }}</UiAppButton>
+          </div>
+          <NuxtLink v-if="!guest" :to="localePath({ path: '/tickets', query: { order: order.id } })" class="mt-4 inline-flex min-h-10 items-center text-sm font-medium text-brand-ink underline-offset-4 hover:underline">{{ t('order.myTickets') }}</NuxtLink>
+        </div>
+        <TicketStub :order="order" :editable="upcoming" />
+      </section>
+
+      <!-- Bought without an account: an account keeps every ticket together; this order joins it. -->
+      <section v-if="guest && order.status === 'PAID'" class="mt-6 flex flex-col gap-4 rounded-panel bg-ink p-5 text-paper sm:flex-row sm:items-center sm:p-6" aria-labelledby="ac-h">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper/10 text-brand"><UserPlus class="h-5 w-5" aria-hidden /></span>
+        <div class="min-w-0 flex-1">
+          <h2 id="ac-h" class="font-display text-2xl font-semibold leading-tight">{{ t('guest.order.accountTitle') }}</h2>
+          <p class="mt-1 text-sm opacity-80 [overflow-wrap:anywhere]">{{ t('guest.order.accountBody', { email: order.buyer_email }) }}</p>
+        </div>
+        <UiAppButton :to="signupTo" class="shrink-0 max-sm:w-full">{{ t('guest.order.accountCta') }}</UiAppButton>
       </section>
 
       <!-- The receipt: what was bought, from whom, and what it cost. -->
@@ -129,6 +206,7 @@ const when = computed(() => {
         </div>
         <dl class="grid grid-cols-2 gap-4 border-t border-line px-5 py-4 text-sm sm:px-6">
           <div class="min-w-0"><dt class="text-mute">{{ t('order.reference') }}</dt><dd class="mt-0.5 font-mono font-medium">{{ order.reference }}</dd></div>
+          <div v-if="order.receipt_number" class="min-w-0"><dt class="text-mute">{{ t('guest.order.receiptNumber') }}</dt><dd class="mt-0.5 font-mono font-medium">{{ order.receipt_number }}</dd></div>
           <div class="min-w-0"><dt class="text-mute">{{ t('order.seller') }}</dt><dd class="mt-0.5 font-medium [overflow-wrap:anywhere]">{{ order.event.organizer_name }}</dd></div>
           <div class="min-w-0"><dt class="text-mute">{{ t('order.placed') }}</dt><dd class="mt-0.5">{{ fmtDate(order.created_at, { day: 'numeric', month: 'short', year: 'numeric' }) }}, {{ fmtTime(order.created_at) }}</dd></div>
           <div class="min-w-0"><dt class="text-mute">{{ t('order.name') }}</dt><dd class="mt-0.5 [overflow-wrap:anywhere]">{{ order.buyer_name }}</dd></div>
@@ -138,7 +216,10 @@ const when = computed(() => {
           <li v-if="order.fee" class="flex justify-between gap-3 text-mute"><span class="min-w-0">{{ t('checkout.summary.fee') }}<span class="block text-xs">{{ t('checkout.summary.feeVat', { vat: m(order.fee_tax), rate: fmtNumber(order.tax_percent) }) }}</span></span><span class="tabular shrink-0">{{ m(order.fee) }}</span></li>
           <li class="flex items-baseline justify-between gap-3 border-t border-line pt-3"><span class="font-medium">{{ t('order.total') }}</span><span class="tabular font-display text-2xl font-semibold">{{ order.total ? m(order.total) : t('common.free') }}</span></li>
         </ul>
-        <p class="flex items-start gap-2 border-t border-line px-5 py-4 text-xs text-mute sm:px-6"><ReceiptText class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('order.receiptNote') }}</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-4 sm:px-6">
+          <p class="flex min-w-0 flex-1 basis-60 items-start gap-2 text-xs text-mute"><ReceiptText class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ hasReceipt ? t('guest.order.receiptNote', { email: order.buyer_email }) : t('order.receiptNote') }}</p>
+          <button v-if="hasReceipt" type="button" class="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline disabled:opacity-60" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ t('guest.order.receiptPdf') }}</button>
+        </div>
       </section>
     </template>
   </div>

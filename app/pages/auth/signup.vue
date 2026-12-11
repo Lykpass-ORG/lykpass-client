@@ -10,7 +10,10 @@ useHead(() => ({ title: `${t('auth.signup.title')} · Lykpass` }))
 const kind = ref<SignupKind>(redirect.kind.value)
 const kinds = computed(() => [{ id: 'organizer' as const, label: t('auth.signup.kind.organizer') }, { id: 'attendee' as const, label: t('auth.signup.kind.attendee') }])
 const query = computed(() => ({ ...redirect.query.value, as: kind.value }))
-const f = reactive({ name: '', email: '', password: '' })
+// `?email=&name=`: from an order bought without an account ("keep your tickets in an account").
+const route = useRoute()
+const given = (v: unknown) => (typeof v === 'string' ? v.slice(0, 254) : '')
+const f = reactive({ name: given(route.query.name), email: given(route.query.email), password: '' })
 const { fields, form, reset, fail } = useFormErrors()
 const busy = ref(false)
 

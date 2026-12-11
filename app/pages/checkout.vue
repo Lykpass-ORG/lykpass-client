@@ -6,6 +6,10 @@ import type { ApiEvent, ApiQuote } from '~/utils/api'
  * Checkout. The cart (event + tiers + quantities, chosen on the event page) is priced by the API, which is
  * the only judge of prices, fees and stock. Placing the order holds the tickets and hands over to the
  * payment company's own page; the buyer comes back to /orders/<id>. Free tickets are issued at once.
+ *
+ * No account needed. Signed out, the buyer gives a name and an email (typed twice: it is where the tickets
+ * and the receipt go); the order's key is kept on this device (useOrderKeys) and in the emailed links.
+ * Signing in instead is offered, never required.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -22,7 +26,7 @@ const quote = ref<ApiQuote | null>(null)
 const problem = ref('')
 const loading = ref(true)
 
-const signedIn = computed(() => ready.value && auth.signedIn.value)
+const guest = computed(() => ready.value && !auth.signedIn.value)
 const items = computed(() => cart.value.lines.filter((l) => l.qty > 0).map((l) => ({ tier_id: l.tierId, quantity: l.qty })))
 
 const load = async () => {
@@ -42,19 +46,21 @@ const load = async () => {
 onMounted(async () => {
   await auth.restore()
   ready.value = true
-  if (auth.signedIn.value) await load()
-  else loading.value = false
   form.name = auth.state.value.user?.full_name ?? ''
+  await load()
 })
 
 const cur = computed(() => quote.value?.currency ?? event.value?.currency ?? 'EUR')
 const m = (minor: number) => money(minor, cur.value)
-const form = reactive({ name: '', terms: false, age: false })
+const form = reactive({ name: '', email: '', email2: '', terms: false, age: false })
 const minAge = computed(() => Number(/(\d+)\s*\+/.exec(event.value?.age_guidance ?? '')?.[1]) || 0)
 const touched = ref(false)
 const nameErr = computed(() => (form.name.trim().split(/\s+/).filter(Boolean).length >= 2 ? '' : t('checkout.err.name')))
+const sameEmail = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
 const errors = computed(() => ({
   name: nameErr.value,
+  email: !guest.value || isEmail(form.email.trim()) ? '' : t('auth.err.email'),
+  email2: !guest.value || !isEmail(form.email.trim()) || sameEmail(form.email, form.email2) ? '' : t('guest.checkout.emailMismatch'),
   terms: form.terms ? '' : t('checkout.err.terms'),
   age: minAge.value && !form.age ? t('checkout.err.age', { age: minAge.value }) : '',
 }))
@@ -72,7 +78,13 @@ const submit = async () => {
   placing.value = true
   problem.value = ''
   try {
-    const order = await tickets.place({ event_id: event.value.id, items: items.value, buyer_name: form.name.trim(), accept_terms: form.terms })
+    // A checkout this device left open for the same event is let go first, so its tickets aren't held
+    // twice (signed in, the API does this itself).
+    if (guest.value) await releaseOpenCheckouts(event.value.id)
+    const order = await tickets.place({
+      event_id: event.value.id, items: items.value, buyer_name: form.name.trim(), accept_terms: form.terms,
+      ...(guest.value ? { buyer_email: form.email.trim().toLowerCase() } : {}),
+    })
     cart.value = { slug: null, lines: [] }
     if (order.status === 'PENDING' && order.payment?.url) {
       leaving.value = true
@@ -89,6 +101,12 @@ const submit = async () => {
   } finally { placing.value = false }
 }
 
+/** Cancels this device's own unpaid checkouts for the event (each opened with its key; a paid one says no). */
+const releaseOpenCheckouts = async (eventId: string) => {
+  const recent = keptOrders().filter((o) => o.event === eventId && Date.now() - o.at < 60 * 60 * 1000)
+  await Promise.all(recent.map(async (o) => { try { await tickets.cancel(o.id) } catch { /* paid, gone or already let go */ } }))
+}
+
 const when = computed(() => {
   const e = event.value
   if (!e) return ''
@@ -101,7 +119,6 @@ const payLabel = computed(() => {
   return q.payment_required ? t('checkout.pay', { amount: m(q.total) }) : t('checkout.getFree')
 })
 const loginTo = computed(() => localePath({ path: '/auth/login', query: { next: route.fullPath } }))
-const signupTo = computed(() => localePath({ path: '/auth/signup', query: { next: route.fullPath } }))
 const cover = computed(() => event.value?.image_url || DEFAULT_COVER)
 const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-draw focus:outline-none'
 </script>
@@ -116,17 +133,6 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
       <UiAppButton :to="localePath('/events')" class="mt-6">{{ t('checkout.empty.cta') }}</UiAppButton>
     </div>
 
-    <!-- Buying needs an account: that's where the tickets and receipt live. -->
-    <div v-else-if="ready && !signedIn" class="mx-auto mt-6 max-w-md rounded-panel bg-surface p-6 text-center shadow-soft ring-1 ring-line sm:p-8">
-      <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-tint text-brand-ink"><LogIn class="h-6 w-6" aria-hidden /></span>
-      <h1 class="mt-4 font-display text-3xl font-semibold">{{ t('checkout.signIn.title') }}</h1>
-      <p class="mt-2 text-mute">{{ t('checkout.signIn.body') }}</p>
-      <div class="mt-6 grid gap-3">
-        <UiAppButton :to="loginTo" size="lg" block>{{ t('checkout.signIn.login') }}</UiAppButton>
-        <UiAppButton :to="signupTo" variant="outline" size="lg" block>{{ t('checkout.signIn.signup') }}</UiAppButton>
-      </div>
-      <p class="mt-4 text-xs text-mute">{{ t('checkout.signIn.kept') }}</p>
-    </div>
 
     <div v-else-if="!ready || loading" class="space-y-4" aria-busy="true" :aria-label="t('checkout.loading')">
       <div class="skel h-14 w-2/3 rounded-card" />
@@ -181,19 +187,36 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
         <form class="min-w-0 space-y-8" novalidate @submit.prevent="submit">
           <section aria-labelledby="who-h">
             <h2 id="who-h" class="font-display text-3xl font-semibold">{{ t('checkout.buyer.title') }}</h2>
-            <p class="mt-1 text-sm text-mute">{{ t('checkout.buyer.body') }}</p>
+            <p class="mt-1 text-sm text-mute">{{ guest ? t('guest.checkout.body') : t('checkout.buyer.body') }}</p>
+            <div v-if="guest" class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-card bg-grp px-4 py-3 text-sm">
+              <LogIn class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />
+              <span class="min-w-0 flex-1">{{ t('guest.checkout.haveAccount') }}</span>
+              <NuxtLink :to="loginTo" class="inline-flex min-h-10 items-center font-semibold text-brand-ink underline underline-offset-4">{{ t('checkout.signIn.login') }}</NuxtLink>
+            </div>
             <div class="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
                 <label for="name" class="text-sm font-medium">{{ t('checkout.fullName') }}</label>
                 <input id="name" v-model="form.name" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="160" :class="[inputCls, touched && errors.name ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!errors.name" aria-describedby="name-e" />
                 <p v-if="touched && errors.name" id="name-e" class="mt-1 text-sm text-bad">{{ errors.name }}</p>
               </div>
-              <div>
+              <div v-if="!guest">
                 <p class="text-sm font-medium">{{ t('checkout.email') }}</p>
                 <p class="mt-1.5 truncate rounded-card border border-line bg-tint px-4 py-3.5 text-mute">{{ auth.state.value.user?.email }}</p>
               </div>
+              <template v-else>
+                <div class="min-w-0">
+                  <label for="email" class="text-sm font-medium">{{ t('checkout.email') }}</label>
+                  <input id="email" v-model="form.email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="254" :class="[inputCls, touched && errors.email ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!errors.email" aria-describedby="email-e" />
+                  <p v-if="touched && errors.email" id="email-e" class="mt-1 text-sm text-bad">{{ errors.email }}</p>
+                </div>
+                <div class="min-w-0 sm:col-start-2">
+                  <label for="email2" class="text-sm font-medium">{{ t('guest.checkout.emailAgain') }}</label>
+                  <input id="email2" v-model="form.email2" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="254" :class="[inputCls, touched && errors.email2 ? 'border-bad' : 'border-line']" :aria-invalid="touched && !!errors.email2" aria-describedby="email2-e" />
+                  <p v-if="touched && errors.email2" id="email2-e" class="mt-1 text-sm text-bad">{{ errors.email2 }}</p>
+                </div>
+              </template>
             </div>
-            <p v-if="quote.quantity > 1" class="mt-3 text-sm text-mute">{{ t('checkout.buyer.holders') }}</p>
+            <p v-if="quote.quantity > 1" class="mt-3 text-sm text-mute">{{ guest ? t('guest.checkout.holders') : t('checkout.buyer.holders') }}</p>
           </section>
 
           <section v-if="quote.payment_required" aria-labelledby="pay-h" class="border-t border-line pt-8">

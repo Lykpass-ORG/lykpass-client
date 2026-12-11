@@ -1,21 +1,13 @@
 <script setup lang="ts">
-import QRCode from 'qrcode'
-
 /**
- * A QR code. With `value` it is the real, scannable thing (a ticket: `LYK1:<code>`); with only `seed` it is
- * a sample pattern that only looks like one (the two-step set-up preview).
+ * A QR code. With `value` it is the real, scannable ticket code (`LYK1:<code>`), drawn in the brand exactly
+ * like the one in the confirmation email and on the PDF (utils/ticketCode.ts); with only `seed` it is a sample
+ * pattern that only looks like one (the two-step set-up preview).
  */
 const props = defineProps<{ value?: string; seed?: string; label?: string }>()
 const { t } = useI18n()
 
-const svg = ref('')
-watch(() => props.value, async (v) => {
-  if (!v) { svg.value = ''; return }
-  try {
-    // Medium error correction survives a cracked screen or a dim phone; margin 1 plus the white frame around it is the quiet zone.
-    svg.value = await QRCode.toString(v, { type: 'svg', errorCorrectionLevel: 'M', margin: 1, color: { dark: '#0e2622', light: '#ffffff' } })
-  } catch { svg.value = '' }
-}, { immediate: true })
+const svg = computed(() => (props.value ? ticketCodeSvg(props.value) : ''))
 
 const N = 21
 const cells = computed(() => {
@@ -31,7 +23,7 @@ const finders: [number, number][] = [[0, 0], [N - 7, 0], [0, N - 7]]
 </script>
 
 <template>
-  <!-- The SVG is drawn by the qrcode library from our own value: no markup from anyone else gets in. -->
+  <!-- The SVG is built by ticketCodeSvg from the QR matrix of our own value: no markup from anyone else gets in. -->
   <div v-if="value" class="h-full w-full [&>svg]:block [&>svg]:h-full [&>svg]:w-full" role="img" :aria-label="label || t('tickets.qrAria')" v-html="svg" />
   <svg v-else :viewBox="`-1 -1 ${N + 2} ${N + 2}`" class="h-full w-full" role="img" :aria-label="label || t('tickets.qrAria')">
     <rect x="-1" y="-1" :width="N + 2" :height="N + 2" fill="#fff" />

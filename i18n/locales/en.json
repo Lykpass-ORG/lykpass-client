@@ -1373,6 +1373,41 @@
       "fallback": "Lykluk unavailable? The organizer's backup stream link is shown here for ticket holders."
     }
   },
+  "guest": {
+    "checkout": {
+      "body": "No account needed. Your tickets and receipt go to this email.",
+      "haveAccount": "Have a LykPass account? Sign in and the tickets go straight into it.",
+      "emailAgain": "Email again",
+      "emailMismatch": "The two emails are not the same",
+      "holders": "Buying for friends? You can put each ticket in their name afterwards, from your order page."
+    },
+    "find": {
+      "accountBody": "Tickets you bought with an account are kept in it, on every device.",
+      "title": "Find my tickets",
+      "body": "Bought without an account? Enter the email you used and we'll send you a link to each order.",
+      "send": "Email my links",
+      "sending": "Sending…",
+      "sentTitle": "Check your inbox",
+      "sentBody": "If there are orders for {email}, their links are on the way. They can take a minute to arrive.",
+      "again": "Use another email",
+      "failed": "We couldn't send that. Please try again.",
+      "device": "Opened on this device"
+    },
+    "order": {
+      "openHelp": "Open it from the link in your confirmation email, sign in, or have the links sent to you again.",
+      "receipt": "Download receipt",
+      "receiptPreparing": "Preparing…",
+      "receiptPdf": "Receipt (PDF)",
+      "receiptNumber": "Receipt no.",
+      "receiptNote": "Your receipt was emailed to {email} as a PDF. You can download it here at any time.",
+      "tickets": "Your ticket | Your {n} tickets",
+      "ticketsBody": "Show the code at the door, on your phone or printed.",
+      "ticketsBodyGuest": "Show the code at the door, on your phone or printed. They are also in the email sent to {email}.",
+      "accountTitle": "Keep your tickets in one place",
+      "accountBody": "Create a free account with {email}: once you confirm your email, this order and any others bought with it move into your account.",
+      "accountCta": "Create my account"
+    }
+  },
   "join": {
     "head": "Team invitation",
     "loading": "Checking your invitation…",
@@ -1503,7 +1538,7 @@
     "placed": "Placed",
     "name": "Name on the order",
     "total": "Total paid",
-    "receiptNote": "A receipt with these details was emailed to you. Keep it for your records.",
+    "receiptNote": "A receipt will be emailed to you once the order is paid.",
     "cancel": {
       "title": "Cancel this order?",
       "body": "The tickets you were holding go back on sale. Nothing has been charged.",

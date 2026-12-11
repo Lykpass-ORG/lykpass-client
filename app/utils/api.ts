@@ -278,7 +278,10 @@ export type ApiOrderStatus = 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REF
 export type ApiRefundReason = 'EVENT_CANCELLED' | 'ORGANIZER' | 'LATE_PAYMENT'
 export interface ApiOrderItemInput { tier_id: string; quantity: number }
 /** POST /orders: `accept_terms` must be true; `buyer_name` left out is the account's name. */
-export interface ApiOrderInput { event_id: string; items: ApiOrderItemInput[]; buyer_name?: string; accept_terms: boolean }
+/** Signed out (no account), `buyer_name` and `buyer_email` are required; signed in, the account's email is used. */
+export interface ApiOrderInput { event_id: string; items: ApiOrderItemInput[]; buyer_name?: string; buyer_email?: string; accept_terms: boolean }
+/** GET /orders/{id}/receipt: the PDF, good until `expires_at` (a few minutes). */
+export interface ApiReceiptLink { url: string; filename: string; expires_at: string }
 /** One line of an order: `amount` = (unit_price + unit_fee) × quantity. */
 export interface ApiOrderLine { tier_id: string | null; name: string; group_size: number; quantity: number; unit_price: number; unit_fee: number; amount: number }
 /** POST /orders/quote: what an order would cost now. The fee is LykPass's service fee, VAT (`fee_tax`) included. */
@@ -302,6 +305,8 @@ export interface ApiOrder {
   buyer_name: string; buyer_email: string
   /** Only while PENDING: the provider's page and until when the tickets are held. */
   payment: { provider: string; url: string | null; expires_at: string | null } | null
+  /** Once paid: the number printed on the receipt (LP-2026-000123). */ receipt_number: string | null
+  /** Only in the answer to placing an order without an account: the key that opens it (kept by useOrderKeys). */ access_key?: string | null
   tickets: ApiTicket[]; refund_reason: ApiRefundReason | null; created_at: string; paid_at: string | null; refunded_at: string | null
 }
 /** A ticket on an event's guest list (GET /organizers/me/events/{id}/attendees). */

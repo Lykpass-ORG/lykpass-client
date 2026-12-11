@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { CalendarPlus, ChevronLeft, ChevronRight, CircleCheck, CreditCard, LogIn, MapPin, MessageCircle, Pencil, ReceiptText, Sun, X } from 'lucide-vue-next'
-import type { ApiOrder, ApiTicket } from '~/utils/api'
+import { CalendarPlus, CreditCard, MapPin, MessageCircle, ReceiptText, Sun } from 'lucide-vue-next'
+import type { ApiOrder } from '~/utils/api'
 
 /*
  * My tickets: every order of the signed-in account, from the API. A paid order shows each of its tickets as a
- * pass with its QR code (`LYK1:<code>`, what the door scans). Checkouts still open can be paid or given up;
+ * pass with its QR code (`LYK1:<code>`, what the door scans; TicketStub). Signed out, the page finds the
+ * tickets someone bought without an account (TicketsFind). Checkouts still open can be paid or given up;
  * refunds show where they stand. Five orders a page, the page in the address.
  */
 const { t } = useI18n()
@@ -74,29 +75,6 @@ onMounted(async () => {
   document.getElementById(`o-${id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
 })
 
-/* One pass at a time per order: the stub pages through its tickets. */
-const pick = reactive<Record<string, number>>({})
-const current = (o: ApiOrder) => o.tickets[Math.min(pick[o.id] ?? 0, Math.max(0, o.tickets.length - 1))]
-const page = (o: ApiOrder, d: number) => { pick[o.id] = ((pick[o.id] ?? 0) + d + o.tickets.length) % o.tickets.length }
-
-/* Whose name is on a ticket: the buyer can change it until it is scanned. */
-const editing = ref<{ order: ApiOrder; ticket: ApiTicket } | null>(null)
-const newName = ref('')
-const nameErr = ref('')
-const saving = ref(false)
-const openRename = (order: ApiOrder, ticket: ApiTicket) => { editing.value = { order, ticket }; newName.value = ticket.holder_name; nameErr.value = '' }
-const saveName = async () => {
-  const e = editing.value
-  if (!e) return
-  if (newName.value.trim().split(/\s+/).filter(Boolean).length < 2) { nameErr.value = t('checkout.err.name'); return }
-  saving.value = true
-  try {
-    const updated = await api.renameTicket(e.ticket.id, newName.value.trim())
-    Object.assign(e.ticket, updated)
-    editing.value = null
-    toast.push(t('tickets.rename.done'))
-  } catch (err) { nameErr.value = isApiError(err) && err.message ? err.message : t('tickets.rename.failed') } finally { saving.value = false }
-}
 
 const pay = (o: ApiOrder) => { if (o.payment?.url) window.location.assign(o.payment.url) }
 const cancel = async (o: ApiOrder) => {
@@ -114,20 +92,13 @@ const FORMAT = { IN_PERSON: 'in-person', ONLINE: 'online', HYBRID: 'hybrid' } as
 const abs = useAbsoluteUrl()
 const calendarUrl = (o: ApiOrder) => googleCalendarUrl({ id: o.event.id, title: o.event.title, summary: '', status: 'scheduled', format: FORMAT[o.event.format], venue: o.event.venue, address: o.event.address, city: o.event.city, startsAt: o.event.starts_at, endsAt: o.event.ends_at, timezone: o.event.timezone }, abs(localePath(`/events/${o.event.slug}`)))
 const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.venue || o.event.address || o.event.city) ? mapsUrl({ venue: o.event.venue, address: o.event.address, city: o.event.city, latitude: null, longitude: null, placeId: null }) : '')
-const loginTo = computed(() => localePath({ path: '/auth/login', query: { next: route.fullPath } }))
-const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py-3.5 field-draw focus:outline-none'
 </script>
 
 <template>
   <div class="mx-auto max-w-[70rem] px-5 pb-16 pt-10 sm:px-8">
     <h1 class="border-b-2 border-ink pb-4 font-display text-4xl font-semibold [overflow-wrap:anywhere] min-[380px]:text-5xl sm:text-6xl">{{ t('tickets.title') }}</h1>
 
-    <div v-if="ready && !auth.signedIn.value" class="mx-auto mt-12 max-w-md text-center">
-      <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-tint text-brand-ink"><LogIn class="h-6 w-6" aria-hidden /></span>
-      <h2 class="mt-4 font-display text-2xl font-semibold">{{ t('tickets.signIn.title') }}</h2>
-      <p class="mt-2 text-mute">{{ t('tickets.signIn.body') }}</p>
-      <UiAppButton :to="loginTo" class="mt-6">{{ t('tickets.signIn.cta') }}</UiAppButton>
-    </div>
+    <TicketsFind v-if="ready && !auth.signedIn.value" class="mt-10" />
 
     <div v-else-if="!ready || loading" class="mt-8 space-y-6" aria-busy="true" :aria-label="t('tickets.loading')"><div class="skel h-72 rounded-card" /><div class="skel h-72 rounded-card" /></div>
 
@@ -192,45 +163,11 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
           </div>
 
           <!-- The stub: one ticket at a time, the part that is scanned at the door. -->
-          <div class="relative flex flex-col items-center justify-center gap-3 border-t-[1.5px] border-dashed border-line p-6 md:border-l-[1.5px] md:border-t-0">
-            <span class="ticket-notch ticket-notch-l -top-[8px] md:hidden" aria-hidden="true" /><span class="ticket-notch ticket-notch-r -top-[8px] md:hidden" aria-hidden="true" />
-            <span class="ticket-notch ticket-notch-t -left-[8px] hidden md:block" aria-hidden="true" /><span class="ticket-notch ticket-notch-b -left-[8px] hidden md:block" aria-hidden="true" />
-            <template v-if="current(o)">
-              <div class="relative h-56 w-56 max-w-full rounded-ctl bg-white p-2 ring-1 ring-line sm:h-48 sm:w-48">
-                <TicketQr v-if="current(o)!.code" :value="ticketQrText(current(o)!.code!)" :label="t('tickets.qrFor', { name: current(o)!.holder_name })" />
-                <div v-else class="grid h-full w-full place-items-center rounded bg-grp p-4 text-center text-sm text-mute">{{ o.status === 'PENDING' ? t('tickets.qrAfterPayment') : t('tickets.qrVoid') }}</div>
-                <span v-if="current(o)!.checked_in_at" class="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1.5 rounded bg-ok px-2 py-1 text-xs font-semibold text-white"><CircleCheck class="h-3.5 w-3.5" aria-hidden /> {{ t('tickets.scannedAt', { time: fmtTime(current(o)!.checked_in_at!, o.event.timezone) }) }}</span>
-              </div>
-              <div class="w-full text-center">
-                <p class="text-sm font-semibold [overflow-wrap:anywhere]">{{ current(o)!.holder_name }}</p>
-                <p class="text-xs text-mute">{{ current(o)!.tier_name }}<template v-if="current(o)!.admits > 1"> · {{ t('tickets.people', current(o)!.admits) }}</template></p>
-                <p v-if="current(o)!.code" class="mt-1 font-mono text-xs tracking-wider text-mute">{{ groupCode(current(o)!.code!) }}</p>
-                <button v-if="o.status === 'PAID' && tab === 'upcoming' && !current(o)!.checked_in_at" type="button" class="mt-1 inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-brand-ink underline-offset-4 hover:underline" @click="openRename(o, current(o)!)"><Pencil class="h-3.5 w-3.5" aria-hidden /> {{ t('tickets.changeHolder') }}</button>
-              </div>
-              <div v-if="o.tickets.length > 1" class="flex items-center gap-2">
-                <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('tickets.prev')" @click="page(o, -1)"><ChevronLeft class="h-4 w-4" aria-hidden /></button>
-                <span class="tabular min-w-20 text-center text-sm text-mute" aria-live="polite">{{ t('tickets.nOfM', { n: (pick[o.id] ?? 0) + 1, m: o.tickets.length }) }}</span>
-                <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('tickets.next')" @click="page(o, 1)"><ChevronRight class="h-4 w-4" aria-hidden /></button>
-              </div>
-            </template>
-            <p v-else class="text-center text-sm text-mute">{{ t('tickets.qrAfterPayment') }}</p>
-          </div>
+          <TicketStub :order="o" :editable="tab === 'upcoming'" />
         </li>
       </ul>
       <UiPager :model-value="list.page.value" :pages="list.pages.value" :per-page="PER_PAGE" :count="rows.length" :busy="list.turning.value" scroll-to="tickets-list" @update:model-value="list.go" />
     </template>
 
-    <Teleport to="body">
-      <div v-if="editing" class="fixed inset-0 z-[70] grid place-items-end bg-night/70 backdrop-blur-sm sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="rn-h" @click.self="editing = null" @keydown.esc="editing = null">
-        <form class="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:rounded-panel sm:p-6" @submit.prevent="saveName">
-          <div class="flex items-start justify-between gap-3"><h2 id="rn-h" class="font-display text-2xl font-semibold">{{ t('tickets.rename.title') }}</h2><button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('common.close')" @click="editing = null"><X class="h-4 w-4" aria-hidden /></button></div>
-          <p class="mt-2 text-sm text-mute">{{ t('tickets.rename.body') }}</p>
-          <label for="rn" class="mt-4 block text-sm font-medium">{{ t('checkout.fullName') }}</label>
-          <input id="rn" v-model="newName" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="160" :class="inputCls" :aria-invalid="!!nameErr" />
-          <p v-if="nameErr" class="mt-2 text-sm text-bad" role="alert">{{ nameErr }}</p>
-          <div class="mt-6 flex gap-3"><UiAppButton variant="soft" block @click="editing = null">{{ t('common.cancel') }}</UiAppButton><UiAppButton type="submit" block :disabled="saving">{{ t('tickets.rename.save') }}</UiAppButton></div>
-        </form>
-      </div>
-    </Teleport>
   </div>
 </template>

@@ -1,11 +1,14 @@
 import type {
-  ApiAttendee, ApiCheckIn, ApiEventSales, ApiOrder, ApiOrderInput, ApiOrderItemInput, ApiOrderStatus, ApiOrganizerOrder, ApiPagination, ApiQuote, ApiTicket,
+  ApiAttendee, ApiCheckIn, ApiEventSales, ApiOrder, ApiOrderInput, ApiOrderItemInput, ApiOrderStatus, ApiOrganizerOrder, ApiPagination, ApiQuote, ApiReceiptLink, ApiTicket,
 } from '~/utils/api'
 
 /**
  * Buying tickets and the door, against the API (lykpass-api `app/modules/orders`). The API decides prices,
  * stock and every status: the client only shows what it answers. Its messages arrive translated, so an
  * error's `message` can be shown as it is.
+ *
+ * Buying needs no account: the buyer's own calls send the session when there is one ('optional') and the
+ * order's key when this device has it (useOrderKeys), so the owner and a guest use the same calls.
  */
 export function useTicketsApi() {
   const api = useApi()
@@ -20,15 +23,25 @@ export function useTicketsApi() {
   }
   return {
     /* The buyer */
-    quote: async (eventId: string, items: ApiOrderItemInput[]) => (await api.post<ApiQuote>('/orders/quote', { event_id: eventId, items }, true)).data,
-    place: async (body: ApiOrderInput) => (await api.post<ApiOrder>('/orders', body, true)).data,
-    order: async (id: string) => (await api.get<ApiOrder>(`/orders/${id}`, true)).data,
+    quote: async (eventId: string, items: ApiOrderItemInput[]) => (await api.post<ApiQuote>('/orders/quote', { event_id: eventId, items }, 'optional')).data,
+    /** Signed out, `buyer_name` and `buyer_email` are required; the answer's `access_key` is kept on this device. */
+    place: async (body: ApiOrderInput) => {
+      const order = (await api.post<ApiOrder>('/orders', body, 'optional')).data
+      if (order.access_key) rememberOrderKey(order.id, order.access_key, body.event_id)
+      return order
+    },
+    order: async (id: string) => (await api.get<ApiOrder>(`/orders/${id}`, 'optional', orderKeyHeaders(id))).data,
     /** Asks the payment company where the payment stands; the order comes back settled when it has been paid. */
-    refresh: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/refresh`, undefined, true)).data,
-    cancel: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/cancel`, undefined, true)).data,
+    refresh: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/refresh`, undefined, 'optional', orderKeyHeaders(id))).data,
+    cancel: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/cancel`, undefined, 'optional', orderKeyHeaders(id))).data,
+    /** A short-lived link to the order's PDF receipt, in the language it was bought in. Fetch one per download. */
+    receipt: async (id: string) => (await api.get<ApiReceiptLink>(`/orders/${id}/receipt`, 'optional', orderKeyHeaders(id))).data,
+    /** "Find my tickets": the API emails the links to the orders bought with this email, to that email only. */
+    lookup: async (email: string) => { await api.post<null>('/orders/lookup', { email }) },
     /** The buyer's orders. `when`: `UPCOMING` (the event has not ended, soonest first) or `PAST` (latest first). */
     mine: (opts: { status?: ApiOrderStatus; when?: 'UPCOMING' | 'PAST'; cursor?: string | null; limit?: number } = {}) => paged<ApiOrder>(`/orders${qs({ status: opts.status, when: opts.when, cursor: opts.cursor, limit: opts.limit ?? 20 })}`),
-    renameTicket: async (ticketId: string, holderName: string) => (await api.patch<ApiTicket>(`/tickets/${ticketId}`, { holder_name: holderName })).data,
+    renameTicket: async (ticketId: string, holderName: string, orderId?: string) =>
+      (await api.patch<ApiTicket>(`/tickets/${ticketId}`, { holder_name: holderName }, 'optional', orderId ? orderKeyHeaders(orderId) : undefined)).data,
 
     /* The organizer and the door */
     attendees: (eventId: string, opts: { q?: string; checkedIn?: boolean | null; cursor?: string | null; limit?: number } = {}) =>

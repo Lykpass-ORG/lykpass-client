@@ -12,7 +12,7 @@
     "placed": "Bestellt am",
     "name": "Name auf der Bestellung",
     "total": "Bezahlt gesamt",
-    "receiptNote": "Ein Beleg mit diesen Angaben wurde dir per E-Mail geschickt. Bewahre ihn auf.",
+    "receiptNote": "Sobald die Bestellung bezahlt ist, schicken wir dir einen Beleg per E-Mail.",
     "cancel": {
       "title": "Bestellung stornieren?",
       "body": "Die reservierten Tickets gehen zurück in den Verkauf. Es wurde nichts abgebucht.",

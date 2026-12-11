@@ -21,7 +21,11 @@ export const onSessionLost = (fn: () => void) => { sessionLostHandlers.add(fn) }
 let persistTokens: (t: TokenPair | null) => void = () => {}
 export const setTokenPersister = (fn: (t: TokenPair | null) => void) => { persistTokens = fn }
 
-interface CallOptions { method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown; auth?: boolean }
+/**
+ * `auth`: true sends the session (and fails without one); 'optional' sends it when there is one, so the
+ * same call works signed in and signed out (buying without an account). `headers`: extra ones, e.g. an order's key.
+ */
+interface CallOptions { method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown; auth?: boolean | 'optional'; headers?: Record<string, string> }
 
 export function useApi() {
   const base = String(useRuntimeConfig().public.apiBase).replace(/\/$/, '')
@@ -43,6 +47,7 @@ export function useApi() {
           ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
           ...(token && session.value.organizerId ? { 'X-Organizer-Id': session.value.organizerId } : {}),
+          ...opts.headers,
         },
         body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
       })
@@ -84,6 +89,7 @@ export function useApi() {
   const call = async <T>(path: string, opts: CallOptions = {}): Promise<ApiEnvelope<T>> => {
     if (!opts.auth) return raw<T>(path, opts)
     let tokens = session.value.tokens
+    if (!tokens && opts.auth === 'optional') return raw<T>(path, opts)
     if (!tokens) throw new ApiError('UNAUTHENTICATED', '', 401)
     // Refresh a little early so a request never leaves with a token about to expire in flight.
     if (new Date(tokens.access_token_expires_at).getTime() - Date.now() < 20_000) tokens = (await refresh()) ?? tokens
@@ -99,10 +105,10 @@ export function useApi() {
 
   return {
     call,
-    get: <T>(path: string, auth = false) => call<T>(path, { auth }),
-    post: <T>(path: string, body?: unknown, auth = false) => call<T>(path, { method: 'POST', body, auth }),
+    get: <T>(path: string, auth: CallOptions['auth'] = false, headers?: Record<string, string>) => call<T>(path, { auth, headers }),
+    post: <T>(path: string, body?: unknown, auth: CallOptions['auth'] = false, headers?: Record<string, string>) => call<T>(path, { method: 'POST', body, auth, headers }),
     put: <T>(path: string, body?: unknown, auth = true) => call<T>(path, { method: 'PUT', body, auth }),
-    patch: <T>(path: string, body?: unknown, auth = true) => call<T>(path, { method: 'PATCH', body, auth }),
+    patch: <T>(path: string, body?: unknown, auth: CallOptions['auth'] = true, headers?: Record<string, string>) => call<T>(path, { method: 'PATCH', body, auth, headers }),
     del: <T>(path: string, auth = true) => call<T>(path, { method: 'DELETE', auth }),
   }
 }
