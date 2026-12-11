@@ -8,7 +8,6 @@ const slug = ref(list.value[0]?.slug ?? '')
 // The list is read from the API after the page opens: pick the first event once it is there, and again if the chosen one goes.
 watch(list, (now) => { if (!now.some((e) => e.slug === slug.value)) slug.value = now[0]?.slug ?? '' })
 const ev = computed(() => list.value.find((e) => e.slug === slug.value))
-const eventOptions = computed(() => list.value.map((e) => ({ value: e.slug, label: e.title, hint: [fmtDate(e.startsAt, undefined, e.timezone), placeLabel(e)].filter(Boolean).join(' · ') })))
 watch(slug, () => (draft.value = null))
 const over = computed(() => !!ev.value && (['ended', 'cancelled'].includes(ev.value.status) || new Date(ev.value.endsAt) < new Date()))
 const thinking = ref(false)
@@ -54,8 +53,8 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
     <p class="mt-1 text-mute">{{ t('org.marketing.intro') }}</p>
 
     <div class="mt-8 flex flex-wrap items-end gap-3">
-      <div class="min-w-0 flex-1 basis-56"><label for="evs" class="text-sm font-medium">{{ t('org.attendees.event') }}</label><UiAppSelect id="evs" v-model="slug" :options="eventOptions" :label="t('org.attendees.event')" /></div>
-      <UiAppButton size="lg" class="w-full sm:w-auto" :disabled="thinking || !ev || over" @click="gen"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('org.marketing.drafting') : t('org.marketing.draft') }}</UiAppButton>
+      <div class="min-w-0 flex-1 basis-56"><label for="evs" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evs" v-model="slug" :events="list" :label="t('org.attendees.event')" /></div>
+      <UiAppButton size="lg" class="w-full sm:min-h-[3.875rem] sm:w-auto" :disabled="thinking || !ev || over" @click="gen"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('org.marketing.drafting') : t('org.marketing.draft') }}</UiAppButton>
     </div>
 
     <p v-if="over" class="mt-4 flex items-start gap-2 rounded-card bg-warn-tint p-4 text-sm text-warn" role="status"><Info class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('org.marketing.over') }}</p>

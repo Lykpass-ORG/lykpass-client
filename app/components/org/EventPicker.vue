@@ -121,9 +121,9 @@ const phaseText = (e: LykEvent, p: Phase) => (p === 'past' ? statusLabel(e.statu
             </div>
             <p class="sr-only" aria-live="polite">{{ q ? t('org.eventPicker.results', { n: count }, count) : '' }}</p>
 
-            <div :id="`${uid}-list`" role="listbox" :aria-label="label" class="min-h-0 flex-1 overflow-y-auto overscroll-contain" :class="sheet ? 'px-2 pb-[max(1rem,env(safe-area-inset-bottom))]' : 'max-h-[24rem] p-1.5'">
+            <div :id="`${uid}-list`" role="listbox" :aria-label="label" class="min-h-0 flex-1 overflow-y-auto overscroll-contain" :class="sheet ? 'px-2 pb-[max(1rem,env(safe-area-inset-bottom))]' : 'max-h-[24rem] px-1.5 pb-1.5'">
               <div v-for="g in groups" :key="g.phase" role="group" :aria-labelledby="`${uid}-g-${g.phase}`" class="[&+&]:mt-1.5">
-                <p :id="`${uid}-g-${g.phase}`" class="sticky top-0 z-[1] flex items-center gap-2 bg-surface/95 px-3 pb-1 pt-2 text-[0.72rem] font-semibold text-mute backdrop-blur" :class="sheet ? '' : 'first:pt-1'">
+                <p :id="`${uid}-g-${g.phase}`" class="sticky top-0 z-[1] flex items-center gap-2 bg-surface/95 px-3 pb-1 pt-2 text-[0.72rem] font-semibold text-mute backdrop-blur">
                   <i class="h-1.5 w-1.5 rounded-full" :class="dot[g.phase]" aria-hidden="true" />{{ t(`org.eventPicker.groups.${g.phase}`) }}<span class="font-normal tabular">{{ fmtNumber(g.items.length) }}</span>
                 </p>
                 <div v-for="e in g.items" :id="`${uid}-${e.slug}`" :key="e.slug" role="option" :aria-selected="e.slug === model" :data-active="position(e.slug) === active"
