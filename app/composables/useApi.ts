@@ -28,11 +28,14 @@ export function useApi() {
   const session = useSessionState()
   const nuxt = useNuxtApp()
   const lang = () => String(unref(nuxt.$i18n?.locale) ?? 'en')
+  // `?lang=` outranks the account's saved language on the API, so its messages (toasts, errors) and the
+  // pages it sends people to (Didit, Stripe's way back) follow the language of the page, not the profile.
+  const withLang = (path: string) => (/[?&]lang=/.test(path) ? path : `${path}${path.includes('?') ? '&' : '?'}lang=${encodeURIComponent(lang())}`)
 
   const raw = async <T>(path: string, opts: CallOptions, token?: string): Promise<ApiEnvelope<T>> => {
     let res: Response
     try {
-      res = await fetch(`${base}${path}`, {
+      res = await fetch(`${base}${withLang(path)}`, {
         method: opts.method ?? 'GET',
         headers: {
           Accept: 'application/json',
