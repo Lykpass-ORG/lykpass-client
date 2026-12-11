@@ -136,6 +136,7 @@
     },
     "categories": {
       "events": "Eventos y entradas",
+      "orders": "Pedidos y acceso",
       "team": "Equipo",
       "payouts": "Pagos",
       "verification": "Verificación de identidad",
@@ -891,73 +892,74 @@
   },
   "checkout": {
     "title": "Pago",
+    "backToEvent": "Volver al evento",
+    "loading": "Preparando tu pedido",
     "empty": {
       "title": "Aún no hay nada que pagar",
-      "body": "Primero elige un evento y tus entradas.",
+      "body": "Elige primero un evento y tus entradas.",
       "cta": "Ver eventos"
     },
-    "slot": {
-      "guestOf": "Invitado {n} de {total}",
-      "attendeeN": "Asistente {n}",
-      "attendee": "Asistente"
+    "signIn": {
+      "title": "Inicia sesión para obtener tus entradas",
+      "body": "Tus entradas y tu recibo se guardan en tu cuenta, así siempre los tienes en el móvil en la puerta.",
+      "login": "Iniciar sesión",
+      "signup": "Crear una cuenta",
+      "kept": "Las entradas que elegiste se guardan mientras inicias sesión."
     },
     "stock": {
       "unavailable": "Este evento ya no está disponible.",
-      "soldOut": "{tier} se acaba de agotar. Vuelve atrás para elegir otra entrada.",
-      "fewLeft": "Solo queda {n} entrada {tier} y elegiste {qty}. Vuelve atrás para cambiarlo. | Solo quedan {n} entradas {tier} y elegiste {qty}. Vuelve atrás para cambiarlo.",
-      "title": "No pudimos completar este pedido.",
+      "title": "No pudimos preparar este pedido.",
       "back": "Volver al evento"
     },
     "err": {
+      "load": "No pudimos cargar los precios. Revisa tu conexión e inténtalo de nuevo.",
+      "place": "No pudimos realizar tu pedido. No se ha cobrado nada. Inténtalo de nuevo.",
       "name": "Escribe nombre y apellido",
-      "email": "Escribe un correo válido",
-      "emailDup": "Cada persona necesita su propio correo",
-      "agree": "Acepta la política de reembolso",
+      "terms": "Acepta los Términos para continuar",
       "age": "Confirma que todos tienen {age} años o más"
     },
-    "methods": {
-      "card": {
-        "label": "Tarjeta",
-        "hint": "Paystack o Stripe, protegido por el proveedor"
-      },
-      "transfer": {
-        "label": "Transferencia bancaria",
-        "hint": "Paga con un número de cuenta de un solo uso"
-      },
-      "ussd": {
-        "label": "USSD",
-        "hint": "Marca un código desde tu teléfono"
-      }
-    },
-    "buyer": {
-      "title": "Comprador principal",
-      "body": "Reservas y asistes. Tu recibo y tu entrada se envían aquí."
-    },
-    "fullName": "Nombre completo",
-    "email": "Correo",
-    "guests": {
-      "title": "¿Quién más viene?",
-      "body": "Añade el nombre completo y el correo de cada invitado. Cada persona recibe su propia entrada y su código de acceso por correo.",
-      "nameLabel": "{label}, nombre completo"
-    },
-    "payment": {
-      "title": "Pago",
-      "note": "Los datos de tarjeta y bancarios se introducen en la página del proveedor de pago. Lykpass nunca los ve ni los guarda. Este prototipo simula el pago."
-    },
-    "agree": "He leído la política de reembolso de este evento: {policy}",
-    "ageConfirm": "Este evento es para mayores de {age}. Todos los asistentes tienen {age} años o más y llevarán un documento de identidad válido. Sin él, se deniega la entrada y el acceso en directo.",
-    "tooYoung": "Según tu perfil tienes {age} años, y este evento es para mayores de {min}. No puedes reservarlo. Si tu fecha de nacimiento es incorrecta, corrígela en {link}.",
-    "yourAccount": "tu cuenta",
-    "fixErrors": "Hay datos arriba que debes corregir antes de pagar.",
-    "paying": "Confirmando con el proveedor…",
-    "pay": "Pagar {amount}",
     "summary": {
       "title": "Resumen del pedido",
-      "admits": "(para {n} persona) | (para {n} personas)",
-      "people": "{n} persona asistirá | {n} personas asistirán",
+      "admits": "(para {n})",
+      "seller": "Vendido por {name}",
+      "fee": "Cargo por servicio",
+      "feeVat": "incl. {vat} de IVA ({rate} %)",
+      "people": "{n} persona asiste | {n} personas asisten",
       "total": "Total ({n})",
-      "recheck": "El precio y la disponibilidad se vuelven a comprobar con los datos del evento al pagar."
-    }
+      "hold": "Tus entradas quedan reservadas {n} minutos mientras pagas.",
+      "allIn": "Todos los cargos e impuestos incluidos. Sin sorpresas al pagar."
+    },
+    "buyer": {
+      "title": "Tus datos",
+      "body": "Las entradas y el recibo llegan a tu cuenta y a este correo.",
+      "holders": "¿Compras para amigos? Después puedes poner cada entrada a su nombre en Mis entradas."
+    },
+    "fullName": "Nombre completo",
+    "email": "Correo electrónico",
+    "payment": {
+      "title": "Pago",
+      "note": "Pagarás en la página segura de nuestro socio de pagos (tarjeta, transferencia o dinero móvil, según tu país). LykPass nunca ve los datos de tu tarjeta.",
+      "unavailable": "Aún no se pueden comprar entradas de pago en este país. Las entradas gratuitas sí funcionan."
+    },
+    "legal": {
+      "title": "Términos y políticas"
+    },
+    "ageConfirm": "Evento para mayores de {age}. Todos los asistentes tienen {age} años o más y llevarán un documento de identidad válido.",
+    "terms": "Acepto los {terms} y he leído la {privacy}.",
+    "termsLink": "Términos del servicio",
+    "privacyLink": "Política de privacidad",
+    "refund": {
+      "title": "Política de reembolso del organizador",
+      "none": "El organizador no ha fijado una política de reembolso. Si el evento se cancela, las entradas se reembolsan íntegramente."
+    },
+    "withdrawal": "Las entradas para un evento de ocio en una fecha fija no tienen derecho de desistimiento de 14 días. Si el evento se cancela, se te reembolsa todo, cargos incluidos.",
+    "fixErrors": "Hay datos arriba que corregir primero.",
+    "redirecting": "Abriendo el pago seguro…",
+    "placing": "Reservando tus entradas…",
+    "pay": "Pagar {amount}",
+    "getFree": "Obtener entradas gratis",
+    "payHint": "Te llevaremos a la página de pago segura para terminar.",
+    "freeHint": "Tus entradas llegan al instante."
   },
   "confirm": {
     "team": {
@@ -1145,6 +1147,73 @@
       }
     }
   },
+  "door": {
+    "intro": "Escanea entradas en la puerta y mira quién ha llegado. Cada entrada pasa una sola vez, aunque escaneen varios móviles.",
+    "scan": "Escanear entradas",
+    "noEvents": "Publica un evento para ver aquí a sus invitados.",
+    "stats": {
+      "in": "Dentro",
+      "tickets": "Entradas",
+      "orders": "Pedidos",
+      "revenue": "Venta de entradas"
+    },
+    "progress": "{pct} % dentro",
+    "tabs": {
+      "guests": "Invitados",
+      "orders": "Pedidos"
+    },
+    "searchGuests": "Nombre, correo, pedido o código",
+    "searchOrders": "Nombre, correo o número de pedido",
+    "loadFailed": "No pudimos cargar esta lista.",
+    "empty": "Aún no se han vendido entradas",
+    "emptyText": "Los invitados aparecen aquí en cuanto compran.",
+    "admits": "para {n} | para {n}",
+    "boughtBy": "comprada por {name}",
+    "inAt": "Dentro a las {time}",
+    "checkIn": "Dar acceso",
+    "more": "Ver más",
+    "undo": {
+      "title": "¿Deshacer el acceso de {name}?",
+      "body": "Úsalo si fue un error. La entrada podrá escanearse otra vez.",
+      "confirm": "Deshacer acceso",
+      "action": "Deshacer"
+    },
+    "noOrders": "Aún no hay pedidos",
+    "refund": {
+      "title": "¿Reembolsar el pedido {ref}?",
+      "body": "{name} recibe {amount}, cargos incluidos, y la entrada deja de valer al instante. No se puede deshacer. | {name} recibe {amount}, cargos incluidos, y las {n} entradas dejan de valer al instante. No se puede deshacer.",
+      "confirm": "Reembolsar todo",
+      "done": "Reembolso de {ref} iniciado",
+      "action": "Reembolsar"
+    },
+    "failed": "Algo salió mal. Inténtalo de nuevo.",
+    "already": {
+      "title": "{name} ya está dentro",
+      "text": "Esta entrada se escaneó a las {time}."
+    },
+    "denied": "No válida",
+    "inOf": "{n} de {m} dentro",
+    "tip": "Pon el código QR dentro del marco. Cada escaneo muestra una respuesta grande en verde o rojo.",
+    "typeCode": "Escribir un código",
+    "code": "Código de la entrada",
+    "codePlaceholder": "Código de la entrada",
+    "recent": "Últimos escaneos",
+    "camera": {
+      "starting": "Iniciando la cámara…",
+      "denied": "La cámara está bloqueada. Permítela en los ajustes del navegador o escribe los códigos.",
+      "unsupported": "Este navegador no puede usar la cámara. Escribe los códigos.",
+      "torch": "Linterna"
+    },
+    "csv": {
+      "name": "Nombre en la entrada",
+      "buyer": "Comprada por",
+      "email": "Correo del comprador",
+      "tier": "Entrada",
+      "admits": "Personas",
+      "reference": "Pedido",
+      "checkedIn": "Entró a las"
+    }
+  },
   "event": {
     "bar": {
       "get": "Elegir entradas",
@@ -1245,7 +1314,9 @@
       "groupNote": "Al pagar añadirás el nombre completo y el correo de cada asistente. Cada persona recibe su propia entrada.",
       "checkout": "Continuar al pago",
       "select": "Elige entradas",
-      "confirmed": "Precio y disponibilidad confirmados al pagar"
+      "confirmed": "Precio y disponibilidad confirmados al pagar",
+      "inclFee": "incl. {fee} de cargo por servicio",
+      "allIn": "Todos los cargos incluidos"
     },
     "similar": "También te puede gustar",
     "qa": {
@@ -1404,6 +1475,62 @@
     "empty": "Estás al día.",
     "more": "Ver anteriores",
     "now": "Ahora mismo"
+  },
+  "order": {
+    "title": "Tu pedido",
+    "loadFailed": "Algo salió mal. Inténtalo de nuevo.",
+    "notFound": "No pudimos abrir este pedido",
+    "loading": "Cargando tu pedido",
+    "myTickets": "Mis entradas",
+    "showTickets": "Ver mi entrada | Ver mis {n} entradas",
+    "tryAgain": "Elegir entradas de nuevo",
+    "reference": "Pedido",
+    "seller": "Vendedor",
+    "placed": "Realizado",
+    "name": "Nombre en el pedido",
+    "total": "Total pagado",
+    "receiptNote": "Te enviamos por correo un recibo con estos datos. Guárdalo.",
+    "cancel": {
+      "title": "¿Cancelar este pedido?",
+      "body": "Las entradas reservadas vuelven a la venta. No se ha cobrado nada.",
+      "confirm": "Cancelar pedido",
+      "keep": "Mantenerlo",
+      "done": "Pedido cancelado",
+      "action": "Cancelar pedido"
+    },
+    "paid": {
+      "title": "¡Vas a ir!",
+      "titleFree": "¡Estás en la lista!",
+      "body": "Tus entradas están listas y una confirmación va de camino a {email}."
+    },
+    "pending": {
+      "title": "Confirmando tu pago…",
+      "body": "Suele tardar unos segundos. Deja esta página abierta.",
+      "leftTitle": "Pago sin terminar",
+      "leftBody": "Tus entradas están reservadas hasta las {time}. Termina el pago para conservarlas.",
+      "leftBodyNoTime": "Tus entradas están reservadas un rato. Termina el pago para conservarlas.",
+      "resume": "Terminar el pago",
+      "checkAgain": "Comprobar de nuevo"
+    },
+    "expired": {
+      "title": "Se acabó el tiempo para pagar",
+      "body": "Las entradas volvieron a la venta. No se te cobró nada."
+    },
+    "cancelled": {
+      "title": "Pedido cancelado",
+      "body": "No se te cobró nada."
+    },
+    "refunding": {
+      "title": "Reembolso en camino"
+    },
+    "refunded": {
+      "title": "Reembolsado"
+    },
+    "reason": {
+      "EVENT_CANCELLED": "El evento se canceló, así que todo el pedido se reembolsa, cargos incluidos, a tu método de pago.",
+      "ORGANIZER": "El organizador reembolsó este pedido íntegro, cargos incluidos, a tu método de pago.",
+      "LATE_PAYMENT": "Tu pago llegó cuando las entradas ya se habían agotado, así que se reembolsa íntegro a tu método de pago."
+    }
   },
   "org": {
     "layout": {
@@ -3065,56 +3192,62 @@
   },
   "tickets": {
     "title": "Mis entradas",
-    "paidNotice": "Pago confirmado. Cada asistente ha recibido su propia entrada por correo.",
+    "loading": "Cargando tus entradas",
+    "failed": "No pudimos cargar tus entradas.",
+    "signIn": {
+      "title": "Inicia sesión para ver tus entradas",
+      "body": "Las entradas que compras se guardan en tu cuenta.",
+      "cta": "Iniciar sesión"
+    },
     "empty": {
       "title": "Aún no tienes entradas",
-      "body": "Cuando reserves un evento, aquí aparecerán tus entradas y el botón Unirse en directo.",
+      "body": "Cuando reserves un evento, tus entradas aparecerán aquí, listas para escanear en la puerta.",
       "cta": "Buscar un evento"
     },
+    "tabs": {
+      "upcoming": "Próximos",
+      "past": "Pasados"
+    },
+    "brightness": "En la puerta, sube el brillo de la pantalla. Una captura del código también sirve.",
+    "noneUpcoming": "Nada próximamente.",
+    "nonePast": "Aún no hay eventos pasados.",
     "status": {
-      "paid": "Válida",
-      "refundRequested": "Reembolso solicitado",
-      "refunded": "Reembolsada"
+      "PENDING": "Pendiente de pago",
+      "PAID": "Válida",
+      "EXPIRED": "Caducado",
+      "CANCELLED": "Cancelado",
+      "REFUNDING": "Reembolso en camino",
+      "REFUNDED": "Reembolsado"
     },
-    "join": {
-      "revoked": "Acceso revocado",
-      "cancelled": "Evento cancelado",
-      "ended": "Evento terminado",
-      "replay": "Ver la repetición · queda {n} día | Ver la repetición · quedan {n} días",
-      "replayClosed": "Repetición ya no disponible",
-      "live": "Unirse en directo",
-      "opens": "Se abre {n} min antes del inicio"
-    },
-    "groupPeople": "{tier} · {n} persona | {tier} · {n} personas",
+    "eventCancelled": "Evento cancelado",
+    "soldBy": "Vendido por {name}",
     "dl": {
-      "ticket": "Entrada",
-      "bookedBy": "Reservada por",
+      "ticket": "Entradas",
+      "admits": "Admite",
       "paid": "Pagado"
     },
-    "attendees": "{n} asistente | {n} asistentes",
-    "you": "Tú",
-    "changeHolder": "Cambiar titular",
-    "online": {
-      "title": "Acceso online",
-      "body": "Cada asistente se une desde la entrada que recibió por correo. Un stream activo por entrada."
-    },
-    "requestRefund": "Pedir reembolso",
-    "askSupport": "Contactar con soporte",
-    "qrNote": "Código de ejemplo en este prototipo. Los invitados tienen el suyo.",
-    "qrAria": "Código QR de la entrada (ejemplo)",
-    "transfer": {
-      "title": "Cambiar el titular de esta entrada",
-      "body": "El acceso de {name}, incluido Unirse en directo, se corta. El nuevo titular recibe su propia entrada por correo.",
-      "name": "Nombre completo del nuevo titular",
-      "email": "Correo de la nueva persona",
-      "errName": "Escribe el nombre completo del nuevo titular y un correo válido.",
-      "errDup": "Ese correo ya tiene una entrada en este pedido."
-    },
-    "refund": {
-      "title": "¿Pedir un reembolso?",
-      "policy": "Política: {policy}",
-      "body": "Se reembolsa el pedido completo ({n} entrada). Esto envía una solicitud. Un administrador decide, y los reembolsos se hacen a través del proveedor de pago. El acceso sigue siendo válido hasta que se apruebe. | Se reembolsa el pedido completo ({n} entradas). Esto envía una solicitud. Un administrador decide, y los reembolsos se hacen a través del proveedor de pago. El acceso sigue siendo válido hasta que se apruebe.",
-      "send": "Enviar solicitud"
+    "people": "{n} persona | {n} personas",
+    "addToCalendar": "Añadir al calendario",
+    "directions": "Cómo llegar",
+    "receipt": "Recibo",
+    "askSupport": "Ayuda",
+    "refundPolicy": "Política de reembolso",
+    "refundHow": "Para pedir un reembolso, contacta con el organizador o con nuestro soporte indicando tu número de pedido.",
+    "qrFor": "Código QR de la entrada de {name}",
+    "qrAria": "Código QR de la entrada",
+    "qrAfterPayment": "Tu código QR aparece cuando se confirma el pago.",
+    "qrVoid": "Esta entrada ya no es válida.",
+    "scannedAt": "Entró a las {time}",
+    "changeHolder": "Cambiar nombre",
+    "prev": "Entrada anterior",
+    "next": "Entrada siguiente",
+    "nOfM": "{n} de {m}",
+    "rename": {
+      "title": "¿De quién es esta entrada?",
+      "body": "Pon el nombre de quien la usará. Su nombre aparece en la puerta.",
+      "save": "Guardar nombre",
+      "done": "Nombre actualizado",
+      "failed": "No pudimos cambiar el nombre. Inténtalo de nuevo."
     }
   },
   "ui": {

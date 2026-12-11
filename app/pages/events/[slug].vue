@@ -132,7 +132,7 @@ usePageSeo(() => {
         offers: e.tiers.filter((x) => !x.hidden).map((x) => ({
           '@type': 'Offer',
           name: x.name,
-          price: x.price,
+          price: allIn(x),
           priceCurrency: e.currency,
           availability: `https://schema.org/${availability(x)}`,
           validFrom: x.salesStartsAt ?? e.publishedAt ?? undefined,
@@ -178,7 +178,9 @@ const step = (r: { tier: TicketTier; min: number; max: number }, d: 1 | -1) => {
   qty[r.tier.id] = next < r.min ? (d > 0 ? Math.min(r.min, r.max) : 0) : Math.min(r.max, next)
 }
 const lines = computed(() => rows.value.filter((r) => r.state === 'on-sale' && (qty[r.tier.id] ?? 0) > 0).map((r) => ({ tier: r.tier, qty: qty[r.tier.id]! })))
-const total = computed(() => lines.value.reduce((s, l) => s + l.tier.price * l.qty, 0))
+/** What one ticket costs the buyer: its price plus LykPass's service fee (VAT included). Shown everywhere, so the price seen is the price paid. */
+const allIn = (x: TicketTier) => x.price + (x.fee ?? 0)
+const total = computed(() => lines.value.reduce((s, l) => s + allIn(l.tier) * l.qty, 0))
 const count = computed(() => lines.value.reduce((s, l) => s + l.qty, 0))
 const people = computed(() => lines.value.reduce((s, l) => s + l.qty * l.tier.groupSize, 0))
 const checkout = () => {
@@ -353,7 +355,7 @@ const h2 = 'font-display text-3xl font-semibold'
             <p class="meta px-5 pb-2">{{ t('event.closed.prices') }}</p>
             <ul>
               <li v-for="r in rows" :key="r.tier.id" class="flex items-baseline justify-between gap-4 border-t border-line px-5 py-3 text-sm text-mute">
-                <span class="min-w-0 [overflow-wrap:anywhere]">{{ r.tier.name }}</span><span class="tabular shrink-0" :class="blockKind === 'paused' ? '' : 'line-through decoration-ink/30'">{{ naira(r.tier.price, cur) }}</span>
+                <span class="min-w-0 [overflow-wrap:anywhere]">{{ r.tier.name }}</span><span class="tabular shrink-0" :class="blockKind === 'paused' ? '' : 'line-through decoration-ink/30'">{{ naira(allIn(r.tier), cur) }}</span>
               </li>
             </ul>
           </template>
@@ -375,8 +377,9 @@ const h2 = 'font-display text-3xl font-semibold'
                   <p v-if="r.tier.description" class="text-sm text-mute [overflow-wrap:anywhere]">{{ r.tier.description }}</p>
                 </div>
                 <div class="shrink-0 text-right">
-                  <p class="tabular font-display text-2xl font-semibold leading-none" :class="r.state === 'on-sale' ? '' : 'text-mute'">{{ naira(r.tier.price, cur) }}</p>
-                  <p v-if="r.tier.groupSize > 1 && r.tier.price > 0" class="tabular mt-1 text-xs text-mute">{{ t('event.tickets.each', { price: naira(Math.round(r.tier.price / r.tier.groupSize), cur) }) }}</p>
+                  <p class="tabular font-display text-2xl font-semibold leading-none" :class="r.state === 'on-sale' ? '' : 'text-mute'">{{ naira(allIn(r.tier), cur) }}</p>
+                  <p v-if="r.tier.fee" class="tabular mt-1 text-xs text-mute">{{ t('event.tickets.inclFee', { fee: fmtNaira(r.tier.fee, cur) }) }}</p>
+                  <p v-if="r.tier.groupSize > 1 && r.tier.price > 0" class="tabular mt-1 text-xs text-mute">{{ t('event.tickets.each', { price: naira(Math.round(allIn(r.tier) / r.tier.groupSize), cur) }) }}</p>
                 </div>
               </div>
               <ul v-if="r.tier.perks.length" class="mt-2 flex flex-wrap gap-x-3 gap-y-1"><li v-for="p in r.tier.perks" :key="p" class="text-xs text-mute [overflow-wrap:anywhere]">{{ p }}</li></ul>
@@ -403,6 +406,7 @@ const h2 = 'font-display text-3xl font-semibold'
           <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
           <div class="p-5">
             <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><span class="text-sm text-mute">{{ t('event.tickets.count', count) }}, {{ t('event.tickets.people', people) }}</span><span class="tabular font-display text-4xl font-semibold leading-none">{{ count ? naira(total, cur) : fmtNaira(0, cur) }}</span></div>
+            <p v-if="count && lines.some((l) => l.tier.fee)" class="mt-1 text-right text-xs text-mute">{{ t('event.tickets.allIn') }}</p>
             <p v-if="people > 1" class="mt-3 flex items-start gap-2 text-xs text-mute"><Users class="mt-0.5 h-3.5 w-3.5 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('event.tickets.groupNote') }}</p>
             <UiAppButton size="lg" block class="mt-4" :disabled="count === 0" @click="checkout">{{ count ? t('event.tickets.checkout') : idle || t('event.tickets.select') }}</UiAppButton>
             <p class="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-mute"><Clock class="h-3.5 w-3.5 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('event.tickets.confirmed') }}</p>

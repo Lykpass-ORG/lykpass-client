@@ -1,7 +1,6 @@
-/** Prototype persistence: keep the cart for the tab and orders on this device so a refresh doesn't lose them. */
+/** Keep the cart for the tab (so signing in mid-checkout doesn't lose it) and a few preferences on this device. Orders live in the API. */
 export default defineNuxtPlugin(() => {
   const cart = useCart()
-  const orders = useOrders()
   const load = <T>(store: Storage, key: string): T | null => {
     try { const v = store.getItem(key); return v ? (JSON.parse(v) as T) : null } catch { return null }
   }
@@ -9,8 +8,8 @@ export default defineNuxtPlugin(() => {
 
   const c = load<typeof cart.value>(sessionStorage, 'lyk-cart')
   if (c) cart.value = c
-  const o = load<typeof orders.value>(localStorage, 'lyk-orders')
-  if (o) orders.value = o.filter((x) => Array.isArray((x as { attendees?: unknown }).attendees))
+  // Orders made on this device before checkout used the API are dropped: they were never real.
+  try { localStorage.removeItem('lyk-orders') } catch { /* private mode */ }
   const priv = usePrivacy()
   const pv = load<typeof priv.value>(localStorage, 'lyk-privacy')
   if (pv) priv.value = pv
@@ -24,7 +23,6 @@ export default defineNuxtPlugin(() => {
       checkins: Object.fromEntries(Object.entries(og.checkins ?? {}).map(([k, v]) => [k, typeof v === 'number' ? v : Date.now()])),
       patches: {}, tierEdits: {}, team: og.team?.length ? og.team : base.team, role: og.role ?? 'owner', payouts: og.payouts ?? {}, payoutAccount: og.payoutAccount ?? 'none' }
   }
-  applyInventory(orders.value)
   for (const sc of ['org', 'attendee'] as const) {
     const acc = useAccount(sc)
     const v = load<typeof acc.value>(localStorage, `lyk-acct-${sc}`)
@@ -41,5 +39,4 @@ export default defineNuxtPlugin(() => {
   watch(flags, (v) => save(localStorage, 'lyk-ai-flags', v), { deep: true })
   watch(org, (v) => save(localStorage, 'lyk-org', v), { deep: true })
   watch(cart, (v) => save(sessionStorage, 'lyk-cart', v), { deep: true })
-  watch(orders, (v) => save(localStorage, 'lyk-orders', v), { deep: true })
 })

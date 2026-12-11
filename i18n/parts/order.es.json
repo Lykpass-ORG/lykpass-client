@@ -1,0 +1,58 @@
+{
+  "order": {
+    "title": "Tu pedido",
+    "loadFailed": "Algo salió mal. Inténtalo de nuevo.",
+    "notFound": "No pudimos abrir este pedido",
+    "loading": "Cargando tu pedido",
+    "myTickets": "Mis entradas",
+    "showTickets": "Ver mi entrada | Ver mis {n} entradas",
+    "tryAgain": "Elegir entradas de nuevo",
+    "reference": "Pedido",
+    "seller": "Vendedor",
+    "placed": "Realizado",
+    "name": "Nombre en el pedido",
+    "total": "Total pagado",
+    "receiptNote": "Te enviamos por correo un recibo con estos datos. Guárdalo.",
+    "cancel": {
+      "title": "¿Cancelar este pedido?",
+      "body": "Las entradas reservadas vuelven a la venta. No se ha cobrado nada.",
+      "confirm": "Cancelar pedido",
+      "keep": "Mantenerlo",
+      "done": "Pedido cancelado",
+      "action": "Cancelar pedido"
+    },
+    "paid": {
+      "title": "¡Vas a ir!",
+      "titleFree": "¡Estás en la lista!",
+      "body": "Tus entradas están listas y una confirmación va de camino a {email}."
+    },
+    "pending": {
+      "title": "Confirmando tu pago…",
+      "body": "Suele tardar unos segundos. Deja esta página abierta.",
+      "leftTitle": "Pago sin terminar",
+      "leftBody": "Tus entradas están reservadas hasta las {time}. Termina el pago para conservarlas.",
+      "leftBodyNoTime": "Tus entradas están reservadas un rato. Termina el pago para conservarlas.",
+      "resume": "Terminar el pago",
+      "checkAgain": "Comprobar de nuevo"
+    },
+    "expired": {
+      "title": "Se acabó el tiempo para pagar",
+      "body": "Las entradas volvieron a la venta. No se te cobró nada."
+    },
+    "cancelled": {
+      "title": "Pedido cancelado",
+      "body": "No se te cobró nada."
+    },
+    "refunding": {
+      "title": "Reembolso en camino"
+    },
+    "refunded": {
+      "title": "Reembolsado"
+    },
+    "reason": {
+      "EVENT_CANCELLED": "El evento se canceló, así que todo el pedido se reembolsa, cargos incluidos, a tu método de pago.",
+      "ORGANIZER": "El organizador reembolsó este pedido íntegro, cargos incluidos, a tu método de pago.",
+      "LATE_PAYMENT": "Tu pago llegó cuando las entradas ya se habían agotado, así que se reembolsa íntegro a tu método de pago."
+    }
+  }
+}

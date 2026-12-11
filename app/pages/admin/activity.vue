@@ -10,7 +10,7 @@ const localePath = useLocalePath()
 const route = useRoute()
 const audit = useAudit()
 const q = useAuditQuery()
-const categories: AuditCategory[] = ['events', 'team', 'payouts', 'verification', 'profile', 'account', 'security', 'platform']
+const categories: AuditCategory[] = ['events', 'orders', 'team', 'payouts', 'verification', 'profile', 'account', 'security', 'platform']
 
 // The session lives in the browser: read it there first, and send someone signed out to sign in.
 const ready = ref(false)

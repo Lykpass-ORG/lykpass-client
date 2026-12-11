@@ -1,0 +1,69 @@
+{
+  "door": {
+    "intro": "Scanne Tickets am Einlass und sieh, wer schon da ist. Jedes Ticket kommt nur einmal rein, auch mit mehreren Handys.",
+    "scan": "Tickets scannen",
+    "noEvents": "Veröffentliche ein Event, um seine Gäste hier zu sehen.",
+    "stats": {
+      "in": "Drin",
+      "tickets": "Tickets",
+      "orders": "Bestellungen",
+      "revenue": "Ticketumsatz"
+    },
+    "progress": "{pct} % eingelassen",
+    "tabs": {
+      "guests": "Gäste",
+      "orders": "Bestellungen"
+    },
+    "searchGuests": "Name, E-Mail, Bestellung oder Code",
+    "searchOrders": "Name, E-Mail oder Bestellnummer",
+    "loadFailed": "Diese Liste konnte nicht geladen werden.",
+    "empty": "Noch keine Tickets verkauft",
+    "emptyText": "Gäste erscheinen hier, sobald sie kaufen.",
+    "admits": "für {n} | für {n}",
+    "boughtBy": "gekauft von {name}",
+    "inAt": "Drin seit {time}",
+    "checkIn": "Einlassen",
+    "more": "Mehr anzeigen",
+    "undo": {
+      "title": "Einlass von {name} rückgängig machen?",
+      "body": "Für Versehen gedacht. Das Ticket kann danach wieder gescannt werden.",
+      "confirm": "Einlass rückgängig machen",
+      "action": "Rückgängig"
+    },
+    "noOrders": "Noch keine Bestellungen",
+    "refund": {
+      "title": "Bestellung {ref} erstatten?",
+      "body": "{name} bekommt {amount} inklusive Gebühren zurück, und das Ticket ist sofort ungültig. Das lässt sich nicht rückgängig machen. | {name} bekommt {amount} inklusive Gebühren zurück, und alle {n} Tickets sind sofort ungültig. Das lässt sich nicht rückgängig machen.",
+      "confirm": "Vollständig erstatten",
+      "done": "Erstattung für {ref} gestartet",
+      "action": "Erstatten"
+    },
+    "failed": "Da ist etwas schiefgelaufen. Bitte versuch es noch einmal.",
+    "already": {
+      "title": "{name} ist schon drin",
+      "text": "Dieses Ticket wurde um {time} gescannt."
+    },
+    "denied": "Ungültig",
+    "inOf": "{n} von {m} drin",
+    "tip": "Halte den QR-Code in den Rahmen. Jeder Scan zeigt eine große grüne oder rote Antwort.",
+    "typeCode": "Code eintippen",
+    "code": "Ticketcode",
+    "codePlaceholder": "Ticketcode",
+    "recent": "Letzte Scans",
+    "camera": {
+      "starting": "Kamera startet …",
+      "denied": "Die Kamera ist blockiert. Erlaube sie in den Browsereinstellungen oder tippe Codes ein.",
+      "unsupported": "Dieser Browser kann die Kamera nicht nutzen. Tippe Codes ein.",
+      "torch": "Taschenlampe"
+    },
+    "csv": {
+      "name": "Name auf dem Ticket",
+      "buyer": "Gekauft von",
+      "email": "E-Mail Käufer",
+      "tier": "Ticket",
+      "admits": "Personen",
+      "reference": "Bestellung",
+      "checkedIn": "Eingelassen um"
+    }
+  }
+}

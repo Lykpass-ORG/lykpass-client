@@ -69,7 +69,9 @@
       "groupNote": "Beim Checkout gibst du Namen und E-Mail-Adresse aller Teilnehmenden an. Jede Person bekommt ihr eigenes Ticket.",
       "checkout": "Weiter zur Kasse",
       "select": "Tickets wählen",
-      "confirmed": "Preis und Verfügbarkeit werden an der Kasse bestätigt"
+      "confirmed": "Preis und Verfügbarkeit werden an der Kasse bestätigt",
+      "inclFee": "inkl. {fee} Servicegebühr",
+      "allIn": "Alle Gebühren inklusive"
     },
     "similar": "Das könnte dir auch gefallen",
     "qa": {

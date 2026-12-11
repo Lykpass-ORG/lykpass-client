@@ -28,6 +28,7 @@
     },
     "categories": {
       "events": "Événements et billets",
+      "orders": "Commandes et contrôle d’accès",
       "team": "Équipe",
       "payouts": "Versements",
       "verification": "Vérification d’identité",

@@ -73,7 +73,7 @@ export function toLykEvent(a: ApiEvent): LykEvent {
     tiers: a.tiers.map((t) => ({
       id: t.id, name: t.name, preset: (PRESETS as readonly string[]).includes(t.preset) ? (t.preset as TierPreset) : 'custom',
       groupSize: t.group_size, capacity: t.capacity, remaining: t.remaining, description: t.description,
-      price: fromMinor(t.price, a.currency), maxPerOrder: t.max_per_order, minPerOrder: t.min_per_order ?? 1,
+      price: fromMinor(t.price, a.currency), fee: fromMinor(t.fee ?? 0, a.currency), maxPerOrder: t.max_per_order, minPerOrder: t.min_per_order ?? 1,
       salesStartsAt: t.sales_starts_at ?? null, salesEndsAt: t.sales_ends_at ?? null, saleStatus: SALE[t.sale_status] ?? 'on-sale',
       hidden: !!t.hidden, ...(t.sold != null ? { sold: t.sold } : {}), perks: t.perks,
     })),

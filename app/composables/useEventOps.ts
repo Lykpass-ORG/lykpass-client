@@ -19,7 +19,7 @@ export type OfferState = 'cancelled' | 'ended' | 'paused' | 'on-sale' | 'schedul
  * nothing is, 0 when a free ticket is). Tiers not yet on sale count towards the price: "From ₦5,000".
  */
 export function eventOffer(e: Pick<LykEvent, 'status' | 'endsAt' | 'salesPaused' | 'tiers'>): { state: OfferState; from: number | null } {
-  const tiers = e.tiers.filter((t) => !t.hidden).map((t) => ({ price: t.price, state: tierState(t) }))
+  const tiers = e.tiers.filter((t) => !t.hidden).map((t) => ({ price: t.price + (t.fee ?? 0), state: tierState(t) }))
   const open = tiers.filter((t) => t.state === 'on-sale' || t.state === 'scheduled')
   const from = open.length ? Math.min(...open.map((t) => t.price)) : null
   const state: OfferState = e.status === 'cancelled' ? 'cancelled' : isOver(e) ? 'ended' : e.salesPaused ? 'paused'

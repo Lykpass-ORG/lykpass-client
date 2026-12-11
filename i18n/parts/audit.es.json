@@ -28,6 +28,7 @@
     },
     "categories": {
       "events": "Eventos y entradas",
+      "orders": "Pedidos y acceso",
       "team": "Equipo",
       "payouts": "Pagos",
       "verification": "Verificación de identidad",

@@ -69,7 +69,9 @@
       "groupNote": "At checkout you'll add the full name and email of everyone attending. Each person gets their own ticket.",
       "checkout": "Continue to checkout",
       "select": "Select tickets",
-      "confirmed": "Price and availability confirmed at checkout"
+      "confirmed": "Price and availability confirmed at checkout",
+      "inclFee": "incl. {fee} service fee",
+      "allIn": "All fees included"
     },
     "similar": "You might also like",
     "qa": {

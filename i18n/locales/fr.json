@@ -136,6 +136,7 @@
     },
     "categories": {
       "events": "Événements et billets",
+      "orders": "Commandes et contrôle d’accès",
       "team": "Équipe",
       "payouts": "Versements",
       "verification": "Vérification d’identité",
@@ -891,73 +892,74 @@
   },
   "checkout": {
     "title": "Paiement",
+    "backToEvent": "Retour à l’événement",
+    "loading": "Préparation de votre commande",
     "empty": {
       "title": "Rien à payer pour l’instant",
       "body": "Choisissez d’abord un événement et vos billets.",
-      "cta": "Parcourir les événements"
+      "cta": "Voir les événements"
     },
-    "slot": {
-      "guestOf": "Invité {n} sur {total}",
-      "attendeeN": "Participant {n}",
-      "attendee": "Participant"
+    "signIn": {
+      "title": "Connectez-vous pour obtenir vos billets",
+      "body": "Vos billets et votre reçu sont gardés dans votre compte : ils sont toujours sur votre téléphone à l’entrée.",
+      "login": "Se connecter",
+      "signup": "Créer un compte",
+      "kept": "Les billets choisis sont conservés pendant la connexion."
     },
     "stock": {
       "unavailable": "Cet événement n’est plus disponible.",
-      "soldOut": "{tier} vient d’être épuisé. Revenez en arrière pour choisir un autre billet.",
-      "fewLeft": "Il ne reste que {n} billet {tier}, et vous en avez choisi {qty}. Revenez en arrière pour modifier. | Il ne reste que {n} billets {tier}, et vous en avez choisi {qty}. Revenez en arrière pour modifier.",
-      "title": "Nous n’avons pas pu finaliser cette commande.",
+      "title": "Nous n’avons pas pu préparer cette commande.",
       "back": "Retour à l’événement"
     },
     "err": {
+      "load": "Impossible de charger les prix. Vérifiez votre connexion et réessayez.",
+      "place": "Impossible de passer la commande. Rien n’a été débité. Veuillez réessayer.",
       "name": "Saisissez le prénom et le nom",
-      "email": "Saisissez un e-mail valide",
-      "emailDup": "Chaque personne doit avoir son propre e-mail",
-      "agree": "Veuillez accepter la politique de remboursement",
-      "age": "Veuillez confirmer que tout le monde a {age} ans ou plus"
+      "terms": "Veuillez accepter les Conditions pour continuer",
+      "age": "Confirmez que chaque participant a {age} ans ou plus"
     },
-    "methods": {
-      "card": {
-        "label": "Carte",
-        "hint": "Paystack ou Stripe, sécurisé par le prestataire"
-      },
-      "transfer": {
-        "label": "Virement bancaire",
-        "hint": "Payez avec un numéro de compte à usage unique"
-      },
-      "ussd": {
-        "label": "USSD",
-        "hint": "Composez un code depuis votre téléphone"
-      }
+    "summary": {
+      "title": "Récapitulatif",
+      "admits": "(admet {n})",
+      "seller": "Vendu par {name}",
+      "fee": "Frais de service",
+      "feeVat": "dont {vat} de TVA ({rate} %)",
+      "people": "{n} participant | {n} participants",
+      "total": "Total ({n})",
+      "hold": "Vos billets sont réservés {n} minutes pendant le paiement.",
+      "allIn": "Tous frais et taxes compris. Aucune surprise au paiement."
     },
     "buyer": {
-      "title": "Acheteur principal",
-      "body": "Vous réservez et vous participez. Votre reçu et votre billet sont envoyés ici."
+      "title": "Vos coordonnées",
+      "body": "Les billets et le reçu arrivent dans votre compte et à cette adresse e-mail.",
+      "holders": "Vous achetez pour des amis ? Vous pourrez mettre chaque billet à leur nom ensuite, dans Mes billets."
     },
     "fullName": "Nom complet",
     "email": "E-mail",
-    "guests": {
-      "title": "Qui d’autre vient ?",
-      "body": "Ajoutez le nom complet et l’e-mail de chaque invité. Chacun reçoit son propre billet et son code d’entrée par e-mail.",
-      "nameLabel": "{label}, nom complet"
-    },
     "payment": {
       "title": "Paiement",
-      "note": "Les données de carte et bancaires sont saisies sur la page du prestataire de paiement. Lykpass ne les voit ni ne les conserve jamais. Ce prototype simule le paiement."
+      "note": "Vous payez sur la page sécurisée de notre partenaire de paiement (carte, virement ou mobile money selon votre pays). LykPass ne voit jamais vos données de carte.",
+      "unavailable": "Les billets payants ne peuvent pas encore être achetés dans ce pays. Les billets gratuits fonctionnent."
     },
-    "agree": "J’ai lu la politique de remboursement de cet événement : {policy}",
-    "ageConfirm": "Cet événement est réservé aux {age} ans et plus. Toutes les personnes présentes ont {age} ans ou plus et apporteront une pièce d’identité valide. Sans elle, l’entrée et l’accès au direct sont refusés.",
-    "tooYoung": "Votre profil indique que vous avez {age} ans, et cet événement est réservé aux {min} ans et plus. Vous ne pouvez pas le réserver. Si votre date de naissance est erronée, corrigez-la dans {link}.",
-    "yourAccount": "votre compte",
-    "fixErrors": "Certaines informations ci-dessus doivent être corrigées avant de payer.",
-    "paying": "Confirmation auprès du prestataire…",
+    "legal": {
+      "title": "Conditions et politiques"
+    },
+    "ageConfirm": "Événement {age}+. Tous les participants ont {age} ans ou plus et présenteront une pièce d’identité valide.",
+    "terms": "J’accepte les {terms} et j’ai lu la {privacy}.",
+    "termsLink": "Conditions d’utilisation",
+    "privacyLink": "Politique de confidentialité",
+    "refund": {
+      "title": "Politique de remboursement de l’organisateur",
+      "none": "L’organisateur n’a pas fixé de politique de remboursement. Les billets sont remboursés intégralement si l’événement est annulé."
+    },
+    "withdrawal": "Les billets pour un événement de loisirs à date fixe ne bénéficient pas du droit de rétractation de 14 jours. Si l’événement est annulé, vous êtes remboursé intégralement, frais compris.",
+    "fixErrors": "Certaines informations ci-dessus sont à corriger.",
+    "redirecting": "Ouverture du paiement sécurisé…",
+    "placing": "Réservation de vos billets…",
     "pay": "Payer {amount}",
-    "summary": {
-      "title": "Récapitulatif",
-      "admits": "(pour {n} personne) | (pour {n} personnes)",
-      "people": "{n} participant | {n} participants",
-      "total": "Total ({n})",
-      "recheck": "Le prix et la disponibilité sont revérifiés auprès de la fiche de l’événement au moment du paiement."
-    }
+    "getFree": "Obtenir les billets gratuits",
+    "payHint": "Vous serez redirigé vers la page de paiement sécurisée.",
+    "freeHint": "Vos billets arrivent immédiatement."
   },
   "confirm": {
     "team": {
@@ -1145,6 +1147,73 @@
       }
     }
   },
+  "door": {
+    "intro": "Scannez les billets à l’entrée et voyez qui est arrivé. Chaque billet n’entre qu’une fois, même avec plusieurs téléphones.",
+    "scan": "Scanner les billets",
+    "noEvents": "Publiez un événement pour voir ses invités ici.",
+    "stats": {
+      "in": "Entrés",
+      "tickets": "Billets",
+      "orders": "Commandes",
+      "revenue": "Ventes de billets"
+    },
+    "progress": "{pct} % entrés",
+    "tabs": {
+      "guests": "Invités",
+      "orders": "Commandes"
+    },
+    "searchGuests": "Nom, e-mail, commande ou code",
+    "searchOrders": "Nom, e-mail ou numéro de commande",
+    "loadFailed": "Impossible de charger cette liste.",
+    "empty": "Aucun billet vendu pour l’instant",
+    "emptyText": "Les invités apparaissent ici dès leur achat.",
+    "admits": "admet {n} | admet {n}",
+    "boughtBy": "acheté par {name}",
+    "inAt": "Entré à {time}",
+    "checkIn": "Faire entrer",
+    "more": "Voir plus",
+    "undo": {
+      "title": "Annuler l’entrée de {name} ?",
+      "body": "À utiliser en cas d’erreur. Le billet pourra être scanné de nouveau.",
+      "confirm": "Annuler l’entrée",
+      "action": "Annuler"
+    },
+    "noOrders": "Aucune commande pour l’instant",
+    "refund": {
+      "title": "Rembourser la commande {ref} ?",
+      "body": "{name} récupère {amount}, frais compris, et le billet cesse aussitôt de fonctionner. C’est définitif. | {name} récupère {amount}, frais compris, et les {n} billets cessent aussitôt de fonctionner. C’est définitif.",
+      "confirm": "Rembourser en totalité",
+      "done": "Remboursement de {ref} lancé",
+      "action": "Rembourser"
+    },
+    "failed": "Un problème est survenu. Veuillez réessayer.",
+    "already": {
+      "title": "{name} est déjà entré",
+      "text": "Ce billet a été scanné à {time}."
+    },
+    "denied": "Non valide",
+    "inOf": "{n} sur {m} entrés",
+    "tip": "Placez le QR code dans le cadre. Chaque scan affiche une grande réponse verte ou rouge.",
+    "typeCode": "Saisir un code",
+    "code": "Code du billet",
+    "codePlaceholder": "Code du billet",
+    "recent": "Derniers scans",
+    "camera": {
+      "starting": "Démarrage de la caméra…",
+      "denied": "La caméra est bloquée. Autorisez-la dans les réglages du navigateur ou saisissez les codes.",
+      "unsupported": "Ce navigateur ne peut pas utiliser la caméra. Saisissez les codes.",
+      "torch": "Lampe"
+    },
+    "csv": {
+      "name": "Nom sur le billet",
+      "buyer": "Acheté par",
+      "email": "E-mail de l’acheteur",
+      "tier": "Billet",
+      "admits": "Entrées",
+      "reference": "Commande",
+      "checkedIn": "Entré à"
+    }
+  },
   "event": {
     "bar": {
       "get": "Choisir mes billets",
@@ -1245,7 +1314,9 @@
       "groupNote": "Au paiement, vous indiquerez le nom complet et l’e-mail de chaque participant. Chacun reçoit son propre billet.",
       "checkout": "Passer au paiement",
       "select": "Choisir des billets",
-      "confirmed": "Prix et disponibilité confirmés au paiement"
+      "confirmed": "Prix et disponibilité confirmés au paiement",
+      "inclFee": "dont {fee} de frais de service",
+      "allIn": "Tous frais compris"
     },
     "similar": "Vous aimerez aussi",
     "qa": {
@@ -1404,6 +1475,62 @@
     "empty": "Vous êtes à jour.",
     "more": "Afficher les plus anciennes",
     "now": "À l’instant"
+  },
+  "order": {
+    "title": "Votre commande",
+    "loadFailed": "Un problème est survenu. Veuillez réessayer.",
+    "notFound": "Impossible d’ouvrir cette commande",
+    "loading": "Chargement de votre commande",
+    "myTickets": "Mes billets",
+    "showTickets": "Voir mon billet | Voir mes {n} billets",
+    "tryAgain": "Choisir à nouveau des billets",
+    "reference": "Commande",
+    "seller": "Vendeur",
+    "placed": "Passée le",
+    "name": "Nom sur la commande",
+    "total": "Total payé",
+    "receiptNote": "Un reçu avec ces informations vous a été envoyé par e-mail. Conservez-le.",
+    "cancel": {
+      "title": "Annuler cette commande ?",
+      "body": "Les billets réservés sont remis en vente. Rien n’a été débité.",
+      "confirm": "Annuler la commande",
+      "keep": "La garder",
+      "done": "Commande annulée",
+      "action": "Annuler la commande"
+    },
+    "paid": {
+      "title": "C’est réservé !",
+      "titleFree": "Vous êtes sur la liste !",
+      "body": "Vos billets sont prêts et une confirmation part vers {email}."
+    },
+    "pending": {
+      "title": "Confirmation de votre paiement…",
+      "body": "Cela prend généralement quelques secondes. Gardez cette page ouverte.",
+      "leftTitle": "Paiement non terminé",
+      "leftBody": "Vos billets sont réservés jusqu’à {time}. Terminez le paiement pour les garder.",
+      "leftBodyNoTime": "Vos billets sont réservés pour un court moment. Terminez le paiement pour les garder.",
+      "resume": "Terminer le paiement",
+      "checkAgain": "Vérifier à nouveau"
+    },
+    "expired": {
+      "title": "Le délai de paiement est écoulé",
+      "body": "Les billets ont été remis en vente. Vous n’avez pas été débité."
+    },
+    "cancelled": {
+      "title": "Commande annulée",
+      "body": "Vous n’avez pas été débité."
+    },
+    "refunding": {
+      "title": "Remboursement en cours"
+    },
+    "refunded": {
+      "title": "Remboursée"
+    },
+    "reason": {
+      "EVENT_CANCELLED": "L’événement a été annulé : toute la commande est remboursée, frais compris, sur votre moyen de paiement.",
+      "ORGANIZER": "L’organisateur a remboursé cette commande en totalité, frais compris, sur votre moyen de paiement.",
+      "LATE_PAYMENT": "Votre paiement est arrivé après l’épuisement des billets : il est remboursé intégralement sur votre moyen de paiement."
+    }
   },
   "org": {
     "layout": {
@@ -3065,56 +3192,62 @@
   },
   "tickets": {
     "title": "Mes billets",
-    "paidNotice": "Paiement confirmé. Chaque participant a reçu son propre billet par e-mail.",
+    "loading": "Chargement de vos billets",
+    "failed": "Impossible de charger vos billets.",
+    "signIn": {
+      "title": "Connectez-vous pour voir vos billets",
+      "body": "Les billets achetés sont gardés dans votre compte.",
+      "cta": "Se connecter"
+    },
     "empty": {
-      "title": "Aucun billet pour l’instant",
-      "body": "Quand vous réservez un événement, vos billets et le bouton Rejoindre le direct s’affichent ici.",
+      "title": "Pas encore de billets",
+      "body": "Quand vous réservez un événement, vos billets apparaissent ici, prêts à être scannés à l’entrée.",
       "cta": "Trouver un événement"
     },
+    "tabs": {
+      "upcoming": "À venir",
+      "past": "Passés"
+    },
+    "brightness": "À l’entrée, augmentez la luminosité de l’écran. Une capture d’écran du code fonctionne aussi.",
+    "noneUpcoming": "Rien à venir.",
+    "nonePast": "Pas encore d’événements passés.",
     "status": {
-      "paid": "Valide",
-      "refundRequested": "Remboursement demandé",
-      "refunded": "Remboursé"
+      "PENDING": "Paiement en attente",
+      "PAID": "Valide",
+      "EXPIRED": "Expirée",
+      "CANCELLED": "Annulée",
+      "REFUNDING": "Remboursement en cours",
+      "REFUNDED": "Remboursée"
     },
-    "join": {
-      "revoked": "Accès révoqué",
-      "cancelled": "Événement annulé",
-      "ended": "Événement terminé",
-      "replay": "Voir le replay · {n} jour restant | Voir le replay · {n} jours restants",
-      "replayClosed": "Replay plus disponible",
-      "live": "Rejoindre le direct",
-      "opens": "Ouvre {n} min avant le début"
-    },
-    "groupPeople": "{tier} · {n} personne | {tier} · {n} personnes",
+    "eventCancelled": "Événement annulé",
+    "soldBy": "Vendu par {name}",
     "dl": {
-      "ticket": "Billet",
-      "bookedBy": "Réservé par",
+      "ticket": "Billets",
+      "admits": "Entrées",
       "paid": "Payé"
     },
-    "attendees": "{n} participant | {n} participants",
-    "you": "Vous",
-    "changeHolder": "Changer de titulaire",
-    "online": {
-      "title": "Accès en ligne",
-      "body": "Chaque participant se connecte depuis le billet reçu par e-mail. Un seul flux actif par billet."
-    },
-    "requestRefund": "Demander un remboursement",
-    "askSupport": "Contacter le support",
-    "qrNote": "Code d’exemple dans ce prototype. Les invités ont le leur.",
-    "qrAria": "QR code du billet (exemple)",
-    "transfer": {
-      "title": "Changer le titulaire de ce billet",
-      "body": "L’accès de {name}, y compris au direct, s’arrête. Le nouveau titulaire reçoit son propre billet par e-mail.",
-      "name": "Nom complet du nouveau titulaire",
-      "email": "Son e-mail",
-      "errName": "Saisissez le nom complet du nouveau titulaire et un e-mail valide.",
-      "errDup": "Cet e-mail a déjà un billet dans cette commande."
-    },
-    "refund": {
-      "title": "Demander un remboursement ?",
-      "policy": "Politique : {policy}",
-      "body": "Le remboursement porte sur toute la commande ({n} billet). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation. | Le remboursement porte sur toute la commande ({n} billets). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation.",
-      "send": "Envoyer la demande"
+    "people": "{n} personne | {n} personnes",
+    "addToCalendar": "Ajouter au calendrier",
+    "directions": "Itinéraire",
+    "receipt": "Reçu",
+    "askSupport": "Obtenir de l’aide",
+    "refundPolicy": "Politique de remboursement",
+    "refundHow": "Pour demander un remboursement, contactez l’organisateur ou notre support avec votre numéro de commande.",
+    "qrFor": "QR code du billet de {name}",
+    "qrAria": "QR code du billet",
+    "qrAfterPayment": "Votre QR code apparaît une fois le paiement confirmé.",
+    "qrVoid": "Ce billet n’est plus valide.",
+    "scannedAt": "Entré à {time}",
+    "changeHolder": "Changer le nom",
+    "prev": "Billet précédent",
+    "next": "Billet suivant",
+    "nOfM": "{n} sur {m}",
+    "rename": {
+      "title": "À qui est ce billet ?",
+      "body": "Indiquez le nom de la personne qui l’utilisera. Son nom s’affiche à l’entrée.",
+      "save": "Enregistrer le nom",
+      "done": "Nom mis à jour",
+      "failed": "Impossible de changer le nom. Veuillez réessayer."
     }
   },
   "ui": {

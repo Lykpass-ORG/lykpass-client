@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bell, CheckCheck, PartyPopper, ShieldAlert, ShieldCheck, UserCog, Users, X } from 'lucide-vue-next'
+import { Bell, CheckCheck, PartyPopper, ShieldAlert, ShieldCheck, Ticket, UserCog, Users, X } from 'lucide-vue-next'
 import type { Component } from 'vue'
 import type { ApiNotification } from '~/utils/api'
 import type { OrgNotification } from '~/composables/useNotifications'
@@ -24,6 +24,7 @@ const look: Record<string, { icon: Component; tone: string }> = {
   organizer: { icon: PartyPopper, tone: 'bg-ok text-white' },
   account: { icon: UserCog, tone: 'bg-ok text-white' },
   verification: { icon: ShieldCheck, tone: 'bg-ok text-white' },
+  orders: { icon: Ticket, tone: 'bg-brand text-on-brand' },
 }
 const lookOf = (n: ApiNotification) => look[n.category] ?? { icon: Bell, tone: 'bg-grp text-ink' }
 
@@ -34,6 +35,8 @@ const target = (n: ApiNotification): { path: string; query?: Record<string, stri
   if (n.type === 'team.role_changed' || n.type === 'organizer.profile_created') return { path: '/organizer' }
   if (n.type.startsWith('payouts.') || n.type.startsWith('verification.')) return { path: '/organizer/payouts/accounts' } // all about the account
   if (n.type === 'organizer.country_changed') return { path: '/organizer/settings' }
+  if (n.type === 'orders.sold') return { path: '/organizer/attendees', query: { tab: 'orders' } }
+  if (n.type.startsWith('orders.')) return { path: '/tickets' } // the buyer's own tickets
   return null
 }
 const openItem = (n: OrgNotification) => {

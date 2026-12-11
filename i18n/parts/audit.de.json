@@ -28,6 +28,7 @@
     },
     "categories": {
       "events": "Events & Tickets",
+      "orders": "Bestellungen & Einlass",
       "team": "Team",
       "payouts": "Auszahlungen",
       "verification": "Identitätsprüfung",

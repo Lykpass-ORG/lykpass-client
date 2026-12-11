@@ -136,6 +136,7 @@
     },
     "categories": {
       "events": "Events & Tickets",
+      "orders": "Bestellungen & Einlass",
       "team": "Team",
       "payouts": "Auszahlungen",
       "verification": "Identitätsprüfung",
@@ -890,74 +891,75 @@
     }
   },
   "checkout": {
-    "title": "Checkout",
+    "title": "Kasse",
+    "backToEvent": "Zurück zum Event",
+    "loading": "Deine Bestellung wird vorbereitet",
     "empty": {
-      "title": "Noch nichts im Checkout",
-      "body": "Wähl zuerst ein Event und deine Tickets aus.",
+      "title": "Noch nichts im Warenkorb",
+      "body": "Wähle zuerst ein Event und deine Tickets.",
       "cta": "Events ansehen"
     },
-    "slot": {
-      "guestOf": "Gast {n} von {total}",
-      "attendeeN": "Person {n}",
-      "attendee": "Person"
+    "signIn": {
+      "title": "Melde dich an, um deine Tickets zu bekommen",
+      "body": "Deine Tickets und Belege liegen in deinem Konto, so hast du sie am Einlass immer auf dem Handy.",
+      "login": "Anmelden",
+      "signup": "Konto erstellen",
+      "kept": "Deine Auswahl bleibt erhalten, während du dich anmeldest."
     },
     "stock": {
       "unavailable": "Dieses Event ist nicht mehr verfügbar.",
-      "soldOut": "{tier} ist gerade ausverkauft. Geh zurück und wähl ein anderes Ticket.",
-      "fewLeft": "Nur noch {n} Ticket {tier} übrig, du hast {qty} gewählt. Geh zurück und pass die Anzahl an. | Nur noch {n} Tickets {tier} übrig, du hast {qty} gewählt. Geh zurück und pass die Anzahl an.",
-      "title": "Wir konnten diese Bestellung nicht abschließen.",
+      "title": "Wir konnten diese Bestellung nicht vorbereiten.",
       "back": "Zurück zum Event"
     },
     "err": {
-      "name": "Gib Vor- und Nachnamen ein",
-      "email": "Gib eine gültige E-Mail ein",
-      "emailDup": "Jede Person braucht eine eigene E-Mail",
-      "agree": "Bitte akzeptiere die Erstattungsrichtlinie",
+      "load": "Die Preise konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
+      "place": "Die Bestellung konnte nicht aufgegeben werden. Es wurde nichts abgebucht. Bitte versuch es noch einmal.",
+      "name": "Vor- und Nachnamen eingeben",
+      "terms": "Bitte akzeptiere die AGB, um fortzufahren",
       "age": "Bitte bestätige, dass alle mindestens {age} Jahre alt sind"
     },
-    "methods": {
-      "card": {
-        "label": "Karte",
-        "hint": "Paystack oder Stripe, abgesichert durch den Anbieter"
-      },
-      "transfer": {
-        "label": "Banküberweisung",
-        "hint": "Zahl mit einer einmaligen Kontonummer"
-      },
-      "ussd": {
-        "label": "USSD",
-        "hint": "Wähl einen Code auf deinem Handy"
-      }
+    "summary": {
+      "title": "Bestellübersicht",
+      "admits": "(für {n} Personen)",
+      "seller": "Verkauft von {name}",
+      "fee": "Servicegebühr",
+      "feeVat": "inkl. {vat} MwSt. ({rate} %)",
+      "people": "{n} Person nimmt teil | {n} Personen nehmen teil",
+      "total": "Gesamt ({n})",
+      "hold": "Deine Tickets sind {n} Minuten für dich reserviert, während du bezahlst.",
+      "allIn": "Alle Gebühren und Steuern inklusive. Keine Überraschungen beim Bezahlen."
     },
     "buyer": {
-      "title": "Hauptbucher:in",
-      "body": "Du buchst und bist dabei. Beleg und Ticket gehen an diese Adresse."
+      "title": "Deine Angaben",
+      "body": "Tickets und Beleg gehen an dein Konto und an diese E-Mail-Adresse.",
+      "holders": "Du kaufst für Freunde? Unter „Meine Tickets“ kannst du jedes Ticket danach auf ihren Namen ändern."
     },
     "fullName": "Vollständiger Name",
     "email": "E-Mail",
-    "guests": {
-      "title": "Wer kommt noch mit?",
-      "body": "Gib für jeden Gast den vollständigen Namen und die E-Mail an. Alle bekommen ihr eigenes Ticket und ihren Einlasscode per E-Mail.",
-      "nameLabel": "{label}, vollständiger Name"
-    },
     "payment": {
-      "title": "Zahlung",
-      "note": "Karten- und Bankdaten gibst du auf der Seite des Zahlungsanbieters ein. Lykpass sieht oder speichert sie nie. Dieser Prototyp simuliert die Zahlung."
+      "title": "Bezahlung",
+      "note": "Du bezahlst auf der sicheren Seite unseres Zahlungspartners (Karte, Überweisung oder Mobile Money, je nach Land). LykPass sieht deine Kartendaten nie.",
+      "unavailable": "Kostenpflichtige Tickets können in diesem Land noch nicht gekauft werden. Kostenlose Tickets funktionieren."
     },
-    "agree": "Ich habe die Erstattungsrichtlinie für dieses Event gelesen: {policy}",
-    "ageConfirm": "Dieses Event ist ab {age}. Alle Teilnehmenden sind mindestens {age} Jahre alt und bringen einen gültigen Ausweis mit. Ohne Ausweis gibt es keinen Einlass und kein „Live beitreten“.",
-    "tooYoung": "Laut deinem Profil bist du {age}, und dieses Event ist ab {min}. Du kannst es nicht buchen. Falls dein Geburtsdatum falsch ist, korrigier es in {link}.",
-    "yourAccount": "deinem Konto",
-    "fixErrors": "Einige Angaben oben müssen noch korrigiert werden, bevor du zahlen kannst.",
-    "paying": "Wird beim Anbieter bestätigt…",
-    "pay": "{amount} zahlen",
-    "summary": {
-      "title": "Bestellübersicht",
-      "admits": "(für {n} Person) | (für {n} Personen)",
-      "people": "{n} Person dabei | {n} Personen dabei",
-      "total": "Gesamt ({n})",
-      "recheck": "Preis und Verfügbarkeit werden beim Bezahlen noch einmal mit dem Event-Eintrag abgeglichen."
-    }
+    "legal": {
+      "title": "Bedingungen und Richtlinien"
+    },
+    "ageConfirm": "Dieses Event ist ab {age}. Alle Teilnehmenden sind mindestens {age} Jahre alt und bringen einen gültigen Ausweis mit.",
+    "terms": "Ich akzeptiere die {terms} und habe die {privacy} gelesen.",
+    "termsLink": "Nutzungsbedingungen",
+    "privacyLink": "Datenschutzerklärung",
+    "refund": {
+      "title": "Erstattungsrichtlinie des Veranstalters",
+      "none": "Der Veranstalter hat keine Erstattungsrichtlinie festgelegt. Wird das Event abgesagt, werden Tickets vollständig erstattet."
+    },
+    "withdrawal": "Für Tickets zu Freizeitveranstaltungen mit festem Termin besteht kein 14-tägiges Widerrufsrecht. Wird das Event abgesagt, bekommst du den vollen Betrag inklusive Gebühren zurück.",
+    "fixErrors": "Einige Angaben oben müssen noch korrigiert werden.",
+    "redirecting": "Sichere Zahlung wird geöffnet …",
+    "placing": "Deine Tickets werden reserviert …",
+    "pay": "Zahlungspflichtig bestellen · {amount}",
+    "getFree": "Kostenlose Tickets holen",
+    "payHint": "Du wirst zur sicheren Zahlungsseite weitergeleitet.",
+    "freeHint": "Deine Tickets kommen sofort."
   },
   "confirm": {
     "team": {
@@ -1145,6 +1147,73 @@
       }
     }
   },
+  "door": {
+    "intro": "Scanne Tickets am Einlass und sieh, wer schon da ist. Jedes Ticket kommt nur einmal rein, auch mit mehreren Handys.",
+    "scan": "Tickets scannen",
+    "noEvents": "Veröffentliche ein Event, um seine Gäste hier zu sehen.",
+    "stats": {
+      "in": "Drin",
+      "tickets": "Tickets",
+      "orders": "Bestellungen",
+      "revenue": "Ticketumsatz"
+    },
+    "progress": "{pct} % eingelassen",
+    "tabs": {
+      "guests": "Gäste",
+      "orders": "Bestellungen"
+    },
+    "searchGuests": "Name, E-Mail, Bestellung oder Code",
+    "searchOrders": "Name, E-Mail oder Bestellnummer",
+    "loadFailed": "Diese Liste konnte nicht geladen werden.",
+    "empty": "Noch keine Tickets verkauft",
+    "emptyText": "Gäste erscheinen hier, sobald sie kaufen.",
+    "admits": "für {n} | für {n}",
+    "boughtBy": "gekauft von {name}",
+    "inAt": "Drin seit {time}",
+    "checkIn": "Einlassen",
+    "more": "Mehr anzeigen",
+    "undo": {
+      "title": "Einlass von {name} rückgängig machen?",
+      "body": "Für Versehen gedacht. Das Ticket kann danach wieder gescannt werden.",
+      "confirm": "Einlass rückgängig machen",
+      "action": "Rückgängig"
+    },
+    "noOrders": "Noch keine Bestellungen",
+    "refund": {
+      "title": "Bestellung {ref} erstatten?",
+      "body": "{name} bekommt {amount} inklusive Gebühren zurück, und das Ticket ist sofort ungültig. Das lässt sich nicht rückgängig machen. | {name} bekommt {amount} inklusive Gebühren zurück, und alle {n} Tickets sind sofort ungültig. Das lässt sich nicht rückgängig machen.",
+      "confirm": "Vollständig erstatten",
+      "done": "Erstattung für {ref} gestartet",
+      "action": "Erstatten"
+    },
+    "failed": "Da ist etwas schiefgelaufen. Bitte versuch es noch einmal.",
+    "already": {
+      "title": "{name} ist schon drin",
+      "text": "Dieses Ticket wurde um {time} gescannt."
+    },
+    "denied": "Ungültig",
+    "inOf": "{n} von {m} drin",
+    "tip": "Halte den QR-Code in den Rahmen. Jeder Scan zeigt eine große grüne oder rote Antwort.",
+    "typeCode": "Code eintippen",
+    "code": "Ticketcode",
+    "codePlaceholder": "Ticketcode",
+    "recent": "Letzte Scans",
+    "camera": {
+      "starting": "Kamera startet …",
+      "denied": "Die Kamera ist blockiert. Erlaube sie in den Browsereinstellungen oder tippe Codes ein.",
+      "unsupported": "Dieser Browser kann die Kamera nicht nutzen. Tippe Codes ein.",
+      "torch": "Taschenlampe"
+    },
+    "csv": {
+      "name": "Name auf dem Ticket",
+      "buyer": "Gekauft von",
+      "email": "E-Mail Käufer",
+      "tier": "Ticket",
+      "admits": "Personen",
+      "reference": "Bestellung",
+      "checkedIn": "Eingelassen um"
+    }
+  },
   "event": {
     "bar": {
       "get": "Tickets wählen",
@@ -1245,7 +1314,9 @@
       "groupNote": "Beim Checkout gibst du Namen und E-Mail-Adresse aller Teilnehmenden an. Jede Person bekommt ihr eigenes Ticket.",
       "checkout": "Weiter zur Kasse",
       "select": "Tickets wählen",
-      "confirmed": "Preis und Verfügbarkeit werden an der Kasse bestätigt"
+      "confirmed": "Preis und Verfügbarkeit werden an der Kasse bestätigt",
+      "inclFee": "inkl. {fee} Servicegebühr",
+      "allIn": "Alle Gebühren inklusive"
     },
     "similar": "Das könnte dir auch gefallen",
     "qa": {
@@ -1404,6 +1475,62 @@
     "empty": "Du bist auf dem neuesten Stand.",
     "more": "Ältere anzeigen",
     "now": "Gerade eben"
+  },
+  "order": {
+    "title": "Deine Bestellung",
+    "loadFailed": "Da ist etwas schiefgelaufen. Bitte versuch es noch einmal.",
+    "notFound": "Diese Bestellung konnte nicht geöffnet werden",
+    "loading": "Deine Bestellung wird geladen",
+    "myTickets": "Meine Tickets",
+    "showTickets": "Mein Ticket anzeigen | Meine {n} Tickets anzeigen",
+    "tryAgain": "Erneut Tickets wählen",
+    "reference": "Bestellung",
+    "seller": "Verkäufer",
+    "placed": "Bestellt am",
+    "name": "Name auf der Bestellung",
+    "total": "Bezahlt gesamt",
+    "receiptNote": "Ein Beleg mit diesen Angaben wurde dir per E-Mail geschickt. Bewahre ihn auf.",
+    "cancel": {
+      "title": "Bestellung stornieren?",
+      "body": "Die reservierten Tickets gehen zurück in den Verkauf. Es wurde nichts abgebucht.",
+      "confirm": "Bestellung stornieren",
+      "keep": "Behalten",
+      "done": "Bestellung storniert",
+      "action": "Bestellung stornieren"
+    },
+    "paid": {
+      "title": "Du bist dabei!",
+      "titleFree": "Du stehst auf der Liste!",
+      "body": "Deine Tickets sind bereit, eine Bestätigung geht an {email}."
+    },
+    "pending": {
+      "title": "Deine Zahlung wird bestätigt …",
+      "body": "Das dauert meist nur ein paar Sekunden. Lass diese Seite bitte offen.",
+      "leftTitle": "Zahlung nicht abgeschlossen",
+      "leftBody": "Deine Tickets sind bis {time} reserviert. Schließe die Zahlung ab, um sie zu behalten.",
+      "leftBodyNoTime": "Deine Tickets sind kurz reserviert. Schließe die Zahlung ab, um sie zu behalten.",
+      "resume": "Zahlung abschließen",
+      "checkAgain": "Erneut prüfen"
+    },
+    "expired": {
+      "title": "Die Zeit zum Bezahlen ist abgelaufen",
+      "body": "Die Tickets sind wieder im Verkauf. Dir wurde nichts berechnet."
+    },
+    "cancelled": {
+      "title": "Bestellung storniert",
+      "body": "Dir wurde nichts berechnet."
+    },
+    "refunding": {
+      "title": "Erstattung unterwegs"
+    },
+    "refunded": {
+      "title": "Erstattet"
+    },
+    "reason": {
+      "EVENT_CANCELLED": "Das Event wurde abgesagt. Die ganze Bestellung wird inklusive Gebühren auf deine Zahlungsart erstattet.",
+      "ORGANIZER": "Der Veranstalter hat diese Bestellung vollständig inklusive Gebühren auf deine Zahlungsart erstattet.",
+      "LATE_PAYMENT": "Deine Zahlung kam an, nachdem die Tickets ausverkauft waren. Sie wird vollständig auf deine Zahlungsart erstattet."
+    }
   },
   "org": {
     "layout": {
@@ -3065,56 +3192,62 @@
   },
   "tickets": {
     "title": "Meine Tickets",
-    "paidNotice": "Zahlung bestätigt. Alle Personen haben ihr eigenes Ticket per E-Mail bekommen.",
+    "loading": "Deine Tickets werden geladen",
+    "failed": "Deine Tickets konnten nicht geladen werden.",
+    "signIn": {
+      "title": "Melde dich an, um deine Tickets zu sehen",
+      "body": "Gekaufte Tickets liegen in deinem Konto.",
+      "cta": "Anmelden"
+    },
     "empty": {
       "title": "Noch keine Tickets",
-      "body": "Sobald du ein Event buchst, erscheinen hier deine Tickets und der Button „Live beitreten“.",
+      "body": "Wenn du ein Event buchst, erscheinen deine Tickets hier, bereit zum Scannen am Einlass.",
       "cta": "Event finden"
     },
+    "tabs": {
+      "upcoming": "Bevorstehend",
+      "past": "Vergangen"
+    },
+    "brightness": "Dreh am Einlass die Bildschirmhelligkeit hoch. Ein Screenshot des Codes funktioniert auch.",
+    "noneUpcoming": "Nichts geplant.",
+    "nonePast": "Noch keine vergangenen Events.",
     "status": {
-      "paid": "Gültig",
-      "refundRequested": "Erstattung beantragt",
-      "refunded": "Erstattet"
+      "PENDING": "Zahlung ausstehend",
+      "PAID": "Gültig",
+      "EXPIRED": "Abgelaufen",
+      "CANCELLED": "Storniert",
+      "REFUNDING": "Erstattung unterwegs",
+      "REFUNDED": "Erstattet"
     },
-    "join": {
-      "revoked": "Zugang entzogen",
-      "cancelled": "Event abgesagt",
-      "ended": "Event beendet",
-      "replay": "Replay ansehen · noch {n} Tag | Replay ansehen · noch {n} Tage",
-      "replayClosed": "Replay nicht mehr verfügbar",
-      "live": "Live beitreten",
-      "opens": "Öffnet {n} Min. vor Beginn"
-    },
-    "groupPeople": "{tier} · {n} Person | {tier} · {n} Personen",
+    "eventCancelled": "Event abgesagt",
+    "soldBy": "Verkauft von {name}",
     "dl": {
-      "ticket": "Ticket",
-      "bookedBy": "Gebucht von",
+      "ticket": "Tickets",
+      "admits": "Einlass für",
       "paid": "Bezahlt"
     },
-    "attendees": "{n} Person | {n} Personen",
-    "you": "Du",
-    "changeHolder": "Inhaber ändern",
-    "online": {
-      "title": "Online-Zugang",
-      "body": "Alle treten über ihr eigenes Ticket aus der E-Mail bei. Ein aktiver Stream pro Ticket."
-    },
-    "requestRefund": "Erstattung beantragen",
-    "askSupport": "Support fragen",
-    "qrNote": "Beispielcode in diesem Prototyp. Gäste haben ihren eigenen.",
-    "qrAria": "QR-Code des Tickets (Beispiel)",
-    "transfer": {
-      "title": "Ticketinhaber ändern",
-      "body": "Der Zugang von {name} endet, auch für „Live beitreten“. Die neue Person bekommt ihr eigenes Ticket per E-Mail.",
-      "name": "Vollständiger Name der neuen Person",
-      "email": "E-Mail der neuen Person",
-      "errName": "Gib den vollständigen Namen der neuen Person und eine gültige E-Mail ein.",
-      "errDup": "Diese E-Mail hat in dieser Bestellung schon ein Ticket."
-    },
-    "refund": {
-      "title": "Erstattung beantragen?",
-      "policy": "Richtlinie: {policy}",
-      "body": "Erstattet wird die ganze Bestellung ({n} Ticket). Damit stellst du einen Antrag. Ein Admin entscheidet, und Erstattungen laufen über den Zahlungsanbieter. Der Zugang bleibt gültig, bis der Antrag genehmigt ist. | Erstattet wird die ganze Bestellung ({n} Tickets). Damit stellst du einen Antrag. Ein Admin entscheidet, und Erstattungen laufen über den Zahlungsanbieter. Der Zugang bleibt gültig, bis der Antrag genehmigt ist.",
-      "send": "Antrag senden"
+    "people": "{n} Person | {n} Personen",
+    "addToCalendar": "Zum Kalender",
+    "directions": "Route",
+    "receipt": "Beleg",
+    "askSupport": "Hilfe",
+    "refundPolicy": "Erstattungsrichtlinie",
+    "refundHow": "Für eine Erstattung wende dich mit deiner Bestellnummer an den Veranstalter oder unseren Support.",
+    "qrFor": "QR-Code des Tickets von {name}",
+    "qrAria": "Ticket-QR-Code",
+    "qrAfterPayment": "Dein QR-Code erscheint, sobald die Zahlung bestätigt ist.",
+    "qrVoid": "Dieses Ticket ist nicht mehr gültig.",
+    "scannedAt": "Eingelassen um {time}",
+    "changeHolder": "Namen ändern",
+    "prev": "Vorheriges Ticket",
+    "next": "Nächstes Ticket",
+    "nOfM": "{n} von {m}",
+    "rename": {
+      "title": "Wessen Ticket ist das?",
+      "body": "Trag den Namen der Person ein, die es nutzt. Ihr Name wird am Einlass angezeigt.",
+      "save": "Namen speichern",
+      "done": "Name geändert",
+      "failed": "Der Name konnte nicht geändert werden. Bitte versuch es noch einmal."
     }
   },
   "ui": {

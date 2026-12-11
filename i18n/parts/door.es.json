@@ -1,0 +1,69 @@
+{
+  "door": {
+    "intro": "Escanea entradas en la puerta y mira quién ha llegado. Cada entrada pasa una sola vez, aunque escaneen varios móviles.",
+    "scan": "Escanear entradas",
+    "noEvents": "Publica un evento para ver aquí a sus invitados.",
+    "stats": {
+      "in": "Dentro",
+      "tickets": "Entradas",
+      "orders": "Pedidos",
+      "revenue": "Venta de entradas"
+    },
+    "progress": "{pct} % dentro",
+    "tabs": {
+      "guests": "Invitados",
+      "orders": "Pedidos"
+    },
+    "searchGuests": "Nombre, correo, pedido o código",
+    "searchOrders": "Nombre, correo o número de pedido",
+    "loadFailed": "No pudimos cargar esta lista.",
+    "empty": "Aún no se han vendido entradas",
+    "emptyText": "Los invitados aparecen aquí en cuanto compran.",
+    "admits": "para {n} | para {n}",
+    "boughtBy": "comprada por {name}",
+    "inAt": "Dentro a las {time}",
+    "checkIn": "Dar acceso",
+    "more": "Ver más",
+    "undo": {
+      "title": "¿Deshacer el acceso de {name}?",
+      "body": "Úsalo si fue un error. La entrada podrá escanearse otra vez.",
+      "confirm": "Deshacer acceso",
+      "action": "Deshacer"
+    },
+    "noOrders": "Aún no hay pedidos",
+    "refund": {
+      "title": "¿Reembolsar el pedido {ref}?",
+      "body": "{name} recibe {amount}, cargos incluidos, y la entrada deja de valer al instante. No se puede deshacer. | {name} recibe {amount}, cargos incluidos, y las {n} entradas dejan de valer al instante. No se puede deshacer.",
+      "confirm": "Reembolsar todo",
+      "done": "Reembolso de {ref} iniciado",
+      "action": "Reembolsar"
+    },
+    "failed": "Algo salió mal. Inténtalo de nuevo.",
+    "already": {
+      "title": "{name} ya está dentro",
+      "text": "Esta entrada se escaneó a las {time}."
+    },
+    "denied": "No válida",
+    "inOf": "{n} de {m} dentro",
+    "tip": "Pon el código QR dentro del marco. Cada escaneo muestra una respuesta grande en verde o rojo.",
+    "typeCode": "Escribir un código",
+    "code": "Código de la entrada",
+    "codePlaceholder": "Código de la entrada",
+    "recent": "Últimos escaneos",
+    "camera": {
+      "starting": "Iniciando la cámara…",
+      "denied": "La cámara está bloqueada. Permítela en los ajustes del navegador o escribe los códigos.",
+      "unsupported": "Este navegador no puede usar la cámara. Escribe los códigos.",
+      "torch": "Linterna"
+    },
+    "csv": {
+      "name": "Nombre en la entrada",
+      "buyer": "Comprada por",
+      "email": "Correo del comprador",
+      "tier": "Entrada",
+      "admits": "Personas",
+      "reference": "Pedido",
+      "checkedIn": "Entró a las"
+    }
+  }
+}

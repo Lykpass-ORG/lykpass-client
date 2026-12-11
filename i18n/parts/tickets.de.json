@@ -1,56 +1,62 @@
 {
   "tickets": {
     "title": "Meine Tickets",
-    "paidNotice": "Zahlung bestätigt. Alle Personen haben ihr eigenes Ticket per E-Mail bekommen.",
+    "loading": "Deine Tickets werden geladen",
+    "failed": "Deine Tickets konnten nicht geladen werden.",
+    "signIn": {
+      "title": "Melde dich an, um deine Tickets zu sehen",
+      "body": "Gekaufte Tickets liegen in deinem Konto.",
+      "cta": "Anmelden"
+    },
     "empty": {
       "title": "Noch keine Tickets",
-      "body": "Sobald du ein Event buchst, erscheinen hier deine Tickets und der Button „Live beitreten“.",
+      "body": "Wenn du ein Event buchst, erscheinen deine Tickets hier, bereit zum Scannen am Einlass.",
       "cta": "Event finden"
     },
+    "tabs": {
+      "upcoming": "Bevorstehend",
+      "past": "Vergangen"
+    },
+    "brightness": "Dreh am Einlass die Bildschirmhelligkeit hoch. Ein Screenshot des Codes funktioniert auch.",
+    "noneUpcoming": "Nichts geplant.",
+    "nonePast": "Noch keine vergangenen Events.",
     "status": {
-      "paid": "Gültig",
-      "refundRequested": "Erstattung beantragt",
-      "refunded": "Erstattet"
+      "PENDING": "Zahlung ausstehend",
+      "PAID": "Gültig",
+      "EXPIRED": "Abgelaufen",
+      "CANCELLED": "Storniert",
+      "REFUNDING": "Erstattung unterwegs",
+      "REFUNDED": "Erstattet"
     },
-    "join": {
-      "revoked": "Zugang entzogen",
-      "cancelled": "Event abgesagt",
-      "ended": "Event beendet",
-      "replay": "Replay ansehen · noch {n} Tag | Replay ansehen · noch {n} Tage",
-      "replayClosed": "Replay nicht mehr verfügbar",
-      "live": "Live beitreten",
-      "opens": "Öffnet {n} Min. vor Beginn"
-    },
-    "groupPeople": "{tier} · {n} Person | {tier} · {n} Personen",
+    "eventCancelled": "Event abgesagt",
+    "soldBy": "Verkauft von {name}",
     "dl": {
-      "ticket": "Ticket",
-      "bookedBy": "Gebucht von",
+      "ticket": "Tickets",
+      "admits": "Einlass für",
       "paid": "Bezahlt"
     },
-    "attendees": "{n} Person | {n} Personen",
-    "you": "Du",
-    "changeHolder": "Inhaber ändern",
-    "online": {
-      "title": "Online-Zugang",
-      "body": "Alle treten über ihr eigenes Ticket aus der E-Mail bei. Ein aktiver Stream pro Ticket."
-    },
-    "requestRefund": "Erstattung beantragen",
-    "askSupport": "Support fragen",
-    "qrNote": "Beispielcode in diesem Prototyp. Gäste haben ihren eigenen.",
-    "qrAria": "QR-Code des Tickets (Beispiel)",
-    "transfer": {
-      "title": "Ticketinhaber ändern",
-      "body": "Der Zugang von {name} endet, auch für „Live beitreten“. Die neue Person bekommt ihr eigenes Ticket per E-Mail.",
-      "name": "Vollständiger Name der neuen Person",
-      "email": "E-Mail der neuen Person",
-      "errName": "Gib den vollständigen Namen der neuen Person und eine gültige E-Mail ein.",
-      "errDup": "Diese E-Mail hat in dieser Bestellung schon ein Ticket."
-    },
-    "refund": {
-      "title": "Erstattung beantragen?",
-      "policy": "Richtlinie: {policy}",
-      "body": "Erstattet wird die ganze Bestellung ({n} Ticket). Damit stellst du einen Antrag. Ein Admin entscheidet, und Erstattungen laufen über den Zahlungsanbieter. Der Zugang bleibt gültig, bis der Antrag genehmigt ist. | Erstattet wird die ganze Bestellung ({n} Tickets). Damit stellst du einen Antrag. Ein Admin entscheidet, und Erstattungen laufen über den Zahlungsanbieter. Der Zugang bleibt gültig, bis der Antrag genehmigt ist.",
-      "send": "Antrag senden"
+    "people": "{n} Person | {n} Personen",
+    "addToCalendar": "Zum Kalender",
+    "directions": "Route",
+    "receipt": "Beleg",
+    "askSupport": "Hilfe",
+    "refundPolicy": "Erstattungsrichtlinie",
+    "refundHow": "Für eine Erstattung wende dich mit deiner Bestellnummer an den Veranstalter oder unseren Support.",
+    "qrFor": "QR-Code des Tickets von {name}",
+    "qrAria": "Ticket-QR-Code",
+    "qrAfterPayment": "Dein QR-Code erscheint, sobald die Zahlung bestätigt ist.",
+    "qrVoid": "Dieses Ticket ist nicht mehr gültig.",
+    "scannedAt": "Eingelassen um {time}",
+    "changeHolder": "Namen ändern",
+    "prev": "Vorheriges Ticket",
+    "next": "Nächstes Ticket",
+    "nOfM": "{n} von {m}",
+    "rename": {
+      "title": "Wessen Ticket ist das?",
+      "body": "Trag den Namen der Person ein, die es nutzt. Ihr Name wird am Einlass angezeigt.",
+      "save": "Namen speichern",
+      "done": "Name geändert",
+      "failed": "Der Name konnte nicht geändert werden. Bitte versuch es noch einmal."
     }
   }
 }

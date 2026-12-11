@@ -136,6 +136,7 @@
     },
     "categories": {
       "events": "Events & tickets",
+      "orders": "Orders & check-in",
       "team": "Team",
       "payouts": "Payouts",
       "verification": "Identity check",
@@ -891,73 +892,74 @@
   },
   "checkout": {
     "title": "Checkout",
+    "backToEvent": "Back to the event",
+    "loading": "Getting your order ready",
     "empty": {
       "title": "Nothing to check out yet",
       "body": "Pick an event and choose your tickets first.",
       "cta": "Browse events"
     },
-    "slot": {
-      "guestOf": "Guest {n} of {total}",
-      "attendeeN": "Attendee {n}",
-      "attendee": "Attendee"
+    "signIn": {
+      "title": "Sign in to get your tickets",
+      "body": "Your tickets and receipt are kept in your account, so they are always on your phone at the door.",
+      "login": "Sign in",
+      "signup": "Create an account",
+      "kept": "The tickets you chose are kept while you sign in."
     },
     "stock": {
       "unavailable": "This event is no longer available.",
-      "soldOut": "{tier} just sold out. Go back to choose another ticket.",
-      "fewLeft": "Only {n} {tier} ticket left, and you chose {qty}. Go back to change it. | Only {n} {tier} tickets left, and you chose {qty}. Go back to change it.",
-      "title": "We couldn't complete this order.",
+      "title": "We couldn't prepare this order.",
       "back": "Back to the event"
     },
     "err": {
+      "load": "We couldn't load the prices. Check your connection and try again.",
+      "place": "We couldn't place your order. Nothing was charged. Please try again.",
       "name": "Enter first and last name",
-      "email": "Enter a valid email",
-      "emailDup": "Each person needs their own email",
-      "agree": "Please accept the refund policy",
+      "terms": "Please accept the Terms to continue",
       "age": "Please confirm everyone is {age} or older"
     },
-    "methods": {
-      "card": {
-        "label": "Card",
-        "hint": "Paystack or Stripe, secured by the provider"
-      },
-      "transfer": {
-        "label": "Bank transfer",
-        "hint": "Pay with a one-time account number"
-      },
-      "ussd": {
-        "label": "USSD",
-        "hint": "Dial a code from your phone"
-      }
-    },
-    "buyer": {
-      "title": "Primary buyer",
-      "body": "You're booking and attending. Your receipt and ticket are sent here."
-    },
-    "fullName": "Full name",
-    "email": "Email",
-    "guests": {
-      "title": "Who else is coming?",
-      "body": "Add the full name and email of every guest. Each person gets their own ticket and entry code by email.",
-      "nameLabel": "{label}, full name"
-    },
-    "payment": {
-      "title": "Payment",
-      "note": "Card and bank details are entered on the payment provider's page. Lykpass never sees or stores them. This prototype simulates the payment."
-    },
-    "agree": "I've read the refund policy for this event: {policy}",
-    "ageConfirm": "This is a {age}+ event. Everyone attending is {age} or older and will bring valid ID. Without it, entry and Join live are refused.",
-    "tooYoung": "Your profile says you're {age}, and this event is {min}+. You can't book it. If your date of birth is wrong, fix it in {link}.",
-    "yourAccount": "your account",
-    "fixErrors": "Some details above need fixing before you can pay.",
-    "paying": "Confirming with provider…",
-    "pay": "Pay {amount}",
     "summary": {
       "title": "Order summary",
       "admits": "(admits {n})",
+      "seller": "Sold by {name}",
+      "fee": "Service fee",
+      "feeVat": "incl. {vat} VAT ({rate}%)",
       "people": "{n} person attending | {n} people attending",
       "total": "Total ({n})",
-      "recheck": "Price and availability are re-checked against the event record when you pay."
-    }
+      "hold": "Your tickets are held for {n} minutes while you pay.",
+      "allIn": "All fees and taxes included. No surprises at payment."
+    },
+    "buyer": {
+      "title": "Your details",
+      "body": "The tickets and receipt go to your account and to this email.",
+      "holders": "Buying for friends? You can put each ticket in their name afterwards, under My tickets."
+    },
+    "fullName": "Full name",
+    "email": "Email",
+    "payment": {
+      "title": "Payment",
+      "note": "You'll pay on our payment partner's secure page (card, bank or mobile money, depending on your country). LykPass never sees your card details.",
+      "unavailable": "Paid tickets can't be bought in this country yet. Free tickets still work."
+    },
+    "legal": {
+      "title": "Terms and policies"
+    },
+    "ageConfirm": "This is a {age}+ event. Everyone attending is {age} or older and will bring valid ID.",
+    "terms": "I accept the {terms} and have read the {privacy}.",
+    "termsLink": "Terms of Service",
+    "privacyLink": "Privacy Policy",
+    "refund": {
+      "title": "The organizer's refund policy",
+      "none": "The organizer has not set a refund policy. Tickets are refunded in full if the event is cancelled."
+    },
+    "withdrawal": "Tickets for a leisure event on a set date have no 14-day right of withdrawal. If the event is cancelled, you are refunded in full, fees included.",
+    "fixErrors": "Some details above need fixing first.",
+    "redirecting": "Opening secure payment…",
+    "placing": "Reserving your tickets…",
+    "pay": "Pay {amount}",
+    "getFree": "Get free tickets",
+    "payHint": "You will be taken to the secure payment page to finish.",
+    "freeHint": "Your tickets arrive straight away."
   },
   "confirm": {
     "team": {
@@ -1145,6 +1147,73 @@
       }
     }
   },
+  "door": {
+    "intro": "Scan tickets at the door and see who is in. Each ticket gets in once, even with several phones scanning.",
+    "scan": "Scan tickets",
+    "noEvents": "Publish an event to see its guests here.",
+    "stats": {
+      "in": "In",
+      "tickets": "Tickets",
+      "orders": "Orders",
+      "revenue": "Ticket sales"
+    },
+    "progress": "{pct}% checked in",
+    "tabs": {
+      "guests": "Guests",
+      "orders": "Orders"
+    },
+    "searchGuests": "Name, email, order or ticket code",
+    "searchOrders": "Name, email or order number",
+    "loadFailed": "We couldn't load this list.",
+    "empty": "No tickets sold yet",
+    "emptyText": "Guests appear here as soon as they buy.",
+    "admits": "admits {n} | admits {n}",
+    "boughtBy": "bought by {name}",
+    "inAt": "In at {time}",
+    "checkIn": "Check in",
+    "more": "Show more",
+    "undo": {
+      "title": "Undo check-in for {name}?",
+      "body": "Use this for a mistake. The ticket can then be scanned again.",
+      "confirm": "Undo check-in",
+      "action": "Undo"
+    },
+    "noOrders": "No orders yet",
+    "refund": {
+      "title": "Refund order {ref}?",
+      "body": "{name} gets {amount} back, fees included, and the ticket stops working at once. This can’t be undone. | {name} gets {amount} back, fees included, and all {n} tickets stop working at once. This can’t be undone.",
+      "confirm": "Refund in full",
+      "done": "Refund for {ref} started",
+      "action": "Refund"
+    },
+    "failed": "Something went wrong. Please try again.",
+    "already": {
+      "title": "{name} is already in",
+      "text": "This ticket was scanned at {time}."
+    },
+    "denied": "Not valid",
+    "inOf": "{n} of {m} in",
+    "tip": "Hold the QR code inside the frame. Each scan shows a big green or red answer.",
+    "typeCode": "Type a code instead",
+    "code": "Ticket code",
+    "codePlaceholder": "Ticket code",
+    "recent": "Recent scans",
+    "camera": {
+      "starting": "Starting the camera…",
+      "denied": "The camera is blocked. Allow it in your browser settings, or type codes instead.",
+      "unsupported": "This browser can't use the camera. Type codes instead.",
+      "torch": "Flashlight"
+    },
+    "csv": {
+      "name": "Name on ticket",
+      "buyer": "Bought by",
+      "email": "Buyer email",
+      "tier": "Ticket",
+      "admits": "Admits",
+      "reference": "Order",
+      "checkedIn": "Checked in at"
+    }
+  },
   "event": {
     "bar": {
       "get": "Get tickets",
@@ -1245,7 +1314,9 @@
       "groupNote": "At checkout you'll add the full name and email of everyone attending. Each person gets their own ticket.",
       "checkout": "Continue to checkout",
       "select": "Select tickets",
-      "confirmed": "Price and availability confirmed at checkout"
+      "confirmed": "Price and availability confirmed at checkout",
+      "inclFee": "incl. {fee} service fee",
+      "allIn": "All fees included"
     },
     "similar": "You might also like",
     "qa": {
@@ -1404,6 +1475,62 @@
     "empty": "You're all caught up.",
     "more": "Show older",
     "now": "Just now"
+  },
+  "order": {
+    "title": "Your order",
+    "loadFailed": "Something went wrong. Please try again.",
+    "notFound": "We couldn't open this order",
+    "loading": "Loading your order",
+    "myTickets": "My tickets",
+    "showTickets": "Show my ticket | Show my {n} tickets",
+    "tryAgain": "Choose tickets again",
+    "reference": "Order",
+    "seller": "Seller",
+    "placed": "Placed",
+    "name": "Name on the order",
+    "total": "Total paid",
+    "receiptNote": "A receipt with these details was emailed to you. Keep it for your records.",
+    "cancel": {
+      "title": "Cancel this order?",
+      "body": "The tickets you were holding go back on sale. Nothing has been charged.",
+      "confirm": "Cancel order",
+      "keep": "Keep it",
+      "done": "Order cancelled",
+      "action": "Cancel order"
+    },
+    "paid": {
+      "title": "You're going!",
+      "titleFree": "You're on the list!",
+      "body": "Your tickets are ready, and a confirmation is on its way to {email}."
+    },
+    "pending": {
+      "title": "Confirming your payment…",
+      "body": "This usually takes a few seconds. Please keep this page open.",
+      "leftTitle": "Payment not finished",
+      "leftBody": "Your tickets are held until {time}. Finish paying to keep them.",
+      "leftBodyNoTime": "Your tickets are held for a short while. Finish paying to keep them.",
+      "resume": "Finish payment",
+      "checkAgain": "Check again"
+    },
+    "expired": {
+      "title": "This checkout ran out",
+      "body": "The time to pay ended and the tickets went back on sale. You weren't charged."
+    },
+    "cancelled": {
+      "title": "Order cancelled",
+      "body": "You weren't charged."
+    },
+    "refunding": {
+      "title": "Refund on its way"
+    },
+    "refunded": {
+      "title": "Refunded"
+    },
+    "reason": {
+      "EVENT_CANCELLED": "The event was cancelled, so the whole order is refunded, fees included, to the way you paid.",
+      "ORGANIZER": "The organizer refunded this order in full, fees included, to the way you paid.",
+      "LATE_PAYMENT": "Your payment arrived after the tickets had sold out, so it is refunded in full to the way you paid."
+    }
   },
   "org": {
     "layout": {
@@ -3065,56 +3192,62 @@
   },
   "tickets": {
     "title": "My tickets",
-    "paidNotice": "Payment confirmed. Every attendee has been emailed their own ticket.",
+    "loading": "Loading your tickets",
+    "failed": "We couldn't load your tickets.",
+    "signIn": {
+      "title": "Sign in to see your tickets",
+      "body": "Tickets you buy are kept in your account.",
+      "cta": "Sign in"
+    },
     "empty": {
       "title": "No tickets yet",
-      "body": "When you book an event, your tickets and Join live button appear here.",
+      "body": "When you book an event, your tickets appear here, ready to scan at the door.",
       "cta": "Find an event"
     },
+    "tabs": {
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "brightness": "At the door, turn your screen brightness up. A screenshot of the code works too.",
+    "noneUpcoming": "Nothing coming up.",
+    "nonePast": "No past events yet.",
     "status": {
-      "paid": "Valid",
-      "refundRequested": "Refund requested",
-      "refunded": "Refunded"
+      "PENDING": "Awaiting payment",
+      "PAID": "Valid",
+      "EXPIRED": "Expired",
+      "CANCELLED": "Cancelled",
+      "REFUNDING": "Refund on its way",
+      "REFUNDED": "Refunded"
     },
-    "join": {
-      "revoked": "Access revoked",
-      "cancelled": "Event cancelled",
-      "ended": "Event ended",
-      "replay": "Watch replay · {n} day left | Watch replay · {n} days left",
-      "replayClosed": "Replay window closed",
-      "live": "Join live",
-      "opens": "Opens {n} min before start"
-    },
-    "groupPeople": "{tier} · {n} person | {tier} · {n} people",
+    "eventCancelled": "Event cancelled",
+    "soldBy": "Sold by {name}",
     "dl": {
-      "ticket": "Ticket",
-      "bookedBy": "Booked by",
+      "ticket": "Tickets",
+      "admits": "Admits",
       "paid": "Paid"
     },
-    "attendees": "{n} attendee | {n} attendees",
-    "you": "You",
-    "changeHolder": "Change holder",
-    "online": {
-      "title": "Online access",
-      "body": "Each attendee joins from their own emailed ticket. One active stream per ticket."
-    },
-    "requestRefund": "Request refund",
-    "askSupport": "Ask support",
-    "qrNote": "Sample code in this prototype. Guests have their own.",
-    "qrAria": "Ticket QR code (sample)",
-    "transfer": {
-      "title": "Change who holds this ticket",
-      "body": "{name}'s access, including Join live, stops. The new holder gets their own ticket by email.",
-      "name": "New holder's full name",
-      "email": "Their email",
-      "errName": "Enter the new holder's full name and a valid email.",
-      "errDup": "That email already has a ticket on this order."
-    },
-    "refund": {
-      "title": "Request a refund?",
-      "policy": "Policy: {policy}",
-      "body": "This refunds the whole order ({n} ticket). It sends a request. An admin decides, and refunds go through the payment provider. Access stays valid until it's approved. | This refunds the whole order ({n} tickets). It sends a request. An admin decides, and refunds go through the payment provider. Access stays valid until it's approved.",
-      "send": "Send request"
+    "people": "{n} person | {n} people",
+    "addToCalendar": "Add to calendar",
+    "directions": "Directions",
+    "receipt": "Receipt",
+    "askSupport": "Get help",
+    "refundPolicy": "Refund policy",
+    "refundHow": "To ask for a refund, contact the organizer or our support team with your order number.",
+    "qrFor": "{name}'s ticket QR code",
+    "qrAria": "Ticket QR code",
+    "qrAfterPayment": "Your QR code appears once the payment is confirmed.",
+    "qrVoid": "This ticket is no longer valid.",
+    "scannedAt": "In at {time}",
+    "changeHolder": "Change name",
+    "prev": "Previous ticket",
+    "next": "Next ticket",
+    "nOfM": "{n} of {m}",
+    "rename": {
+      "title": "Whose ticket is this?",
+      "body": "Put the name of the person who will use it. Their name is shown at the door.",
+      "save": "Save name",
+      "done": "Name updated",
+      "failed": "We couldn't change the name. Please try again."
     }
   },
   "ui": {

@@ -1,56 +1,62 @@
 {
   "tickets": {
     "title": "Mes billets",
-    "paidNotice": "Paiement confirmé. Chaque participant a reçu son propre billet par e-mail.",
+    "loading": "Chargement de vos billets",
+    "failed": "Impossible de charger vos billets.",
+    "signIn": {
+      "title": "Connectez-vous pour voir vos billets",
+      "body": "Les billets achetés sont gardés dans votre compte.",
+      "cta": "Se connecter"
+    },
     "empty": {
-      "title": "Aucun billet pour l’instant",
-      "body": "Quand vous réservez un événement, vos billets et le bouton Rejoindre le direct s’affichent ici.",
+      "title": "Pas encore de billets",
+      "body": "Quand vous réservez un événement, vos billets apparaissent ici, prêts à être scannés à l’entrée.",
       "cta": "Trouver un événement"
     },
+    "tabs": {
+      "upcoming": "À venir",
+      "past": "Passés"
+    },
+    "brightness": "À l’entrée, augmentez la luminosité de l’écran. Une capture d’écran du code fonctionne aussi.",
+    "noneUpcoming": "Rien à venir.",
+    "nonePast": "Pas encore d’événements passés.",
     "status": {
-      "paid": "Valide",
-      "refundRequested": "Remboursement demandé",
-      "refunded": "Remboursé"
+      "PENDING": "Paiement en attente",
+      "PAID": "Valide",
+      "EXPIRED": "Expirée",
+      "CANCELLED": "Annulée",
+      "REFUNDING": "Remboursement en cours",
+      "REFUNDED": "Remboursée"
     },
-    "join": {
-      "revoked": "Accès révoqué",
-      "cancelled": "Événement annulé",
-      "ended": "Événement terminé",
-      "replay": "Voir le replay · {n} jour restant | Voir le replay · {n} jours restants",
-      "replayClosed": "Replay plus disponible",
-      "live": "Rejoindre le direct",
-      "opens": "Ouvre {n} min avant le début"
-    },
-    "groupPeople": "{tier} · {n} personne | {tier} · {n} personnes",
+    "eventCancelled": "Événement annulé",
+    "soldBy": "Vendu par {name}",
     "dl": {
-      "ticket": "Billet",
-      "bookedBy": "Réservé par",
+      "ticket": "Billets",
+      "admits": "Entrées",
       "paid": "Payé"
     },
-    "attendees": "{n} participant | {n} participants",
-    "you": "Vous",
-    "changeHolder": "Changer de titulaire",
-    "online": {
-      "title": "Accès en ligne",
-      "body": "Chaque participant se connecte depuis le billet reçu par e-mail. Un seul flux actif par billet."
-    },
-    "requestRefund": "Demander un remboursement",
-    "askSupport": "Contacter le support",
-    "qrNote": "Code d’exemple dans ce prototype. Les invités ont le leur.",
-    "qrAria": "QR code du billet (exemple)",
-    "transfer": {
-      "title": "Changer le titulaire de ce billet",
-      "body": "L’accès de {name}, y compris au direct, s’arrête. Le nouveau titulaire reçoit son propre billet par e-mail.",
-      "name": "Nom complet du nouveau titulaire",
-      "email": "Son e-mail",
-      "errName": "Saisissez le nom complet du nouveau titulaire et un e-mail valide.",
-      "errDup": "Cet e-mail a déjà un billet dans cette commande."
-    },
-    "refund": {
-      "title": "Demander un remboursement ?",
-      "policy": "Politique : {policy}",
-      "body": "Le remboursement porte sur toute la commande ({n} billet). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation. | Le remboursement porte sur toute la commande ({n} billets). Ceci envoie une demande. Un administrateur décide, et les remboursements passent par le prestataire de paiement. L’accès reste valide jusqu’à l’approbation.",
-      "send": "Envoyer la demande"
+    "people": "{n} personne | {n} personnes",
+    "addToCalendar": "Ajouter au calendrier",
+    "directions": "Itinéraire",
+    "receipt": "Reçu",
+    "askSupport": "Obtenir de l’aide",
+    "refundPolicy": "Politique de remboursement",
+    "refundHow": "Pour demander un remboursement, contactez l’organisateur ou notre support avec votre numéro de commande.",
+    "qrFor": "QR code du billet de {name}",
+    "qrAria": "QR code du billet",
+    "qrAfterPayment": "Votre QR code apparaît une fois le paiement confirmé.",
+    "qrVoid": "Ce billet n’est plus valide.",
+    "scannedAt": "Entré à {time}",
+    "changeHolder": "Changer le nom",
+    "prev": "Billet précédent",
+    "next": "Billet suivant",
+    "nOfM": "{n} sur {m}",
+    "rename": {
+      "title": "À qui est ce billet ?",
+      "body": "Indiquez le nom de la personne qui l’utilisera. Son nom s’affiche à l’entrée.",
+      "save": "Enregistrer le nom",
+      "done": "Nom mis à jour",
+      "failed": "Impossible de changer le nom. Veuillez réessayer."
     }
   }
 }

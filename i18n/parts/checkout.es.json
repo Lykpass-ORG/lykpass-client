@@ -1,63 +1,73 @@
 {
   "checkout": {
     "title": "Pago",
+    "backToEvent": "Volver al evento",
+    "loading": "Preparando tu pedido",
     "empty": {
       "title": "Aún no hay nada que pagar",
-      "body": "Primero elige un evento y tus entradas.",
+      "body": "Elige primero un evento y tus entradas.",
       "cta": "Ver eventos"
     },
-    "slot": {
-      "guestOf": "Invitado {n} de {total}",
-      "attendeeN": "Asistente {n}",
-      "attendee": "Asistente"
+    "signIn": {
+      "title": "Inicia sesión para obtener tus entradas",
+      "body": "Tus entradas y tu recibo se guardan en tu cuenta, así siempre los tienes en el móvil en la puerta.",
+      "login": "Iniciar sesión",
+      "signup": "Crear una cuenta",
+      "kept": "Las entradas que elegiste se guardan mientras inicias sesión."
     },
     "stock": {
       "unavailable": "Este evento ya no está disponible.",
-      "soldOut": "{tier} se acaba de agotar. Vuelve atrás para elegir otra entrada.",
-      "fewLeft": "Solo queda {n} entrada {tier} y elegiste {qty}. Vuelve atrás para cambiarlo. | Solo quedan {n} entradas {tier} y elegiste {qty}. Vuelve atrás para cambiarlo.",
-      "title": "No pudimos completar este pedido.",
+      "title": "No pudimos preparar este pedido.",
       "back": "Volver al evento"
     },
     "err": {
+      "load": "No pudimos cargar los precios. Revisa tu conexión e inténtalo de nuevo.",
+      "place": "No pudimos realizar tu pedido. No se ha cobrado nada. Inténtalo de nuevo.",
       "name": "Escribe nombre y apellido",
-      "email": "Escribe un correo válido",
-      "emailDup": "Cada persona necesita su propio correo",
-      "agree": "Acepta la política de reembolso",
+      "terms": "Acepta los Términos para continuar",
       "age": "Confirma que todos tienen {age} años o más"
     },
-    "methods": {
-      "card": { "label": "Tarjeta", "hint": "Paystack o Stripe, protegido por el proveedor" },
-      "transfer": { "label": "Transferencia bancaria", "hint": "Paga con un número de cuenta de un solo uso" },
-      "ussd": { "label": "USSD", "hint": "Marca un código desde tu teléfono" }
-    },
-    "buyer": {
-      "title": "Comprador principal",
-      "body": "Reservas y asistes. Tu recibo y tu entrada se envían aquí."
-    },
-    "fullName": "Nombre completo",
-    "email": "Correo",
-    "guests": {
-      "title": "¿Quién más viene?",
-      "body": "Añade el nombre completo y el correo de cada invitado. Cada persona recibe su propia entrada y su código de acceso por correo.",
-      "nameLabel": "{label}, nombre completo"
-    },
-    "payment": {
-      "title": "Pago",
-      "note": "Los datos de tarjeta y bancarios se introducen en la página del proveedor de pago. Lykpass nunca los ve ni los guarda. Este prototipo simula el pago."
-    },
-    "agree": "He leído la política de reembolso de este evento: {policy}",
-    "ageConfirm": "Este evento es para mayores de {age}. Todos los asistentes tienen {age} años o más y llevarán un documento de identidad válido. Sin él, se deniega la entrada y el acceso en directo.",
-    "tooYoung": "Según tu perfil tienes {age} años, y este evento es para mayores de {min}. No puedes reservarlo. Si tu fecha de nacimiento es incorrecta, corrígela en {link}.",
-    "yourAccount": "tu cuenta",
-    "fixErrors": "Hay datos arriba que debes corregir antes de pagar.",
-    "paying": "Confirmando con el proveedor…",
-    "pay": "Pagar {amount}",
     "summary": {
       "title": "Resumen del pedido",
-      "admits": "(para {n} persona) | (para {n} personas)",
-      "people": "{n} persona asistirá | {n} personas asistirán",
+      "admits": "(para {n})",
+      "seller": "Vendido por {name}",
+      "fee": "Cargo por servicio",
+      "feeVat": "incl. {vat} de IVA ({rate} %)",
+      "people": "{n} persona asiste | {n} personas asisten",
       "total": "Total ({n})",
-      "recheck": "El precio y la disponibilidad se vuelven a comprobar con los datos del evento al pagar."
-    }
+      "hold": "Tus entradas quedan reservadas {n} minutos mientras pagas.",
+      "allIn": "Todos los cargos e impuestos incluidos. Sin sorpresas al pagar."
+    },
+    "buyer": {
+      "title": "Tus datos",
+      "body": "Las entradas y el recibo llegan a tu cuenta y a este correo.",
+      "holders": "¿Compras para amigos? Después puedes poner cada entrada a su nombre en Mis entradas."
+    },
+    "fullName": "Nombre completo",
+    "email": "Correo electrónico",
+    "payment": {
+      "title": "Pago",
+      "note": "Pagarás en la página segura de nuestro socio de pagos (tarjeta, transferencia o dinero móvil, según tu país). LykPass nunca ve los datos de tu tarjeta.",
+      "unavailable": "Aún no se pueden comprar entradas de pago en este país. Las entradas gratuitas sí funcionan."
+    },
+    "legal": {
+      "title": "Términos y políticas"
+    },
+    "ageConfirm": "Evento para mayores de {age}. Todos los asistentes tienen {age} años o más y llevarán un documento de identidad válido.",
+    "terms": "Acepto los {terms} y he leído la {privacy}.",
+    "termsLink": "Términos del servicio",
+    "privacyLink": "Política de privacidad",
+    "refund": {
+      "title": "Política de reembolso del organizador",
+      "none": "El organizador no ha fijado una política de reembolso. Si el evento se cancela, las entradas se reembolsan íntegramente."
+    },
+    "withdrawal": "Las entradas para un evento de ocio en una fecha fija no tienen derecho de desistimiento de 14 días. Si el evento se cancela, se te reembolsa todo, cargos incluidos.",
+    "fixErrors": "Hay datos arriba que corregir primero.",
+    "redirecting": "Abriendo el pago seguro…",
+    "placing": "Reservando tus entradas…",
+    "pay": "Pagar {amount}",
+    "getFree": "Obtener entradas gratis",
+    "payHint": "Te llevaremos a la página de pago segura para terminar.",
+    "freeHint": "Tus entradas llegan al instante."
   }
 }

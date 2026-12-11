@@ -1,72 +1,73 @@
 {
   "checkout": {
     "title": "Checkout",
+    "backToEvent": "Back to the event",
+    "loading": "Getting your order ready",
     "empty": {
       "title": "Nothing to check out yet",
       "body": "Pick an event and choose your tickets first.",
       "cta": "Browse events"
     },
-    "slot": {
-      "guestOf": "Guest {n} of {total}",
-      "attendeeN": "Attendee {n}",
-      "attendee": "Attendee"
+    "signIn": {
+      "title": "Sign in to get your tickets",
+      "body": "Your tickets and receipt are kept in your account, so they are always on your phone at the door.",
+      "login": "Sign in",
+      "signup": "Create an account",
+      "kept": "The tickets you chose are kept while you sign in."
     },
     "stock": {
       "unavailable": "This event is no longer available.",
-      "soldOut": "{tier} just sold out. Go back to choose another ticket.",
-      "fewLeft": "Only {n} {tier} ticket left, and you chose {qty}. Go back to change it. | Only {n} {tier} tickets left, and you chose {qty}. Go back to change it.",
-      "title": "We couldn't complete this order.",
+      "title": "We couldn't prepare this order.",
       "back": "Back to the event"
     },
     "err": {
+      "load": "We couldn't load the prices. Check your connection and try again.",
+      "place": "We couldn't place your order. Nothing was charged. Please try again.",
       "name": "Enter first and last name",
-      "email": "Enter a valid email",
-      "emailDup": "Each person needs their own email",
-      "agree": "Please accept the refund policy",
+      "terms": "Please accept the Terms to continue",
       "age": "Please confirm everyone is {age} or older"
     },
-    "methods": {
-      "card": {
-        "label": "Card",
-        "hint": "Paystack or Stripe, secured by the provider"
-      },
-      "transfer": {
-        "label": "Bank transfer",
-        "hint": "Pay with a one-time account number"
-      },
-      "ussd": {
-        "label": "USSD",
-        "hint": "Dial a code from your phone"
-      }
-    },
-    "buyer": {
-      "title": "Primary buyer",
-      "body": "You're booking and attending. Your receipt and ticket are sent here."
-    },
-    "fullName": "Full name",
-    "email": "Email",
-    "guests": {
-      "title": "Who else is coming?",
-      "body": "Add the full name and email of every guest. Each person gets their own ticket and entry code by email.",
-      "nameLabel": "{label}, full name"
-    },
-    "payment": {
-      "title": "Payment",
-      "note": "Card and bank details are entered on the payment provider's page. Lykpass never sees or stores them. This prototype simulates the payment."
-    },
-    "agree": "I've read the refund policy for this event: {policy}",
-    "ageConfirm": "This is a {age}+ event. Everyone attending is {age} or older and will bring valid ID. Without it, entry and Join live are refused.",
-    "tooYoung": "Your profile says you're {age}, and this event is {min}+. You can't book it. If your date of birth is wrong, fix it in {link}.",
-    "yourAccount": "your account",
-    "fixErrors": "Some details above need fixing before you can pay.",
-    "paying": "Confirming with provider…",
-    "pay": "Pay {amount}",
     "summary": {
       "title": "Order summary",
       "admits": "(admits {n})",
+      "seller": "Sold by {name}",
+      "fee": "Service fee",
+      "feeVat": "incl. {vat} VAT ({rate}%)",
       "people": "{n} person attending | {n} people attending",
       "total": "Total ({n})",
-      "recheck": "Price and availability are re-checked against the event record when you pay."
-    }
+      "hold": "Your tickets are held for {n} minutes while you pay.",
+      "allIn": "All fees and taxes included. No surprises at payment."
+    },
+    "buyer": {
+      "title": "Your details",
+      "body": "The tickets and receipt go to your account and to this email.",
+      "holders": "Buying for friends? You can put each ticket in their name afterwards, under My tickets."
+    },
+    "fullName": "Full name",
+    "email": "Email",
+    "payment": {
+      "title": "Payment",
+      "note": "You'll pay on our payment partner's secure page (card, bank or mobile money, depending on your country). LykPass never sees your card details.",
+      "unavailable": "Paid tickets can't be bought in this country yet. Free tickets still work."
+    },
+    "legal": {
+      "title": "Terms and policies"
+    },
+    "ageConfirm": "This is a {age}+ event. Everyone attending is {age} or older and will bring valid ID.",
+    "terms": "I accept the {terms} and have read the {privacy}.",
+    "termsLink": "Terms of Service",
+    "privacyLink": "Privacy Policy",
+    "refund": {
+      "title": "The organizer's refund policy",
+      "none": "The organizer has not set a refund policy. Tickets are refunded in full if the event is cancelled."
+    },
+    "withdrawal": "Tickets for a leisure event on a set date have no 14-day right of withdrawal. If the event is cancelled, you are refunded in full, fees included.",
+    "fixErrors": "Some details above need fixing first.",
+    "redirecting": "Opening secure payment…",
+    "placing": "Reserving your tickets…",
+    "pay": "Pay {amount}",
+    "getFree": "Get free tickets",
+    "payHint": "You will be taken to the secure payment page to finish.",
+    "freeHint": "Your tickets arrive straight away."
   }
 }

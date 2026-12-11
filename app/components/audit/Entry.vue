@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheck, Building2, CalendarDays, ChevronDown, Copy, History, KeyRound, Laptop, Settings2, Smartphone, Sparkles, UserRound, UsersRound, Wallet } from 'lucide-vue-next'
+import { BadgeCheck, Building2, CalendarDays, ChevronDown, Copy, History, KeyRound, Laptop, Settings2, Ticket, Smartphone, Sparkles, UserRound, UsersRound, Wallet } from 'lucide-vue-next'
 import type { ApiAuditEntry, AuditCategory } from '~/utils/api'
 
 /**
@@ -20,7 +20,7 @@ const { t } = useI18n()
 const toast = useToast()
 const f = useAuditFormat()
 
-const icons: Record<AuditCategory, Component> = { events: CalendarDays, team: UsersRound, payouts: Wallet, verification: BadgeCheck, profile: Building2, account: UserRound, security: KeyRound, platform: Settings2 }
+const icons: Record<AuditCategory, Component> = { events: CalendarDays, orders: Ticket, team: UsersRound, payouts: Wallet, verification: BadgeCheck, profile: Building2, account: UserRound, security: KeyRound, platform: Settings2 }
 const e = computed(() => props.entry)
 const name = computed(() => (e.value.actor.is_you ? t('audit.you') : e.value.actor.name))
 const initial = computed(() => (e.value.actor.name || '?').trim().slice(0, 1).toUpperCase())

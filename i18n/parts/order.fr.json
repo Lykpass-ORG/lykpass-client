@@ -1,0 +1,58 @@
+{
+  "order": {
+    "title": "Votre commande",
+    "loadFailed": "Un problème est survenu. Veuillez réessayer.",
+    "notFound": "Impossible d’ouvrir cette commande",
+    "loading": "Chargement de votre commande",
+    "myTickets": "Mes billets",
+    "showTickets": "Voir mon billet | Voir mes {n} billets",
+    "tryAgain": "Choisir à nouveau des billets",
+    "reference": "Commande",
+    "seller": "Vendeur",
+    "placed": "Passée le",
+    "name": "Nom sur la commande",
+    "total": "Total payé",
+    "receiptNote": "Un reçu avec ces informations vous a été envoyé par e-mail. Conservez-le.",
+    "cancel": {
+      "title": "Annuler cette commande ?",
+      "body": "Les billets réservés sont remis en vente. Rien n’a été débité.",
+      "confirm": "Annuler la commande",
+      "keep": "La garder",
+      "done": "Commande annulée",
+      "action": "Annuler la commande"
+    },
+    "paid": {
+      "title": "C’est réservé !",
+      "titleFree": "Vous êtes sur la liste !",
+      "body": "Vos billets sont prêts et une confirmation part vers {email}."
+    },
+    "pending": {
+      "title": "Confirmation de votre paiement…",
+      "body": "Cela prend généralement quelques secondes. Gardez cette page ouverte.",
+      "leftTitle": "Paiement non terminé",
+      "leftBody": "Vos billets sont réservés jusqu’à {time}. Terminez le paiement pour les garder.",
+      "leftBodyNoTime": "Vos billets sont réservés pour un court moment. Terminez le paiement pour les garder.",
+      "resume": "Terminer le paiement",
+      "checkAgain": "Vérifier à nouveau"
+    },
+    "expired": {
+      "title": "Le délai de paiement est écoulé",
+      "body": "Les billets ont été remis en vente. Vous n’avez pas été débité."
+    },
+    "cancelled": {
+      "title": "Commande annulée",
+      "body": "Vous n’avez pas été débité."
+    },
+    "refunding": {
+      "title": "Remboursement en cours"
+    },
+    "refunded": {
+      "title": "Remboursée"
+    },
+    "reason": {
+      "EVENT_CANCELLED": "L’événement a été annulé : toute la commande est remboursée, frais compris, sur votre moyen de paiement.",
+      "ORGANIZER": "L’organisateur a remboursé cette commande en totalité, frais compris, sur votre moyen de paiement.",
+      "LATE_PAYMENT": "Votre paiement est arrivé après l’épuisement des billets : il est remboursé intégralement sur votre moyen de paiement."
+    }
+  }
+}

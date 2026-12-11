@@ -69,7 +69,9 @@
       "groupNote": "Au paiement, vous indiquerez le nom complet et l’e-mail de chaque participant. Chacun reçoit son propre billet.",
       "checkout": "Passer au paiement",
       "select": "Choisir des billets",
-      "confirmed": "Prix et disponibilité confirmés au paiement"
+      "confirmed": "Prix et disponibilité confirmés au paiement",
+      "inclFee": "dont {fee} de frais de service",
+      "allIn": "Tous frais compris"
     },
     "similar": "Vous aimerez aussi",
     "qa": {

@@ -1,72 +1,73 @@
 {
   "checkout": {
     "title": "Paiement",
+    "backToEvent": "Retour à l’événement",
+    "loading": "Préparation de votre commande",
     "empty": {
       "title": "Rien à payer pour l’instant",
       "body": "Choisissez d’abord un événement et vos billets.",
-      "cta": "Parcourir les événements"
+      "cta": "Voir les événements"
     },
-    "slot": {
-      "guestOf": "Invité {n} sur {total}",
-      "attendeeN": "Participant {n}",
-      "attendee": "Participant"
+    "signIn": {
+      "title": "Connectez-vous pour obtenir vos billets",
+      "body": "Vos billets et votre reçu sont gardés dans votre compte : ils sont toujours sur votre téléphone à l’entrée.",
+      "login": "Se connecter",
+      "signup": "Créer un compte",
+      "kept": "Les billets choisis sont conservés pendant la connexion."
     },
     "stock": {
       "unavailable": "Cet événement n’est plus disponible.",
-      "soldOut": "{tier} vient d’être épuisé. Revenez en arrière pour choisir un autre billet.",
-      "fewLeft": "Il ne reste que {n} billet {tier}, et vous en avez choisi {qty}. Revenez en arrière pour modifier. | Il ne reste que {n} billets {tier}, et vous en avez choisi {qty}. Revenez en arrière pour modifier.",
-      "title": "Nous n’avons pas pu finaliser cette commande.",
+      "title": "Nous n’avons pas pu préparer cette commande.",
       "back": "Retour à l’événement"
     },
     "err": {
+      "load": "Impossible de charger les prix. Vérifiez votre connexion et réessayez.",
+      "place": "Impossible de passer la commande. Rien n’a été débité. Veuillez réessayer.",
       "name": "Saisissez le prénom et le nom",
-      "email": "Saisissez un e-mail valide",
-      "emailDup": "Chaque personne doit avoir son propre e-mail",
-      "agree": "Veuillez accepter la politique de remboursement",
-      "age": "Veuillez confirmer que tout le monde a {age} ans ou plus"
+      "terms": "Veuillez accepter les Conditions pour continuer",
+      "age": "Confirmez que chaque participant a {age} ans ou plus"
     },
-    "methods": {
-      "card": {
-        "label": "Carte",
-        "hint": "Paystack ou Stripe, sécurisé par le prestataire"
-      },
-      "transfer": {
-        "label": "Virement bancaire",
-        "hint": "Payez avec un numéro de compte à usage unique"
-      },
-      "ussd": {
-        "label": "USSD",
-        "hint": "Composez un code depuis votre téléphone"
-      }
+    "summary": {
+      "title": "Récapitulatif",
+      "admits": "(admet {n})",
+      "seller": "Vendu par {name}",
+      "fee": "Frais de service",
+      "feeVat": "dont {vat} de TVA ({rate} %)",
+      "people": "{n} participant | {n} participants",
+      "total": "Total ({n})",
+      "hold": "Vos billets sont réservés {n} minutes pendant le paiement.",
+      "allIn": "Tous frais et taxes compris. Aucune surprise au paiement."
     },
     "buyer": {
-      "title": "Acheteur principal",
-      "body": "Vous réservez et vous participez. Votre reçu et votre billet sont envoyés ici."
+      "title": "Vos coordonnées",
+      "body": "Les billets et le reçu arrivent dans votre compte et à cette adresse e-mail.",
+      "holders": "Vous achetez pour des amis ? Vous pourrez mettre chaque billet à leur nom ensuite, dans Mes billets."
     },
     "fullName": "Nom complet",
     "email": "E-mail",
-    "guests": {
-      "title": "Qui d’autre vient ?",
-      "body": "Ajoutez le nom complet et l’e-mail de chaque invité. Chacun reçoit son propre billet et son code d’entrée par e-mail.",
-      "nameLabel": "{label}, nom complet"
-    },
     "payment": {
       "title": "Paiement",
-      "note": "Les données de carte et bancaires sont saisies sur la page du prestataire de paiement. Lykpass ne les voit ni ne les conserve jamais. Ce prototype simule le paiement."
+      "note": "Vous payez sur la page sécurisée de notre partenaire de paiement (carte, virement ou mobile money selon votre pays). LykPass ne voit jamais vos données de carte.",
+      "unavailable": "Les billets payants ne peuvent pas encore être achetés dans ce pays. Les billets gratuits fonctionnent."
     },
-    "agree": "J’ai lu la politique de remboursement de cet événement : {policy}",
-    "ageConfirm": "Cet événement est réservé aux {age} ans et plus. Toutes les personnes présentes ont {age} ans ou plus et apporteront une pièce d’identité valide. Sans elle, l’entrée et l’accès au direct sont refusés.",
-    "tooYoung": "Votre profil indique que vous avez {age} ans, et cet événement est réservé aux {min} ans et plus. Vous ne pouvez pas le réserver. Si votre date de naissance est erronée, corrigez-la dans {link}.",
-    "yourAccount": "votre compte",
-    "fixErrors": "Certaines informations ci-dessus doivent être corrigées avant de payer.",
-    "paying": "Confirmation auprès du prestataire…",
+    "legal": {
+      "title": "Conditions et politiques"
+    },
+    "ageConfirm": "Événement {age}+. Tous les participants ont {age} ans ou plus et présenteront une pièce d’identité valide.",
+    "terms": "J’accepte les {terms} et j’ai lu la {privacy}.",
+    "termsLink": "Conditions d’utilisation",
+    "privacyLink": "Politique de confidentialité",
+    "refund": {
+      "title": "Politique de remboursement de l’organisateur",
+      "none": "L’organisateur n’a pas fixé de politique de remboursement. Les billets sont remboursés intégralement si l’événement est annulé."
+    },
+    "withdrawal": "Les billets pour un événement de loisirs à date fixe ne bénéficient pas du droit de rétractation de 14 jours. Si l’événement est annulé, vous êtes remboursé intégralement, frais compris.",
+    "fixErrors": "Certaines informations ci-dessus sont à corriger.",
+    "redirecting": "Ouverture du paiement sécurisé…",
+    "placing": "Réservation de vos billets…",
     "pay": "Payer {amount}",
-    "summary": {
-      "title": "Récapitulatif",
-      "admits": "(pour {n} personne) | (pour {n} personnes)",
-      "people": "{n} participant | {n} participants",
-      "total": "Total ({n})",
-      "recheck": "Le prix et la disponibilité sont revérifiés auprès de la fiche de l’événement au moment du paiement."
-    }
+    "getFree": "Obtenir les billets gratuits",
+    "payHint": "Vous serez redirigé vers la page de paiement sécurisée.",
+    "freeHint": "Vos billets arrivent immédiatement."
   }
 }

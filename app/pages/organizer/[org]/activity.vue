@@ -10,7 +10,7 @@ const audit = useAudit()
 const q = useAuditQuery()
 const { workspace, workspaceName, can } = useOrgRole()
 const allowed = computed(() => can('audit.view'))
-const categories: AuditCategory[] = ['events', 'team', 'payouts', 'verification', 'profile']
+const categories: AuditCategory[] = ['events', 'orders', 'team', 'payouts', 'verification', 'profile']
 
 const trail = useAuditTrail({
   read: audit.page,

@@ -1,0 +1,58 @@
+{
+  "order": {
+    "title": "Deine Bestellung",
+    "loadFailed": "Da ist etwas schiefgelaufen. Bitte versuch es noch einmal.",
+    "notFound": "Diese Bestellung konnte nicht geöffnet werden",
+    "loading": "Deine Bestellung wird geladen",
+    "myTickets": "Meine Tickets",
+    "showTickets": "Mein Ticket anzeigen | Meine {n} Tickets anzeigen",
+    "tryAgain": "Erneut Tickets wählen",
+    "reference": "Bestellung",
+    "seller": "Verkäufer",
+    "placed": "Bestellt am",
+    "name": "Name auf der Bestellung",
+    "total": "Bezahlt gesamt",
+    "receiptNote": "Ein Beleg mit diesen Angaben wurde dir per E-Mail geschickt. Bewahre ihn auf.",
+    "cancel": {
+      "title": "Bestellung stornieren?",
+      "body": "Die reservierten Tickets gehen zurück in den Verkauf. Es wurde nichts abgebucht.",
+      "confirm": "Bestellung stornieren",
+      "keep": "Behalten",
+      "done": "Bestellung storniert",
+      "action": "Bestellung stornieren"
+    },
+    "paid": {
+      "title": "Du bist dabei!",
+      "titleFree": "Du stehst auf der Liste!",
+      "body": "Deine Tickets sind bereit, eine Bestätigung geht an {email}."
+    },
+    "pending": {
+      "title": "Deine Zahlung wird bestätigt …",
+      "body": "Das dauert meist nur ein paar Sekunden. Lass diese Seite bitte offen.",
+      "leftTitle": "Zahlung nicht abgeschlossen",
+      "leftBody": "Deine Tickets sind bis {time} reserviert. Schließe die Zahlung ab, um sie zu behalten.",
+      "leftBodyNoTime": "Deine Tickets sind kurz reserviert. Schließe die Zahlung ab, um sie zu behalten.",
+      "resume": "Zahlung abschließen",
+      "checkAgain": "Erneut prüfen"
+    },
+    "expired": {
+      "title": "Die Zeit zum Bezahlen ist abgelaufen",
+      "body": "Die Tickets sind wieder im Verkauf. Dir wurde nichts berechnet."
+    },
+    "cancelled": {
+      "title": "Bestellung storniert",
+      "body": "Dir wurde nichts berechnet."
+    },
+    "refunding": {
+      "title": "Erstattung unterwegs"
+    },
+    "refunded": {
+      "title": "Erstattet"
+    },
+    "reason": {
+      "EVENT_CANCELLED": "Das Event wurde abgesagt. Die ganze Bestellung wird inklusive Gebühren auf deine Zahlungsart erstattet.",
+      "ORGANIZER": "Der Veranstalter hat diese Bestellung vollständig inklusive Gebühren auf deine Zahlungsart erstattet.",
+      "LATE_PAYMENT": "Deine Zahlung kam an, nachdem die Tickets ausverkauft waren. Sie wird vollständig auf deine Zahlungsart erstattet."
+    }
+  }
+}

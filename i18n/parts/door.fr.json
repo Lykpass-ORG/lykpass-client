@@ -1,0 +1,69 @@
+{
+  "door": {
+    "intro": "Scannez les billets à l’entrée et voyez qui est arrivé. Chaque billet n’entre qu’une fois, même avec plusieurs téléphones.",
+    "scan": "Scanner les billets",
+    "noEvents": "Publiez un événement pour voir ses invités ici.",
+    "stats": {
+      "in": "Entrés",
+      "tickets": "Billets",
+      "orders": "Commandes",
+      "revenue": "Ventes de billets"
+    },
+    "progress": "{pct} % entrés",
+    "tabs": {
+      "guests": "Invités",
+      "orders": "Commandes"
+    },
+    "searchGuests": "Nom, e-mail, commande ou code",
+    "searchOrders": "Nom, e-mail ou numéro de commande",
+    "loadFailed": "Impossible de charger cette liste.",
+    "empty": "Aucun billet vendu pour l’instant",
+    "emptyText": "Les invités apparaissent ici dès leur achat.",
+    "admits": "admet {n} | admet {n}",
+    "boughtBy": "acheté par {name}",
+    "inAt": "Entré à {time}",
+    "checkIn": "Faire entrer",
+    "more": "Voir plus",
+    "undo": {
+      "title": "Annuler l’entrée de {name} ?",
+      "body": "À utiliser en cas d’erreur. Le billet pourra être scanné de nouveau.",
+      "confirm": "Annuler l’entrée",
+      "action": "Annuler"
+    },
+    "noOrders": "Aucune commande pour l’instant",
+    "refund": {
+      "title": "Rembourser la commande {ref} ?",
+      "body": "{name} récupère {amount}, frais compris, et le billet cesse aussitôt de fonctionner. C’est définitif. | {name} récupère {amount}, frais compris, et les {n} billets cessent aussitôt de fonctionner. C’est définitif.",
+      "confirm": "Rembourser en totalité",
+      "done": "Remboursement de {ref} lancé",
+      "action": "Rembourser"
+    },
+    "failed": "Un problème est survenu. Veuillez réessayer.",
+    "already": {
+      "title": "{name} est déjà entré",
+      "text": "Ce billet a été scanné à {time}."
+    },
+    "denied": "Non valide",
+    "inOf": "{n} sur {m} entrés",
+    "tip": "Placez le QR code dans le cadre. Chaque scan affiche une grande réponse verte ou rouge.",
+    "typeCode": "Saisir un code",
+    "code": "Code du billet",
+    "codePlaceholder": "Code du billet",
+    "recent": "Derniers scans",
+    "camera": {
+      "starting": "Démarrage de la caméra…",
+      "denied": "La caméra est bloquée. Autorisez-la dans les réglages du navigateur ou saisissez les codes.",
+      "unsupported": "Ce navigateur ne peut pas utiliser la caméra. Saisissez les codes.",
+      "torch": "Lampe"
+    },
+    "csv": {
+      "name": "Nom sur le billet",
+      "buyer": "Acheté par",
+      "email": "E-mail de l’acheteur",
+      "tier": "Billet",
+      "admits": "Entrées",
+      "reference": "Commande",
+      "checkedIn": "Entré à"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "order": {
+    "title": "Your order",
+    "loadFailed": "Something went wrong. Please try again.",
+    "notFound": "We couldn't open this order",
+    "loading": "Loading your order",
+    "myTickets": "My tickets",
+    "showTickets": "Show my ticket | Show my {n} tickets",
+    "tryAgain": "Choose tickets again",
+    "reference": "Order",
+    "seller": "Seller",
+    "placed": "Placed",
+    "name": "Name on the order",
+    "total": "Total paid",
+    "receiptNote": "A receipt with these details was emailed to you. Keep it for your records.",
+    "cancel": {
+      "title": "Cancel this order?",
+      "body": "The tickets you were holding go back on sale. Nothing has been charged.",
+      "confirm": "Cancel order",
+      "keep": "Keep it",
+      "done": "Order cancelled",
+      "action": "Cancel order"
+    },
+    "paid": {
+      "title": "You're going!",
+      "titleFree": "You're on the list!",
+      "body": "Your tickets are ready, and a confirmation is on its way to {email}."
+    },
+    "pending": {
+      "title": "Confirming your payment…",
+      "body": "This usually takes a few seconds. Please keep this page open.",
+      "leftTitle": "Payment not finished",
+      "leftBody": "Your tickets are held until {time}. Finish paying to keep them.",
+      "leftBodyNoTime": "Your tickets are held for a short while. Finish paying to keep them.",
+      "resume": "Finish payment",
+      "checkAgain": "Check again"
+    },
+    "expired": {
+      "title": "This checkout ran out",
+      "body": "The time to pay ended and the tickets went back on sale. You weren't charged."
+    },
+    "cancelled": {
+      "title": "Order cancelled",
+      "body": "You weren't charged."
+    },
+    "refunding": {
+      "title": "Refund on its way"
+    },
+    "refunded": {
+      "title": "Refunded"
+    },
+    "reason": {
+      "EVENT_CANCELLED": "The event was cancelled, so the whole order is refunded, fees included, to the way you paid.",
+      "ORGANIZER": "The organizer refunded this order in full, fees included, to the way you paid.",
+      "LATE_PAYMENT": "Your payment arrived after the tickets had sold out, so it is refunded in full to the way you paid."
+    }
+  }
+}

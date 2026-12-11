@@ -132,6 +132,7 @@ export interface ApiEventTier {
   id: string; name: string; preset: string; group_size: number; capacity: number; remaining: number; description: string; price: number
   max_per_order: number; min_per_order: number; sales_starts_at: string | null; sales_ends_at: string | null; sale_status: ApiTierSaleStatus
   hidden: boolean; sold?: number | null; perks: string[]
+  /** LykPass's service fee per ticket (VAT included); the buyer pays price + fee. 0 for free tickets. */ fee?: number
 }
 export interface ApiEvent {
   id: string; slug: string; status: ApiEventStatus; visibility: ApiEventVisibility; published_at: string | null
@@ -228,7 +229,7 @@ export interface ApiHelpArticleStats {
 export interface ApiHelpFeedback { article: string; question: string | null; helpful: boolean; reason: HelpReason | null; comment: string | null; locale: string; signed_in: boolean; created_at: string; updated_at: string }
 
 /** The audit trail (GET /organizers/me/audit-logs): who changed what in an organizer, and when. Owners only. */
-export type AuditCategory = 'events' | 'team' | 'payouts' | 'verification' | 'profile' | 'account' | 'security' | 'platform'
+export type AuditCategory = 'events' | 'orders' | 'team' | 'payouts' | 'verification' | 'profile' | 'account' | 'security' | 'platform'
 /** INFO everyday work; NOTICE worth a look; CRITICAL money, access, and what can't be undone. */
 export type AuditSeverity = 'INFO' | 'NOTICE' | 'CRITICAL'
 /** How a changed value is shown. `money` is in minor units of `currency`; `long_text` changed, its content not kept. */
@@ -247,3 +248,52 @@ export interface ApiAuditEntry {
   ip_address: string | null; user_agent: string | null; request_id: string | null
 }
 export interface AuditQuery { organizer_id?: string; category?: AuditCategory; actor_id?: string; subject_type?: string; subject_id?: string; severity?: AuditSeverity; since?: string; until?: string }
+
+/* ── Orders, tickets and the door (lykpass-api app/modules/orders). Money is in minor units of `currency`. ── */
+export type ApiOrderStatus = 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REFUNDING' | 'REFUNDED'
+export type ApiRefundReason = 'EVENT_CANCELLED' | 'ORGANIZER' | 'LATE_PAYMENT'
+export interface ApiOrderItemInput { tier_id: string; quantity: number }
+/** POST /orders: `accept_terms` must be true; `buyer_name` left out is the account's name. */
+export interface ApiOrderInput { event_id: string; items: ApiOrderItemInput[]; buyer_name?: string; accept_terms: boolean }
+/** One line of an order: `amount` = (unit_price + unit_fee) × quantity. */
+export interface ApiOrderLine { tier_id: string | null; name: string; group_size: number; quantity: number; unit_price: number; unit_fee: number; amount: number }
+/** POST /orders/quote: what an order would cost now. The fee is LykPass's service fee, VAT (`fee_tax`) included. */
+export interface ApiQuote {
+  event_id: string; currency: string; lines: ApiOrderLine[]; quantity: number; admits: number
+  subtotal: number; fee: number; fee_tax: number; tax_percent: number; total: number
+  /** False when everything is free: no payment step. */ payment_required: boolean
+  /** False where we can't take payments yet: paid tickets can't be bought. */ payments_available: boolean
+  hold_minutes: number
+}
+export interface ApiOrderEvent {
+  id: string; slug: string; title: string; status: ApiEventStatus; format: ApiEventFormat; starts_at: string; ends_at: string; timezone: string
+  venue: string; city: string; address: string; country: string; image_url: string | null; organizer_id: string; organizer_name: string
+  refund_policy: string; age_guidance: string
+}
+/** `code` (what the QR holds, as `LYK1:<code>`) is only there for a valid ticket of a paid order. */
+export interface ApiTicket { id: string; number: number; tier_name: string; admits: number; holder_name: string; status: 'VALID' | 'VOID'; code: string | null; checked_in_at: string | null }
+export interface ApiOrder {
+  id: string; reference: string; status: ApiOrderStatus; event: ApiOrderEvent; lines: ApiOrderLine[]; currency: string
+  quantity: number; admits: number; subtotal: number; fee: number; fee_tax: number; tax_percent: number; total: number
+  buyer_name: string; buyer_email: string
+  /** Only while PENDING: the provider's page and until when the tickets are held. */
+  payment: { provider: string; url: string | null; expires_at: string | null } | null
+  tickets: ApiTicket[]; refund_reason: ApiRefundReason | null; created_at: string; paid_at: string | null; refunded_at: string | null
+}
+/** A ticket on an event's guest list (GET /organizers/me/events/{id}/attendees). */
+export interface ApiAttendee {
+  ticket_id: string; order_id: string; reference: string; number: number; holder_name: string; buyer_name: string; buyer_email: string
+  tier_name: string; admits: number; status: 'VALID' | 'VOID'; checked_in_at: string | null; created_at: string
+}
+/** Money fields are null for door staff. */
+export interface ApiEventSales {
+  event_id: string; currency: string; tickets: number; admits: number; checked_in: number; checked_in_admits: number
+  orders: number | null; revenue: number | null; refunded: number | null
+  tiers: { tier_id: string; name: string; capacity: number; sold: number; held: number; checked_in: number }[]
+}
+export interface ApiCheckIn { attendee: ApiAttendee; sales: ApiEventSales }
+export interface ApiOrganizerOrder {
+  id: string; reference: string; status: ApiOrderStatus; buyer_name: string; buyer_email: string; currency: string
+  quantity: number; admits: number; subtotal: number; fee: number; total: number; lines: ApiOrderLine[]
+  refund_reason: ApiRefundReason | null; created_at: string; paid_at: string | null; refunded_at: string | null
+}

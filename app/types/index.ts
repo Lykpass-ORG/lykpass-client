@@ -28,6 +28,8 @@ export interface TicketTier {
   capacity: number
   description: string
   price: number // major units of the event's currency, 0 = free
+  /** LykPass's service fee per ticket in major units, VAT included (0 when free). The buyer pays price + fee. */
+  fee?: number
   remaining: number
   maxPerOrder: number
   minPerOrder: number

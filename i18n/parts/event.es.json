@@ -69,7 +69,9 @@
       "groupNote": "Al pagar añadirás el nombre completo y el correo de cada asistente. Cada persona recibe su propia entrada.",
       "checkout": "Continuar al pago",
       "select": "Elige entradas",
-      "confirmed": "Precio y disponibilidad confirmados al pagar"
+      "confirmed": "Precio y disponibilidad confirmados al pagar",
+      "inclFee": "incl. {fee} de cargo por servicio",
+      "allIn": "Todos los cargos incluidos"
     },
     "similar": "También te puede gustar",
     "qa": {

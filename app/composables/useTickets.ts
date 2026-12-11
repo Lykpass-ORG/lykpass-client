@@ -1,0 +1,60 @@
+import type {
+  ApiAttendee, ApiCheckIn, ApiEventSales, ApiOrder, ApiOrderInput, ApiOrderItemInput, ApiOrderStatus, ApiOrganizerOrder, ApiPagination, ApiQuote, ApiTicket,
+} from '~/utils/api'
+
+/**
+ * Buying tickets and the door, against the API (lykpass-api `app/modules/orders`). The API decides prices,
+ * stock and every status: the client only shows what it answers. Its messages arrive translated, so an
+ * error's `message` can be shown as it is.
+ */
+export function useTicketsApi() {
+  const api = useApi()
+  const qs = (o: Record<string, string | number | boolean | null | undefined>) => {
+    const p = Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`)
+    return p.length ? `?${p.join('&')}` : ''
+  }
+  type Paged<T> = { items: T[]; pagination: ApiPagination | null }
+  const paged = async <T>(path: string): Promise<Paged<T>> => {
+    const r = await api.get<T[]>(path, true)
+    return { items: r.data, pagination: r.meta.pagination ?? null }
+  }
+  return {
+    /* The buyer */
+    quote: async (eventId: string, items: ApiOrderItemInput[]) => (await api.post<ApiQuote>('/orders/quote', { event_id: eventId, items }, true)).data,
+    place: async (body: ApiOrderInput) => (await api.post<ApiOrder>('/orders', body, true)).data,
+    order: async (id: string) => (await api.get<ApiOrder>(`/orders/${id}`, true)).data,
+    /** Asks the payment company where the payment stands; the order comes back settled when it has been paid. */
+    refresh: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/refresh`, undefined, true)).data,
+    cancel: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/cancel`, undefined, true)).data,
+    mine: (opts: { status?: ApiOrderStatus; cursor?: string | null; limit?: number } = {}) => paged<ApiOrder>(`/orders${qs({ status: opts.status, cursor: opts.cursor, limit: opts.limit ?? 20 })}`),
+    renameTicket: async (ticketId: string, holderName: string) => (await api.patch<ApiTicket>(`/tickets/${ticketId}`, { holder_name: holderName })).data,
+
+    /* The organizer and the door */
+    attendees: (eventId: string, opts: { q?: string; checkedIn?: boolean | null; cursor?: string | null; limit?: number } = {}) =>
+      paged<ApiAttendee>(`/organizers/me/events/${eventId}/attendees${qs({ q: opts.q, checked_in: opts.checkedIn, cursor: opts.cursor, limit: opts.limit ?? 50 })}`),
+    sales: async (eventId: string) => (await api.get<ApiEventSales>(`/organizers/me/events/${eventId}/sales`, true)).data,
+    checkIn: async (eventId: string, code: string) => (await api.post<ApiCheckIn>(`/organizers/me/events/${eventId}/check-in`, { code }, true)).data,
+    checkInTicket: async (eventId: string, ticketId: string) => (await api.post<ApiCheckIn>(`/organizers/me/events/${eventId}/tickets/${ticketId}/check-in`, undefined, true)).data,
+    undoCheckIn: async (eventId: string, ticketId: string) => (await api.del<ApiCheckIn>(`/organizers/me/events/${eventId}/tickets/${ticketId}/check-in`)).data,
+    eventOrders: (eventId: string, opts: { q?: string; cursor?: string | null; limit?: number } = {}) =>
+      paged<ApiOrganizerOrder>(`/organizers/me/events/${eventId}/orders${qs({ q: opts.q, cursor: opts.cursor, limit: opts.limit ?? 30 })}`),
+    refund: async (eventId: string, orderId: string) => (await api.post<ApiOrganizerOrder>(`/organizers/me/events/${eventId}/orders/${orderId}/refund`, undefined, true)).data,
+  }
+}
+
+/** An amount in minor units of `currency`, in the reader's language: "₦12,500", "12,50 €". 0 stays "0", not "Free". */
+export const money = (minor: number, currency: string) => fmtNaira(fromMinor(minor, currency), currency)
+/** What a ticket's QR code holds. The door scanner reads the code back out of it. */
+export const ticketQrText = (code: string) => `LYK1:${code}`
+/** A code as people read it out: four groups of five. */
+export const groupCode = (code: string) => code.match(/.{1,5}/g)?.join(' ') ?? code
+
+/** How each order status looks: a label key and colours that pass contrast on both themes. */
+export const ORDER_TONE: Record<ApiOrderStatus, string> = {
+  PENDING: 'bg-warn-tint text-warn',
+  PAID: 'bg-ok-tint text-ok',
+  EXPIRED: 'bg-line text-mute',
+  CANCELLED: 'bg-line text-mute',
+  REFUNDING: 'bg-warn-tint text-warn',
+  REFUNDED: 'bg-line text-mute',
+}

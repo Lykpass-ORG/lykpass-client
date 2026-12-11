@@ -1,0 +1,69 @@
+{
+  "door": {
+    "intro": "Scan tickets at the door and see who is in. Each ticket gets in once, even with several phones scanning.",
+    "scan": "Scan tickets",
+    "noEvents": "Publish an event to see its guests here.",
+    "stats": {
+      "in": "In",
+      "tickets": "Tickets",
+      "orders": "Orders",
+      "revenue": "Ticket sales"
+    },
+    "progress": "{pct}% checked in",
+    "tabs": {
+      "guests": "Guests",
+      "orders": "Orders"
+    },
+    "searchGuests": "Name, email, order or ticket code",
+    "searchOrders": "Name, email or order number",
+    "loadFailed": "We couldn't load this list.",
+    "empty": "No tickets sold yet",
+    "emptyText": "Guests appear here as soon as they buy.",
+    "admits": "admits {n} | admits {n}",
+    "boughtBy": "bought by {name}",
+    "inAt": "In at {time}",
+    "checkIn": "Check in",
+    "more": "Show more",
+    "undo": {
+      "title": "Undo check-in for {name}?",
+      "body": "Use this for a mistake. The ticket can then be scanned again.",
+      "confirm": "Undo check-in",
+      "action": "Undo"
+    },
+    "noOrders": "No orders yet",
+    "refund": {
+      "title": "Refund order {ref}?",
+      "body": "{name} gets {amount} back, fees included, and the ticket stops working at once. This can’t be undone. | {name} gets {amount} back, fees included, and all {n} tickets stop working at once. This can’t be undone.",
+      "confirm": "Refund in full",
+      "done": "Refund for {ref} started",
+      "action": "Refund"
+    },
+    "failed": "Something went wrong. Please try again.",
+    "already": {
+      "title": "{name} is already in",
+      "text": "This ticket was scanned at {time}."
+    },
+    "denied": "Not valid",
+    "inOf": "{n} of {m} in",
+    "tip": "Hold the QR code inside the frame. Each scan shows a big green or red answer.",
+    "typeCode": "Type a code instead",
+    "code": "Ticket code",
+    "codePlaceholder": "Ticket code",
+    "recent": "Recent scans",
+    "camera": {
+      "starting": "Starting the camera…",
+      "denied": "The camera is blocked. Allow it in your browser settings, or type codes instead.",
+      "unsupported": "This browser can't use the camera. Type codes instead.",
+      "torch": "Flashlight"
+    },
+    "csv": {
+      "name": "Name on ticket",
+      "buyer": "Bought by",
+      "email": "Buyer email",
+      "tier": "Ticket",
+      "admits": "Admits",
+      "reference": "Order",
+      "checkedIn": "Checked in at"
+    }
+  }
+}
