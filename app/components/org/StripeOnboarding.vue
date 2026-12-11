@@ -26,7 +26,8 @@ const stripeLocale = () => STRIPE_LOCALES[String(locale.value)] ?? 'en-GB'
 
 /** The app's colours as they are right now (light or dark), for the form inside Stripe's frame. */
 const appearance = () => {
-  const from = document.querySelector('.org-shell') ?? document.documentElement
+  // Read where the form sits (this sheet), so its background is exactly the sheet's.
+  const from = host.value ?? document.documentElement
   const css = getComputedStyle(from)
   const v = (name: string) => css.getPropertyValue(name).trim() || undefined
   return {
