@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BadgeCheck, Check, CircleAlert, Landmark, Loader2, Lock, RefreshCw, Smartphone, X } from 'lucide-vue-next'
-import type { ApiBank, ApiPayoutSession, ApiPayoutSetup, PayoutMethod, PayoutSetupStatus } from '~/utils/api'
+import type { ApiBank, ApiPayoutSetup, PayoutMethod, PayoutSetupStatus } from '~/utils/api'
 
 // Payout setup in one country: where it stands at that country's payment provider, and the one next step.
 // Stripe and Xendit collect identity and bank details on their own pages; Paystack has none, so its bank
@@ -111,52 +111,12 @@ const shut = () => { if (!busy.value) { dlg.value = false; number.value = '' } }
 
 const opened = (wasNew: boolean) => { if (wasNew) emit('opened', s.value.country) }
 
-/* ---- Stripe: its form inside Lykpass, in the page's language (its own pages follow the browser's) ---- */
-const embed = ref<ApiPayoutSession | null>(null)
-let embedWasNew = false
-const embedded = async (): Promise<boolean> => {
-  if (s.value.provider !== 'STRIPE') return false
-  try {
-    embed.value = await payouts.session(s.value.country, needsTerms.value ? s.value.terms.version : undefined, needsStatement.value)
-    return true
-  } catch (e) {
-    // Not offered here (not configured), or Stripe refused the session: its own pages take over. Terms agreed
-    // to on the way stay agreed to, so the link asks for nothing again.
-    if (isApiError(e) && (e.code === 'PAYOUT_EMBEDDED_SETUP_UNAVAILABLE' || e.code === 'PAYOUT_PROVIDER_UNAVAILABLE')) return false
-    throw e
-  }
-}
-const embedExit = async () => {
-  embed.value = null
-  try {
-    const now = await payouts.refresh(s.value.country)
-    opened(embedWasNew)
-    if (['ACTIVE', 'IN_REVIEW', 'ACTION_REQUIRED'].includes(now.status)) toast.push(t(`org.payouts.setup.back.${now.status}`), { tone: now.status === 'ACTION_REQUIRED' ? 'warn' : 'ok' })
-  } catch (e) { failToast(e) }
-}
-/** The form couldn't load: Stripe's own pages instead (the terms were agreed to when the form was asked for). */
-const embedFallback = async () => {
-  embed.value = null
-  busy.value = true
-  try {
-    const { url } = await payouts.link(s.value.country)
-    if (url) return window.location.assign(url)
-    busy.value = false
-  } catch (e) { busy.value = false; failToast(e) }
-}
-
-/** Stripe (its form here, else its pages) / Xendit: the provider's own pages, or an emailed invitation. */
+/** Stripe / Xendit: to the provider's own pages, or (Xendit) an emailed invitation. */
 const go = async () => {
   if (busy.value) return
   busy.value = true
   const wasNew = s.value.status === 'NOT_STARTED'
   try {
-    if (await embedded()) {
-      embedWasNew = wasNew
-      dlg.value = false
-      busy.value = false
-      return
-    }
     const { url, by_email } = await payouts.link(s.value.country, needsTerms.value ? s.value.terms.version : undefined, needsStatement.value)
     // The browser leaves for the provider, so `busy` stays on until the page is gone.
     if (url) return window.location.assign(url)
@@ -287,7 +247,6 @@ const numberId = useId()
       <UiAppButton v-else :variant="['update', 'changeBank'].includes(view.action) ? 'outline' : 'brand'" class="w-full sm:w-auto" :disabled="busy" @click="open">{{ actionLabel(view.action) }}</UiAppButton>
     </div>
 
-    <OrgStripeOnboarding v-if="embed" :country="s.country" :start="embed" @exit="embedExit" @fallback="embedFallback" />
     <Teleport to="body">
       <Transition name="sheet">
         <div v-if="dlg" class="fixed inset-0 z-[85] flex items-end justify-center bg-night/50 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" :aria-labelledby="`pa-h-${s.country}`" @click.self="shut" @keydown.esc="!listOpen() && shut()">

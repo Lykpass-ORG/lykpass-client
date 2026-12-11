@@ -1812,13 +1812,6 @@
         "setupText": "Füg ein Auszahlungskonto hinzu, damit du deine Ticketeinnahmen anfordern kannst. Das dauert nur ein paar Minuten.",
         "setup": "Auszahlungskonto einrichten",
         "more": "{n} weiteres Land | {n} weitere Länder"
-      },
-      "embed": {
-        "title": "Auszahlungen mit Stripe einrichten",
-        "note": "Diese Angaben gehen direkt an Stripe. Lykpass sieht sie nie.",
-        "loading": "Das sichere Formular von Stripe wird geladen …",
-        "failed": "Das Formular von Stripe konnte hier nicht geladen werden.",
-        "onStripe": "Auf der Website von Stripe fortfahren"
       }
     },
     "stream": {
