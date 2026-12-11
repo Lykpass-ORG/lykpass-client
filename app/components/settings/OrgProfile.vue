@@ -32,6 +32,8 @@ const blank = () => ({
 const f = ref(blank())
 const snapshot = ref(JSON.stringify(blank()))
 const dirty = computed(() => JSON.stringify(f.value) !== snapshot.value)
+// A newer copy (refreshed in the background, or filled in by an identity check) replaces an untouched form.
+watch(profile, () => { if (!dirty.value) { f.value = blank(); snapshot.value = JSON.stringify(f.value) } }, { deep: true })
 const { fields, form, reset, fail } = useFormErrors()
 const busy = ref(false)
 const corporate = computed(() => f.value.type === 'CORPORATE')
