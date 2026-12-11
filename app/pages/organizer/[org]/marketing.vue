@@ -3,8 +3,7 @@ import { CheckCircle2, Info, Wand2 } from 'lucide-vue-next'
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
 useHead(() => ({ title: `${t('org.nav.marketing')} · Lykpass` }))
-const list = usePublicOrgEvents()
-const { slug, ev } = useChosenEvent(list)
+const { slug, ev, pick } = useChosenEvent()
 watch(slug, () => (draft.value = null))
 const over = computed(() => !!ev.value && (['ended', 'cancelled'].includes(ev.value.status) || new Date(ev.value.endsAt) < new Date()))
 const thinking = ref(false)
@@ -53,7 +52,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
 
     <!-- The event and what to do with it: side by side from tablets up (same height), stacked on a phone. -->
     <div class="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-      <div class="min-w-0"><label for="evs" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evs" v-model="slug" :events="list" :label="t('org.attendees.event')" /></div>
+      <div class="min-w-0"><label for="evs" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evs" v-model="slug" :selected="ev" :label="t('org.attendees.event')" @pick="pick" /></div>
       <UiAppButton size="lg" class="w-full sm:min-h-[3.875rem] sm:w-auto" :disabled="thinking || !ev || over" @click="gen"><Wand2 class="h-4 w-4" aria-hidden /> {{ thinking ? t('org.marketing.drafting') : t('org.marketing.draft') }}</UiAppButton>
     </div>
 

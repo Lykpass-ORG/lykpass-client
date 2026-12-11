@@ -8,9 +8,25 @@ export type MyEventsStatus = 'idle' | 'loading' | 'ready' | 'error'
 interface MyEventsState { orgId: string | null; list: LykEvent[]; status: MyEventsStatus; error: string }
 /** What a change answers: the event as the API now has it, and the API's own message (already translated) for a toast. */
 export interface EventChange { event: LykEvent; message: string }
+/** One question for the organizer's own list (GET /organizers/me/events): every filter is applied by the API. */
+export interface MyEventsQuery {
+  /** One or several; none is every status. */
+  status?: Array<'DRAFT' | 'PUBLISHED' | 'CANCELLED'>
+  /** `UPCOMING` (not ended yet, soonest first) or `PAST` (ended, latest first). */
+  when?: 'UPCOMING' | 'PAST'
+  /** Online and hybrid events only (`true`) or in-person ones only (`false`). */
+  online?: boolean
+  /** Words to find; every word must match. */
+  q?: string
+  /** One event by its link. */
+  slug?: string
+  limit?: number
+}
+/** How many events each tab of the list holds, for the same search. */
+export interface MyEventCounts { all: number; drafts: number; upcoming: number; past: number; cancelled: number }
 
 const PAGE = 100
-/** 20 pages of 100: far more events than one organizer has. Past this the list page should page on demand. */
+/** 20 pages of 100, for the dashboard and the manage pages. Lists people search or page (My events, the event pickers) ask the API for each page instead: readPage, counts. */
 const MAX_PAGES = 20
 const BASE = '/organizers/me/events'
 // Only the latest read counts: switching organizer while one is in flight must not show the old one's events.
@@ -34,6 +50,8 @@ export function useMyEvents() {
   if (import.meta.client && !sharedOrgId) effectScope(true).run(() => { sharedOrgId = useCurrentOrganizerId() })
   const orgId = sharedOrgId ?? useCurrentOrganizerId()
   const state = useState<MyEventsState>('my-events', () => ({ orgId: null, list: [], status: 'idle', error: '' }))
+  /** Moves on each time one of the organizer's events is changed or deleted here: lists read from the API read again. */
+  const revision = useState('my-events-rev', () => 0)
 
   const sort = (list: LykEvent[]) => [...list].sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime() || a.id.localeCompare(b.id))
   /** Keep the public catalogue in step: listed public events are in it, drafts and unlisted ones are not. */
@@ -42,9 +60,34 @@ export function useMyEvents() {
     const e = toLykEvent(a)
     if (e.organizer.id === state.value.orgId) state.value.list = sort([...state.value.list.filter((x) => x.id !== e.id), e])
     mirror(e)
+    revision.value++
     return state.value.list.find((x) => x.id === e.id) ?? e
   }
   const changed = (res: ApiEnvelope<ApiEvent>): EventChange => ({ event: adopt(res.data), message: res.message })
+
+  const search = (query: MyEventsQuery, cursor: string | null = null) => {
+    const p = new URLSearchParams()
+    for (const s of query.status ?? []) p.append('status', s)
+    if (query.when) p.set('when', query.when)
+    if (query.online !== undefined) p.set('online', String(query.online))
+    const q = query.q?.trim()
+    if (q) p.set('q', q.slice(0, 80))
+    if (query.slug) p.set('slug', query.slug.slice(0, 120))
+    p.set('limit', String(query.limit ?? 20))
+    if (cursor) p.set('cursor', cursor)
+    return p
+  }
+  /** One page of the organizer's events, searched, filtered, ordered and paged by the API (cached there). */
+  const readPage = async (query: MyEventsQuery, cursor: string | null = null): Promise<{ items: LykEvent[]; next: string | null }> => {
+    const res = await api.get<ApiEvent[]>(`${BASE}?${search(query, cursor)}`, true)
+    return { items: res.data.map(toLykEvent), next: res.meta.pagination?.has_more ? res.meta.pagination.next_cursor ?? null : null }
+  }
+  /** How many events each tab holds, for the same words and format. */
+  const counts = async (query: Pick<MyEventsQuery, 'q' | 'online'> = {}): Promise<MyEventCounts> => {
+    const p = search({ ...query })
+    p.delete('limit')
+    return (await api.get<MyEventCounts>(`${BASE}/counts?${p}`, true)).data
+  }
 
   /** Read every event of the organizer being worked in. Safe to call often: one read at a time, and none once loaded unless `force`. */
   const load = (force = false): Promise<void> => {
@@ -117,6 +160,7 @@ export function useMyEvents() {
     const res = await api.del<null>(`${BASE}/${id}`)
     state.value.list = state.value.list.filter((e) => e.id !== id)
     removeEvent(id)
+    revision.value++
     return res.message
   }
 
@@ -173,7 +217,7 @@ export function useMyEvents() {
   }
 
   return {
-    uploadLineupPhoto, events, status, loading, failed, error, load, byId, find, refresh,
+    uploadLineupPhoto, events, status, loading, failed, error, load, byId, find, refresh, readPage, counts, revision,
     create, update, publish, unpublish, duplicate, cancel, remove, setSalesPaused,
     addTier, updateTier, removeTier, reorderTiers, syncTiers, uploadCover, removeCover,
   }

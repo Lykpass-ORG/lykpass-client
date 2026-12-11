@@ -10,6 +10,7 @@ import type { ApiOrder, ApiTicket } from '~/utils/api'
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
+const router = useRouter()
 useHead(() => ({ title: `${t('tickets.title')} · Lykpass` }))
 const auth = useAuth()
 const api = useTicketsApi()
@@ -17,46 +18,58 @@ const toast = useToast()
 const { confirm } = useConfirm()
 
 const ready = ref(false)
-const orders = ref<ApiOrder[]>([])
-const loading = ref(false)
-const failed = ref(false)
-/** A person's orders, every page of them (newest first; 20 a call, at most 400 kept on screen). */
-const load = async () => {
-  loading.value = true
-  failed.value = false
-  try {
-    const all: ApiOrder[] = []
-    let cursor: string | null = null
-    for (let i = 0; i < 20; i++) {
-      const page = await api.mine({ cursor })
-      all.push(...page.items)
-      cursor = page.pagination?.next_cursor ?? null
-      if (!page.pagination?.has_more || !cursor) break
-    }
-    orders.value = all
-  } catch { failed.value = true } finally { loading.value = false }
-}
+/*
+ * Each tab is its own question to the API (GET /orders?when=UPCOMING|PAST), five orders a page by
+ * cursor: nothing is downloaded beyond the page shown. The tab and the page live in the address.
+ */
+const PER_PAGE = 5
+type Tab = 'upcoming' | 'past'
+const tab = ref<Tab>(route.query.tab === 'past' ? 'past' : 'upcoming')
+let wantPage = Math.min(50, Math.max(1, Number.parseInt(String(route.query.page ?? '1'), 10) || 1))
+const list = useCursorPages<ApiOrder>(async (cursor) => {
+  const res = await api.mine({ cursor, when: tab.value === 'upcoming' ? 'UPCOMING' : 'PAST', limit: PER_PAGE })
+  return { items: res.items, next: res.pagination?.has_more ? res.pagination.next_cursor ?? null : null }
+})
+const rows = computed(() => list.items.value ?? [])
+const loading = computed(() => list.items.value === null && !list.failed.value)
+const failed = computed(() => list.failed.value)
+/** Whether there is anything in the other tab, read once when this one is empty: no orders at all shows the welcome. */
+const otherHas = ref<boolean | null>(null)
+const none = computed(() => list.items.value !== null && !rows.value.length && list.page.value === 1 && otherHas.value === false)
+const load = () => { otherHas.value = null; void list.load() }
+watch(tab, load)
+watch(list.items, async (items) => {
+  if (items && !items.length && list.page.value === 1 && otherHas.value === null) {
+    try { otherHas.value = (await api.mine({ when: tab.value === 'upcoming' ? 'PAST' : 'UPCOMING', limit: 1 })).items.length > 0 } catch { otherHas.value = true }
+  }
+  if (items && wantPage > 1) { const n = wantPage; wantPage = 1; await list.reach(n) }
+})
+watch([tab, list.page], () => {
+  const query = { ...route.query, tab: tab.value === 'past' ? 'past' : undefined, page: list.page.value > 1 ? String(list.page.value) : undefined }
+  if (query.tab !== route.query.tab || query.page !== route.query.page) void router.replace({ query })
+})
 const highlight = computed(() => String(route.query.order ?? ''))
-
-const now = Date.now()
-const upcoming = computed(() => orders.value.filter((o) => new Date(o.event.ends_at).getTime() >= now).sort((a, b) => a.event.starts_at.localeCompare(b.event.starts_at)))
-const past = computed(() => orders.value.filter((o) => new Date(o.event.ends_at).getTime() < now))
-const tab = ref<'upcoming' | 'past'>('upcoming')
-const shown = computed(() => (tab.value === 'upcoming' ? upcoming.value : past.value))
-const paged = usePaged(shown, 5, { query: 'page', resetOn: [tab] })
 
 onMounted(async () => {
   await auth.restore()
   ready.value = true
   if (!auth.signedIn.value) return
-  await load()
-  // Back from paying: open the page that holds that order and bring it into view.
+  // Back from paying: open the tab and the page that hold that order, and bring it into view.
   const id = highlight.value
+  if (id) {
+    try {
+      const o = await api.order(id)
+      tab.value = new Date(o.event.ends_at).getTime() < Date.now() ? 'past' : 'upcoming'
+      wantPage = 1
+    } catch { /* the list opens as usual */ }
+  }
+  await list.load()
   if (!id) return
-  if (past.value.some((o) => o.id === id)) tab.value = 'past'
-  await nextTick()
-  const at = shown.value.findIndex((o) => o.id === id)
-  if (at >= 0) paged.page.value = Math.floor(at / paged.perPage) + 1
+  for (let i = 0; i < 20 && !rows.value.some((o) => o.id === id) && !list.last.value; i++) {
+    const before = list.page.value
+    await list.go(before + 1)
+    if (list.page.value === before) break
+  }
   await nextTick()
   document.getElementById(`o-${id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
 })
@@ -90,8 +103,8 @@ const cancel = async (o: ApiOrder) => {
   const ok = await confirm({ title: t('order.cancel.title'), body: t('order.cancel.body'), confirmLabel: t('order.cancel.confirm'), cancelLabel: t('order.cancel.keep'), tone: 'bad' })
   if (!ok) return
   try {
-    const updated = await api.cancel(o.id)
-    orders.value = orders.value.filter((x) => x.id !== updated.id)
+    await api.cancel(o.id)
+    await list.refresh()
     toast.push(t('order.cancel.done'))
   } catch (e) { toast.push(isApiError(e) && e.message ? e.message : t('order.loadFailed'), { tone: 'bad' }) }
 }
@@ -123,7 +136,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
       <UiAppButton class="mt-5" @click="load">{{ t('common.retry') }}</UiAppButton>
     </div>
 
-    <div v-else-if="!orders.length" class="mx-auto mt-16 max-w-md text-center">
+    <div v-else-if="none" class="mx-auto mt-16 max-w-md text-center">
       <BrandBoris :size="72" class="mx-auto" />
       <h2 class="mt-4 font-display text-2xl font-semibold">{{ t('tickets.empty.title') }}</h2>
       <p class="mt-2 text-mute">{{ t('tickets.empty.body') }}</p>
@@ -132,13 +145,13 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
 
     <template v-else>
       <div role="tablist" :aria-label="t('tickets.title')" class="mt-6 inline-flex max-w-full rounded-card bg-tint p-1">
-        <button v-for="k in (['upcoming', 'past'] as const)" :key="k" type="button" role="tab" :aria-selected="tab === k" class="min-h-10 min-w-0 rounded-ctl px-4 py-2 text-sm font-semibold transition-colors" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ t(`tickets.tabs.${k}`) }} <span class="tabular font-normal text-mute">{{ k === 'upcoming' ? upcoming.length : past.length }}</span></button>
+        <button v-for="k in (['upcoming', 'past'] as const)" :key="k" type="button" role="tab" :aria-selected="tab === k" class="min-h-10 min-w-0 rounded-ctl px-4 py-2 text-sm font-semibold transition-colors" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ t(`tickets.tabs.${k}`) }}</button>
       </div>
-      <p v-if="tab === 'upcoming' && upcoming.length" class="mt-4 flex items-start gap-2 text-sm text-mute"><Sun class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('tickets.brightness') }}</p>
-      <p v-if="!shown.length" class="mt-10 text-center text-mute">{{ tab === 'upcoming' ? t('tickets.noneUpcoming') : t('tickets.nonePast') }}</p>
+      <p v-if="tab === 'upcoming' && rows.length" class="mt-4 flex items-start gap-2 text-sm text-mute"><Sun class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('tickets.brightness') }}</p>
+      <p v-if="!rows.length" class="mt-10 text-center text-mute">{{ tab === 'upcoming' ? t('tickets.noneUpcoming') : t('tickets.nonePast') }}</p>
 
       <ul id="tickets-list" class="mt-6 scroll-mt-24 space-y-6">
-        <li v-for="o in paged.rows.value" :id="`o-${o.id}`" :key="o.id" class="relative scroll-mt-24 rounded-card bg-surface shadow-soft md:grid md:grid-cols-[minmax(0,1fr)_17rem]" :class="highlight === o.id ? 'ring-2 ring-brand' : 'ring-1 ring-line'">
+        <li v-for="o in rows" :id="`o-${o.id}`" :key="o.id" class="relative scroll-mt-24 rounded-card bg-surface shadow-soft md:grid md:grid-cols-[minmax(0,1fr)_17rem]" :class="highlight === o.id ? 'ring-2 ring-brand' : 'ring-1 ring-line'">
           <div class="min-w-0 p-5 sm:p-8">
             <div class="flex flex-wrap items-center gap-2">
               <span class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
@@ -204,7 +217,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
           </div>
         </li>
       </ul>
-      <UiPager v-model="paged.page.value" :total="paged.total.value" :per-page="paged.perPage" scroll-to="tickets-list" />
+      <UiPager :model-value="list.page.value" :pages="list.pages.value" :per-page="PER_PAGE" :count="rows.length" :busy="list.turning.value" scroll-to="tickets-list" @update:model-value="list.go" />
     </template>
 
     <Teleport to="body">

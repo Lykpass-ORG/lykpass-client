@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { CalendarClock, Link2, Link2Off, Radio } from 'lucide-vue-next'
+import type { LykEvent } from '~/types'
 definePageMeta({ layout: 'organizer' })
 const { t } = useI18n()
 const orgPath = useOrgPath()
 useHead(() => ({ title: `${t('org.nav.stream')} · Lykpass` }))
 const org = useOrganizer()
-const list = usePublicOrgEvents()
-const online = computed(() => list.value.filter((e) => e.format !== 'in-person'))
-const { slug, ev } = useChosenEvent(online)
+const { slug, ev, pick, status: chosen, retry: retryChosen } = useChosenEvent({ online: true })
 const sourceOptions = computed(() => [{ value: 'lykluk' as const, label: 'Lykluk Live', hint: t('org.stream.src.lyklukHint') }, { value: 'external' as const, label: t('org.stream.src.external'), hint: t('org.stream.src.externalHint') }])
 const consent = ref(false)
 const showLink = ref(false)
-const s = (slug: string, e: (typeof list.value)[number]) => (org.value.streams[slug] ??= streamDefaults(e))
+const s = (slug: string, e: LykEvent) => (org.value.streams[slug] ??= streamDefaults(e))
 const link = () => { org.value.lyklukLinked = true; showLink.value = false; consent.value = false }
 const unlink = () => { org.value.lyklukLinked = false; for (const k in org.value.streams) org.value.streams[k]!.scheduled = false }
 const inputCls = 'mt-1.5 w-full min-w-0 rounded-card border border-line bg-paper px-3 py-2.5 text-base field-draw focus:outline-none sm:text-sm'
@@ -30,12 +29,16 @@ const badLink = (v: string) => !!v && !/^https:\/\//.test(v)
       <UiAppButton v-else variant="outline" class="w-full shrink-0 sm:w-auto" @click="unlink">{{ t('org.stream.unlink') }}</UiAppButton>
     </section>
 
-    <p v-if="!online.length" class="mt-8 rounded-card bg-tint p-6 text-mute"><i18n-t keypath="org.stream.none" scope="global"><template #link><NuxtLink :to="orgPath('/organizer/new')" class="font-medium text-brand-ink underline underline-offset-4">{{ t('org.stream.noneLink') }}</NuxtLink></template></i18n-t></p>
+    <p v-if="chosen === 'empty'" class="mt-8 rounded-card bg-tint p-6 text-mute"><i18n-t keypath="org.stream.none" scope="global"><template #link><NuxtLink :to="orgPath('/organizer/new')" class="font-medium text-brand-ink underline underline-offset-4">{{ t('org.stream.noneLink') }}</NuxtLink></template></i18n-t></p>
+    <div v-else-if="chosen === 'error'" class="mt-8 rounded-card bg-surface p-8 text-center ring-1 ring-sep" role="alert">
+      <p class="font-display text-xl font-semibold">{{ t('auth.err.network') }}</p>
+      <UiAppButton variant="soft" class="mt-4" @click="retryChosen">{{ t('common.retry') }}</UiAppButton>
+    </div>
 
     <template v-else>
       <div class="mt-6 sm:mt-8">
         <label for="sev" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label>
-        <OrgEventPicker id="sev" v-model="slug" :events="online" :label="t('org.attendees.event')" />
+        <OrgEventPicker id="sev" v-model="slug" :selected="ev" online :label="t('org.attendees.event')" @pick="pick" />
       </div>
 
       <section v-if="ev" :key="ev.id" class="mt-4 rounded-card bg-surface p-4 ring-1 ring-sep sm:p-6" aria-labelledby="st-h">

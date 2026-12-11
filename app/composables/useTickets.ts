@@ -26,7 +26,8 @@ export function useTicketsApi() {
     /** Asks the payment company where the payment stands; the order comes back settled when it has been paid. */
     refresh: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/refresh`, undefined, true)).data,
     cancel: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/cancel`, undefined, true)).data,
-    mine: (opts: { status?: ApiOrderStatus; cursor?: string | null; limit?: number } = {}) => paged<ApiOrder>(`/orders${qs({ status: opts.status, cursor: opts.cursor, limit: opts.limit ?? 20 })}`),
+    /** The buyer's orders. `when`: `UPCOMING` (the event has not ended, soonest first) or `PAST` (latest first). */
+    mine: (opts: { status?: ApiOrderStatus; when?: 'UPCOMING' | 'PAST'; cursor?: string | null; limit?: number } = {}) => paged<ApiOrder>(`/orders${qs({ status: opts.status, when: opts.when, cursor: opts.cursor, limit: opts.limit ?? 20 })}`),
     renameTicket: async (ticketId: string, holderName: string) => (await api.patch<ApiTicket>(`/tickets/${ticketId}`, { holder_name: holderName })).data,
 
     /* The organizer and the door */

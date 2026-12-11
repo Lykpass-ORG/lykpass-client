@@ -12,7 +12,6 @@ const { t } = useI18n()
 useHead(() => ({ title: `${t('org.attendees.title')} · Lykpass` }))
 const route = useRoute()
 const router = useRouter()
-const list = usePublicOrgEvents()
 const api = useTicketsApi()
 const toast = useToast()
 const { confirm } = useConfirm()
@@ -20,7 +19,7 @@ const { role, can } = useOrgRole()
 const canManage = computed(() => role.value !== 'door')
 const canRefund = computed(() => can('orders.refund'))
 
-const { slug, ev } = useChosenEvent(list)
+const { slug, ev, pick, status: chosen, retry: retryChosen } = useChosenEvent()
 const tab = ref<'guests' | 'orders'>(route.query.tab === 'orders' ? 'orders' : 'guests')
 
 /* Counts */
@@ -191,14 +190,18 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
       </div>
     </header>
 
-    <div v-if="!list.length" class="rounded-card bg-surface p-8 text-center ring-1 ring-sep">
+    <div v-if="chosen === 'empty'" class="rounded-card bg-surface p-8 text-center ring-1 ring-sep">
       <BrandBoris :size="64" class="mx-auto" />
       <p class="mt-3 font-display text-xl font-semibold">{{ t('door.noEvents') }}</p>
+    </div>
+    <div v-else-if="chosen === 'error'" class="rounded-card bg-surface p-8 text-center ring-1 ring-sep" role="alert">
+      <p class="font-display text-xl font-semibold">{{ t('auth.err.network') }}</p>
+      <UiAppButton variant="soft" class="mt-4" @click="retryChosen">{{ t('common.retry') }}</UiAppButton>
     </div>
 
     <template v-else>
       <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-        <div class="min-w-0"><label for="evp" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evp" v-model="slug" :events="list" :label="t('org.attendees.event')" /></div>
+        <div class="min-w-0"><label for="evp" class="mb-1.5 block text-sm font-medium">{{ t('org.attendees.event') }}</label><OrgEventPicker id="evp" v-model="slug" :selected="ev" :label="t('org.attendees.event')" @pick="pick" /></div>
         <dl class="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
           <div class="min-w-0 rounded-card bg-grp px-2 py-2.5 sm:px-4"><dt class="text-xs text-mute [overflow-wrap:anywhere]">{{ t('door.stats.in') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ fmtNumber(inside) }}<span class="text-sm font-normal text-mute"> / {{ fmtNumber(people) }}</span></dd></div>
           <div class="min-w-0 rounded-card bg-grp px-2 py-2.5 sm:px-4"><dt class="text-xs text-mute [overflow-wrap:anywhere]">{{ t('door.stats.tickets') }}</dt><dd class="tabular font-display text-xl font-semibold">{{ fmtNumber(sales?.tickets ?? 0) }}</dd></div>

@@ -4,7 +4,8 @@ import type { Ref } from 'vue'
  * A list the API serves a page at a time by cursor, shown as numbered pages. The API never counts,
  * so the pages known are those read so far plus the next one when it said there is more. A page is
  * read the first time it is opened and kept, so going back is instant. `load` starts over (new
- * filters); an answer for a list no longer shown is dropped.
+ * filters), `refresh` reads again what is shown (a row changed); an answer for a list no longer shown is
+ * dropped.
  */
 export function useCursorPages<T>(read: (cursor: string | null) => Promise<{ items: T[]; next: string | null }>) {
   const toast = useToast()
@@ -52,5 +53,37 @@ export function useCursorPages<T>(read: (cursor: string | null) => Promise<{ ite
     } finally { if (mine === generation) turning.value = false }
   }
 
-  return { items, page, pages, last, failed, turning, load, go }
+  /** Open page `n` from the start, a page after the other (a page number kept in the address). */
+  const reach = async (n: number) => {
+    while (pagesRead.value && page.value < n && after.value && !failed.value) {
+      const before = page.value
+      await go(page.value + 1)
+      if (page.value === before) break
+    }
+  }
+  /**
+   * Something in the list changed (a row was edited, deleted or moved to another tab): read again every
+   * page read so far, quietly, and stay on the page shown, or the last one left if the list got shorter.
+   */
+  const refresh = async () => {
+    if (!pagesRead.value) return load()
+    const mine = ++generation
+    const want = page.value
+    turning.value = false
+    try {
+      const fresh: T[][] = []
+      let cursor: string | null = null
+      do {
+        const res = await read(cursor)
+        if (mine !== generation) return
+        fresh.push(res.items)
+        cursor = res.next
+      } while (cursor && fresh.length < want)
+      pagesRead.value = fresh
+      after.value = cursor
+      page.value = Math.min(want, fresh.length)
+    } catch { /* keep what is shown; the next change or visit reads it again */ }
+  }
+
+  return { items, page, pages, last, failed, turning, load, go, reach, refresh }
 }
