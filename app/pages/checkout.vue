@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, Clock, Lock, LogIn, ShieldCheck } from 'lucide-vue-next'
+import { ArrowLeft, Clock, Loader2, Lock, LogIn, ShieldCheck } from 'lucide-vue-next'
 import type { ApiEvent, ApiMarketingConsent, ApiQuote } from '~/utils/api'
 
 /*
@@ -66,7 +66,7 @@ const pricing = ref(false)
 const couponProblem = ref('')
 const coupon = computed(() => (quote.value?.coupon?.applied ? quote.value.coupon.code : ''))
 const applyCoupon = async (code: string) => {
-  if (!event.value || pricing.value || placing.value) return
+  if (!event.value || pricing.value || placing.value || leaving.value) return
   pricing.value = true
   couponProblem.value = ''
   try {
@@ -97,10 +97,15 @@ const invalid = computed(() => Object.values(errors.value).some(Boolean))
 const blocked = computed(() => !!quote.value && quote.value.payment_required && !quote.value.payments_available)
 
 const placing = ref(false)
-const leaving = ref(false)
+/** Where the buyer goes next, once the order is placed. The basket is empty from then on, but this page stays as it is until the next one opens, which can take seconds. */
+const leaving = ref('')
+// Back from the payment page to this very page, as the browser kept it: on to the order, which is still held.
+const onShow = (e: PageTransitionEvent) => { if (e.persisted && leaving.value) void navigateTo(leaving.value, { replace: true }) }
+onMounted(() => window.addEventListener('pageshow', onShow))
+onBeforeUnmount(() => window.removeEventListener('pageshow', onShow))
 const submit = async () => {
   touched.value = true
-  if (invalid.value || !event.value || !quote.value || blocked.value || placing.value || pricing.value) {
+  if (invalid.value || !event.value || !quote.value || blocked.value || placing.value || leaving.value || pricing.value) {
     if (invalid.value) nextTick(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
     return
   }
@@ -115,14 +120,17 @@ const submit = async () => {
       ...(coupon.value ? { coupon: coupon.value } : {}),
       ...(guest.value ? { buyer_email: form.email.trim().toLowerCase() } : {}),
     })
+    const toPay = order.status === 'PENDING' ? order.payment?.url : undefined
+    leaving.value = localePath({ path: `/orders/${order.id}`, query: toPay ? { cancelled: '1' } : {} })
     cart.value = { slug: null, lines: [] }
     couponLink.forget()
-    if (order.status === 'PENDING' && order.payment?.url) {
-      leaving.value = true
-      window.location.assign(order.payment.url) // the payment company's own page
+    if (toPay) {
+      // Back from the payment page opens the order, where paying can go on, instead of an empty checkout.
+      window.history.replaceState(window.history.state, '', leaving.value)
+      window.location.assign(toPay) // the payment company's own page
       return
     }
-    await navigateTo(localePath(`/orders/${order.id}`))
+    await navigateTo(leaving.value)
   } catch (e) {
     problem.value = isApiError(e) && e.message ? e.message : t('checkout.err.place')
     // Refused between the quote and the order (used up meanwhile, or this email has used it already): back to
@@ -165,7 +173,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
 <template>
   <div class="mx-auto max-w-[70rem] px-5 pb-16 pt-10 sm:px-8">
     <!-- Nothing chosen -->
-    <div v-if="ready && (!cart.slug || !items.length)" class="mx-auto mt-6 max-w-md text-center">
+    <div v-if="ready && !leaving && (!cart.slug || !items.length)" class="mx-auto mt-6 max-w-md text-center">
       <BrandBoris :size="72" class="mx-auto" />
       <h1 class="mt-4 font-display text-2xl font-semibold">{{ t('checkout.empty.title') }}</h1>
       <p class="mt-2 text-mute">{{ t('checkout.empty.body') }}</p>
@@ -217,7 +225,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
                 </li>
               </ul>
               <p class="mt-3 text-sm text-mute">{{ t('checkout.summary.people', quote.admits) }}</p>
-              <CheckoutCoupon v-if="quote.payment_required || quote.coupon?.applied || couponProblem" class="mt-4 border-t border-line pt-4" :coupon="quote.coupon" :busy="pricing" :problem="couponProblem" @apply="applyCoupon" />
+              <CheckoutCoupon v-if="quote.payment_required || quote.coupon?.applied || couponProblem" class="mt-4 border-t border-line pt-4" :coupon="quote.coupon" :busy="pricing || !!leaving" :problem="couponProblem" @apply="applyCoupon" />
             </div>
             <div class="relative perf-x" aria-hidden="true"><span class="ticket-notch ticket-notch-l -top-[7px]" /><span class="ticket-notch ticket-notch-r -top-[7px]" /></div>
             <div class="p-5">
@@ -303,7 +311,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
           <p v-if="touched && invalid" class="rounded-card bg-bad-tint p-3 text-sm text-bad" role="alert">{{ t('checkout.fixErrors') }}</p>
           <p v-if="problem" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert">{{ problem }}</p>
           <div>
-            <UiAppButton type="submit" size="lg" block class="!whitespace-normal" :disabled="placing || leaving || blocked || pricing">{{ leaving ? t('checkout.redirecting') : placing ? t('checkout.placing') : payLabel }}</UiAppButton>
+            <UiAppButton type="submit" size="lg" block class="!whitespace-normal" :disabled="placing || !!leaving || blocked || pricing" aria-live="polite"><Loader2 v-if="placing || leaving" class="h-4 w-4 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden /> {{ leaving && quote.payment_required ? t('checkout.redirecting') : placing || leaving ? t('checkout.placing') : payLabel }}</UiAppButton>
             <p class="mt-2 text-center text-xs text-mute">{{ quote.payment_required ? t('checkout.payHint') : t('checkout.freeHint') }}</p>
           </div>
         </form>
