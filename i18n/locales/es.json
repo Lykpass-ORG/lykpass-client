@@ -436,6 +436,8 @@
         "browserOn": "{browser} en {os}",
         "unknown": "Dispositivo desconocido",
         "lastActive": "Última actividad: {date}",
+        "activeNow": "Activo ahora",
+        "signedIn": "Sesión iniciada el {date}",
         "loadError": "No hemos podido cargar tus dispositivos."
       },
       "notif": {

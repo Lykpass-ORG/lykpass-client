@@ -29,6 +29,8 @@
         "browserOn": "{browser} sur {os}",
         "unknown": "Appareil inconnu",
         "lastActive": "Dernière activité : {date}",
+        "activeNow": "Actif maintenant",
+        "signedIn": "Connecté le {date}",
         "loadError": "Impossible de charger vos appareils."
       },
       "notif": {

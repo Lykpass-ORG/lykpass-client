@@ -39,27 +39,51 @@ const changePassword = async () => {
 const sessions = ref<ApiSession[] | null>(null)
 const loadFailed = ref(false)
 const working = ref('')
+const now = ref(Date.now())
+let asked = 0 // a device signed out while the list was being read must not come back with the answer
 const load = async () => {
+  const turn = ++asked
   loadFailed.value = false
-  try { sessions.value = [...(await auth.listSessions())].sort((a, b) => Number(b.is_current) - Number(a.is_current) || b.last_used_at.localeCompare(a.last_used_at)) } catch { loadFailed.value = true }
+  try {
+    const list = await auth.listSessions()
+    if (turn !== asked) return
+    sessions.value = [...list].sort((a, b) => Number(b.is_current) - Number(a.is_current) || b.last_used_at.localeCompare(a.last_used_at))
+  } catch { if (turn === asked) loadFailed.value = !sessions.value } // a list already on screen stays
+  now.value = Date.now()
 }
-onMounted(load)
+const drop = (gone: (s: ApiSession) => boolean) => { asked++; sessions.value = (sessions.value ?? []).filter((s) => !gone(s)) }
+// Kept true while it is on screen: a device signed out anywhere goes at once, a new sign-in (it leaves a
+// notification) appears at once, and who is active is read again every minute and when the tab is looked at.
+const ended = useEndedSessions()
+watch(ended, (ids) => { if (sessions.value) drop((s) => ids.includes(s.id)); else void load() })
+const { state: bell } = useNotifications()
+watch(() => bell.value.items.find((n) => n.category === 'security')?.id, (id, was) => { if (id && id !== was) void load() })
+const look = () => { if (document.visibilityState === 'visible') void load() }
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => { void load(); timer = setInterval(look, 60_000); document.addEventListener('visibilitychange', look) })
+onBeforeUnmount(() => { clearInterval(timer); document.removeEventListener('visibilitychange', look) })
 const others = computed(() => (sessions.value ?? []).filter((s) => !s.is_current))
 const name = (s: ApiSession) => {
   const d = describeDevice(s.user_agent)
   return d.browser && d.os ? t('settings.org.sessions.browserOn', { browser: d.browser, os: d.os }) : d.browser || d.os || t('settings.org.sessions.unknown')
 }
-const when = (s: ApiSession) => fmtDate(s.last_used_at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+const { ago } = useNotificationView()
+const signedInOn = (s: ApiSession) => fmtDate(s.created_at, { day: 'numeric', month: 'short' }, Intl.DateTimeFormat().resolvedOptions().timeZone)
 const failToast = (e: unknown) => toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' })
 const signOut = async (s: ApiSession) => {
   if (!(await confirm({ icon: LogOut, title: t('confirm.settings.device.title'), body: t('confirm.settings.device.body', { device: name(s) }), confirmLabel: t('settings.security.sessions.signOut') }))) return
   working.value = s.id
-  try { const res = await auth.revokeSession(s.id); sessions.value = (sessions.value ?? []).filter((x) => x.id !== s.id); toast.push(res.message) } catch (e) { failToast(e); void load() } finally { working.value = '' }
+  try { const res = await auth.revokeSession(s.id); drop((x) => x.id === s.id); toast.push(res.message) } catch (e) { failToast(e); void load() } finally { working.value = '' }
 }
+/** This device: the same question and goodbye as in the account menu (the buyer's side has no such menu). */
+const leaving = ref(false)
+const localePath = useLocalePath()
+// Sync, and not the dialog's own "done": on the buyer's page this list is gone the moment nobody is signed in.
+watch(auth.signedIn, (yes) => { if (!yes && leaving.value) void navigateTo(localePath('/')) }, { flush: 'sync' })
 const signOutOthers = async () => {
   if (!(await confirm({ icon: LogOut, title: t('confirm.settings.devices.title'), body: t('confirm.settings.devices.body'), confirmLabel: t('settings.security.sessions.signOutOthers') }))) return
   working.value = 'all'
-  try { const res = await auth.revokeOtherSessions(); sessions.value = (sessions.value ?? []).filter((x) => x.is_current); toast.push(res.message) } catch (e) { failToast(e) } finally { working.value = '' }
+  try { const res = await auth.revokeOtherSessions(); drop((x) => !x.is_current); toast.push(res.message) } catch (e) { failToast(e); void load() } finally { working.value = '' }
 }
 </script>
 
@@ -90,14 +114,15 @@ const signOutOthers = async () => {
           <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl bg-surface text-mute ring-1 ring-sep"><component :is="describeDevice(s.user_agent).mobile ? Smartphone : Laptop" class="h-5 w-5" aria-hidden /></span>
           <div class="min-w-0 flex-1">
             <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold"><span class="min-w-0 [overflow-wrap:anywhere]">{{ name(s) }}</span><span v-if="s.is_current" class="rounded-tag bg-ok-tint px-2 py-0.5 text-xs font-semibold text-ok">{{ t('settings.security.sessions.thisDevice') }}</span></p>
-            <p class="flex flex-wrap gap-x-1.5 text-sm text-mute"><span>{{ t('settings.org.sessions.lastActive', { date: when(s) }) }}</span><span v-if="s.ip_address" class="tabular">· {{ s.ip_address }}</span></p>
+            <p class="flex flex-wrap gap-x-1.5 text-sm text-mute max-sm:flex-col"><span v-if="s.is_current || s.active_now" class="font-medium text-ok">{{ t('settings.org.sessions.activeNow') }}</span><span v-else>{{ t('settings.org.sessions.lastActive', { date: ago(s.last_used_at, now) }) }}</span><span><span class="max-sm:hidden" aria-hidden="true">· </span>{{ t('settings.org.sessions.signedIn', { date: signedInOn(s) }) }}</span><span v-if="s.ip_address" class="tabular"><span class="max-sm:hidden" aria-hidden="true">· </span>{{ s.ip_address }}</span></p>
           </div>
-          <button v-if="!s.is_current" type="button" class="-mr-1.5 shrink-0 rounded-tag px-3 py-1.5 text-sm font-semibold text-bad hover:bg-bad-tint active:bg-bad-tint disabled:opacity-50 max-sm:min-h-10" :disabled="!!working" @click="signOut(s)">{{ t('settings.security.sessions.signOut') }}</button>
+          <button type="button" class="-mr-1.5 shrink-0 rounded-tag px-3 py-1.5 text-sm font-semibold text-bad hover:bg-bad-tint active:bg-bad-tint disabled:opacity-50 max-sm:min-h-10" :disabled="!!working" :aria-label="`${t('settings.security.sessions.signOut')}: ${s.is_current ? t('settings.security.sessions.thisDevice') : name(s)}`" @click="s.is_current ? (leaving = true) : signOut(s)">{{ t('settings.security.sessions.signOut') }}</button>
         </li>
       </ul>
       <ul v-else class="mt-3 overflow-hidden rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')"><li v-for="i in 2" :key="i" class="flex items-center gap-3 px-4 py-3.5" :class="i > 1 ? 'border-t border-sep' : ''"><span class="h-10 w-10 shrink-0 animate-pulse rounded-ctl bg-line" /><span class="h-4 w-40 animate-pulse rounded bg-line" /></li></ul>
     </section>
 
     <SettingsCloseAccount />
+    <AuthSignOutDialog v-model:open="leaving" />
   </div>
 </template>

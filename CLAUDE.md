@@ -45,3 +45,7 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
   means come from the API (`GET /users/me/closure`).
 - **Booking ID**: the order's `reference`, six characters. Call it "Booking ID" everywhere a buyer reads it.
   `<BookingFind>` opens one; a booking outside the signed-in account also needs its email.
+- **Sessions**: only the API's own refusal ends a session here (`refused` in `useApi`); a 5xx, a 429 or being offline
+  keeps it. Sign out through `auth.logout()` (or `api.endSession`): it is written down first and sent again until the
+  API confirms, so a device never stays listed. Renewing is one tab at a time (Web Locks). `lyk-device` is this
+  browser's random id for the API's one-session-per-browser rule: keep it when signing out.
