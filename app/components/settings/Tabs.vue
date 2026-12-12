@@ -12,6 +12,8 @@ const email = computed(() => auth.state.value.user?.email)
 const ready = ref(false)
 onMounted(async () => { await auth.restore(); ready.value = true })
 const signedIn = computed(() => ready.value && auth.signedIn.value)
+// The server draws the buyer's page without knowing who is asking: until the browser has looked, nobody is named.
+const known = computed(() => props.scope === 'org' || ready.value)
 type Tab = 'profile' | 'security' | 'notifications' | 'activity'
 // Organizer emails belong to the organizer profile; someone who only joined a team has none to choose.
 const keys = computed<Tab[]>(() => (props.scope === 'org' && !auth.state.value.organizer ? ['profile', 'security', 'activity'] : ['profile', 'security', 'notifications', 'activity']))
@@ -38,7 +40,7 @@ const onKey = (e: KeyboardEvent) => {
 
 <template>
   <div class="mx-auto max-w-3xl">
-    <header class="mb-6"><h2 class="font-display text-3xl font-semibold">{{ t('settings.tabs.title') }}</h2><p class="mt-1 truncate text-mute" :title="email || undefined">{{ email || t('settings.tabs.yourAccount') }}</p></header>
+    <header class="mb-6"><h2 class="font-display text-3xl font-semibold">{{ t('settings.tabs.title') }}</h2><p v-if="known" class="mt-1 truncate text-mute" :title="email || undefined">{{ email || t('settings.tabs.yourAccount') }}</p><p v-else class="mt-1 flex h-6 items-center" aria-hidden="true"><span class="h-4 w-48 max-w-full animate-pulse rounded-tag bg-tint" /></p></header>
     <div ref="list" role="tablist" :aria-label="t('settings.tabs.label')" class="hide-scrollbar mb-6 inline-flex max-w-full overflow-x-auto overscroll-x-contain rounded-card bg-grp p-1" @keydown="onKey"><button v-for="[k, l] in tabs" :id="`tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="settings-panel" :tabindex="tab === k ? 0 : -1" class="shrink-0 whitespace-nowrap rounded-ctl px-3 py-2 sm:px-4 text-sm font-semibold max-sm:min-h-10 transition-[color,background-color,border-color,opacity,transform]" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="pick(k, $event)">{{ l }}</button></div>
     <div id="settings-panel" role="tabpanel" :aria-labelledby="`tab-${tab}`">
       <template v-if="scope === 'org'">

@@ -22,10 +22,13 @@ export function useEventFeed(key: string, source: () => string | null, opts: { a
     { watch: [source, lang], server: !opts.clientOnly, lazy: !!opts.clientOnly })
 
   const extra = ref<ApiEvent[]>([])
-  const next = ref<string | null>(null)
+  // Where the next page starts. Worked out, not set in the watcher below: watchers don't run on the server,
+  // and its page must already know there is more. `moved` is the cursor after the last "Load more".
+  const moved = ref<{ next: string | null } | null>(null)
+  const next = computed(() => (moved.value ? moved.value.next : first.data.value?.next ?? null))
   const loadingMore = ref(false)
   const moreFailed = ref(false)
-  watch(first.data, (d) => { extra.value = []; next.value = d?.next ?? null; moreFailed.value = false }, { immediate: true })
+  watch(first.data, () => { extra.value = []; moved.value = null; moreFailed.value = false })
 
   const loadMore = async () => {
     const path = source()
@@ -38,7 +41,7 @@ export function useEventFeed(key: string, source: () => string | null, opts: { a
       if (path !== source() || language !== lang()) return // the filters or the language changed while this page was on its way
       const seen = new Set([...(first.data.value?.items ?? []), ...extra.value].map((e) => e.id))
       extra.value = [...extra.value, ...page.items.filter((e) => !seen.has(e.id))]
-      next.value = page.next
+      moved.value = { next: page.next }
     } catch { if (path === source()) moreFailed.value = true } finally { loadingMore.value = false }
   }
 
