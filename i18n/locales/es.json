@@ -3327,6 +3327,19 @@
       "confirmYes": "Sí, borrar"
     }
   },
+  "reminderMail": {
+    "title": "Recordatorios de eventos",
+    "stopTitle": "¿Dejar de recibir recordatorios de eventos?",
+    "stopBody": "{email} recibe un correo más o menos un día antes de cada evento reservado.",
+    "stop": "No recibir más recordatorios",
+    "ticketsStay": "Seguirás recibiendo tus entradas, recibos y avisos importantes de los eventos que has reservado.",
+    "offTitle": "Se acabaron los recordatorios",
+    "offBody": "Ya no enviaremos recordatorios de eventos a {email}. Se aplica de inmediato.",
+    "resume": "Deshacer y seguir recibiéndolos",
+    "onTitle": "Vuelves a recibir recordatorios",
+    "onBody": "{email} recibe un correo más o menos un día antes de cada evento reservado.",
+    "badLink": "Puede que esté incompleto. Abre de nuevo el enlace del recordatorio o cópialo completo."
+  },
   "search": {
     "date": {
       "today": "Hoy",

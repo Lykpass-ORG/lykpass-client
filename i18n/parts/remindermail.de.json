@@ -1,0 +1,15 @@
+{
+  "reminderMail": {
+    "title": "Event-Erinnerungen",
+    "stopTitle": "Event-Erinnerungen stoppen?",
+    "stopBody": "{email} bekommt etwa einen Tag vor jedem gebuchten Event eine E-Mail.",
+    "stop": "Erinnerungen stoppen",
+    "ticketsStay": "Tickets, Belege und wichtige Infos zu deinen gebuchten Events bekommst du weiterhin.",
+    "offTitle": "Keine Erinnerungen mehr",
+    "offBody": "Wir schicken keine Event-Erinnerungen mehr an {email}. Das gilt ab sofort.",
+    "resume": "Rückgängig, Erinnerungen behalten",
+    "onTitle": "Erinnerungen sind wieder an",
+    "onBody": "{email} bekommt etwa einen Tag vor jedem gebuchten Event eine E-Mail.",
+    "badLink": "Er ist vielleicht unvollständig. Öffne noch mal den Link in der Erinnerung oder kopiere ihn vollständig."
+  }
+}

@@ -386,6 +386,8 @@ export type MarketingAudience = 'ALL' | 'PAST_BUYERS' | 'CATEGORY'
 export interface ApiMarketingOrganizer { id: string; name: string; logo_url: string | null }
 /** GET /marketing/consent: `text` is shown word for word beside an unticked box (the API keeps it as proof). `subscribed` is null signed out. */
 export interface ApiMarketingConsent { organizer: ApiMarketingOrganizer; text: string; subscribed: boolean | null }
+/** What the link in a guest's event reminder opens. The address is masked. */
+export interface ApiReminderChoice { email: string; reminders: boolean }
 /** What an emailed link manages. `email` is masked; `others`: how many other organizers still email this address. */
 export interface ApiEmailPreferences { email: string; organizer: ApiMarketingOrganizer; subscribed: boolean; can_undo: boolean; others: number }
 export interface ApiEmailSubscription { organizer: ApiMarketingOrganizer; subscribed: boolean; since: string }

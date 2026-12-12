@@ -3327,6 +3327,19 @@
       "confirmYes": "Oui, supprimer"
     }
   },
+  "reminderMail": {
+    "title": "Rappels d’événements",
+    "stopTitle": "Arrêter les rappels d’événements ?",
+    "stopBody": "{email} reçoit un e-mail environ un jour avant chaque événement réservé.",
+    "stop": "Arrêter les rappels",
+    "ticketsStay": "Vous recevez toujours vos billets, vos reçus et les informations importantes sur les événements réservés.",
+    "offTitle": "Plus de rappels",
+    "offBody": "Nous n’enverrons plus de rappels d’événements à {email}. C’est effectif immédiatement.",
+    "resume": "Annuler et garder les rappels",
+    "onTitle": "Les rappels sont réactivés",
+    "onBody": "{email} reçoit un e-mail environ un jour avant chaque événement réservé.",
+    "badLink": "Il est peut-être incomplet. Ouvrez à nouveau le lien du rappel ou copiez-le en entier."
+  },
   "search": {
     "date": {
       "today": "Aujourd’hui",

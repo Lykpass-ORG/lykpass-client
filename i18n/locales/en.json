@@ -3327,6 +3327,19 @@
       "confirmYes": "Yes, delete"
     }
   },
+  "reminderMail": {
+    "title": "Event reminders",
+    "stopTitle": "Stop event reminders?",
+    "stopBody": "{email} gets an email about a day before each event you booked.",
+    "stop": "Stop the reminders",
+    "ticketsStay": "You still get your tickets, receipts and important news about events you booked.",
+    "offTitle": "No more reminders",
+    "offBody": "We won’t send event reminders to {email} any more. This takes effect right away.",
+    "resume": "Undo, keep the reminders",
+    "onTitle": "Reminders are back on",
+    "onBody": "{email} gets an email about a day before each event you booked.",
+    "badLink": "It may be incomplete. Open the link in the reminder again, or copy it in full."
+  },
   "search": {
     "date": {
       "today": "Today",
