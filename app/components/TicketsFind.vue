@@ -80,13 +80,18 @@ const inputCls = 'mt-1.5 w-full min-w-0 rounded-card border bg-paper px-4 py-3.5
         <li v-for="o in device" :key="o.id">
           <NuxtLink :to="localePath(`/orders/${o.id}`)" class="flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-grp sm:px-5">
             <img :src="o.event.image_url || DEFAULT_COVER" alt="" class="h-12 w-12 shrink-0 rounded-ctl object-cover" />
-            <span class="min-w-0 flex-1">
-              <span class="block truncate font-semibold">{{ o.event.title }}</span>
-              <span class="block truncate text-sm text-mute">{{ when(o) }} · {{ t('tickets.people', o.admits) }}</span>
-              <span v-if="o.event.status === 'CANCELLED'" class="mt-1 inline-block rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
+            <!-- On a phone the labels go under the date, so they never push the time out of sight. -->
+            <span class="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
+              <span class="min-w-0">
+                <span class="block truncate font-semibold">{{ o.event.title }}</span>
+                <span class="block text-sm text-mute">{{ when(o) }} · <span class="whitespace-nowrap">{{ t('tickets.people', o.admits) }}</span></span>
+              </span>
+              <span class="flex shrink-0 flex-wrap gap-2">
+                <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
+                <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
+                <span v-if="o.event.status === 'CANCELLED'" class="rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
+              </span>
             </span>
-            <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
-            <span v-if="o.total || !eventOff(o)" class="shrink-0 rounded-tag px-2.5 py-1 text-xs font-semibold max-[380px]:hidden" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
             <ArrowRight class="h-4 w-4 shrink-0 text-mute" aria-hidden />
           </NuxtLink>
         </li>
