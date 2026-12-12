@@ -52,6 +52,10 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
 - **Closing an account**: `<SettingsCloseAccount>` at the end of the Security tab, `/account/closed` right after,
   `/account/keep?token=` from the email (opening it changes nothing, its button does). What blocks it and what it
   means come from the API (`GET /users/me/closure`).
+- **Payouts held and disputed.** An organizer reads them on Payouts: `<OrgPayoutBalances>` shows what LykPass holds and the
+  API's own `explanation` (never word the reason here: it may be one we can't share), `<OrgPayoutDisputes>` the payments whose
+  buyer went to their bank; it shows nothing when there are none. LykPass admins hold, release and follow disputes on
+  `/admin/payouts` (`useAdminPayouts`); `<AdminNav>` links the admin pages, so a new one goes in there.
 - **Booking ID**: the order's `reference`, six characters. Call it "Booking ID" everywhere a buyer reads it.
   `<BookingFind>` opens one; a booking outside the signed-in account also needs its email.
 - **One account, two sides.** A buyer's own pages (`/account` is Home, `/tickets`, `/saved`, `/account/settings`,

@@ -2054,7 +2054,8 @@
     "reason": {
       "EVENT_CANCELLED": "El evento se canceló, así que todo el pedido se reembolsa, cargos incluidos, a tu método de pago.",
       "ORGANIZER": "El organizador reembolsó este pedido íntegro, cargos incluidos, a tu método de pago.",
-      "LATE_PAYMENT": "Tu pago llegó cuando las entradas ya se habían agotado, así que se reembolsa íntegro a tu método de pago."
+      "LATE_PAYMENT": "Tu pago llegó cuando las entradas ya se habían agotado, así que se reembolsa íntegro a tu método de pago.",
+      "DISPUTE_LOST": "Tu banco te ha devuelto este pago, así que la reserva ya no está pagada y sus entradas ya no son válidas."
     },
     "off": {
       "free": "Tu entrada era gratuita, así que no hay nada que reembolsar y no tienes que hacer nada.",
@@ -2641,7 +2642,15 @@
         "orders": "{n} pedido | {n} pedidos",
         "allEvents": "Ver los {n}",
         "how": "Los ingresos son el precio de las entradas sin la tarifa de servicio de Lykpass. Están disponibles {days} días después de que termine un evento, para resolver antes los reembolsos, y se pagan una vez al día.",
-        "ownerOnly": "Solo un propietario puede ver el saldo y los pagos."
+        "ownerOnly": "Solo un propietario puede ver el saldo y los pagos.",
+        "heldAll": "Lykpass ha retenido tus pagos",
+        "heldEvent": "Lykpass ha retenido los ingresos de «{event}»",
+        "heldUntil": "No se paga nada de ello hasta que lo liberemos. Tu dinero sigue en tu saldo.",
+        "heldSince": "Desde el {date}",
+        "support": "Contactar con soporte",
+        "held": "{amount} retenidos por Lykpass por ahora.",
+        "heldEvents": "Retenido por Lykpass",
+        "disputed": "{amount} de pagos en disputa, a la espera de los bancos de los compradores."
       },
       "history": {
         "title": "Pagos anteriores",
@@ -2660,7 +2669,35 @@
         "hide": "Ver menos",
         "sales": "Ventas {amount}",
         "refunds": "Reembolsado {amount}",
-        "returned": "Un pago anterior, enviado de nuevo"
+        "returned": "Un pago anterior, enviado de nuevo",
+        "disputes": "Disputas perdidas {amount}",
+        "disputesBack": "Disputas recuperadas {amount}",
+        "disputeFees": "Comisiones por disputa {amount}",
+        "disputeFeesBack": "Comisiones por disputa devueltas {amount}"
+      },
+      "disputes": {
+        "title": "Pagos en disputa",
+        "intro": "Un comprador pidió a su banco que le devolviera el dinero. El banco decide y nosotros respondemos por ti.",
+        "loadError": "No hemos podido cargar los pagos en disputa.",
+        "booking": "N.º de reserva {reference}",
+        "s": {
+          "INQUIRY": "Consulta",
+          "OPEN": "En curso",
+          "WON": "Ganada",
+          "LOST": "Perdida"
+        },
+        "r": {
+          "FRAUD": "Motivo indicado: el pago no estaba autorizado.",
+          "NOT_RECEIVED": "Motivo indicado: no se recibió lo que se pagó.",
+          "NOT_AS_DESCRIBED": "Motivo indicado: el evento no era como se describía.",
+          "DUPLICATE": "Motivo indicado: se pagó dos veces.",
+          "REFUND_EXPECTED": "Motivo indicado: se debía un reembolso.",
+          "OTHER": "El banco no dio un motivo claro."
+        },
+        "respondBy": "Tenemos que responder antes del {date}. Envía a soporte todo lo que demuestre que asistió: accesos, mensajes, fotos.",
+        "won": "Conservas estos ingresos.",
+        "lost": "Se descontaron {amount} de tu saldo.",
+        "lostNothing": "No se descontó nada de tu saldo."
       }
     },
     "stream": {
@@ -3371,6 +3408,98 @@
       "maxPerOrder": "El máximo de entradas que una persona puede comprar de una vez.",
       "salesStart": "Cuándo se puede empezar a comprar. Déjalo vacío para vender en cuanto se publique.",
       "salesEnd": "Cuándo deja de venderse esta entrada. Déjalo vacío para vender hasta que termine el evento."
+    }
+  },
+  "adminNav": {
+    "label": "Páginas de administración de LykPass",
+    "activity": "Actividad",
+    "payouts": "Pagos y disputas"
+  },
+  "adminPayouts": {
+    "title": "Pagos y disputas",
+    "intro": "Retén los pagos de un organizador, libéralos y sigue los pagos que los compradores disputan ante su banco.",
+    "tabs": {
+      "label": "Pagos y disputas",
+      "holds": "Retenciones",
+      "disputes": "Disputas"
+    },
+    "loadError": "No hemos podido cargarlo.",
+    "retry": "Reintentar",
+    "find": {
+      "title": "Retener los pagos de un organizador",
+      "label": "Nombre del organizador o correo del propietario",
+      "none": "Ningún organizador coincide con «{q}».",
+      "held": "Retenido",
+      "closed": "Cerrado",
+      "back": "Elegir otro organizador"
+    },
+    "money": {
+      "none": "Ahora mismo no se debe nada a este organizador. La retención cubre igualmente lo que gane a partir de ahora.",
+      "available": "Disponible",
+      "upcoming": "Próximamente",
+      "held": "Retenido",
+      "disputed": "En disputa",
+      "inTransit": "En camino"
+    },
+    "form": {
+      "what": "Qué retener",
+      "all": "Todos los pagos",
+      "allHint": "En todos los países, también de eventos futuros",
+      "reason": "Motivo",
+      "pickReason": "Elige un motivo",
+      "share": "Decir el motivo al organizador",
+      "shareHint": "Desmárcalo solo si la ley o una investigación nos lo impide. Aun así verá que está retenido.",
+      "note": "Nota para el equipo",
+      "noteHint": "El organizador no la ve nunca.",
+      "submit": "Retener los pagos",
+      "busy": "Reteniendo…",
+      "allHeld": "Ya está todo retenido.",
+      "done": "Pagos retenidos. Se ha avisado al propietario."
+    },
+    "reasons": {
+      "LISTING_REVIEW": "Se revisa un evento publicado",
+      "FRAUD_SUSPECTED": "Sospecha de fraude",
+      "RULES_BREACH": "Incumplimiento de las condiciones",
+      "PROVIDER_REQUIRED": "Lo pide el socio de pagos",
+      "LEGAL": "Lo exige la ley"
+    },
+    "confirm": {
+      "holdTitle": "¿Retener los pagos de {organizer}?",
+      "holdBody": "{what}. Se avisa al propietario al momento. El dinero ya enviado no se puede recuperar.",
+      "releaseTitle": "¿Levantar esta retención?",
+      "releaseBody": "Lo que corresponde a {organizer} saldrá con el próximo pago diario. Se avisa al propietario.",
+      "release": "Liberar",
+      "released": "Liberado. Se ha avisado al propietario."
+    },
+    "holds": {
+      "title": "Todas las retenciones",
+      "show": "Qué retenciones",
+      "inForce": "En vigor",
+      "released": "Liberadas",
+      "everything": "Todos los pagos",
+      "event": "Ingresos de «{event}»",
+      "secret": "Motivo no comunicado al organizador",
+      "by": "Retenido el {date} por {who}",
+      "releasedBy": "Liberado el {date} por {who}",
+      "someone": "alguien que ya no está",
+      "empty": "No hay pagos retenidos.",
+      "emptyReleased": "Aún no se ha liberado ninguna retención.",
+      "note": "Nota: {note}"
+    },
+    "disputes": {
+      "show": "Qué disputas",
+      "open": "En curso",
+      "decided": "Resueltas",
+      "how": "Responde en el panel de la empresa de pagos antes del plazo. Después, Paystack acepta la disputa por nosotros (en Nigeria, a las 16 horas).",
+      "due": "Responder antes del {date}",
+      "overdue": "El plazo venció el {date}",
+      "id": "Disputa {id} en {provider}",
+      "fee": "Comisión cobrada: {amount}",
+      "taken": "Descontado al organizador: {amount}",
+      "checked": "Última comprobación: {when}",
+      "refresh": "Comprobar",
+      "empty": "No hay disputas pendientes.",
+      "emptyDecided": "Aún no se ha resuelto ninguna disputa."
     }
   },
   "privacy": {

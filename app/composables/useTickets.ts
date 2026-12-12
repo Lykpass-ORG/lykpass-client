@@ -90,6 +90,7 @@ export function useRefundNote() {
     if (o.status === 'PAID' && !off) return null
     if (!o.total) return note(t(off ? 'order.off.free' : 'order.off.freeRefund'))
     const sent = o.status === 'REFUNDED' && o.refunded_at ? t('order.off.sent', { date: fmtDate(o.refunded_at, { day: 'numeric', month: 'long', year: 'numeric' }) }) : ''
+    if (o.refund_reason === 'DISPUTE_LOST') return note(t('order.reason.DISPUTE_LOST')) // sent by their bank, not by us
     if (!off) return note(t(`order.reason.${o.refund_reason ?? 'ORGANIZER'}`), sent)
     const amount = money(o.total, o.currency)
     return o.status === 'REFUNDED' ? note(t('order.off.refunded', { amount }), sent) : note(t('order.off.refunding', { amount, email: o.buyer_email }))

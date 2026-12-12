@@ -52,7 +52,8 @@
     "reason": {
       "EVENT_CANCELLED": "Das Event wurde abgesagt. Die ganze Bestellung wird inklusive Gebühren auf deine Zahlungsart erstattet.",
       "ORGANIZER": "Der Veranstalter hat diese Bestellung vollständig inklusive Gebühren auf deine Zahlungsart erstattet.",
-      "LATE_PAYMENT": "Deine Zahlung kam an, nachdem die Tickets ausverkauft waren. Sie wird vollständig auf deine Zahlungsart erstattet."
+      "LATE_PAYMENT": "Deine Zahlung kam an, nachdem die Tickets ausverkauft waren. Sie wird vollständig auf deine Zahlungsart erstattet.",
+      "DISPUTE_LOST": "Deine Bank hat dir diese Zahlung zurückgegeben. Die Buchung ist damit nicht mehr bezahlt, und ihre Tickets gelten nicht mehr."
     }
   }
 }

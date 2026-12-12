@@ -2054,7 +2054,8 @@
     "reason": {
       "EVENT_CANCELLED": "L’événement a été annulé : toute la commande est remboursée, frais compris, sur votre moyen de paiement.",
       "ORGANIZER": "L’organisateur a remboursé cette commande en totalité, frais compris, sur votre moyen de paiement.",
-      "LATE_PAYMENT": "Votre paiement est arrivé après l’épuisement des billets : il est remboursé intégralement sur votre moyen de paiement."
+      "LATE_PAYMENT": "Votre paiement est arrivé après l’épuisement des billets : il est remboursé intégralement sur votre moyen de paiement.",
+      "DISPUTE_LOST": "Votre banque vous a rendu ce paiement : la réservation n’est plus payée et ses billets ne sont plus valables."
     },
     "off": {
       "free": "Votre billet était gratuit : il n’y a rien à rembourser et vous n’avez rien à faire.",
@@ -2641,7 +2642,15 @@
         "orders": "{n} commande | {n} commandes",
         "allEvents": "Tout afficher ({n})",
         "how": "Les recettes correspondent au prix des billets, hors frais de service Lykpass. Elles deviennent disponibles {days} jours après la fin d'un événement, pour régler d'abord les remboursements, et sont versées une fois par jour.",
-        "ownerOnly": "Seul un propriétaire peut voir le solde et les virements."
+        "ownerOnly": "Seul un propriétaire peut voir le solde et les virements.",
+        "heldAll": "Lykpass a suspendu vos versements",
+        "heldEvent": "Lykpass a suspendu les recettes de « {event} »",
+        "heldUntil": "Rien de ce qui est concerné n'est versé tant que nous ne le débloquons pas. Votre argent reste dans votre solde.",
+        "heldSince": "Depuis le {date}",
+        "support": "Contacter le support",
+        "held": "{amount} suspendus par Lykpass pour le moment.",
+        "heldEvents": "Suspendu par Lykpass",
+        "disputed": "{amount} de paiements contestés, en attente des banques des acheteurs."
       },
       "history": {
         "title": "Virements passés",
@@ -2660,7 +2669,35 @@
         "hide": "Afficher moins",
         "sales": "Ventes {amount}",
         "refunds": "Remboursé {amount}",
-        "returned": "Un virement précédent, renvoyé"
+        "returned": "Un virement précédent, renvoyé",
+        "disputes": "Contestations perdues {amount}",
+        "disputesBack": "Contestations regagnées {amount}",
+        "disputeFees": "Frais de contestation {amount}",
+        "disputeFeesBack": "Frais de contestation rendus {amount}"
+      },
+      "disputes": {
+        "title": "Paiements contestés",
+        "intro": "Un acheteur a demandé à sa banque de lui rendre l'argent. La banque décide et nous répondons pour vous.",
+        "loadError": "Impossible de charger les paiements contestés.",
+        "booking": "N° de réservation {reference}",
+        "s": {
+          "INQUIRY": "Demande",
+          "OPEN": "En cours",
+          "WON": "Gagnée",
+          "LOST": "Perdue"
+        },
+        "r": {
+          "FRAUD": "Raison donnée : le paiement n'était pas autorisé.",
+          "NOT_RECEIVED": "Raison donnée : ce qui a été payé n'a pas été reçu.",
+          "NOT_AS_DESCRIBED": "Raison donnée : l'événement ne correspondait pas à sa description.",
+          "DUPLICATE": "Raison donnée : le paiement a été fait deux fois.",
+          "REFUND_EXPECTED": "Raison donnée : un remboursement était dû.",
+          "OTHER": "La banque n'a pas donné de raison précise."
+        },
+        "respondBy": "Nous devons répondre avant le {date}. Envoyez au support tout ce qui prouve sa venue : entrées scannées, messages, photos.",
+        "won": "Vous gardez ces recettes.",
+        "lost": "{amount} ont été déduits de votre solde.",
+        "lostNothing": "Rien n'a été déduit de votre solde."
       }
     },
     "stream": {
@@ -3371,6 +3408,98 @@
       "maxPerOrder": "Le nombre maximum de billets qu’une personne peut acheter en une fois.",
       "salesStart": "Quand les gens peuvent commencer à acheter. Laissez vide pour vendre dès la publication.",
       "salesEnd": "Quand ce billet cesse d’être vendu. Laissez vide pour vendre jusqu’à la fin de l’événement."
+    }
+  },
+  "adminNav": {
+    "label": "Pages d'administration LykPass",
+    "activity": "Activité",
+    "payouts": "Versements et contestations"
+  },
+  "adminPayouts": {
+    "title": "Versements et contestations",
+    "intro": "Suspendez les versements d'un organisateur, débloquez-les et suivez les paiements contestés auprès des banques.",
+    "tabs": {
+      "label": "Versements et contestations",
+      "holds": "Suspensions",
+      "disputes": "Contestations"
+    },
+    "loadError": "Impossible de charger ces données.",
+    "retry": "Réessayer",
+    "find": {
+      "title": "Suspendre les versements d'un organisateur",
+      "label": "Nom de l'organisateur ou e-mail du propriétaire",
+      "none": "Aucun organisateur ne correspond à « {q} ».",
+      "held": "Suspendu",
+      "closed": "Fermé",
+      "back": "Choisir un autre organisateur"
+    },
+    "money": {
+      "none": "Rien n'est dû à cet organisateur pour le moment. Une suspension couvrira tout de même ses prochaines recettes.",
+      "available": "Disponible",
+      "upcoming": "À venir",
+      "held": "Suspendu",
+      "disputed": "Contesté",
+      "inTransit": "En route"
+    },
+    "form": {
+      "what": "Ce qu'il faut suspendre",
+      "all": "Tous les versements",
+      "allHint": "Dans tous les pays, événements à venir compris",
+      "reason": "Raison",
+      "pickReason": "Choisir une raison",
+      "share": "Dire la raison à l'organisateur",
+      "shareHint": "Décochez seulement si la loi ou une enquête nous en empêche. Il voit quand même que c'est suspendu.",
+      "note": "Note pour l'équipe",
+      "noteHint": "L'organisateur ne la voit jamais.",
+      "submit": "Suspendre les versements",
+      "busy": "Suspension…",
+      "allHeld": "Tout est déjà suspendu.",
+      "done": "Versements suspendus. Le propriétaire a été prévenu."
+    },
+    "reasons": {
+      "LISTING_REVIEW": "Annonce en cours de vérification",
+      "FRAUD_SUSPECTED": "Fraude suspectée",
+      "RULES_BREACH": "Non-respect de nos conditions",
+      "PROVIDER_REQUIRED": "Demandé par le partenaire de paiement",
+      "LEGAL": "Exigé par la loi"
+    },
+    "confirm": {
+      "holdTitle": "Suspendre les versements de {organizer} ?",
+      "holdBody": "{what}. Le propriétaire est prévenu aussitôt. L'argent déjà envoyé ne peut pas être rappelé.",
+      "releaseTitle": "Lever cette suspension ?",
+      "releaseBody": "Ce qui est dû à {organizer} partira avec le prochain versement quotidien. Le propriétaire est prévenu.",
+      "release": "Débloquer",
+      "released": "Débloqué. Le propriétaire a été prévenu."
+    },
+    "holds": {
+      "title": "Toutes les suspensions",
+      "show": "Quelles suspensions",
+      "inForce": "En cours",
+      "released": "Levées",
+      "everything": "Tous les versements",
+      "event": "Recettes de « {event} »",
+      "secret": "Raison non communiquée à l'organisateur",
+      "by": "Suspendu le {date} par {who}",
+      "releasedBy": "Débloqué le {date} par {who}",
+      "someone": "un ancien collègue",
+      "empty": "Aucun versement n'est suspendu.",
+      "emptyReleased": "Aucune suspension levée pour l'instant.",
+      "note": "Note : {note}"
+    },
+    "disputes": {
+      "show": "Quelles contestations",
+      "open": "En cours",
+      "decided": "Tranchées",
+      "how": "Répondez dans le tableau de bord de la société de paiement avant l'échéance. Ensuite, Paystack accepte la contestation à notre place (au Nigeria, après 16 heures).",
+      "due": "Répondre avant le {date}",
+      "overdue": "Échéance dépassée le {date}",
+      "id": "Contestation {id} chez {provider}",
+      "fee": "Frais facturés : {amount}",
+      "taken": "Déduit à l'organisateur : {amount}",
+      "checked": "Dernière vérification : {when}",
+      "refresh": "Vérifier",
+      "empty": "Aucune contestation en attente.",
+      "emptyDecided": "Aucune contestation tranchée pour l'instant."
     }
   },
   "privacy": {

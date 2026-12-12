@@ -1,0 +1,138 @@
+{
+  "org": {
+    "payouts": {
+      "money": {
+        "heldAll": "Lykpass is holding your payouts",
+        "heldEvent": "Lykpass is holding the revenue of “{event}”",
+        "heldUntil": "Nothing it covers is paid out until we release it. Your money stays in your balance.",
+        "heldSince": "Since {date}",
+        "support": "Contact support",
+        "held": "{amount} held by Lykpass for now.",
+        "heldEvents": "Held by Lykpass",
+        "disputed": "{amount} from disputed payments, waiting for the buyers' banks."
+      },
+      "history": {
+        "disputes": "Lost disputes {amount}",
+        "disputesBack": "Disputes won back {amount}",
+        "disputeFees": "Dispute fees {amount}",
+        "disputeFeesBack": "Dispute fees returned {amount}"
+      },
+      "disputes": {
+        "title": "Disputed payments",
+        "intro": "A buyer asked their bank for the money back. The bank decides, and we answer for you.",
+        "loadError": "We couldn't load the disputed payments.",
+        "booking": "Booking ID {reference}",
+        "s": {
+          "INQUIRY": "Inquiry",
+          "OPEN": "Being decided",
+          "WON": "Won",
+          "LOST": "Lost"
+        },
+        "r": {
+          "FRAUD": "They say they didn't make this payment.",
+          "NOT_RECEIVED": "They say they didn't get what they paid for.",
+          "NOT_AS_DESCRIBED": "They say the event wasn't as described.",
+          "DUPLICATE": "They say they paid twice.",
+          "REFUND_EXPECTED": "They say they were owed a refund.",
+          "OTHER": "Their bank gave no clear reason."
+        },
+        "respondBy": "Our answer is due by {date}. Send support anything that proves they came: check-ins, messages, photos.",
+        "won": "You keep this revenue.",
+        "lost": "{amount} came off your balance.",
+        "lostNothing": "Nothing came off your balance."
+      }
+    }
+  },
+  "adminNav": {
+    "label": "LykPass admin pages",
+    "activity": "Activity",
+    "payouts": "Payouts & disputes"
+  },
+  "adminPayouts": {
+    "title": "Payouts & disputes",
+    "intro": "Hold an organizer's payouts, release them, and follow the payments buyers dispute with their bank.",
+    "tabs": {
+      "label": "Payouts and disputes",
+      "holds": "Holds",
+      "disputes": "Disputes"
+    },
+    "loadError": "We couldn't load this.",
+    "retry": "Try again",
+    "find": {
+      "title": "Hold an organizer's payouts",
+      "label": "Organizer's name or owner's email",
+      "none": "No organizer matches “{q}”.",
+      "held": "On hold",
+      "closed": "Closed",
+      "back": "Choose another organizer"
+    },
+    "money": {
+      "none": "Nothing is owed to this organizer right now. A hold still covers what it earns from now on.",
+      "available": "Available",
+      "upcoming": "Upcoming",
+      "held": "Held",
+      "disputed": "Disputed",
+      "inTransit": "On its way"
+    },
+    "form": {
+      "what": "What to hold",
+      "all": "All payouts",
+      "allHint": "In every country, also from future events",
+      "reason": "Reason",
+      "pickReason": "Choose a reason",
+      "share": "Tell the organizer why",
+      "shareHint": "Untick only when the law or an investigation stops us. They still see that it is held.",
+      "note": "Note for the team",
+      "noteHint": "The organizer never sees it.",
+      "submit": "Hold payouts",
+      "busy": "Holding…",
+      "allHeld": "Everything is on hold already.",
+      "done": "Payouts held. The owner was notified."
+    },
+    "reasons": {
+      "LISTING_REVIEW": "A listing is being reviewed",
+      "FRAUD_SUSPECTED": "Suspected fraud",
+      "RULES_BREACH": "Breach of our terms",
+      "PROVIDER_REQUIRED": "Asked by the payment partner",
+      "LEGAL": "Required by law"
+    },
+    "confirm": {
+      "holdTitle": "Hold payouts of {organizer}?",
+      "holdBody": "{what}. The owner is notified at once. Money already sent to them can't be called back.",
+      "releaseTitle": "Release this hold?",
+      "releaseBody": "What {organizer} is due goes out with the next daily payout. The owner is notified.",
+      "release": "Release",
+      "released": "Released. The owner was notified."
+    },
+    "holds": {
+      "title": "All holds",
+      "show": "Which holds",
+      "inForce": "In force",
+      "released": "Released",
+      "everything": "All payouts",
+      "event": "Revenue of “{event}”",
+      "secret": "Reason not shared with the organizer",
+      "by": "Held on {date} by {who}",
+      "releasedBy": "Released on {date} by {who}",
+      "someone": "a former colleague",
+      "empty": "No payouts are on hold.",
+      "emptyReleased": "No hold was released yet.",
+      "note": "Note: {note}"
+    },
+    "disputes": {
+      "show": "Which disputes",
+      "open": "To decide",
+      "decided": "Decided",
+      "how": "Answer in the payment company's dashboard before the deadline. Once it passes, Paystack accepts the dispute for us (in Nigeria after 16 hours).",
+      "due": "Answer by {date}",
+      "overdue": "The deadline passed on {date}",
+      "id": "Dispute {id} at {provider}",
+      "fee": "Fee charged: {amount}",
+      "taken": "Taken from the organizer: {amount}",
+      "checked": "Last checked: {when}",
+      "refresh": "Check now",
+      "empty": "No dispute is waiting.",
+      "emptyDecided": "No dispute was decided yet."
+    }
+  }
+}

@@ -51,7 +51,7 @@ const names = (list: { name: string }[]) => new Intl.ListFormat(intlLocale(), { 
 const fixAt = (b: ApiClosureBlocker) => {
   if (!b.organizer_id) return null
   if (b.reason === 'EVENTS_LIVE') return { to: orgPath('/organizer/events', b.organizer_id), label: t('closing.blocked.events') }
-  if (b.reason === 'MONEY_OWED' || b.reason === 'PAYOUT_ON_ITS_WAY') return { to: orgPath('/organizer/payouts', b.organizer_id), label: t('closing.blocked.payouts') }
+  if (b.reason === 'MONEY_OWED' || b.reason === 'PAYOUT_ON_ITS_WAY' || b.reason === 'DISPUTES_OPEN') return { to: orgPath('/organizer/payouts', b.organizer_id), label: t('closing.blocked.payouts') }
   return null
 }
 

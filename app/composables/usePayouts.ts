@@ -1,4 +1,4 @@
-import type { ApiBank, ApiPayout, ApiPayoutDetail, ApiPayoutLink, ApiPayoutSetup, ApiPayoutsOverview, PayoutMethod } from '~/utils/api'
+import type { ApiBank, ApiDispute, ApiPayout, ApiPayoutDetail, ApiPayoutLink, ApiPayoutSetup, ApiPayoutsOverview, PayoutMethod } from '~/utils/api'
 
 /**
  * Where the organizer's money goes: one payout account per country it sells in, each at that country's
@@ -57,6 +57,11 @@ export function usePayouts() {
     /** Past payouts, newest first, a page at a time. */
     history: async (cursor?: string | null) => {
       const res = await api.get<ApiPayout[]>(`${base}/history?limit=20${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
+      return { items: res.data, next: res.meta.pagination?.has_more ? res.meta.pagination.next_cursor : null }
+    },
+    /** Payments the buyers disputed with their bank, newest first, a page at a time. */
+    disputes: async (cursor?: string | null) => {
+      const res = await api.get<ApiDispute[]>(`${base}/disputes?limit=10${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
       return { items: res.data, next: res.meta.pagination?.has_more ? res.meta.pagination.next_cursor : null }
     },
     /** One payout, with what it paid for per event. */

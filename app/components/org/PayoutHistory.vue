@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ChevronDown, RefreshCw } from 'lucide-vue-next'
-import type { ApiPayout, ApiPayoutDetail, PayoutStatus } from '~/utils/api'
+import type { ApiPayout, ApiPayoutDetail, ApiPayoutLine, PayoutStatus } from '~/utils/api'
 
 // Payouts that went out, newest first, 20 at a time. Each opens to the events it paid for.
 // Read only: payouts are made by Lykpass's daily run, never from here.
@@ -53,6 +53,15 @@ const toggle = async (id: string) => {
   if (open.value !== id || (details.value[id] && details.value[id] !== 'error')) return
   try { details.value = { ...details.value, [id]: await payouts.payout(id) } } catch { details.value = { ...details.value, [id]: 'error' } }
 }
+/** How a line adds up, when there is more to it than sales. */
+const parts = (l: ApiPayoutLine, currency: string) => {
+  const amount = (n: number) => ({ amount: money(n, currency) })
+  const out: string[] = []
+  if (l.refunds) out.push(t('org.payouts.history.refunds', amount(-l.refunds)))
+  if (l.disputes) out.push(t(l.disputes < 0 ? 'org.payouts.history.disputes' : 'org.payouts.history.disputesBack', amount(Math.abs(l.disputes))))
+  if (l.dispute_fees) out.push(t(l.dispute_fees < 0 ? 'org.payouts.history.disputeFees' : 'org.payouts.history.disputeFeesBack', amount(Math.abs(l.dispute_fees))))
+  return out.length ? [t('org.payouts.history.sales', amount(l.sales)), ...out] : out
+}
 const detail = (id: string) => { const d = details.value[id]; return d && d !== 'error' ? d : null }
 </script>
 
@@ -99,7 +108,7 @@ const detail = (id: string) => { const d = details.value[id]; return d && d !== 
                 <li v-for="(l, j) in detail(p.id)!.lines" :key="l.event_id ?? `returned-${j}`" class="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-start sm:gap-4">
                   <span class="min-w-0 flex-1">
                     <span class="block truncate font-medium">{{ l.title ?? t('org.payouts.history.returned') }}</span>
-                    <span v-if="l.event_id && l.refunds" class="block text-mute">{{ t('org.payouts.history.sales', { amount: money(l.sales, p.currency) }) }} · {{ t('org.payouts.history.refunds', { amount: money(-l.refunds, p.currency) }) }}</span>
+                    <span v-if="l.event_id && parts(l, p.currency).length" class="block text-mute">{{ parts(l, p.currency).join(' · ') }}</span>
                   </span>
                   <span class="shrink-0 font-semibold tabular-nums" :class="l.amount < 0 ? 'text-warn' : ''">{{ money(l.amount, p.currency) }}</span>
                 </li>

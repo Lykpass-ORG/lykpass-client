@@ -2054,7 +2054,8 @@
     "reason": {
       "EVENT_CANCELLED": "Das Event wurde abgesagt. Die ganze Bestellung wird inklusive Gebühren auf deine Zahlungsart erstattet.",
       "ORGANIZER": "Der Veranstalter hat diese Bestellung vollständig inklusive Gebühren auf deine Zahlungsart erstattet.",
-      "LATE_PAYMENT": "Deine Zahlung kam an, nachdem die Tickets ausverkauft waren. Sie wird vollständig auf deine Zahlungsart erstattet."
+      "LATE_PAYMENT": "Deine Zahlung kam an, nachdem die Tickets ausverkauft waren. Sie wird vollständig auf deine Zahlungsart erstattet.",
+      "DISPUTE_LOST": "Deine Bank hat dir diese Zahlung zurückgegeben. Die Buchung ist damit nicht mehr bezahlt, und ihre Tickets gelten nicht mehr."
     },
     "off": {
       "free": "Dein Ticket war kostenlos, daher gibt es nichts zu erstatten und du musst nichts tun.",
@@ -2641,7 +2642,15 @@
         "orders": "{n} Bestellung | {n} Bestellungen",
         "allEvents": "Alle {n} anzeigen",
         "how": "Einnahmen sind die Ticketpreise ohne die Lykpass-Servicegebühr. Sie werden {days} Tage nach dem Ende eines Events verfügbar, damit Erstattungen zuerst geklärt werden, und einmal täglich ausgezahlt.",
-        "ownerOnly": "Nur Inhaber können Guthaben und Auszahlungen sehen."
+        "ownerOnly": "Nur Inhaber können Guthaben und Auszahlungen sehen.",
+        "heldAll": "Lykpass hält deine Auszahlungen an",
+        "heldEvent": "Lykpass hält die Einnahmen von „{event}“ an",
+        "heldUntil": "Bis wir sie freigeben, wird davon nichts ausgezahlt. Dein Geld bleibt in deinem Guthaben.",
+        "heldSince": "Seit {date}",
+        "support": "Support kontaktieren",
+        "held": "{amount} hält Lykpass vorerst zurück.",
+        "heldEvents": "Von Lykpass angehalten",
+        "disputed": "{amount} aus angefochtenen Zahlungen, bis die Banken der Käufer entscheiden."
       },
       "history": {
         "title": "Bisherige Auszahlungen",
@@ -2660,7 +2669,35 @@
         "hide": "Weniger anzeigen",
         "sales": "Verkäufe {amount}",
         "refunds": "Erstattet {amount}",
-        "returned": "Eine frühere Auszahlung, erneut gesendet"
+        "returned": "Eine frühere Auszahlung, erneut gesendet",
+        "disputes": "Verlorene Anfechtungen {amount}",
+        "disputesBack": "Zurückgewonnene Anfechtungen {amount}",
+        "disputeFees": "Anfechtungsgebühren {amount}",
+        "disputeFeesBack": "Anfechtungsgebühren zurück {amount}"
+      },
+      "disputes": {
+        "title": "Angefochtene Zahlungen",
+        "intro": "Ein Käufer hat sein Geld über die Bank zurückgefordert. Die Bank entscheidet, und wir antworten für dich.",
+        "loadError": "Wir konnten die angefochtenen Zahlungen nicht laden.",
+        "booking": "Buchungsnummer {reference}",
+        "s": {
+          "INQUIRY": "Rückfrage",
+          "OPEN": "Wird entschieden",
+          "WON": "Gewonnen",
+          "LOST": "Verloren"
+        },
+        "r": {
+          "FRAUD": "Angegebener Grund: Die Zahlung war nicht autorisiert.",
+          "NOT_RECEIVED": "Angegebener Grund: Das Bezahlte kam nicht an.",
+          "NOT_AS_DESCRIBED": "Angegebener Grund: Das Event war nicht wie beschrieben.",
+          "DUPLICATE": "Angegebener Grund: Es wurde doppelt bezahlt.",
+          "REFUND_EXPECTED": "Angegebener Grund: Eine Erstattung steht noch aus.",
+          "OTHER": "Die Bank nannte keinen klaren Grund."
+        },
+        "respondBy": "Unsere Antwort ist bis {date} fällig. Schick dem Support alles, was den Besuch belegt: Check-ins, Nachrichten, Fotos.",
+        "won": "Du behältst diese Einnahmen.",
+        "lost": "{amount} gingen von deinem Guthaben ab.",
+        "lostNothing": "Von deinem Guthaben ging nichts ab."
       }
     },
     "stream": {
@@ -3371,6 +3408,98 @@
       "maxPerOrder": "Wie viele Tickets eine Person höchstens auf einmal kaufen kann.",
       "salesStart": "Ab wann Leute kaufen können. Lass es leer, um ab Veröffentlichung zu verkaufen.",
       "salesEnd": "Wann der Verkauf dieses Tickets endet. Lass es leer, um bis zum Ende des Events zu verkaufen."
+    }
+  },
+  "adminNav": {
+    "label": "LykPass-Admin-Seiten",
+    "activity": "Aktivität",
+    "payouts": "Auszahlungen & Anfechtungen"
+  },
+  "adminPayouts": {
+    "title": "Auszahlungen & Anfechtungen",
+    "intro": "Halte Auszahlungen eines Veranstalters an, gib sie wieder frei und verfolge die Zahlungen, die Käufer bei ihrer Bank anfechten.",
+    "tabs": {
+      "label": "Auszahlungen und Anfechtungen",
+      "holds": "Angehalten",
+      "disputes": "Anfechtungen"
+    },
+    "loadError": "Das konnten wir nicht laden.",
+    "retry": "Erneut versuchen",
+    "find": {
+      "title": "Auszahlungen eines Veranstalters anhalten",
+      "label": "Name des Veranstalters oder E-Mail des Inhabers",
+      "none": "Kein Veranstalter passt zu „{q}“.",
+      "held": "Angehalten",
+      "closed": "Geschlossen",
+      "back": "Anderen Veranstalter wählen"
+    },
+    "money": {
+      "none": "Diesem Veranstalter steht gerade nichts zu. Was er ab jetzt einnimmt, ist trotzdem erfasst.",
+      "available": "Verfügbar",
+      "upcoming": "Demnächst",
+      "held": "Angehalten",
+      "disputed": "Angefochten",
+      "inTransit": "Unterwegs"
+    },
+    "form": {
+      "what": "Was anhalten",
+      "all": "Alle Auszahlungen",
+      "allHint": "In allen Ländern, auch aus künftigen Events",
+      "reason": "Grund",
+      "pickReason": "Grund wählen",
+      "share": "Dem Veranstalter den Grund nennen",
+      "shareHint": "Nur abwählen, wenn das Gesetz oder eine Untersuchung es verbietet. Dass angehalten wurde, sieht er trotzdem.",
+      "note": "Notiz für das Team",
+      "noteHint": "Der Veranstalter sieht sie nie.",
+      "submit": "Auszahlungen anhalten",
+      "busy": "Wird angehalten…",
+      "allHeld": "Es ist bereits alles angehalten.",
+      "done": "Auszahlungen angehalten. Der Inhaber wurde benachrichtigt."
+    },
+    "reasons": {
+      "LISTING_REVIEW": "Ein Angebot wird geprüft",
+      "FRAUD_SUSPECTED": "Verdacht auf Betrug",
+      "RULES_BREACH": "Verstoß gegen unsere Bedingungen",
+      "PROVIDER_REQUIRED": "Vom Zahlungspartner verlangt",
+      "LEGAL": "Gesetzlich vorgeschrieben"
+    },
+    "confirm": {
+      "holdTitle": "Auszahlungen von {organizer} anhalten?",
+      "holdBody": "{what}. Der Inhaber wird sofort benachrichtigt. Bereits gesendetes Geld lässt sich nicht zurückholen.",
+      "releaseTitle": "Wieder freigeben?",
+      "releaseBody": "Was {organizer} zusteht, geht mit der nächsten täglichen Auszahlung raus. Der Inhaber wird benachrichtigt.",
+      "release": "Freigeben",
+      "released": "Freigegeben. Der Inhaber wurde benachrichtigt."
+    },
+    "holds": {
+      "title": "Alle angehaltenen Auszahlungen",
+      "show": "Welche",
+      "inForce": "Aktiv",
+      "released": "Freigegeben",
+      "everything": "Alle Auszahlungen",
+      "event": "Einnahmen von „{event}“",
+      "secret": "Grund dem Veranstalter nicht genannt",
+      "by": "Angehalten am {date} von {who}",
+      "releasedBy": "Freigegeben am {date} von {who}",
+      "someone": "einer früheren Kollegin oder einem früheren Kollegen",
+      "empty": "Es sind keine Auszahlungen angehalten.",
+      "emptyReleased": "Noch nichts wurde wieder freigegeben.",
+      "note": "Notiz: {note}"
+    },
+    "disputes": {
+      "show": "Welche Anfechtungen",
+      "open": "Offen",
+      "decided": "Entschieden",
+      "how": "Antworte vor Ablauf der Frist im Dashboard des Zahlungsanbieters. Danach erkennt Paystack die Anfechtung für uns an (in Nigeria nach 16 Stunden).",
+      "due": "Antworten bis {date}",
+      "overdue": "Frist abgelaufen am {date}",
+      "id": "Anfechtung {id} bei {provider}",
+      "fee": "Berechnete Gebühr: {amount}",
+      "taken": "Vom Veranstalter abgezogen: {amount}",
+      "checked": "Zuletzt geprüft: {when}",
+      "refresh": "Jetzt prüfen",
+      "empty": "Keine offenen Anfechtungen.",
+      "emptyDecided": "Noch keine Anfechtung wurde entschieden."
     }
   },
   "privacy": {

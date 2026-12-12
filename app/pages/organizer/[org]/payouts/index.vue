@@ -15,6 +15,7 @@ if (route.query.setup) navigateTo(orgPath({ path: '/organizer/payouts/accounts',
     <header><h2 class="font-display text-3xl font-semibold">{{ t('org.nav.payouts') }}</h2><p class="mt-1 text-mute">{{ t('org.payouts.intro') }}</p></header>
     <OrgPayoutDestinations />
     <OrgPayoutBalances />
+    <OrgPayoutDisputes />
     <OrgPayoutHistory />
   </div>
 </template>

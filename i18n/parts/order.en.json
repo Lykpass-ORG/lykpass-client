@@ -52,7 +52,8 @@
     "reason": {
       "EVENT_CANCELLED": "The event was cancelled, so the whole order is refunded, fees included, to the way you paid.",
       "ORGANIZER": "The organizer refunded this order in full, fees included, to the way you paid.",
-      "LATE_PAYMENT": "Your payment arrived after the tickets had sold out, so it is refunded in full to the way you paid."
+      "LATE_PAYMENT": "Your payment arrived after the tickets had sold out, so it is refunded in full to the way you paid.",
+      "DISPUTE_LOST": "Your bank gave you this payment back, so the booking is no longer paid for and its tickets no longer work."
     }
   }
 }

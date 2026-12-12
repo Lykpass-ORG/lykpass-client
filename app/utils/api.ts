@@ -32,7 +32,7 @@ export interface OrganizerProfileInput {
 export interface OrganizerNotifications { sales: boolean; refunds: boolean; low_stock: boolean; stream: boolean; marketing: boolean }
 /** What stands between someone and closing their account. `message` says what to do, in the reader's language. */
 export interface ApiClosureBlocker {
-  reason: 'ADMIN_ACCOUNT' | 'EVENTS_LIVE' | 'REFUNDS_PENDING' | 'MONEY_OWED' | 'PAYOUT_ON_ITS_WAY' | 'MONEY_OWING'
+  reason: 'ADMIN_ACCOUNT' | 'EVENTS_LIVE' | 'REFUNDS_PENDING' | 'DISPUTES_OPEN' | 'MONEY_OWED' | 'PAYOUT_ON_ITS_WAY' | 'MONEY_OWING'
   message: string; organizer_id: string | null; organizer_name: string | null
 }
 /** What closing the account means for this person (GET /users/me/closure). */
@@ -97,8 +97,10 @@ export interface ApiPayoutBalance {
   available: number
   upcoming: number; on_hold: number; in_transit: number; paid_out: number
   next_release_at: string | null; account_status: PayoutSetupStatus; upcoming_events: ApiUpcomingEarning[]
+  /** Kept back by Lykpass (`holds` says why), and payments whose buyer's bank is deciding. Both outside `available`. */
+  held: number; held_events: { event_id: string; title: string; amount: number; orders: number }[]; disputed: number
 }
-export interface ApiPayoutsOverview { hold_days: number; /** Per currency, the smallest payout. */ minimum: Record<string, number>; balances: ApiPayoutBalance[] }
+export interface ApiPayoutsOverview { hold_days: number; /** Per currency, the smallest payout. */ minimum: Record<string, number>; balances: ApiPayoutBalance[]; holds: ApiPayoutHold[] }
 /** PENDING: being sent · PROCESSING: the provider is moving it · PAID: arrived · FAILED: back in the balance. */
 export type PayoutStatus = 'PENDING' | 'PROCESSING' | 'PAID' | 'FAILED'
 export interface ApiPayout {
@@ -107,8 +109,32 @@ export interface ApiPayout {
   created_at: string; sent_at: string | null; paid_at: string | null; failed_at: string | null
 }
 /** Per event: `refunds` (negative) are of orders an earlier payout paid; no event: an earlier failed payout paid again. */
-export interface ApiPayoutLine { event_id: string | null; title: string | null; sales: number; refunds: number; returned: number; amount: number }
+export interface ApiPayoutLine { event_id: string | null; title: string | null; sales: number; refunds: number; returned: number; /** Both negative, or positive when given back after all. */ disputes: number; dispute_fees: number; amount: number }
 export interface ApiPayoutDetail extends ApiPayout { lines: ApiPayoutLine[] }
+/** A hold on payouts as the organizer sees it. `explanation` is ready to show; `reason` is null when Lykpass can't share it. */
+export interface ApiPayoutHold { id: string; event_id: string | null; event_title: string | null; reason: HoldReason | null; explanation: string; held_at: string }
+export type HoldReason = 'LISTING_REVIEW' | 'FRAUD_SUSPECTED' | 'RULES_BREACH' | 'PROVIDER_REQUIRED' | 'LEGAL'
+/** INQUIRY: the bank only asks (staff see these) · OPEN: being decided · WON: the money stays · LOST: the buyer keeps it. */
+export type DisputeStatus = 'INQUIRY' | 'OPEN' | 'WON' | 'LOST'
+/** A buyer asked their bank for the money back (GET /organizers/me/payouts/disputes). `taken` came off the balance: the organizer's share and the fee. */
+export interface ApiDispute {
+  id: string; order_reference: string; event_id: string; event_title: string; status: DisputeStatus
+  reason: 'FRAUD' | 'NOT_RECEIVED' | 'NOT_AS_DESCRIBED' | 'DUPLICATE' | 'REFUND_EXPECTED' | 'OTHER'
+  country: string; currency: string; amount: number; taken: number; respond_by: string | null; opened_at: string; closed_at: string | null
+}
+/* For LykPass staff (/admin/payouts, /admin/disputes). */
+export interface ApiAdminDispute extends ApiDispute { organizer_id: string; organizer_name: string; provider: PayoutProvider; provider_dispute_id: string; provider_status: string; fee: number; checked_at: string }
+export interface ApiAdminHold {
+  id: string; organizer_id: string; organizer_name: string; event_id: string | null; event_title: string | null
+  reason: HoldReason; share_reason: boolean; note: string | null; held_at: string; held_by: string | null
+  released_at: string | null; released_by: string | null; release_note: string | null
+}
+export interface ApiAdminOrganizer { id: string; name: string; legal_name: string | null; country: string; owner_email: string; closed: boolean; held: boolean }
+export interface ApiAdminOrganizerMoney extends ApiAdminOrganizer {
+  balances: ApiPayoutBalance[]; holds: ApiAdminHold[]
+  events: { event_id: string; title: string; ends_at: string; country: string; currency: string; amount: number; held: boolean }[]
+}
+export interface PlaceHold { event_id: string | null; reason: HoldReason; share_reason: boolean; note: string | null }
 /** Where a Paystack payout goes: a bank account, or a mobile money wallet (Ghana). */
 export type PayoutMethod = 'BANK' | 'MOBILE_MONEY'
 /** A bank the organizer can be paid into (or, for mobile money, a network). Its logo is Lykpass's own copy: `bankLogo(code, name)`. */
@@ -289,7 +315,7 @@ export interface AuditQuery { organizer_id?: string; category?: AuditCategory; a
 
 /* ── Orders, tickets and the door (lykpass-api app/modules/orders). Money is in minor units of `currency`. ── */
 export type ApiOrderStatus = 'PENDING' | 'PAID' | 'EXPIRED' | 'CANCELLED' | 'REFUNDING' | 'REFUNDED'
-export type ApiRefundReason = 'EVENT_CANCELLED' | 'ORGANIZER' | 'LATE_PAYMENT'
+export type ApiRefundReason = 'EVENT_CANCELLED' | 'ORGANIZER' | 'LATE_PAYMENT' | 'DISPUTE_LOST'
 export interface ApiOrderItemInput { tier_id: string; quantity: number }
 /** POST /orders: `accept_terms` must be true; `buyer_name` left out is the account's name. */
 /** Signed out (no account), `buyer_name` and `buyer_email` are required; signed in, the account's email is used. */

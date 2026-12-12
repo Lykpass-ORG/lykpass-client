@@ -38,6 +38,7 @@ const exportCsv = () => trail.exportCsv('lykpass-platform-activity', [{ head: t(
         <FileDown class="h-4 w-4" aria-hidden /> {{ exporting ? t('audit.exporting') : t('audit.export') }}
       </UiAppButton>
     </header>
+    <AdminNav v-if="allowed" />
 
     <div v-if="!ready" class="h-40 animate-pulse rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')" />
 

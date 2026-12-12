@@ -52,7 +52,8 @@
     "reason": {
       "EVENT_CANCELLED": "El evento se canceló, así que todo el pedido se reembolsa, cargos incluidos, a tu método de pago.",
       "ORGANIZER": "El organizador reembolsó este pedido íntegro, cargos incluidos, a tu método de pago.",
-      "LATE_PAYMENT": "Tu pago llegó cuando las entradas ya se habían agotado, así que se reembolsa íntegro a tu método de pago."
+      "LATE_PAYMENT": "Tu pago llegó cuando las entradas ya se habían agotado, así que se reembolsa íntegro a tu método de pago.",
+      "DISPUTE_LOST": "Tu banco te ha devuelto este pago, así que la reserva ya no está pagada y sus entradas ya no son válidas."
     }
   }
 }

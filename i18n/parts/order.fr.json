@@ -52,7 +52,8 @@
     "reason": {
       "EVENT_CANCELLED": "L’événement a été annulé : toute la commande est remboursée, frais compris, sur votre moyen de paiement.",
       "ORGANIZER": "L’organisateur a remboursé cette commande en totalité, frais compris, sur votre moyen de paiement.",
-      "LATE_PAYMENT": "Votre paiement est arrivé après l’épuisement des billets : il est remboursé intégralement sur votre moyen de paiement."
+      "LATE_PAYMENT": "Votre paiement est arrivé après l’épuisement des billets : il est remboursé intégralement sur votre moyen de paiement.",
+      "DISPUTE_LOST": "Votre banque vous a rendu ce paiement : la réservation n’est plus payée et ses billets ne sont plus valables."
     }
   }
 }

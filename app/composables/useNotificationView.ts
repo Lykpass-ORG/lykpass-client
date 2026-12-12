@@ -33,6 +33,8 @@ export function useNotificationView() {
     if (n.category === 'security') return { path: scope() ? '/organizer/settings' : '/account/settings', query: { tab: 'security' } }
     if (n.type === 'team.invitation_accepted' || n.type === 'team.member_left') return { path: '/organizer/team' }
     if (n.type === 'team.role_changed' || n.type === 'organizer.profile_created') return { path: '/organizer' }
+    // Held back or disputed: the Payouts page says what and why.
+    if (/^payouts\.(held|event_held|released|event_released|dispute_)/.test(n.type)) return { path: '/organizer/payouts' }
     if (n.type.startsWith('payouts.') || n.type.startsWith('verification.')) return { path: '/organizer/payouts/accounts' } // all about the account
     if (n.type === 'organizer.country_changed') return { path: '/organizer/settings' }
     if (n.type === 'events.published' && typeof n.data.event_id === 'string') return { path: `/organizer/events/${n.data.event_id}` }
