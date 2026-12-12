@@ -49,6 +49,17 @@ export const fmtNaira = (n: number, currency = 'NGN') => numberFmt({ style: 'cur
 /** The short symbol of a currency in the active language: ₦, £, €. */
 export const currencySymbol = (currency = 'NGN') => numberFmt({ style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? currency
 
+/** A currency's name in the active language: "Nigerian Naira", "Euro". */
+export const currencyName = (currency: string) => {
+  try { return new Intl.DisplayNames([intlLocale()], { type: 'currency' }).of(currency) ?? currency } catch { return currency }
+}
+
+/** The flag that stands for a currency: its country's (the code's first two letters), the EU's for the euro. None for one shared by several countries (XOF, XAF). */
+export const currencyFlag = (currency: string) => (currency.startsWith('X') ? null : currency.slice(0, 2))
+
+/** Several things in one sentence: "₦1,200,000 and €300". */
+export const fmtList = (items: string[]) => new Intl.ListFormat(intlLocale(), { type: 'conjunction' }).format(items)
+
 /** A ticket price: "Free" (translated) for 0, otherwise the amount (naira unless a currency is given). */
 export const naira = (n: number, currency?: string) => (n === 0 ? (tryUseNuxtApp()?.$i18n?.t('common.free') ?? 'Free') : fmtNaira(n, currency))
 

@@ -104,7 +104,14 @@
       "nextUp": "À venir",
       "nextUpHint": "Vos prochains événements. Choisissez-en un pour voir ses ventes et ses prévisions ci-dessous.",
       "latest": "Derniers événements",
-      "latestHint": "Rien n’est prévu. Voici vos événements les plus récents."
+      "latestHint": "Rien n’est prévu. Voici vos événements les plus récents.",
+      "currencies": {
+        "title": "Ventes en {n} devises",
+        "apart": "Chaque devise est comptée et virée séparément, jamais convertie.",
+        "none": "Aucun billet vendu pour l’instant",
+        "top": "Événements en tête",
+        "payouts": "Voir les virements"
+      }
     },
     "extras": {
       "title": "Plus pour votre page d’événement",

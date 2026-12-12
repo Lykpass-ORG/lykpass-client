@@ -104,7 +104,14 @@
       "nextUp": "Next up",
       "nextUpHint": "Your next events. Pick one to see its sales and forecast below.",
       "latest": "Latest events",
-      "latestHint": "Nothing is coming up. These are your most recent events."
+      "latestHint": "Nothing is coming up. These are your most recent events.",
+      "currencies": {
+        "title": "Sales in {n} currencies",
+        "apart": "Each currency is counted and paid out on its own, never converted.",
+        "none": "No tickets sold yet",
+        "top": "Top events",
+        "payouts": "Go to payouts"
+      }
     },
     "extras": {
       "title": "More for your event page",

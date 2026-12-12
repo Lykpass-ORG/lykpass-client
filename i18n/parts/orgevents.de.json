@@ -104,7 +104,14 @@
       "nextUp": "Als Nächstes",
       "nextUpHint": "Deine nächsten Events. Wähle eines aus, um unten Verkäufe und Prognose zu sehen.",
       "latest": "Letzte Events",
-      "latestHint": "Es steht nichts an. Das sind deine letzten Events."
+      "latestHint": "Es steht nichts an. Das sind deine letzten Events.",
+      "currencies": {
+        "title": "Verkäufe in {n} Währungen",
+        "apart": "Jede Währung wird für sich gezählt und ausgezahlt, nie umgerechnet.",
+        "none": "Noch keine Tickets verkauft",
+        "top": "Top-Events",
+        "payouts": "Zu den Auszahlungen"
+      }
     },
     "extras": {
       "title": "Mehr für deine Eventseite",

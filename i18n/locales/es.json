@@ -2975,7 +2975,14 @@
       "nextUp": "Lo próximo",
       "nextUpHint": "Tus próximos eventos. Elige uno para ver abajo sus ventas y su previsión.",
       "latest": "Últimos eventos",
-      "latestHint": "No hay nada próximo. Estos son tus eventos más recientes."
+      "latestHint": "No hay nada próximo. Estos son tus eventos más recientes.",
+      "currencies": {
+        "title": "Ventas en {n} monedas",
+        "apart": "Cada moneda se cuenta y se paga por separado, nunca se convierte.",
+        "none": "Aún no se han vendido entradas",
+        "top": "Eventos destacados",
+        "payouts": "Ir a los pagos"
+      }
     },
     "extras": {
       "title": "Más para la página de tu evento",

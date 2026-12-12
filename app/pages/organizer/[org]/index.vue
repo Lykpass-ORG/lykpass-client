@@ -55,11 +55,11 @@ const ready = computed(() => !!summary.value && lists.value === 'ready')
 const counts = computed(() => summary.value?.counts ?? { all: 0, drafts: 0, upcoming: 0, past: 0, cancelled: 0 })
 /** Events people can see. */
 const live = computed(() => counts.value.all - counts.value.drafts)
-/** Gross in the currency that sold the most; any other currency stands on its own, never added in. */
-const gross = computed(() => {
-  const [main, ...rest] = summary.value?.sales ?? []
-  return { main: fmtNaira(main?.gross ?? 0, main?.currency), others: rest.filter((x) => x.gross > 0).map((x) => fmtNaira(x.gross, x.currency)) }
-})
+/** One per currency. Two or more get a row each (OrgCurrencySales); one is the big figure. Door staff get none: they never see money. */
+const sales = computed(() => summary.value?.sales ?? [])
+const headline = computed(() => (sales.value[0]
+  ? { label: t('org.dashboard.gross'), value: fmtNaira(sales.value[0].gross, sales.value[0].currency) }
+  : { label: t('org.dashboard.tiles.sold'), value: fmtNumber(totals.value.sold) }))
 const shown = computed(() => (upcoming.value.length ? upcoming.value : latest.value))
 const sel = computed(() => shown.value.find((e) => e.slug === selectedSlug.value) ?? shown.value[0])
 const fc = computed(() => (sel.value ? forecastFor(sel.value) : null))
@@ -156,10 +156,10 @@ const pctOf = (e: LykEvent) => Math.round((soldOf(e) / Math.max(1, capacityOf(e)
       </div>
 
       <section v-if="live" :aria-label="t('org.dashboard.summary')" class="space-y-3">
-        <div class="dash-in rounded-card bg-surface p-5 text-ink ring-1 ring-sep [container-type:inline-size] sm:p-6">
-          <div class="flex items-center gap-2 text-[0.82rem] text-mute"><Wallet class="h-4 w-4" :stroke-width="1.5" aria-hidden /> {{ t('org.dashboard.gross') }}</div>
-          <p class="tabular mt-3 font-display font-semibold leading-none" :style="{ '--chars': gross.main.length, fontSize: 'min(5.5rem, calc(100cqw / var(--chars) * 2.2))' }">{{ gross.main }}</p>
-          <p v-if="gross.others.length" class="tabular mt-2 font-display text-2xl font-semibold leading-tight [overflow-wrap:anywhere]">+ {{ gross.others.join(' + ') }}</p>
+        <OrgCurrencySales v-if="sales.length > 1" :key="orgId ?? ''" :sales="sales" :tickets="totals.sold" :events="live" :all-events="counts.all" />
+        <div v-else class="dash-in rounded-card bg-surface p-5 text-ink ring-1 ring-sep [container-type:inline-size] sm:p-6">
+          <div class="flex items-center gap-2 text-[0.82rem] text-mute"><Wallet class="h-4 w-4" :stroke-width="1.5" aria-hidden /> {{ headline.label }}</div>
+          <p class="tabular mt-3 font-display font-semibold leading-none" :style="{ '--chars': headline.value.length, fontSize: 'min(5.5rem, calc(100cqw / var(--chars) * 2.2))' }">{{ headline.value }}</p>
           <p class="mt-1.5 text-[0.9rem] text-mute">{{ t('org.dashboard.grossNote', { tickets: t('org.count.tickets', { n: fmtNumber(totals.sold) }, totals.sold), events: t('org.count.events', { n: fmtNumber(live) }, live) }) }}</p>
           <template v-if="bySales.top.length">
             <div class="mt-5 flex h-2.5 gap-0.5 overflow-hidden rounded-tag bg-sep" role="img" :aria-label="t('org.dashboard.byEvent', { list: bySales.top.map((b) => `${b.name} ${b.sold}`).join(', ') })"><div v-for="b in bySales.top" :key="b.id" class="h-full" :style="{ width: b.pct + '%', background: b.color }" /><div v-if="bySales.more" class="h-full bg-line" :style="{ width: bySales.morePct + '%' }" /></div>

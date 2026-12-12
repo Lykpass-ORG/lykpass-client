@@ -91,8 +91,8 @@ export function answerOrganizer(text: string, { summary, ev, people }: BorisFact
   const t = text.toLowerCase()
   const sold = summary.ticketsSold
   const group = summary.groupTickets
-  /** Each currency on its own: "₦1,200,000 + €300". */
-  const gross = summary.sales.filter((x) => x.gross > 0).map((x) => fmtNaira(x.gross, x.currency)).join(' + ') || fmtNaira(0, summary.sales[0]?.currency)
+  /** Each currency on its own: "₦1,200,000 and €300". */
+  const gross = fmtList(summary.sales.filter((x) => x.gross > 0).map((x) => fmtNaira(x.gross, x.currency))) || fmtNaira(0, summary.sales[0]?.currency)
   const n = (k: string, c: number, p: Record<string, unknown> = {}) => trn(k, c, { n: fmtNumber(c), ...p })
 
   if (reGuest.test(t)) {

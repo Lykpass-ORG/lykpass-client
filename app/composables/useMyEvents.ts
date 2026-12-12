@@ -32,8 +32,11 @@ export interface MyEventSummary {
   ticketsSold: number
   /** Of those, tickets that admit more than one person. */
   groupTickets: number
-  /** Most tickets first. Empty for door staff, who never see money. */
-  sales: Array<{ currency: string; tickets: number; gross: number }>
+  /**
+   * One per currency the organizer's events are priced in, most tickets first; never added up together.
+   * `topEvents` are the few that brought in the most. Empty for door staff, who never see money.
+   */
+  sales: Array<{ currency: string; tickets: number; gross: number; events: number; sellers: number; topEvents: Array<{ id: string; slug: string; title: string; sold: number; gross: number }> }>
   /** How many events sold at least one ticket. */
   sellers: number
   bestSellers: Array<{ id: string; slug: string; title: string; sold: number }>
@@ -45,9 +48,10 @@ export interface MyEventSummary {
 }
 interface ApiTierStock { event_id: string; slug: string; title: string; tier_id: string; tier: string; sold: number; remaining: number }
 interface ApiEventSummary {
-  counts: MyEventCounts; tickets_sold: number; group_tickets: number; sales: MyEventSummary['sales']; sellers: number
+  counts: MyEventCounts; tickets_sold: number; group_tickets: number; sellers: number
   best_sellers: MyEventSummary['bestSellers']; best_tier: ApiTierStock | null; low_stock: ApiTierStock[]; sold_out: ApiTierStock[]
   next_online: MyEventSummary['nextOnline']
+  sales: Array<{ currency: string; tickets: number; gross: number; events?: number; sellers?: number; top_events?: MyEventSummary['sales'][number]['topEvents'] }>
 }
 const toStock = (x: ApiTierStock): TierStock => ({ eventId: x.event_id, slug: x.slug, title: x.title, tierId: x.tier_id, tier: x.tier, sold: x.sold, remaining: x.remaining })
 
@@ -130,7 +134,10 @@ export function useMyEvents() {
     const a = (await api.get<ApiEventSummary>(`${BASE}/summary`, true)).data
     return {
       counts: a.counts, ticketsSold: a.tickets_sold, groupTickets: a.group_tickets,
-      sales: a.sales.map((x) => ({ ...x, gross: fromMinor(x.gross, x.currency) })),
+      sales: a.sales.map((x) => ({
+        currency: x.currency, tickets: x.tickets, gross: fromMinor(x.gross, x.currency), events: x.events ?? 0, sellers: x.sellers ?? 0,
+        topEvents: (x.top_events ?? []).map((e) => ({ ...e, gross: fromMinor(e.gross, x.currency) })),
+      })),
       sellers: a.sellers, bestSellers: a.best_sellers, bestTier: a.best_tier && toStock(a.best_tier),
       lowStock: a.low_stock.map(toStock), soldOut: a.sold_out.map(toStock), nextOnline: a.next_online,
     }
