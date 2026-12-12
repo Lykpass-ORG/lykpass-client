@@ -1343,6 +1343,12 @@
       "unsupported": "This browser can't use the camera. Type codes instead.",
       "torch": "Flashlight"
     },
+    "export": {
+      "title": "Export the guest list?",
+      "count": "No tickets have been sold for {event} yet, so the file will only have its column headings. | You’re about to download the 1 ticket sold for {event}, whatever you searched or filtered. | You’re about to download all {n} tickets sold for {event}, whatever you searched or filtered.",
+      "note": "The spreadsheet (CSV) has guests’ names, buyers’ email addresses, ticket types, order numbers and check-in times. This is personal data: keep it safe and only share it with people who need it.",
+      "confirm": "Download the list"
+    },
     "csv": {
       "name": "Name on ticket",
       "buyer": "Bought by",

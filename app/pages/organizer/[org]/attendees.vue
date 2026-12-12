@@ -164,10 +164,14 @@ const submitCode = async (raw: string) => {
 const openScanner = () => { scanOpen.value = true; result.value = null; history.value = []; manual.value = false }
 const closeScanner = () => { scanOpen.value = false; void loadGuests() }
 
-/* Export: the whole guest list as a spreadsheet, read a page at a time. */
+/* Export: the whole guest list as a spreadsheet, read a page at a time. It holds personal data, so it says first what is in it. */
 const exporting = ref(false)
 const csv = async () => {
-  if (!ev.value) return
+  if (!ev.value || exporting.value) return
+  const sold = sales.value?.tickets // one row each; unknown when the counts didn't load
+  const count = sold === undefined ? '' : t('door.export.count', { n: fmtNumber(sold), event: ev.value.title }, sold)
+  const ok = await confirm({ title: t('door.export.title'), body: [count, sold === 0 ? '' : t('door.export.note')].filter(Boolean).join(' '), confirmLabel: t('door.export.confirm'), tone: 'neutral', icon: Download })
+  if (!ok || !ev.value) return
   exporting.value = true
   try {
     const rows: ApiAttendee[] = []
