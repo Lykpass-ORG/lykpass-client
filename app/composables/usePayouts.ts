@@ -39,8 +39,9 @@ export function usePayouts() {
         country, ...(acceptedTermsVersion ? { accepted_terms_version: acceptedTermsVersion } : {}), ...(confirms ? { confirms_establishment: true } : {}),
       }, true)).data,
     /** The banks of a country where the account number is typed here, or its mobile money networks. */
-    banks: async (country: string, method: PayoutMethod = 'BANK') =>
-      (await api.get<ApiBank[]>(`${base}/banks${q(country)}&method=${method}`, true)).data,
+    /** With `find`, only those meant by these words, best match first. */
+    banks: async (country: string, method: PayoutMethod = 'BANK', find = '') =>
+      (await api.get<ApiBank[]>(`${base}/banks${q(country)}&method=${method}${find ? `&q=${encodeURIComponent(find)}` : ''}`, true)).data,
     /**
      * Whose account it is, before saving: the bank's name for it, only ever when it is the organizer's own
      * (PAYOUT_BANK_ACCOUNT_NAME_MISMATCH otherwise, without the name). Nothing is stored.

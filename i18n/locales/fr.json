@@ -2150,8 +2150,8 @@
     },
     "palette": {
       "label": "Recherche et actions",
-      "inputLabel": "Rechercher des pages et des actions, ou demander à Boris",
-      "placeholder": "Pages, actions, ou demandez à Boris",
+      "inputLabel": "Événements, pages, actions, ou demandez à Boris",
+      "placeholder": "Événements, pages, actions, ou demandez à Boris",
       "esc": "échap",
       "empty": "Aucun résultat. Tapez une question pour demander à Boris.",
       "pages": "Pages",

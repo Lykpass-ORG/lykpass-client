@@ -1,4 +1,4 @@
-import type { ApiHelpArticleStats, ApiHelpCenter, ApiHelpFeedback, ApiHelpVote, HelpReason } from '~/utils/api'
+import type { ApiHelpArticle, ApiHelpArticleStats, ApiHelpCenter, ApiHelpFeedback, ApiHelpVote, HelpReason } from '~/utils/api'
 
 /*
  * The help center on /support comes from the API (GET /help), which serves it from its cache and lets
@@ -30,6 +30,15 @@ export function useHelpCenter() {
     async () => (await api.get<ApiHelpCenter>(`/help?lang=${locale.value}`)).data,
     { dedupe: 'defer' },
   )
+}
+
+/** The articles with every word typed in their question or answer, found by the API in the page's language. */
+export function useHelpSearch() {
+  const api = useApi()
+  const { locale } = useI18n()
+  const finder = useApiSearch<ApiHelpArticle>(async (q) => (await api.get<ApiHelpCenter>(`/help?lang=${locale.value}&q=${encodeURIComponent(q)}`)).data.articles)
+  watch(locale, () => { if (finder.active.value) void finder.ask() })
+  return finder
 }
 
 export function useHelpVotes() {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Banknote, ChevronRight, Loader2, Lock, Plus, RefreshCw, Search, X } from 'lucide-vue-next'
-import type { ApiPayoutSetup } from '~/utils/api'
+import type { ApiCountry, ApiPayoutSetup } from '~/utils/api'
 
 // The organizer's payout accounts: one per country it sells tickets in, each at that country's payment
 // provider (a Lagos promoter with a party in Berlin has Paystack at home and Stripe for Germany). Revenue
@@ -48,7 +48,10 @@ watch([() => workspace.value?.organizer_id, allowed], () => { payouts.clear(); a
 const picker = ref(false)
 const pick = ref('') // the country being opened (its row shows a spinner)
 const picking = ref(false)
-const q = ref('')
+// Searched by the API: the country's name in the reader's language, its English name or its code ("de", "Allemagne").
+const api = useApi()
+const finder = useApiSearch<string>(async (words) => (await api.get<ApiCountry[]>(`/countries?q=${encodeURIComponent(words)}`)).data.map((c) => c.code))
+const { q, searching, failed: searchFailed } = finder
 const names = computed(() => new Intl.DisplayNames([locale.value], { type: 'region' }))
 const collator = computed(() => new Intl.Collator(locale.value))
 // Countries where payouts are open and the organizer has no account yet.
@@ -59,13 +62,10 @@ const offered = computed(() => {
     .map((c) => ({ code: c.code, name: names.value.of(c.code) ?? c.code, provider: c.payout_provider!, currency: c.currency }))
     .sort((a, b) => collator.value.compare(a.name, b.name))
 })
-const fold = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-// Search by the country's name in the reader's language, its English name or its code ("de", "Allemagne").
 const shown = computed(() => {
-  const n = fold(q.value.trim())
-  if (!n) return offered.value
-  const english = new Intl.DisplayNames(['en'], { type: 'region' })
-  return offered.value.filter((c) => fold(c.name).includes(n) || fold(english.of(c.code) ?? '').includes(n) || c.code.toLowerCase() === n)
+  if (searchFailed.value) return []
+  const found = finder.results.value
+  return found ? offered.value.filter((c) => found.includes(c.code)) : offered.value
 })
 const openPicker = () => { pick.value = ''; q.value = ''; picker.value = true; void countries.load() }
 const closePicker = () => { if (!picking.value) picker.value = false }
@@ -131,12 +131,13 @@ const canAdd = computed(() => allowed.value && !locked.value && !!setups.value &
               <button type="button" class="-mr-1.5 -mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink" :aria-label="t('common.close')" @click="closePicker"><X class="h-5 w-5" aria-hidden /></button>
             </header>
             <div v-if="offered.length > 6" class="relative shrink-0 px-5 pt-4 sm:px-6">
-              <Search class="pointer-events-none absolute left-8 top-1/2 mt-2 h-4 w-4 -translate-y-1/2 text-mute sm:left-9" aria-hidden />
-              <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" :spellcheck="false" :aria-label="t('org.payouts.countries.search')" :placeholder="t('org.payouts.countries.search')" aria-controls="pc-list"
+              <Loader2 v-if="searching" class="pointer-events-none absolute left-8 top-1/2 h-4 w-4 animate-spin text-mute sm:left-9" aria-hidden />
+              <Search v-else class="pointer-events-none absolute left-8 top-1/2 mt-2 h-4 w-4 -translate-y-1/2 text-mute sm:left-9" aria-hidden />
+              <input v-model="q" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" :spellcheck="false" :aria-label="t('org.payouts.countries.search')" :placeholder="t('org.payouts.countries.search')" aria-controls="pc-list"
                 class="field-bare w-full rounded-ctl bg-tint py-2.5 pl-10 pr-3 text-base placeholder:text-mute/70">
             </div>
             <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-3 sm:pb-4">
-              <ul v-if="offered.length" id="pc-list" :aria-label="t('org.payouts.countries.country')">
+              <ul v-if="offered.length" id="pc-list" class="transition-opacity duration-200" :class="searching ? 'opacity-60' : ''" :aria-busy="searching || undefined" :aria-label="t('org.payouts.countries.country')">
                 <li v-for="c in shown" :key="c.code">
                   <button type="button" class="flex min-h-14 w-full items-center gap-3 rounded-ctl px-3 py-2 text-left transition-colors hover:bg-tint active:bg-tint disabled:opacity-60" :disabled="picking" @click="choose(c.code)">
                     <UiFlag :country="c.code" class="!h-6 !w-8 !rounded-[0.3rem]" />
@@ -149,7 +150,8 @@ const canAdd = computed(() => allowed.value && !locked.value && !!setups.value &
                     <ChevronRight v-else class="h-4 w-4 shrink-0 text-mute" aria-hidden />
                   </button>
                 </li>
-                <li v-if="!shown.length" class="px-3 py-10 text-center text-sm text-mute">{{ t('org.payouts.countries.noMatch') }}</li>
+                <li v-if="searchFailed" class="px-3 py-10 text-center text-sm text-mute" role="alert">{{ t('auth.err.network') }} <button type="button" class="font-semibold text-brand-ink" @click="finder.ask">{{ t('common.retry') }}</button></li>
+                <li v-else-if="!shown.length" class="px-3 py-10 text-center text-sm text-mute">{{ t('org.payouts.countries.noMatch') }}</li>
               </ul>
               <p v-else-if="countries.failed.value" class="px-3 py-6 text-sm text-bad" role="alert">{{ t('org.payouts.countries.loadError') }}</p>
               <div v-else-if="countries.loading.value" class="space-y-2 px-3 py-2"><span v-for="n in 4" :key="n" class="block h-12 animate-pulse rounded-ctl bg-line" /></div>

@@ -49,6 +49,14 @@ export function useChosenEvent(opts: { online?: boolean } = {}) {
     void resolve()
   }, { immediate: true })
 
+  // The address names another one while the page is open (a link from the search): that one is opened.
+  const path = route.path
+  watch(() => route.query.event, (s) => {
+    if (typeof s !== 'string' || !s || s === slug.value || route.path !== path) return
+    slug.value = s
+    void resolve()
+  })
+
   /** The picker chose one: shown at once, no second read. */
   const pick = (e: LykEvent) => { picked.value = e; slug.value = e.slug; status.value = 'ready' }
   // Kept current when it is changed elsewhere on the page (sold counts, a pause, a cancellation).
