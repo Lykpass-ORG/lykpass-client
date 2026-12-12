@@ -34,7 +34,7 @@ onBeforeUnmount(() => { mq?.removeEventListener('change', size); document.remove
 <template>
   <div>
     <Teleport to="body">
-      <Transition name="sheet">
+      <Transition name="chat">
         <div v-if="full" ref="panel" class="fixed inset-x-0 z-[80]" :style="style" role="dialog" aria-modal="true" :aria-label="t('support.title')" tabindex="-1">
           <div class="sheet-panel flex h-full flex-col bg-paper text-ink">
             <header class="flex shrink-0 items-center gap-2 border-b border-line pb-2.5 pl-4 pr-2 pt-[max(0.625rem,env(safe-area-inset-top))]">
@@ -57,3 +57,10 @@ onBeforeUnmount(() => { mq?.removeEventListener('change', size); document.remove
     </Transition>
   </div>
 </template>
+
+<style scoped>
+/* It covers the whole screen, so it comes up solid: faded, the page would read through it. */
+.chat-enter-active, .chat-leave-active { transition: transform 0.36s var(--ease-out-expo); }
+.chat-enter-from, .chat-leave-to { transform: translateY(100%); }
+@media (prefers-reduced-motion: reduce) { .chat-enter-active, .chat-leave-active { transition: opacity 0.15s ease; } .chat-enter-from, .chat-leave-to { transform: none; opacity: 0; } }
+</style>
