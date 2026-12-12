@@ -1,0 +1,62 @@
+{
+  "closing": {
+    "title": "Dein Konto schließen",
+    "sub": "Lösche dein Lykpass-Konto und die zugehörigen Daten.",
+    "start": "Ansehen, was das bedeutet",
+    "keep": "Konto behalten",
+    "submit": "Konto schließen",
+    "undo": "Du hast {n} Tage, um es dir anders zu überlegen. In der Bestätigungs-E-Mail ist ein Link, der dein Konto wiederherstellt.",
+    "tickets": "Deine Tickets bleiben gültig. Wir schicken dir zu jeder kommenden Buchung einen Link, der ohne Konto funktioniert.",
+    "organizers": "{names} wird ebenfalls geschlossen. Die Seite verschwindet und das Team verliert den Zugriff. | {names} werden ebenfalls geschlossen. Ihre Seiten verschwinden und die Teams verlieren den Zugriff.",
+    "teams": "Du verlässt das Team von {names}. | Du verlässt die Teams von {names}.",
+    "gone": {
+      "title": "Wird nach {n} Tagen gelöscht",
+      "profile": "Dein Name, deine E-Mail, dein Bild und deine Einstellungen",
+      "activity": "Gemerkte Events und Benachrichtigungen",
+      "signin": "Dein Passwort, die Google-Anmeldung und deine Geräte",
+      "organizer": "Entwürfe, Logo und Kontaktdaten deines Veranstalterprofils"
+    },
+    "kept": {
+      "title": "Bleibt, weil wir dazu verpflichtet sind",
+      "orders": "Bestellungen, Rechnungen und Auszahlungen, bis zu 10 Jahre",
+      "consent": "Nachweise, wozu du Ja oder Nein gesagt hast",
+      "history": "Was bei einem Veranstalter wann geändert wurde, ohne deinen Namen"
+    },
+    "blocked": {
+      "title": "Dein Konto kann noch nicht geschlossen werden",
+      "body": "Sobald das geklärt ist, kannst du es hier schließen.",
+      "again": "Erneut prüfen",
+      "events": "Events öffnen",
+      "payouts": "Auszahlungen öffnen"
+    },
+    "proof": {
+      "password": "Dein Passwort zur Bestätigung",
+      "useCode": "Stattdessen Code per E-Mail senden",
+      "usePassword": "Stattdessen mein Passwort verwenden",
+      "codeNeeded": "Zur Bestätigung senden wir einen Code an {email}.",
+      "send": "Code senden",
+      "sent": "Wir haben einen 6-stelligen Code an {email} gesendet."
+    },
+    "confirm": {
+      "title": "Konto wirklich schließen?",
+      "body": "Du wirst sofort auf allen Geräten abgemeldet. Deine Daten werden in {n} Tagen gelöscht."
+    },
+    "closed": {
+      "title": "Dein Konto ist geschlossen",
+      "body": "Wir haben eine Bestätigung an {email} gesendet. Bewahre sie auf: Darin stehen die Links zu deinen kommenden Buchungen, falls du welche hast.",
+      "undo": "Anders überlegt? Bis zum {date} stellt dieselbe E-Mail dein Konto wieder her.",
+      "home": "Zurück zu Lykpass"
+    },
+    "back": {
+      "title": "Konto doch behalten?",
+      "body": "Dein Profil, deine gemerkten Events und deine Bestellungen sind dann wieder da. Marketing-E-Mails bleiben aus, und Teams müssen dich neu einladen.",
+      "no": "Wenn es geschlossen bleiben soll, verlass einfach diese Seite.",
+      "doneTitle": "Dein Konto ist wieder da",
+      "doneBody": "Melde dich wie gewohnt an und mach weiter, wo du aufgehört hast.",
+      "notYou": "Hast du es nicht selbst geschlossen?",
+      "newPassword": "Neues Passwort festlegen",
+      "goneTitle": "Dieser Link funktioniert nicht mehr",
+      "goneBody": "Vielleicht ist das Konto schon gelöscht oder es gibt einen neueren Link. Versuch dich anzumelden: Wenn es noch geht, schicken wir dir einen neuen Link."
+    }
+  }
+}

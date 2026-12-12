@@ -1,4 +1,4 @@
-import type { ApiMembership, ApiSession, ApiUploadTicket, ApiWorkspace, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
+import type { ApiClosedAccount, ApiClosure, ApiMembership, ApiSession, ApiUploadTicket, ApiWorkspace, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
 import { ApiError, NETWORK_ERROR } from '~/utils/api'
 
 const STORE = 'lyk-auth'
@@ -20,6 +20,9 @@ export interface PendingVerification { email: string; resendAt: number; kind: Si
 interface Stored { tokens: TokenPair; user: ApiUser; organizer: OrganizerProfile | null; workspaces?: ApiWorkspace[]; workspaceId?: string | null }
 const read = <T>(store: Storage, key: string): T | null => { try { const v = store.getItem(key); return v ? (JSON.parse(v) as T) : null } catch { return null } }
 const write = (store: Storage, key: string, v: unknown) => { try { if (v === null) store.removeItem(key); else store.setItem(key, JSON.stringify(v)) } catch { /* private mode */ } }
+
+/** The account closed a moment ago in this tab, for the page that says so. Never stored. */
+export const useClosedAccount = () => useState<ApiClosedAccount | null>('closed-account', () => null)
 
 let restoring: Promise<void> | null = null
 let wired = false
@@ -227,6 +230,17 @@ export function useAuth() {
   const listSessions = async () => (await api.get<ApiSession[]>('/auth/sessions', true)).data
   const revokeSession = (id: string) => api.del<null>(`/auth/sessions/${id}`)
   const revokeOtherSessions = () => api.del<null>('/auth/sessions')
+  /* ---- closing the account (lykpass-api app/modules/closure) ---- */
+  const closedAccount = useClosedAccount()
+  const closure = async () => (await api.get<ApiClosure>('/users/me/closure', true)).data
+  const sendClosingCode = async () => (await api.post<VerificationPending>('/users/me/closure/code', undefined, true)).data
+  /** The API has signed out every device by the time it answers; this one forgets the session too. */
+  const closeAccount = async (proof: { password: string } | { code: string }) => {
+    closedAccount.value = (await api.post<ApiClosedAccount>('/users/me/closure', proof, true)).data
+    leaving.value = true
+    clear()
+    setTimeout(() => { leaving.value = false }, 2000)
+  }
   const saveNotifications = async (patch: Partial<OrganizerNotifications>) => {
     const res = await api.patch<OrganizerProfile>('/organizers/me/notifications', patch)
     state.value.organizer = res.data
@@ -267,7 +281,7 @@ export function useAuth() {
     state, pending, signedIn, isOrganizer, isAdmin, onboarded, hasWorkspace, activeWorkspace, leaving, loadWorkspaces, switchWorkspace, createOrganizer, enterWorkspace, leaveWorkspace, refreshUser,
     restore, register, verifyEmail, resendCode, login, loginWithGoogle, forgotPassword, resetPassword,
     saveOrganizer, loadOrganizer, logout, setPending,
-    updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications,
+    updateUser, syncLocale, changePassword, listSessions, revokeSession, revokeOtherSessions, saveNotifications, closure, sendClosingCode, closeAccount,
     setOrganizerLogo, removeOrganizerLogo,
   }
 }

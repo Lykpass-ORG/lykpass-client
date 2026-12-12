@@ -40,5 +40,8 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
   event's or organizer's page keeps the code for that organizer (`useCouponLink`) until checkout. The API
   alone decides whether a code applies and what it takes off: never work out a discount here, except the
   form's one-ticket example.
+- **Closing an account**: `<SettingsCloseAccount>` at the end of the Security tab, `/account/closed` right after,
+  `/account/keep?token=` from the email (opening it changes nothing, its button does). What blocks it and what it
+  means come from the API (`GET /users/me/closure`).
 - **Booking ID**: the order's `reference`, six characters. Call it "Booking ID" everywhere a buyer reads it.
   `<BookingFind>` opens one; a booking outside the signed-in account also needs its email.

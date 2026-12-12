@@ -1,0 +1,62 @@
+{
+  "closing": {
+    "title": "Cerrar tu cuenta",
+    "sub": "Elimina tu cuenta de Lykpass y los datos asociados.",
+    "start": "Ver qué implica",
+    "keep": "Conservar mi cuenta",
+    "submit": "Cerrar mi cuenta",
+    "undo": "Tienes {n} días para cambiar de idea. El correo de confirmación incluye un enlace que recupera tu cuenta.",
+    "tickets": "Tus entradas siguen siendo válidas. Te enviamos por correo un enlace a cada reserva próxima que funciona sin cuenta.",
+    "organizers": "{names} también se cierra. Su página desaparece y su equipo pierde el acceso. | {names} también se cierran. Sus páginas desaparecen y sus equipos pierden el acceso.",
+    "teams": "Dejas el equipo de {names}. | Dejas los equipos de {names}.",
+    "gone": {
+      "title": "Se elimina tras {n} días",
+      "profile": "Tu nombre, tu correo, tu imagen y tus ajustes",
+      "activity": "Eventos guardados y notificaciones",
+      "signin": "Tu contraseña, el acceso con Google y tus dispositivos",
+      "organizer": "Los borradores, el logotipo y los datos de contacto de tu organizador"
+    },
+    "kept": {
+      "title": "Se conserva por obligación",
+      "orders": "Pedidos, facturas y pagos, hasta 10 años",
+      "consent": "La prueba de lo que aceptaste o rechazaste",
+      "history": "Qué se cambió en un organizador y cuándo, sin tu nombre"
+    },
+    "blocked": {
+      "title": "Tu cuenta aún no se puede cerrar",
+      "body": "Cuando esté resuelto, podrás cerrarla aquí.",
+      "again": "Comprobar de nuevo",
+      "events": "Abrir los eventos",
+      "payouts": "Abrir los pagos"
+    },
+    "proof": {
+      "password": "Tu contraseña, para confirmar que eres tú",
+      "useCode": "Enviarme un código por correo",
+      "usePassword": "Usar mi contraseña",
+      "codeNeeded": "Para confirmar que eres tú, enviamos un código a {email}.",
+      "send": "Enviarme el código",
+      "sent": "Hemos enviado un código de 6 dígitos a {email}."
+    },
+    "confirm": {
+      "title": "¿Cerrar tu cuenta?",
+      "body": "Se cerrará la sesión en todos tus dispositivos de inmediato. Tus datos se eliminarán en {n} días."
+    },
+    "closed": {
+      "title": "Tu cuenta está cerrada",
+      "body": "Hemos enviado una confirmación a {email}. Guárdala: incluye los enlaces a tus próximas reservas, si tienes alguna.",
+      "undo": "¿Has cambiado de idea? Hasta el {date}, ese mismo correo recupera tu cuenta.",
+      "home": "Volver a Lykpass"
+    },
+    "back": {
+      "title": "¿Conservar tu cuenta?",
+      "body": "Tu perfil, los eventos guardados y los pedidos vuelven como estaban. Los correos de marketing siguen desactivados y tus equipos tendrán que invitarte de nuevo.",
+      "no": "Si quieres que siga cerrada, sal de esta página.",
+      "doneTitle": "Tu cuenta ha vuelto",
+      "doneBody": "Inicia sesión como antes para seguir donde lo dejaste.",
+      "notYou": "¿No fuiste tú quien la cerró?",
+      "newPassword": "Elige una contraseña nueva",
+      "goneTitle": "Este enlace ya no funciona",
+      "goneBody": "Puede que la cuenta ya se haya eliminado o que se enviara un enlace más reciente. Intenta iniciar sesión: si aún estás a tiempo, te enviaremos otro enlace."
+    }
+  }
+}

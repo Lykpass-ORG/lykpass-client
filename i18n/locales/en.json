@@ -875,6 +875,66 @@
     "payHint": "You will be taken to the secure payment page to finish.",
     "freeHint": "Your tickets arrive straight away."
   },
+  "closing": {
+    "title": "Close your account",
+    "sub": "Delete your Lykpass account and the data that goes with it.",
+    "start": "See what closing means",
+    "keep": "Keep my account",
+    "submit": "Close my account",
+    "undo": "You have {n} days to change your mind. The confirmation email has a link that brings your account back.",
+    "tickets": "Your tickets stay valid. We email you a link to each upcoming booking that works without an account.",
+    "organizers": "{names} closes too. Its page disappears and its team loses access. | {names} close too. Their pages disappear and their teams lose access.",
+    "teams": "You leave the team of {names}. | You leave the teams of {names}.",
+    "gone": {
+      "title": "Deleted after {n} days",
+      "profile": "Your name, email, picture and settings",
+      "activity": "Saved events and notifications",
+      "signin": "Your password, Google sign-in and devices",
+      "organizer": "Your organizer’s drafts, logo and contact details"
+    },
+    "kept": {
+      "title": "Kept, because we have to",
+      "orders": "Orders, invoices and payouts, for up to 10 years",
+      "consent": "Proof of what you agreed to or opted out of",
+      "history": "What was changed for an organizer and when, without your name"
+    },
+    "blocked": {
+      "title": "Your account can’t be closed yet",
+      "body": "Once this is settled, you can close it here.",
+      "again": "Check again",
+      "events": "Open events",
+      "payouts": "Open payouts"
+    },
+    "proof": {
+      "password": "Your password, to confirm it’s you",
+      "useCode": "Email me a code instead",
+      "usePassword": "Use my password instead",
+      "codeNeeded": "To confirm it’s you, we send a code to {email}.",
+      "send": "Send me the code",
+      "sent": "We sent a 6-digit code to {email}."
+    },
+    "confirm": {
+      "title": "Close your account?",
+      "body": "You’re signed out on every device right away. Your data is deleted in {n} days."
+    },
+    "closed": {
+      "title": "Your account is closed",
+      "body": "We sent a confirmation to {email}. Keep it: it has the links to your upcoming bookings, if you have any.",
+      "undo": "Changed your mind? Until {date} the same email brings your account back.",
+      "home": "Back to Lykpass"
+    },
+    "back": {
+      "title": "Keep your account?",
+      "body": "Your profile, saved events and orders come back as they were. Marketing emails stay off, and teams you were on have to invite you again.",
+      "no": "If you still want it closed, just leave this page.",
+      "doneTitle": "Your account is back",
+      "doneBody": "Sign in as before to pick up where you left off.",
+      "notYou": "Wasn’t it you who closed it?",
+      "newPassword": "Set a new password",
+      "goneTitle": "This link no longer works",
+      "goneBody": "The account may already be deleted, or a newer link was sent. Try signing in: if it can still be kept, we email you a new link."
+    }
+  },
   "confirm": {
     "team": {
       "role": {

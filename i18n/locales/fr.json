@@ -875,6 +875,66 @@
     "payHint": "Vous serez redirigé vers la page de paiement sécurisée.",
     "freeHint": "Vos billets arrivent immédiatement."
   },
+  "closing": {
+    "title": "Fermer votre compte",
+    "sub": "Supprimez votre compte Lykpass et les données qui l’accompagnent.",
+    "start": "Voir ce que cela implique",
+    "keep": "Garder mon compte",
+    "submit": "Fermer mon compte",
+    "undo": "Vous avez {n} jours pour changer d’avis. L’e-mail de confirmation contient un lien qui rétablit votre compte.",
+    "tickets": "Vos billets restent valables. Nous vous envoyons par e-mail un lien vers chaque réservation à venir, utilisable sans compte.",
+    "organizers": "{names} ferme aussi. Sa page disparaît et son équipe perd l’accès. | {names} ferment aussi. Leurs pages disparaissent et leurs équipes perdent l’accès.",
+    "teams": "Vous quittez l’équipe de {names}. | Vous quittez les équipes de {names}.",
+    "gone": {
+      "title": "Supprimé après {n} jours",
+      "profile": "Votre nom, votre e-mail, votre image et vos réglages",
+      "activity": "Événements enregistrés et notifications",
+      "signin": "Votre mot de passe, la connexion Google et vos appareils",
+      "organizer": "Les brouillons, le logo et les coordonnées de votre organisateur"
+    },
+    "kept": {
+      "title": "Conservé, car nous y sommes tenus",
+      "orders": "Commandes, factures et versements, jusqu’à 10 ans",
+      "consent": "La preuve de ce que vous avez accepté ou refusé",
+      "history": "Ce qui a été modifié chez un organisateur et quand, sans votre nom"
+    },
+    "blocked": {
+      "title": "Votre compte ne peut pas encore être fermé",
+      "body": "Une fois ceci réglé, vous pourrez le fermer ici.",
+      "again": "Vérifier à nouveau",
+      "events": "Ouvrir les événements",
+      "payouts": "Ouvrir les versements"
+    },
+    "proof": {
+      "password": "Votre mot de passe, pour confirmer",
+      "useCode": "Recevoir plutôt un code par e-mail",
+      "usePassword": "Utiliser plutôt mon mot de passe",
+      "codeNeeded": "Pour confirmer votre identité, nous envoyons un code à {email}.",
+      "send": "M’envoyer le code",
+      "sent": "Nous avons envoyé un code à 6 chiffres à {email}."
+    },
+    "confirm": {
+      "title": "Fermer votre compte ?",
+      "body": "Vous serez déconnecté immédiatement de tous vos appareils. Vos données seront supprimées dans {n} jours."
+    },
+    "closed": {
+      "title": "Votre compte est fermé",
+      "body": "Nous avons envoyé une confirmation à {email}. Gardez-la : elle contient les liens vers vos éventuelles réservations à venir.",
+      "undo": "Vous changez d’avis ? Jusqu’au {date}, ce même e-mail rétablit votre compte.",
+      "home": "Retour à Lykpass"
+    },
+    "back": {
+      "title": "Garder votre compte ?",
+      "body": "Votre profil, vos événements enregistrés et vos commandes reviennent tels quels. Les e-mails marketing restent désactivés et vos anciennes équipes devront vous réinviter.",
+      "no": "Si vous voulez toujours le fermer, quittez simplement cette page.",
+      "doneTitle": "Votre compte est rétabli",
+      "doneBody": "Connectez-vous comme avant pour reprendre où vous en étiez.",
+      "notYou": "Ce n’est pas vous qui l’aviez fermé ?",
+      "newPassword": "Choisir un nouveau mot de passe",
+      "goneTitle": "Ce lien ne fonctionne plus",
+      "goneBody": "Le compte est peut-être déjà supprimé, ou un lien plus récent a été envoyé. Essayez de vous connecter : s’il est encore temps, nous vous enverrons un nouveau lien."
+    }
+  },
   "confirm": {
     "team": {
       "role": {

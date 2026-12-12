@@ -30,6 +30,18 @@ export interface OrganizerProfileInput {
   phone?: string | null; legal_name?: string | null; registration_number?: string | null; website?: string | null
 }
 export interface OrganizerNotifications { sales: boolean; refunds: boolean; low_stock: boolean; stream: boolean; marketing: boolean }
+/** What stands between someone and closing their account. `message` says what to do, in the reader's language. */
+export interface ApiClosureBlocker {
+  reason: 'ADMIN_ACCOUNT' | 'EVENTS_LIVE' | 'REFUNDS_PENDING' | 'MONEY_OWED' | 'PAYOUT_ON_ITS_WAY' | 'MONEY_OWING'
+  message: string; organizer_id: string | null; organizer_name: string | null
+}
+/** What closing the account means for this person (GET /users/me/closure). */
+export interface ApiClosure {
+  can_close: boolean; blockers: ApiClosureBlocker[]; has_password: boolean; undo_days: number
+  upcoming: { title: string; starts_at: string; timezone: string }[]
+  organizers: { id: string; name: string }[]; teams: { id: string; name: string }[]
+}
+export interface ApiClosedAccount { email: string; erase_after: string }
 /** Which emails a person wants about the events they go to (GET/PATCH /users/me/notifications). */
 export interface UserNotifications { reminders: boolean; live: boolean; news: boolean }
 export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; /** True when the identity check proved `phone` with a code (an edit drops it). */ phone_verified?: boolean; /** A square image, or null to show the organizer's initial. */ logo_url?: string | null; notifications: OrganizerNotifications; created_at: string; updated_at: string }
