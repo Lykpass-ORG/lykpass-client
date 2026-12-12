@@ -185,7 +185,7 @@
       "zoneSearch": "Stadt oder Zeitzone suchen",
       "zoneYours": "Deine aktuelle Zeitzone",
       "zoneNone": "Keine passende Zeitzone.",
-      "zoneNote": "Die Zeiten gelten in der Zeitzone des Events. Alle sehen sie in dieser Zone.",
+      "zoneSettled": "Ortszeit ({country}): {zone}", "zoneNote": "Die Zeiten gelten in der Zeitzone des Events. Alle sehen sie in dieser Zone.",
       "visibility": {
         "title": "Wer es finden kann",
         "public": "Öffentlich",

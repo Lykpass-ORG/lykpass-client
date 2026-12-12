@@ -159,6 +159,8 @@ const when = computed(() => {
   if (!e) return ''
   return `${fmtDate(e.starts_at, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, e.timezone)}, ${fmtTime(e.starts_at, e.timezone)} ${zoneLabel(e.timezone, e.starts_at)}`
 })
+/** Followed from home, it also says the time on the buyer's own clock. */
+const yourTime = computed(() => { const e = event.value; return e && e.format !== 'IN_PERSON' ? fmtYourTime({ startsAt: e.starts_at, endsAt: e.ends_at, timezone: e.timezone }) : '' })
 const place = computed(() => [event.value?.venue, event.value?.city].filter(Boolean).join(', '))
 const payLabel = computed(() => {
   const q = quote.value
@@ -208,6 +210,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border bg-paper px-4 py-3.5 field-d
               <h2 id="sum-h" class="sr-only">{{ t('checkout.summary.title') }}</h2>
               <p class="font-display text-3xl font-semibold leading-none [overflow-wrap:anywhere]">{{ event?.title }}</p>
               <p class="meta mt-2">{{ when }}</p>
+              <p v-if="yourTime" class="meta mt-1">{{ t('event.details.yourTime', { when: yourTime }) }}</p>
               <p v-if="place" class="mt-0.5 text-sm text-mute [overflow-wrap:anywhere]">{{ place }}</p>
               <p class="mt-1 text-sm text-mute">{{ t('checkout.summary.seller', { name: event?.organizer.name ?? '' }) }}</p>
               <ul class="mt-5 space-y-2 border-t border-line pt-4 text-sm">

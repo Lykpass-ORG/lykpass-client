@@ -1,11 +1,12 @@
 /**
  * Locale-aware formatting. Dates and times take the IANA zone to show them in: pass the event's
- * `timezone` so its page reads in the venue's local time. Without one they fall back to Lagos time.
+ * `timezone` so its page reads in the venue's local time. Anything that isn't an event (an order, a
+ * deadline) names none and reads in the reader's own (plugins/viewer-zone.ts).
  * Only the conventions change with the language (e.g. "₦8,000" in English, "8.000 ₦" in German).
  * Reading the active locale makes these reactive, so computed values re-render on a language switch.
  */
 const intlLocales: Record<string, string> = { en: 'en-NG', fr: 'fr-FR', de: 'de-DE', es: 'es-ES' }
-/** The zone used when a caller names none. */
+/** The reader's zone as long as nothing says where they are: only while the server renders. */
 export const DEFAULT_TIME_ZONE = 'Africa/Lagos'
 
 // Set synchronously by withLocale() for code that runs outside a component (e.g. head tags during SSR).
@@ -24,6 +25,9 @@ export const intlLocale = (): string => {
   return intlLocales[code] ?? 'en-NG'
 }
 
+/** The reader's own time zone. */
+export const viewerTimeZone = (): string => tryUseNuxtApp()?.$viewerZone?.value ?? (import.meta.client ? browserTimeZone() : DEFAULT_TIME_ZONE)
+
 // Intl formatters are costly to build; cache one per locale + options.
 const cache = new Map<string, Intl.NumberFormat | Intl.DateTimeFormat>()
 const numberFmt = (opts: Intl.NumberFormatOptions) => {
@@ -33,7 +37,7 @@ const numberFmt = (opts: Intl.NumberFormatOptions) => {
   return f
 }
 const dateFmt = (opts: Intl.DateTimeFormatOptions, timeZone?: string | null) => {
-  const zone = timeZone ? safeZone(timeZone) : DEFAULT_TIME_ZONE
+  const zone = safeZone(timeZone || viewerTimeZone())
   const key = `d|${intlLocale()}|${zone}|${JSON.stringify(opts)}`
   let f = cache.get(key) as Intl.DateTimeFormat | undefined
   if (!f) cache.set(key, (f = new Intl.DateTimeFormat(intlLocale(), { timeZone: zone, ...opts })))
@@ -66,20 +70,33 @@ export const naira = (n: number, currency?: string) => (n === 0 ? (tryUseNuxtApp
 const DAY: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' }
 /**
  * A date; pass Intl options to change the shape, and the event's `timezone` to show it in the venue's
- * local time (Lagos time without one). Accepts an ISO string, a Date or a timestamp.
+ * local time (the reader's own without one). Accepts an ISO string, a Date or a timestamp.
  */
 export const fmtDate = (d: string | number | Date, opts: Intl.DateTimeFormatOptions | null = DAY, timeZone?: string | null) =>
   dateFmt(opts ?? DAY, timeZone).format(new Date(d))
 
-/** A clock time, in `timeZone` (Lagos time without one): "6:30pm" in English, "18:30" in French, German and Spanish. */
+/** A clock time, in `timeZone` (the reader's own without one): "6:30pm" in English, "18:30" in French, German and Spanish. */
 export const fmtTime = (d: string | number | Date, timeZone?: string | null) => {
   if (intlLocale() !== 'en-NG') return dateFmt({ hour: '2-digit', minute: '2-digit', hour12: false }, timeZone).format(new Date(d))
   return dateFmt({ hour: 'numeric', minute: '2-digit', hour12: true }, timeZone).format(new Date(d)).replace(/\s/g, '').toLowerCase()
 }
 
-/** A zone's short name at that moment, as the reader's language writes it: "WAT", "GMT+1", "MEZ". */
+/** A zone's short name at that moment: "WAT", "BST", "GMT+8" ("MEZ" for CET in German). The same as in our emails. */
 export const zoneLabel = (timeZone: string | null | undefined, at: string | number | Date = Date.now()) =>
-  dateFmt({ timeZoneName: 'short' }, timeZone).formatToParts(new Date(at)).find((p) => p.type === 'timeZoneName')?.value ?? safeZone(timeZone)
+  zoneShortName(safeZone(timeZone || viewerTimeZone()), at, intlLocale().slice(0, 2))
+
+/** A zone in full: "West Africa Time (WAT, GMT+1)", "Malaysia Time (GMT+8)". */
+export const zoneFullLabel = (timeZone: string, at: string | number | Date = Date.now()) => {
+  const long = dateFmt({ timeZoneName: 'long' }, timeZone).formatToParts(new Date(at)).find((p) => p.type === 'timeZoneName')?.value ?? ''
+  const short = [...new Set([zoneLabel(timeZone, at), gmtLabel(safeZone(timeZone), at)])].join(', ')
+  return long && !long.startsWith('GMT') ? `${upperFirst(long)} (${short})` : short
+}
+
+/** When an event happens on the reader's own clock, or '' when that reads the same as the event's. */
+export const fmtYourTime = (e: { startsAt: string; endsAt: string; timezone: string }) => {
+  const mine = viewerTimeZone()
+  return zoneOffsetMinutes(e.startsAt, mine) === zoneOffsetMinutes(e.startsAt, e.timezone) ? '' : fmtEventWhen({ ...e, timezone: mine })
+}
 
 /**
  * When an event happens, in its own zone: "Sat, 5 Dec · 7:00pm – 11:00pm WAT", or with both dates when

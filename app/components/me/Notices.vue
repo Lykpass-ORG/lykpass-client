@@ -26,7 +26,7 @@ const held = (o: ApiOrder) => o.status === 'PENDING' && !eventOff(o)
 const open = (o: ApiOrder) => !o.payment?.expires_at || new Date(o.payment.expires_at).getTime() > props.now
 const shown = computed(() => props.orders.filter((o) => (props.kind === 'pay' ? held(o) && open(o) : !held(o) && !put.value.includes(idOf(o)))).map((o) => {
   const title = o.event.title
-  if (held(o)) return { o, icon: CreditCard, pay: true, title: t('me.notice.pay', { title }), body: o.payment?.expires_at ? t('order.pending.leftBody', { time: fmtTime(o.payment.expires_at, Intl.DateTimeFormat().resolvedOptions().timeZone) }) : t('order.pending.leftBodyNoTime') }
+  if (held(o)) return { o, icon: CreditCard, pay: true, title: t('me.notice.pay', { title }), body: o.payment?.expires_at ? t('order.pending.leftBody', { time: fmtTime(o.payment.expires_at) }) : t('order.pending.leftBodyNoTime') }
   const note = refundNote(o)
   const off = eventOff(o)
   return { o, icon: off ? CalendarX2 : RotateCcw, pay: false, title: t(off ? 'me.notice.off' : o.status === 'REFUNDED' ? 'me.notice.refunded' : 'me.notice.refunding', { title }), body: [note?.body, note?.sent].filter(Boolean).join(' ') }

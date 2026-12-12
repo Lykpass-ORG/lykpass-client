@@ -68,7 +68,7 @@ const name = (s: ApiSession) => {
   return d.browser && d.os ? t('settings.org.sessions.browserOn', { browser: d.browser, os: d.os }) : d.browser || d.os || t('settings.org.sessions.unknown')
 }
 const { ago } = useNotificationView()
-const signedInOn = (s: ApiSession) => fmtDate(s.created_at, { day: 'numeric', month: 'short' }, Intl.DateTimeFormat().resolvedOptions().timeZone)
+const signedInOn = (s: ApiSession) => fmtDate(s.created_at, { day: 'numeric', month: 'short' })
 const failToast = (e: unknown) => toast.push(isApiError(e) && e.message ? e.message : t('auth.err.network'), { tone: 'bad' })
 const signOut = async (s: ApiSession) => {
   if (!(await confirm({ icon: LogOut, title: t('confirm.settings.device.title'), body: t('confirm.settings.device.body', { device: name(s) }), confirmLabel: t('settings.security.sessions.signOut') }))) return

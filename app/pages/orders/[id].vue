@@ -147,6 +147,8 @@ const when = computed(() => {
   const e = order.value?.event
   return e ? `${fmtDate(e.starts_at, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, e.timezone)}, ${fmtTime(e.starts_at, e.timezone)} ${zoneLabel(e.timezone, e.starts_at)}` : ''
 })
+/** Followed from home, it also says the time on the buyer's own clock. */
+const yourTime = computed(() => { const e = order.value?.event; return e && e.format !== 'IN_PERSON' ? fmtYourTime({ startsAt: e.starts_at, endsAt: e.ends_at, timezone: e.timezone }) : '' })
 </script>
 
 <template>
@@ -223,6 +225,7 @@ const when = computed(() => {
           <div class="min-w-0">
             <h2 id="rc-h" class="font-display text-2xl font-semibold leading-tight [overflow-wrap:anywhere]"><NuxtLink :to="localePath(`/events/${order.event.slug}`)" class="underline-offset-4 hover:underline">{{ order.event.title }}</NuxtLink></h2>
             <p class="mt-1 text-sm text-mute">{{ when }}</p>
+            <p v-if="yourTime" class="mt-0.5 text-sm text-mute">{{ t('event.details.yourTime', { when: yourTime }) }}</p>
             <p v-if="order.event.venue || order.event.city" class="text-sm text-mute [overflow-wrap:anywhere]">{{ [order.event.venue, order.event.city].filter(Boolean).join(', ') }}</p>
           </div>
         </div>

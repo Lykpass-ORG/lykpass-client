@@ -72,7 +72,7 @@ usePageSeo(() => {
         <ul class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-mute">
           <li v-if="org.verified" class="inline-flex items-center gap-1.5 font-medium text-ok"><BadgeCheck class="h-4 w-4 shrink-0" aria-hidden /> {{ t('event.organizer.verified') }}</li>
           <li class="inline-flex items-center gap-2"><UiFlag :country="org.country" /> {{ country }}</li>
-          <li class="inline-flex items-center gap-1.5"><CalendarDays class="h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('organizerPage.since', { date: fmtDate(org.since, { month: 'long', year: 'numeric' }) }) }}</li>
+          <li class="inline-flex items-center gap-1.5"><CalendarDays class="h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('organizerPage.since', { date: fmtDate(org.since, { month: 'long', year: 'numeric' }, 'UTC') }) }}</li>
           <li>{{ t('event.organizer.events', org.events) }}</li>
           <li v-if="website" class="min-w-0 max-w-full"><a :href="website.href" target="_blank" rel="noopener nofollow" class="inline-flex max-w-full items-center gap-1.5 font-medium text-brand-ink underline-offset-4 hover:underline"><span class="truncate">{{ website.label }}</span><ExternalLink class="h-3.5 w-3.5 shrink-0" :stroke-width="1.5" aria-hidden /><span class="sr-only">{{ t('organizerPage.website') }}</span></a></li>
         </ul>

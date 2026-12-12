@@ -15,9 +15,8 @@ const api = useApi()
 // The address holds the filters; GET /events applies them. Nothing is filtered in the browser.
 const filters = computed(() => readFilters(route.query))
 const active = computed(() => Object.keys(filtersQuery(filters.value)).length > 0)
-// "Today" starts at the visitor's midnight. The server can't know their zone, so it renders in the default one.
-const zone = ref(DEFAULT_TIME_ZONE)
-onMounted(() => { zone.value = browserTimeZone() })
+// "Today" starts at the visitor's midnight.
+const zone = computed(viewerTimeZone)
 
 const feed = useEventFeed('discover', () => discoverPath(filters.value, zone.value))
 const cityRows = useAsyncData('event-cities', () => api.get<ApiEventCity[]>('/events/cities').then((r) => r.data).catch(() => [] as ApiEventCity[]))

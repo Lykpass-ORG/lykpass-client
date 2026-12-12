@@ -3148,6 +3148,7 @@
       "zoneSearch": "Search a city or time zone",
       "zoneYours": "Your current time zone",
       "zoneNone": "No time zone matches.",
+      "zoneSettled": "Local time ({country}): {zone}",
       "zoneNote": "Times are in the event’s time zone. Everyone sees them in that zone.",
       "visibility": {
         "title": "Who can find it",

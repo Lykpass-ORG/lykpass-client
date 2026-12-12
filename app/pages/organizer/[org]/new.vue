@@ -113,15 +113,11 @@ async function ensureCountry() {
   const home = auth.activeWorkspace.value?.country ?? auth.state.value.organizer?.country ?? ''
   if (home && countries.value?.some((c) => c.code === home)) f.country = home
 }
-/** The time zone the form last set by itself. While it is still the one in the form, the country may set it again. */
-const autoZone = ref(f.timezone)
-const zoneFromCountry = computed(() => !!f.country && f.timezone === autoZone.value && zoneOfCountry(f.country) === f.timezone)
+/** The time zone is the place's (useEventZone); said only where the organizer could still change it. */
+const { auto: autoZone, zones } = useEventZone(f)
+const zoneFromCountry = computed(() => !!zones.value.length && f.timezone === autoZone.value && (f.format === 'online' || zones.value.length > 1))
 /** Prices were typed, then the country changed to one with another currency: the numbers stay, and we say so. */
 const currencyChange = ref<{ from: string; to: string } | null>(null)
-watch(() => f.country, (code) => {
-  const zone = zoneOfCountry(code)
-  if (zone && isTimeZone(zone) && f.timezone === autoZone.value) { f.timezone = zone; autoZone.value = zone }
-})
 watch(currency, (now, was) => {
   if (!now || !was || now === was) return
   const from = currencyChange.value?.from ?? was
@@ -206,6 +202,7 @@ const showRefusal = (err: unknown) => {
     const fields = { ...err.fields }
     if (err.code === 'EVENT_SLUG_TAKEN') fields.slug = err.message
     if (err.code === 'COUNTRY_NOT_FOUND') fields.country = err.message
+    if (err.code === 'EVENT_TIMEZONE_MISMATCH') fields.timezone = err.message
     // "tiers.0.name" is shown with the tiers; everything else next to its own field.
     fieldErrs.value = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k.split('.')[0]!, v]))
     // Take the organizer to where the refused field is edited.
@@ -360,7 +357,7 @@ const resumeDraft = async () => {
   if (!v) return
   brief.value = typeof v.brief === 'string' ? v.brief : ''
   const form = reviveEventForm(v.f ?? v.d)
-  // The zone comes with the draft, so the country coming back must not set it again.
+  // The zone comes with the draft: one picked by hand stays, while the place allows it.
   autoZone.value = typeof v.autoZone === 'string' ? v.autoZone : ''
   Object.assign(f, form)
   aiDrafted.value = !!v.aiDrafted

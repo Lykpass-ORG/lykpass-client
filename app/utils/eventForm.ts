@@ -23,6 +23,7 @@ export interface EventForm {
   /** ISO 3166-1 alpha-2: where it is held. Decides the currency tickets are priced in. '' until chosen. */ country: string
   /** Where the venue is on the map, held only while it was picked from the suggestions and not retyped. */ latitude: number | null; longitude: number | null
   /** Google's id for that place, or ''. */ placeId: string
+  /** The time zone Google gives for that place, or ''. Not sent: it sets `timezone` (useEventZone). */ placeZone: string
   /** Calendar dates ("YYYY-MM-DD") and clock times ("HH:MM") as they read in `timezone`. */
   date: string; endDate: string; start: string; end: string
   /** IANA name, e.g. "Africa/Lagos". */ timezone: string
@@ -37,7 +38,7 @@ export interface EventForm {
 
 export const blankEventForm = (over: Partial<EventForm> = {}): EventForm => ({
   title: '', summary: '', description: '', category: 'Music', tags: [], ageGuidance: '', refund: '', parking: false,
-  format: 'in-person', city: '', venue: '', address: '', country: '', latitude: null, longitude: null, placeId: '', date: '', endDate: '', start: '19:00', end: '22:00', timezone: browserTimeZone(),
+  format: 'in-person', city: '', venue: '', address: '', country: '', latitude: null, longitude: null, placeId: '', placeZone: '', date: '', endDate: '', start: '19:00', end: '22:00', timezone: browserTimeZone(),
   visibility: 'public', slug: '', image: '/images/party-crowd.jpg', streamSource: 'lykluk', onlineUrl: '', replayDays: 0, joinOpens: 30,
   faqs: [], agenda: [], lineup: [], ...over,
 })
@@ -47,7 +48,7 @@ export function formFromEvent(e: LykEvent): EventForm {
   const s = utcToZoned(e.startsAt, e.timezone), en = utcToZoned(e.endsAt, e.timezone)
   return {
     title: e.title, summary: e.summary, description: e.description, category: e.category, tags: [...e.tags], ageGuidance: e.ageGuidance, refund: e.refundPolicy, parking: e.parking,
-    format: e.format, city: e.city, venue: e.venue, address: e.address, country: e.country, latitude: e.latitude ?? null, longitude: e.longitude ?? null, placeId: e.placeId ?? '', date: s.date, endDate: en.date, start: s.time, end: en.time, timezone: e.timezone,
+    format: e.format, city: e.city, venue: e.venue, address: e.address, country: e.country, latitude: e.latitude ?? null, longitude: e.longitude ?? null, placeId: e.placeId ?? '', placeZone: '', date: s.date, endDate: en.date, start: s.time, end: en.time, timezone: e.timezone,
     visibility: e.visibility, slug: e.slug, image: e.hasUploadedCover ? '' : e.image,
     streamSource: e.stream?.source ?? 'lykluk', onlineUrl: e.onlineUrl ?? '', replayDays: e.stream?.replayDays ?? 0, joinOpens: e.stream?.joinOpensMinutesBefore ?? 30,
     faqs: e.faqs.map((x) => ({ ...x })), agenda: e.agenda.map((x) => ({ ...x })), lineup: e.lineup.map((x) => ({ name: x.name, role: x.role, photoKey: x.photoKey ?? null, photoUrl: x.photoUrl ?? null })),
@@ -75,7 +76,7 @@ export function reviveEventForm(raw: unknown): EventForm {
   const pinned = typeof lat === 'number' && typeof lng === 'number' && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
   f.latitude = pinned ? lat : null
   f.longitude = pinned ? lng : null
-  if (!pinned) f.placeId = ''
+  if (!pinned) f.placeId = f.placeZone = ''
   if (!/^[A-Z]{2}$/.test(f.country)) f.country = ''
   return f
 }

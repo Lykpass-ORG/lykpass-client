@@ -16,7 +16,7 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const toast = useToast()
 
-const long = (iso: string) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
+const long = (iso: string) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' }, 'UTC')
 const pathOf = (v: ApiLegalVersionRef | string) => {
   const version = typeof v === 'string' ? v : v.version
   return localePath(version === props.doc.current_version ? `/legal/${props.doc.key}` : `/legal/${props.doc.key}/versions/${version}`)

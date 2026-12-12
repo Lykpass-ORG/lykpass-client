@@ -1,3 +1,5 @@
+import { GERMAN_ZONE_NAMES, ZONE_NAMES } from './zoneNames'
+
 /*
  * Wall-clock time in an IANA time zone ⇄ an instant. Events carry their own zone ("Africa/Lagos"): the
  * organizer types "7 Dec, 19:00" as it will read at the venue and the API gets the instant in UTC.
@@ -74,6 +76,42 @@ export const timeZones = (): string[] => {
   try { list = (Intl as unknown as { supportedValuesOf?: (key: string) => string[] }).supportedValuesOf?.('timeZone') ?? [] } catch { /* older browsers */ }
   if (!list.length) list = FALLBACK_ZONES
   return list.includes('UTC') ? list : ['UTC', ...list]
+}
+
+/** Do two zones keep the same time, all year round (Africa/Lagos and Africa/Douala)? Looked at weekly over the next fourteen months. */
+export const sameClock = (a: string, b: string) => {
+  if (a === b) return true
+  if (!isTimeZone(a) || !isTimeZone(b)) return false
+  const now = Date.now()
+  return Array.from({ length: 60 }, (_, i) => now + i * 7 * 86_400_000).every((at) => zoneOffsetMinutes(at, a) === zoneOffsetMinutes(at, b))
+}
+
+/** An instant as that zone's clock reads it, with its offset: "2026-12-19T20:00:00+01:00". For search engines. */
+export const zonedIso = (at: Date | number | string, zone: string) => {
+  const w = utcToZoned(at, zone)
+  return `${w.date}T${w.time}:00${zoneOffsetLabel(zone, at)}`
+}
+
+/** "GMT+1", "GMT+5:30", "GMT": how far a zone is from GMT at that instant, the way people write it. */
+export const gmtLabel = (zone: string, at: Date | number | string = Date.now()) => {
+  const m = zoneOffsetMinutes(at, zone), a = Math.abs(m), rest = a % 60
+  return m ? `GMT${m < 0 ? '-' : '+'}${Math.floor(a / 60)}${rest ? `:${String(rest).padStart(2, '0')}` : ''}` : 'GMT'
+}
+
+let named: Map<string, [name: string, minutes: number][]> | null = null
+/**
+ * What people there call their time at that instant: "WAT", "CET" or "CEST" ("MEZ", "MESZ" in German). Not
+ * asked of the browser: each one answers differently, and by language. "GMT+8" where there is no name.
+ */
+export const zoneShortName = (zone: string, at: Date | number | string = Date.now(), language = 'en') => {
+  named ??= new Map(Object.entries(ZONE_NAMES).flatMap(([key, zones]) => {
+    const w = key.split(' ')
+    const pairs = w.flatMap((x, i): [string, number][] => (i % 2 ? [] : [[x, Number(w[i + 1])]]))
+    return zones.split(' ').map((z) => [z, pairs] as const)
+  }))
+  const minutes = zoneOffsetMinutes(at, zone)
+  const name = named.get(zone)?.find(([, m]) => m === minutes)?.[0]
+  return name ? (language === 'de' && GERMAN_ZONE_NAMES[name]) || name : gmtLabel(zone, at)
 }
 
 /** "+01:00", "-05:00", "+05:30": a zone's distance from UTC at that instant. */

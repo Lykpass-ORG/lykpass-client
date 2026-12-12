@@ -2,16 +2,19 @@
 import { Check, ChevronsUpDown, Globe, Search } from 'lucide-vue-next'
 /** A searchable time zone picker (same popover / bottom sheet as the other selects). The value is an IANA name. */
 const model = defineModel<string>({ required: true })
-const props = defineProps<{ id: string; label: string; /** Offsets are shown as they will be on this date ("YYYY-MM-DD"), so daylight saving is right. */ date?: string; disabled?: boolean; /** An explanation behind a hint button beside the label. */ tip?: string }>()
+const props = defineProps<{ id: string; label: string; /** Offsets are shown as they will be on this date ("YYYY-MM-DD"), so daylight saving is right. */ date?: string; disabled?: boolean; /** An explanation behind a hint button beside the label. */ tip?: string; /** Only these to choose from: the zones of the country the event is in. */ zones?: string[] }>()
 const { t } = useI18n()
 const uid = useId()
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ matchTrigger: true, minWidth: 280, estHeight: 380 })
 const at = computed(() => (props.date ? zonedToUtc(props.date, '12:00', 'UTC') ?? new Date() : new Date()))
 const pretty = (zone: string) => zone.replace(/_/g, ' ').replace(/\//g, ' / ')
-const row = (zone: string) => ({ zone, name: pretty(zone), offset: `GMT${zoneOffsetLabel(zone, at.value)}` })
+const row = (zone: string) => {
+  const short = zoneLabel(zone, at.value)
+  return { zone, name: pretty(zone), short: short.startsWith('GMT') ? '' : short, offset: gmtLabel(zone, at.value) }
+}
 // Several hundred zones, each needing its own formatter: only worked out once the list is opened.
 const all = computed(() => {
-  const zones = timeZones()
+  const zones = props.zones?.length ? props.zones : timeZones()
   return (zones.includes(model.value) ? zones : [model.value, ...zones]).map(row)
 })
 const q = ref('')
@@ -20,7 +23,7 @@ const list = computed(() => {
   const n = fold(q.value.trim())
   if (!n) return all.value
   // The city is what people type ("lagos", "new york"); the offset works too ("+01", "gmt+1").
-  const hits = all.value.filter((z) => fold(z.name).includes(n) || fold(z.zone).includes(n) || z.offset.toLowerCase().replace(':00', '').replace('+0', '+').replace('-0', '-').includes(n) || z.offset.toLowerCase().includes(n))
+  const hits = all.value.filter((z) => fold(z.name).includes(n) || fold(z.zone).includes(n) || z.short.toLowerCase() === n || z.offset.toLowerCase().includes(n.replace(/([+-])0/, '$1').replace(':00', '')))
   const city = (z: { name: string }) => fold(z.name.split(' / ').pop() ?? '')
   return [...hits.filter((z) => city(z).startsWith(n)), ...hits.filter((z) => !city(z).startsWith(n))]
 })
@@ -47,7 +50,7 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
     <button :id="id" ref="trigger" type="button" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${uid}-list`" :disabled="props.disabled"
       class="group mt-1.5 flex w-full min-w-0 items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3 text-left field-draw hover:border-mute/40 focus-visible:outline-none disabled:opacity-60"
       :class="open ? 'is-drawn bg-tint' : ''" @click="toggle" @keydown="openKey">
-      <span class="flex min-w-0 items-center gap-2.5"><Globe class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="truncate">{{ current.name }}</span><span class="tabular shrink-0 text-sm text-mute">{{ current.offset }}</span></span>
+      <span class="flex min-w-0 items-center gap-2.5"><Globe class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="truncate">{{ current.name }}</span><span class="tabular shrink-0 text-sm text-mute">{{ [current.short, current.offset].filter(Boolean).join(', ') }}</span></span>
       <ChevronsUpDown class="h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-ink" aria-hidden />
     </button>
     <Teleport to="body">
@@ -65,7 +68,7 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
               <li v-for="(z, i) in list" :id="`${uid}-${i}`" :key="z.zone" role="option" :aria-selected="z.zone === model" :data-active="i === active"
                 class="flex min-h-11 cursor-pointer items-center gap-3 rounded-ctl px-3 py-2 text-[0.95rem]" :class="[i === active ? 'bg-tint' : 'active:bg-tint', z.zone === model ? 'font-medium' : '']" @mouseenter="active = i" @click="choose(z.zone)">
                 <span class="min-w-0 flex-1"><span class="block truncate">{{ z.name }}</span><span v-if="z.zone === mine" class="block truncate text-xs font-normal text-mute">{{ t('orgEvents.form.zoneYours') }}</span></span>
-                <span class="tabular shrink-0 text-sm text-mute">{{ z.offset }}</span><Check v-if="z.zone === model" class="h-4 w-4 shrink-0 text-brand-ink" :stroke-width="1.5" aria-hidden />
+                <span class="tabular shrink-0 text-sm text-mute">{{ [z.short, z.offset].filter(Boolean).join(', ') }}</span><Check v-if="z.zone === model" class="h-4 w-4 shrink-0 text-brand-ink" :stroke-width="1.5" aria-hidden />
               </li>
               <li v-if="!list.length" class="px-3 py-6 text-center text-sm text-mute" role="presentation">{{ t('orgEvents.form.zoneNone') }}</li>
             </ul>

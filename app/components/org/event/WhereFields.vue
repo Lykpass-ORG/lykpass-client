@@ -19,7 +19,7 @@ const currencyName = computed(() => {
   if (!currency.value) return ''
   try { return new Intl.DisplayNames([locale.value], { type: 'currency' }).of(currency.value) ?? currency.value } catch { return currency.value }
 })
-const dropPin = () => { f.value.latitude = null; f.value.longitude = null; f.value.placeId = '' }
+const dropPin = () => { f.value.latitude = null; f.value.longitude = null; f.value.placeId = ''; f.value.placeZone = '' }
 const pinned = computed(() => f.value.latitude !== null && f.value.longitude !== null)
 function setCountry(code: string) {
   if (code === f.value.country) return
@@ -34,6 +34,7 @@ function onPlace(p: PickedPlace) {
   f.value.latitude = p.latitude
   f.value.longitude = p.longitude
   f.value.placeId = p.placeId
+  f.value.placeZone = p.timeZone
 }
 </script>
 

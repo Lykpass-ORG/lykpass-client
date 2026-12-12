@@ -52,7 +52,9 @@ async function pick(i: number) {
   model.value = it.main.slice(0, props.maxlength)
   try {
     const place = it.prediction.toPlace()
-    await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'addressComponents', 'location'] })
+    const fields = ['displayName', 'formattedAddress', 'addressComponents', 'location']
+    // The zone matters where a country has several; a Maps version without that field must not cost the address.
+    try { await place.fetchFields({ fields: [...fields, 'timeZone'] }) } catch { await place.fetchFields({ fields }) }
     const part = (type: string) => place.addressComponents?.find((c) => c.types.includes(type))?.longText ?? ''
     const lat = place.location?.lat(), lng = place.location?.lng()
     const pinned = typeof lat === 'number' && typeof lng === 'number' && Number.isFinite(lat) && Number.isFinite(lng)
@@ -60,9 +62,9 @@ async function pick(i: number) {
       venue: place.displayName || it.main,
       address: place.formattedAddress || it.secondary,
       city: part('locality') || part('postal_town') || part('administrative_area_level_2') || part('administrative_area_level_1'),
-      latitude: pinned ? lat! : null, longitude: pinned ? lng! : null, placeId: pinned ? it.id : '',
+      latitude: pinned ? lat! : null, longitude: pinned ? lng! : null, placeId: pinned ? it.id : '', timeZone: place.timeZone?.id ?? '',
     })
-  } catch { emit('pick', { venue: it.main, address: it.secondary, city: '', latitude: null, longitude: null, placeId: '' }) }
+  } catch { emit('pick', { venue: it.main, address: it.secondary, city: '', latitude: null, longitude: null, placeId: '', timeZone: '' }) }
   token = null
 }
 function onKey(e: KeyboardEvent) {

@@ -122,8 +122,8 @@ usePageSeo(() => {
         '@type': 'Event',
         name: e.title,
         description: e.description || e.summary,
-        startDate: e.startsAt,
-        endDate: e.endsAt,
+        startDate: zonedIso(e.startsAt, e.timezone),
+        endDate: zonedIso(e.endsAt, e.timezone),
         url: url.value,
         image: [abs(e.image)],
         eventStatus: `https://schema.org/${e.status === 'cancelled' ? 'EventCancelled' : 'EventScheduled'}`,
@@ -160,12 +160,11 @@ useHead(() => (event.value?.visibility === 'unlisted' ? { meta: [{ name: 'robots
 
 /* When: in the event's own zone, and in the visitor's when theirs is a different hour. */
 const longDay: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }
-const myZone = ref<string | null>(null)
-onMounted(() => { myZone.value = browserTimeZone() })
+const here = ref(false)
+onMounted(() => { here.value = true })
 const yourTime = computed(() => {
   const e = event.value
-  if (!e || !myZone.value || zoneOffsetMinutes(e.startsAt, myZone.value) === zoneOffsetMinutes(e.startsAt, e.timezone)) return ''
-  return fmtEventWhen({ startsAt: e.startsAt, endsAt: e.endsAt, timezone: myZone.value })
+  return e && here.value ? fmtYourTime(e) : ''
 })
 /** A moment in the event's zone, for sale dates: "Fri, 4 Dec, 9:00am WAT". */
 const moment = (iso: string) => `${fmtDate(iso, { weekday: 'short', day: 'numeric', month: 'short' }, zone.value)}, ${fmtTime(iso, zone.value)} ${zoneLabel(zone.value, iso)}`

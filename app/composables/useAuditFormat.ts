@@ -6,16 +6,15 @@ import type { ApiAuditChange, ApiAuditEntry } from '~/utils/api'
  */
 export function useAuditFormat() {
   const { t } = useI18n()
-  // The reader's own clock: an owner in Berlin reads Berlin times, whatever the events' time zones are.
-  const zone = import.meta.client ? Intl.DateTimeFormat().resolvedOptions().timeZone : undefined
-
-  const dayKey = (iso: string) => fmtDate(iso, { year: 'numeric', month: '2-digit', day: '2-digit' }, zone)
+  // No zone is named below, so it is the reader's own clock: an owner in Berlin reads Berlin times,
+  // whatever the events' time zones are.
+  const dayKey = (iso: string) => fmtDate(iso, { year: 'numeric', month: '2-digit', day: '2-digit' })
   const dayTitle = (iso: string) => {
     const key = dayKey(iso)
     const now = new Date()
     if (key === dayKey(now.toISOString())) return t('audit.today')
     if (key === dayKey(new Date(now.getTime() - 86_400_000).toISOString())) return t('audit.yesterday')
-    return fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: new Date(iso).getFullYear() === now.getFullYear() ? undefined : 'numeric' }, zone)
+    return fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: new Date(iso).getFullYear() === now.getFullYear() ? undefined : 'numeric' })
   }
   /** Entries in order, cut into days. */
   const byDay = (entries: ApiAuditEntry[]) => {
@@ -28,8 +27,8 @@ export function useAuditFormat() {
     }
     return out
   }
-  const time = (iso: string) => fmtDate(iso, { hour: '2-digit', minute: '2-digit' }, zone)
-  const fullTime = (iso: string) => fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' }, zone)
+  const time = (iso: string) => fmtDate(iso, { hour: '2-digit', minute: '2-digit' })
+  const fullTime = (iso: string) => `${fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })} ${zoneLabel(null, iso)}`
 
   const device = (ua: string | null) => {
     if (!ua) return ''
@@ -46,7 +45,7 @@ export function useAuditFormat() {
     if (blank(v)) return t('audit.empty')
     switch (c.format) {
       case 'money': return typeof v === 'number' && c.currency ? fmtNaira(fromMinor(v, c.currency), c.currency) : String(v)
-      case 'datetime': return typeof v === 'string' ? fmtDate(v, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }, zone) : String(v)
+      case 'datetime': return typeof v === 'string' ? fmtDate(v, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : String(v)
       case 'number': return typeof v === 'number' ? fmtNumber(v) : String(v)
       case 'list': return Array.isArray(v) ? v.join(', ') : String(v)
     }
@@ -61,8 +60,8 @@ export function useAuditFormat() {
     const cell = (v: string) => (/[",\n;]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
     const head = [...['date', 'time', 'person', 'email'].map((k) => t(`audit.csv.${k}`)), ...extra.map((x) => x.head), ...['action', 'category', 'changes', 'important', 'ip', 'device', 'reference'].map((k) => t(`audit.csv.${k}`))]
     const lines = rows.map((e) => [
-      fmtDate(e.occurred_at, { year: 'numeric', month: '2-digit', day: '2-digit' }, zone),
-      fmtDate(e.occurred_at, { hour: '2-digit', minute: '2-digit', second: '2-digit' }, zone),
+      fmtDate(e.occurred_at, { year: 'numeric', month: '2-digit', day: '2-digit' }),
+      fmtDate(e.occurred_at, { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
       e.actor.name, e.actor.email ?? '', ...extra.map((x) => x.cell(e)),
       e.summary, t(`audit.categories.${e.category}`), e.changes.map(changeLine).join(' | '),
       e.severity === 'CRITICAL' ? t('audit.yes') : '', e.ip_address ?? '', device(e.user_agent), e.request_id ?? e.id,
@@ -84,7 +83,7 @@ export function useAuditFormat() {
     return d.toISOString()
   }
 
-  return { zone, dayKey, dayTitle, byDay, time, fullTime, device, isMobile, blank, longText, show, downloadCsv, since }
+  return { dayKey, dayTitle, byDay, time, fullTime, device, isMobile, blank, longText, show, downloadCsv, since }
 }
 
 export type AuditPeriod = 'any' | 'today' | 'd7' | 'd30' | 'd90' | 'y1'

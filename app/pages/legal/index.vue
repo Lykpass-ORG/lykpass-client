@@ -9,7 +9,7 @@ const abs = useAbsoluteUrl()
 const { data: docs, error, refresh } = await useLegalDocuments()
 if (import.meta.server && error.value) { const event = useRequestEvent(); if (event) setResponseStatus(event, 503) }
 const icons: Record<string, typeof FileText> = { terms: Scale, 'privacy-policy': ShieldCheck, 'payout-terms': Landmark }
-const long = (iso: string) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
+const long = (iso: string) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' }, 'UTC')
 
 usePageSeo(() => {
   const url = abs(localePath('/legal'))

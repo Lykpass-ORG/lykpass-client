@@ -185,7 +185,7 @@
       "zoneSearch": "Rechercher une ville ou un fuseau",
       "zoneYours": "Votre fuseau horaire actuel",
       "zoneNone": "Aucun fuseau horaire ne correspond.",
-      "zoneNote": "Les heures sont dans le fuseau de l’événement. Tout le monde les voit dans ce fuseau.",
+      "zoneSettled": "Heure locale ({country}) : {zone}", "zoneNote": "Les heures sont dans le fuseau de l’événement. Tout le monde les voit dans ce fuseau.",
       "visibility": {
         "title": "Qui peut le trouver",
         "public": "Public",

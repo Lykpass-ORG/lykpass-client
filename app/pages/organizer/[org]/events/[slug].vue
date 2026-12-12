@@ -63,6 +63,7 @@ const errors = computed(() => {
 })
 /* The country can change while no ticket is sold. The currency follows it: prices keep their numbers. */
 const { countries } = useCountries()
+useEventZone(f, () => (ev.value ? { country: ev.value.country, format: ev.value.format, timezone: ev.value.timezone } : null))
 const movedTo = computed(() => (ev.value && f.country && f.country !== ev.value.country ? f.country : ''))
 const newCurrency = computed(() => (movedTo.value ? countries.value?.find((c) => c.code === movedTo.value)?.currency ?? '' : ''))
 const newCountryName = computed(() => {
@@ -73,6 +74,7 @@ const refuse = (err: unknown) => {
   if (isApiError(err)) {
     const fields = { ...err.fields }
     if (err.code === 'EVENT_SLUG_TAKEN') fields.slug = err.message
+    if (err.code === 'EVENT_TIMEZONE_MISMATCH') fields.timezone = err.message
     // A ticket was sold in the meantime (or the country closed): say so where the country is picked.
     if ((err.code === 'EVENT_HAS_SALES' || err.code === 'COUNTRY_NOT_FOUND') && 'country' in diff.value) fields.country = err.message
     fieldErrs.value = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k.split('.')[0]!, v]))

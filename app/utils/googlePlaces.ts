@@ -9,6 +9,8 @@ export interface PlaceResult {
   addressComponents?: { longText: string | null; types: string[] }[]
   /** A LatLng: where the place is on the map. */
   location?: { lat(): number; lng(): number } | null
+  /** Its time zone: an IANA name ("America/Chicago"). */
+  timeZone?: { id?: string | null } | null
   fetchFields(o: { fields: string[] }): Promise<unknown>
 }
 export interface PlacePrediction {
@@ -25,8 +27,8 @@ export interface PlacesLib {
   }
 }
 
-/** What picking a suggestion hands back. The pin and `placeId` are empty when Google gave no location. */
-export interface PickedPlace { venue: string; address: string; city: string; latitude: number | null; longitude: number | null; placeId: string }
+/** What picking a suggestion hands back. The pin and `placeId` are empty when Google gave no location, `timeZone` when it named none. */
+export interface PickedPlace { venue: string; address: string; city: string; latitude: number | null; longitude: number | null; placeId: string; timeZone: string }
 
 let loading: Promise<PlacesLib> | null = null
 

@@ -36,7 +36,7 @@ const items = computed<Item[]>(() => {
   const src = [...pages.value, ...(props.role === 'door' ? [] : actions)].map((i) => ({ ...i, label: t(i.label), hint: i.hint && t(i.hint), group: t(i.group) }))
   const hits = src.filter((i) => hasWords(s, i.label, i.hint))
   const door = props.role === 'door'
-  for (const e of finder.results.value ?? []) hits.push({ id: `e-${e.id}`, label: e.title, hint: [fmtDate(e.startsAt, { day: 'numeric', month: 'short', year: 'numeric' }), placeLabel(e)].filter(Boolean).join(' · '), icon: CalendarDays, group: t('org.nav.myEvents'), run: go(door ? `/organizer/attendees?event=${e.slug}` : `/organizer/events/${e.slug}`) })
+  for (const e of finder.results.value ?? []) hits.push({ id: `e-${e.id}`, label: e.title, hint: [fmtDate(e.startsAt, { day: 'numeric', month: 'short', year: 'numeric' }, e.timezone), placeLabel(e)].filter(Boolean).join(' · '), icon: CalendarDays, group: t('org.nav.myEvents'), run: go(door ? `/organizer/attendees?event=${e.slug}` : `/organizer/events/${e.slug}`) })
   if (s.length >= 2) if (props.role !== 'door') hits.push({ id: 'ask', label: t('org.palette.ask', { q: q.value.trim() }), hint: t('org.palette.askHint'), icon: Search, group: 'Boris', run: () => { pending.value = q.value.trim(); borisOpen.value = true } })
   return hits
 })

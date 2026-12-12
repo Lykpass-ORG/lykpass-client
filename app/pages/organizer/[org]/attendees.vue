@@ -278,7 +278,7 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
             <div class="min-w-0 flex-1">
               <p class="flex flex-wrap items-center gap-2"><span class="font-mono text-sm font-semibold">{{ o.reference }}</span><span class="rounded-tag px-2 py-0.5 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span><span v-if="o.coupon_code" class="inline-flex items-center gap-1 rounded-tag bg-tint px-2 py-0.5 text-xs font-semibold"><TicketPercent class="h-3.5 w-3.5" aria-hidden /> <span class="font-mono">{{ o.coupon_code }}</span> −{{ money(o.discount, o.currency) }}</span></p>
               <p class="truncate text-sm">{{ o.buyer_name }} <span class="text-mute">· {{ o.buyer_email }}</span></p>
-              <p class="truncate text-xs text-mute">{{ o.lines.map((l) => `${l.quantity} × ${l.name}`).join(', ') }} · {{ fmtDate(o.created_at, { day: 'numeric', month: 'short' }) }} {{ fmtTime(o.created_at) }}</p>
+              <p class="truncate text-xs text-mute">{{ o.lines.map((l) => `${l.quantity} × ${l.name}`).join(', ') }} · {{ fmtDate(o.created_at, { day: 'numeric', month: 'short' }, ev?.timezone) }} {{ fmtTime(o.created_at, ev?.timezone) }}</p>
             </div>
             <div class="flex shrink-0 items-center gap-3 max-sm:w-full max-sm:justify-between">
               <span class="tabular font-display text-lg font-semibold">{{ o.total ? money(o.total, o.currency) : t('common.free') }}</span>
@@ -318,7 +318,7 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
             </form>
 
             <ul v-if="history.length > 1" class="mt-4 space-y-1.5 text-sm" :aria-label="t('door.recent')">
-              <li v-for="h in history.slice(1)" :key="h.at" class="flex items-center gap-2 text-mute"><component :is="h.kind === 'ok' ? CircleCheck : h.kind === 'already' ? TriangleAlert : Ban" class="h-4 w-4 shrink-0" :class="h.kind === 'ok' ? 'text-ok' : h.kind === 'already' ? 'text-warn' : 'text-bad'" aria-hidden /><span class="truncate">{{ h.title }}</span><span class="ml-auto shrink-0 tabular text-xs">{{ fmtTime(new Date(h.at).toISOString()) }}</span></li>
+              <li v-for="h in history.slice(1)" :key="h.at" class="flex items-center gap-2 text-mute"><component :is="h.kind === 'ok' ? CircleCheck : h.kind === 'already' ? TriangleAlert : Ban" class="h-4 w-4 shrink-0" :class="h.kind === 'ok' ? 'text-ok' : h.kind === 'already' ? 'text-warn' : 'text-bad'" aria-hidden /><span class="truncate">{{ h.title }}</span><span class="ml-auto shrink-0 tabular text-xs">{{ fmtTime(h.at, ev?.timezone) }}</span></li>
             </ul>
           </div>
         </div>

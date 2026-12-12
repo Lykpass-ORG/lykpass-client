@@ -17,7 +17,7 @@ const reading = computed(() => props.versions.find((v) => v.version === props.ve
 const icons: Record<LegalVersionStatus, Component> = { CURRENT: Check, UPCOMING: CalendarClock, ARCHIVED: History }
 const tones: Record<LegalVersionStatus, string> = { CURRENT: 'bg-ok-tint text-ok', UPCOMING: 'bg-info-tint text-info', ARCHIVED: 'bg-tint-2 text-mute' }
 
-const long = (iso: string) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
+const long = (iso: string) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' }, 'UTC')
 // Newest first, so the version that replaced one is the row above it.
 const dates = (v: ApiLegalVersionRef, i: number) => {
   const next = props.versions[i - 1]

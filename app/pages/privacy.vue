@@ -32,7 +32,7 @@ const reminders = computed(() => {
     const e = events.find((x) => x.slug === o.eventSlug)
     if (!e || o.status !== 'paid' || new Date(e.startsAt) < new Date()) continue
     const start = new Date(e.startsAt)
-    const add = (kind: string, ms: number) => { let at = new Date(start.getTime() - ms); const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', hour12: false }).format(at)); let moved = false; if (h >= 22 || h < 7) { moved = true; at = new Date(at.getTime() + (h >= 22 ? 24 - h + 7 : 7 - h) * 3600000) } if (at > new Date()) out.push({ id: `${o.id}-${kind}`, title: e.title, kind, at, moved }) }
+    const add = (kind: string, ms: number) => { let at = new Date(start.getTime() - ms); const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: viewerTimeZone(), hour: '2-digit', hour12: false }).format(at)); let moved = false; if (h >= 22 || h < 7) { moved = true; at = new Date(at.getTime() + (h >= 22 ? 24 - h + 7 : 7 - h) * 3600000) } if (at > new Date()) out.push({ id: `${o.id}-${kind}`, title: e.title, kind, at, moved }) }
     add('day', 86400000); add('hours', 7200000)
     if (e.stream) add('join', e.stream.joinOpensMinutesBefore * 60000)
   }
