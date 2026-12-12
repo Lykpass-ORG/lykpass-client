@@ -42,8 +42,8 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
   form's one-ticket example.
 - **Searching is always the API's** (`?q=`), never a filter over a list in the browser: `useApiSearch` for a box with a
   short answer (help, banks, organizers, the Ctrl+K search), `useCursorPages` or the event picker's way for lists with pages.
-  While it looks, the list fades and the icon spins. Only what ships with the app is filtered here: the app's own menu,
-  time zones and the full list of the world's countries (`UiCountrySelect`).
+  While it looks, the list fades and the icon spins. Only what ships with the app is filtered here: the app's own menu
+  (Ctrl+K lists the sidebar's `orgSections` by role, matched with `hasWords`), time zones and the full list of the world's countries (`UiCountrySelect`).
 - **Closing an account**: `<SettingsCloseAccount>` at the end of the Security tab, `/account/closed` right after,
   `/account/keep?token=` from the email (opening it changes nothing, its button does). What blocks it and what it
   means come from the API (`GET /users/me/closure`).

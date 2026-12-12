@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarDays, CalendarPlus, CornerDownLeft, ListPlus, LoaderCircle, Megaphone, Radio, Search, Users, LayoutDashboard, TicketPercent } from 'lucide-vue-next'
+import { CalendarDays, CalendarPlus, CornerDownLeft, ListPlus, LoaderCircle, Megaphone, Search } from 'lucide-vue-next'
 import type { Component } from 'vue'
 import type { LykEvent } from '~/types'
 
@@ -22,22 +22,19 @@ useFocusTrap(panel, open)
 interface Item { id: string; label: string; hint?: string; icon: Component; group: string; run: () => void }
 const go = (to: string) => () => { router.push(orgPath(to)) }
 // Labels, hints and groups are i18n keys, translated when the list is built (inside `items`), so a language switch re-renders them.
-const base: Item[] = [
-  { id: 'p-dash', label: 'org.nav.dashboard', icon: LayoutDashboard, group: 'org.palette.pages', run: go('/organizer') },
-  { id: 'p-evs', label: 'org.nav.myEvents', icon: CalendarDays, group: 'org.palette.pages', run: go('/organizer/events') },
-  { id: 'p-att', label: 'org.nav.attendees', icon: Users, group: 'org.palette.pages', run: go('/organizer/attendees') },
-  { id: 'p-cpn', label: 'coupons.title', icon: TicketPercent, group: 'org.palette.pages', run: go('/organizer/coupons') },
-  { id: 'p-mkt', label: 'org.nav.marketing', icon: Megaphone, group: 'org.palette.pages', run: go('/organizer/marketing') },
-  { id: 'p-str', label: 'org.nav.stream', icon: Radio, group: 'org.palette.pages', run: go('/organizer/stream') },
+const actions: Item[] = [
   { id: 'a-new', label: 'org.palette.createEvent', hint: 'org.palette.createEventHint', icon: CalendarPlus, group: 'org.palette.actions', run: go('/organizer/new') },
   { id: 'a-gl', label: 'org.palette.addGuest', hint: 'org.palette.addGuestHint', icon: ListPlus, group: 'org.palette.actions', run: go('/organizer/attendees?tab=guestlist') },
   { id: 'a-camp', label: 'org.palette.draftCampaign', hint: 'org.palette.draftCampaignHint', icon: Megaphone, group: 'org.palette.actions', run: go('/organizer/marketing') },
 ]
-const doorOk = new Set(['p-att'])
+// The sidebar's own pages, so a new one is found here too, and only those this role may open. "Create event" is an action here.
+const pages = computed<Item[]>(() => [...orgSections.flatMap((s) => s.links), orgHelp]
+  .filter((l) => l.href !== '/organizer/new' && roleAllows(l, props.role ?? 'owner'))
+  .map((l) => ({ id: `p-${l.href}`, label: l.name, icon: l.icon, group: 'org.palette.pages', run: go(l.href) })))
 const items = computed<Item[]>(() => {
-  const s = q.value.trim().toLowerCase()
-  const src = (props.role === 'door' ? base.filter((i) => doorOk.has(i.id)) : base).map((i) => ({ ...i, label: t(i.label), hint: i.hint && t(i.hint), group: t(i.group) }))
-  const hits = src.filter((i) => !s || i.label.toLowerCase().includes(s) || i.hint?.toLowerCase().includes(s))
+  const s = q.value.trim()
+  const src = [...pages.value, ...(props.role === 'door' ? [] : actions)].map((i) => ({ ...i, label: t(i.label), hint: i.hint && t(i.hint), group: t(i.group) }))
+  const hits = src.filter((i) => hasWords(s, i.label, i.hint))
   const door = props.role === 'door'
   for (const e of finder.results.value ?? []) hits.push({ id: `e-${e.id}`, label: e.title, hint: [fmtDate(e.startsAt, { day: 'numeric', month: 'short', year: 'numeric' }), placeLabel(e)].filter(Boolean).join(' · '), icon: CalendarDays, group: t('org.nav.myEvents'), run: go(door ? `/organizer/attendees?event=${e.slug}` : `/organizer/events/${e.slug}`) })
   if (s.length >= 2) if (props.role !== 'door') hits.push({ id: 'ask', label: t('org.palette.ask', { q: q.value.trim() }), hint: t('org.palette.askHint'), icon: Search, group: 'Boris', run: () => { pending.value = q.value.trim(); borisOpen.value = true } })
