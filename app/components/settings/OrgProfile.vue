@@ -9,6 +9,7 @@ const toast = useToast()
 const { confirm } = useConfirm()
 const user = computed(() => auth.state.value.user)
 const profile = computed(() => auth.state.value.organizer)
+const { editsProfile } = useOrgRole()
 
 /* ---- your account ---- */
 const acct = reactive({ name: user.value?.full_name ?? '' })
@@ -107,8 +108,9 @@ const saveOrganizer = async () => {
       </form>
     </section>
 
-    <!-- Only for people with an organizer account of their own; a teammate of someone else's has no profile to edit. -->
-    <section v-if="profile && !personal" aria-labelledby="so-h">
+    <!-- Only in an organizer account of their own; on someone else's team they read its name, logo and website. -->
+    <SettingsOrgDetails v-if="!personal && !editsProfile" />
+    <section v-else-if="profile && !personal" aria-labelledby="so-h">
       <h3 id="so-h" class="font-display text-xl font-semibold">{{ t('settings.org.organizer.title') }}</h3>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.organizer.sub') }}</p>
       <SettingsOrgLogo class="mt-4" />

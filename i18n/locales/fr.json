@@ -414,6 +414,7 @@
         "recheckNote": "Les versements vont à la personne ou à l'entreprise vérifiée. En enregistrant, une nouvelle vérification d'identité ou d'entreprise sera nécessaire avant de configurer ou de modifier un compte de versement.",
         "phoneVerified": "Confirmé lors de votre vérification d'identité.",
         "phoneUnverify": "Un nouveau numéro ne sera pas marqué comme confirmé.",
+        "readOnly": "Seul le titulaire du compte peut modifier ces informations.",
         "countryLocked": "Votre pays détermine votre devise, vos taxes et vos versements : il ne peut donc pas être modifié ici.",
         "countryEmail": "Écrivez à {email} pour le modifier",
         "countryFinal": "Choisissez bien : seul le support LykPass pourra le modifier ensuite.",

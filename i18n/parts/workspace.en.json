@@ -45,6 +45,7 @@
     },
     "org": {
       "organizer": {
+        "readOnly": "Only the account owner can change these details.",
         "countryLocked": "Your country sets your currency, tax and payouts, so it can’t be changed here.",
         "countryEmail": "Email {email} to change it",
         "countryFinal": "Choose carefully: only LykPass support can change it later.",

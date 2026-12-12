@@ -15,6 +15,12 @@ export function useOrgRole() {
   const role = computed<OrgRole>(() => (own.value || !workspace.value ? org.value.role : (workspace.value.role.toLowerCase() as OrgRole)))
   const can = (permission: string) => own.value || !!workspace.value?.permissions.includes(permission)
   const canManageTeam = computed(() => can('team.manage'))
+  /**
+   * The profile (and the organizer emails) belong to the account behind the organizer: nobody on a team edits
+   * them, whatever their role. `auth.state.organizer` is always one this person owns, so in a team they joined
+   * it is a different organizer from the one on screen.
+   */
+  const editsProfile = computed(() => own.value && role.value === 'owner')
   const workspaceName = computed(() => workspace.value?.organizer_name ?? auth.state.value.organizer?.display_name ?? '')
-  return { role, own, workspace, workspaceName, can, canManageTeam }
+  return { role, own, workspace, workspaceName, can, canManageTeam, editsProfile }
 }

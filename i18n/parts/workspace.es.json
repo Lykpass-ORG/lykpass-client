@@ -45,6 +45,7 @@
     },
     "org": {
       "organizer": {
+        "readOnly": "Solo quien es titular de la cuenta puede cambiar estos datos.",
         "countryLocked": "Tu país determina tu moneda, impuestos y pagos, por eso no se puede cambiar aquí.",
         "countryEmail": "Escribe a {email} para cambiarlo",
         "countryFinal": "Elige con cuidado: después solo el soporte de LykPass podrá cambiarlo.",

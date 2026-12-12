@@ -125,7 +125,7 @@ export interface TeamInviteInput { email: string; name: string; role: TeamRole }
 export interface ApiMembership { organizer_id: string; organizer_name: string; role: TeamRole; joined_at: string | null }
 /** An organizer the signed-in person can work in: their own account, or a team they joined. */
 /** An organizer this person can work in: one they own (an account may own several), or a team they joined. */
-export interface ApiWorkspace { organizer_id: string; organizer_name: string; role: TeamRole; is_account_owner: boolean; permissions: string[]; joined_at: string | null; country?: string | null; logo_url?: string | null }
+export interface ApiWorkspace { organizer_id: string; organizer_name: string; role: TeamRole; is_account_owner: boolean; permissions: string[]; joined_at: string | null; country?: string | null; logo_url?: string | null; website?: string | null; /** The registered business name; null for an individual organizer. */ legal_name?: string | null }
 export interface InvitationPreview { organizer_name: string; role: TeamRole; invited_by: string | null; email_hint: string; expires_at: string }
 /**
  * A signed form for sending a file straight to storage (POST /…/uploads). Post every `fields` entry, then the

@@ -45,6 +45,7 @@
     },
     "org": {
       "organizer": {
+        "readOnly": "Nur der Kontoinhaber kann diese Angaben ändern.",
         "countryLocked": "Dein Land bestimmt Währung, Steuern und Auszahlungen, deshalb kann es hier nicht geändert werden.",
         "countryEmail": "Schreib an {email}, um es zu ändern",
         "countryFinal": "Wähle sorgfältig: Später kann nur der LykPass-Support es ändern.",

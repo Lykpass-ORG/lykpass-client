@@ -414,6 +414,7 @@
         "recheckNote": "Los pagos van a quien se verificó. Si guardas, hará falta una nueva verificación de identidad o de empresa antes de configurar o cambiar una cuenta de pago.",
         "phoneVerified": "Confirmado en tu verificación de identidad.",
         "phoneUnverify": "Un número nuevo no se marcará como confirmado.",
+        "readOnly": "Solo quien es titular de la cuenta puede cambiar estos datos.",
         "countryLocked": "Tu país determina tu moneda, impuestos y pagos, por eso no se puede cambiar aquí.",
         "countryEmail": "Escribe a {email} para cambiarlo",
         "countryFinal": "Elige con cuidado: después solo el soporte de LykPass podrá cambiarlo.",

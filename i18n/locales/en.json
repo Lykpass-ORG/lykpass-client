@@ -414,6 +414,7 @@
         "recheckNote": "Payouts go to who was verified. Saving this means a new identity or business check before payout accounts can be set up or changed.",
         "phoneVerified": "Confirmed during your identity check.",
         "phoneUnverify": "A new number won't be marked as confirmed.",
+        "readOnly": "Only the account owner can change these details.",
         "countryLocked": "Your country sets your currency, tax and payouts, so it can’t be changed here.",
         "countryEmail": "Email {email} to change it",
         "countryFinal": "Choose carefully: only LykPass support can change it later.",

@@ -16,7 +16,8 @@ const signedIn = computed(() => ready.value && auth.signedIn.value)
 const known = computed(() => props.scope === 'org' || ready.value)
 type Tab = 'profile' | 'security' | 'notifications' | 'activity'
 // Organizer emails belong to the organizer profile; someone who only joined a team has none to choose.
-const keys = computed<Tab[]>(() => (props.scope === 'org' && !auth.state.value.organizer ? ['profile', 'security', 'activity'] : ['profile', 'security', 'notifications', 'activity']))
+const { editsProfile } = useOrgRole()
+const keys = computed<Tab[]>(() => (props.scope === 'org' && !(auth.state.value.organizer && editsProfile.value) ? ['profile', 'security', 'activity'] : ['profile', 'security', 'notifications', 'activity']))
 const tabs = computed(() => keys.value.map((k) => [k, t(`settings.tabs.${k}`)] as const))
 // The open tab lives in the address (?tab=security), so a reload, the back button and shared links keep it.
 const tab = computed<Tab>({
