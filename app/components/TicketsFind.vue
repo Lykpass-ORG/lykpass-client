@@ -83,8 +83,10 @@ const inputCls = 'mt-1.5 w-full min-w-0 rounded-card border bg-paper px-4 py-3.5
             <span class="min-w-0 flex-1">
               <span class="block truncate font-semibold">{{ o.event.title }}</span>
               <span class="block truncate text-sm text-mute">{{ when(o) }} · {{ t('tickets.people', o.admits) }}</span>
+              <span v-if="o.event.status === 'CANCELLED'" class="mt-1 inline-block rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
             </span>
-            <span class="shrink-0 rounded-tag px-2.5 py-1 text-xs font-semibold max-[380px]:hidden" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
+            <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
+            <span v-if="o.total || !eventOff(o)" class="shrink-0 rounded-tag px-2.5 py-1 text-xs font-semibold max-[380px]:hidden" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
             <ArrowRight class="h-4 w-4 shrink-0 text-mute" aria-hidden />
           </NuxtLink>
         </li>
