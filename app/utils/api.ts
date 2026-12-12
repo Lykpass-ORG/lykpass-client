@@ -217,7 +217,7 @@ export type ApiEventUpdate = Partial<Omit<ApiEventInput, 'tiers' | 'publish'>> &
 
 export interface ApiUploadTicket { upload_id: string; method: 'POST'; url: string; fields: Record<string, string>; max_bytes: number; expires_at: string }
 /** A device signed in to the account. */
-export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean }
+export interface ApiSession { id: string; auth_method: string; user_agent: string | null; ip_address: string | null; created_at: string; last_used_at: string; expires_at: string; is_current: boolean; /** In use at this moment, or minutes ago. */ active_now?: boolean }
 
 /** Something that happened on the account. `title` and `body` arrive already in the reader's language. */
 export interface ApiNotification {

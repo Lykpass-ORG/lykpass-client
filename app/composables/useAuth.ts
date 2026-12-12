@@ -1,7 +1,7 @@
 import type { ApiClosedAccount, ApiClosure, ApiMembership, ApiSession, ApiUploadTicket, ApiWorkspace, ApiUser, AuthResult, OrganizerNotifications, OrganizerProfile, OrganizerProfileInput, TokenPair, VerificationPending } from '~/utils/api'
 import { ApiError, NETWORK_ERROR } from '~/utils/api'
 
-const STORE = 'lyk-auth'
+const STORE = AUTH_STORE
 const PENDING = 'lyk-auth-pending'
 export type SignupKind = 'organizer' | 'attendee'
 
@@ -157,6 +157,9 @@ export function useAuth() {
 
   /** Store a fresh sign-in and find out whether organizer onboarding is still to do. */
   const adopt = async (result: AuthResult) => {
+    // Signing in over a session this browser still held (perhaps someone else's): that one ends.
+    const before = session.value.tokens
+    if (before) void api.endSession(before)
     session.value.tokens = result.tokens
     state.value.user = result.user
     state.value.organizer = undefined
@@ -227,7 +230,13 @@ export function useAuth() {
     if (state.value.user && !state.value.user.has_password) { state.value.user = { ...state.value.user, has_password: true }; save() }
     return res
   }
-  const listSessions = async () => (await api.get<ApiSession[]>('/auth/sessions', true)).data
+  /** Where the account is signed in, a page at a time: this device first, then the last used. */
+  const listSessions = async (cursor: string | null, limit: number) => {
+    const p = new URLSearchParams({ limit: String(limit) })
+    if (cursor) p.set('cursor', cursor)
+    const res = await api.get<ApiSession[]>(`/auth/sessions?${p}`, true)
+    return { items: res.data, next: res.meta.pagination?.next_cursor ?? null }
+  }
   const revokeSession = (id: string) => api.del<null>(`/auth/sessions/${id}`)
   const revokeOtherSessions = () => api.del<null>('/auth/sessions')
   /* ---- closing the account (lykpass-api app/modules/closure) ---- */
@@ -270,9 +279,11 @@ export function useAuth() {
   }
 
   const logout = async () => {
-    // Tell the API, but never keep someone signed in on this device because the call failed.
+    // Never keep someone waiting, or signed in on this device, because the API is slow or away: what it
+    // hasn't confirmed by then is sent again on the next visit (settleSignOuts, see auth.client.ts).
     leaving.value = true
-    try { if (session.value.tokens) await api.post('/auth/logout', undefined, true) } catch { /* signed out locally regardless */ }
+    const tokens = session.value.tokens
+    if (tokens) await Promise.race([api.endSession(tokens), new Promise((done) => setTimeout(done, 4000))])
     clear()
     setTimeout(() => { leaving.value = false }, 2000)
   }

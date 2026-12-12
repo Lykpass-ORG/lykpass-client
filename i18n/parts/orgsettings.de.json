@@ -29,6 +29,8 @@
         "browserOn": "{browser} auf {os}",
         "unknown": "Unbekanntes Gerät",
         "lastActive": "Zuletzt aktiv: {date}",
+        "activeNow": "Jetzt aktiv",
+        "signedIn": "Angemeldet am {date}",
         "loadError": "Deine Geräte konnten nicht geladen werden."
       },
       "notif": {

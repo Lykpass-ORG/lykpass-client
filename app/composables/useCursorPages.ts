@@ -68,7 +68,6 @@ export function useCursorPages<T>(read: (cursor: string | null) => Promise<{ ite
   const refresh = async () => {
     if (!pagesRead.value) return load()
     const mine = ++generation
-    const want = page.value
     turning.value = false
     try {
       const fresh: T[][] = []
@@ -78,10 +77,10 @@ export function useCursorPages<T>(read: (cursor: string | null) => Promise<{ ite
         if (mine !== generation) return
         fresh.push(res.items)
         cursor = res.next
-      } while (cursor && fresh.length < want)
+      } while (cursor && fresh.length < page.value) // the reader may have turned a page meanwhile
       pagesRead.value = fresh
       after.value = cursor
-      page.value = Math.min(want, fresh.length)
+      page.value = Math.min(page.value, fresh.length)
     } catch { /* keep what is shown; the next change or visit reads it again */ }
   }
 

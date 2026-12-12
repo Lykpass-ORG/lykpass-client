@@ -17,6 +17,7 @@
     "stats": {
       "subscribers": "Abonnés",
       "new30": "{n} de plus ces 30 derniers jours",
+      "waiting": "{n} en attente de confirmation | {n} en attente de confirmation",
       "optedOut": "Désabonnés",
       "out30": "{n} ces 30 derniers jours",
       "today": "E-mails restants aujourd’hui",
@@ -108,7 +109,7 @@
     "grow": {
       "title": "Pas encore d’abonnés",
       "body": "La loi n’autorise les e-mails marketing qu’aux personnes qui ont dit oui. Vous ne pouvez donc pas ajouter d’adresses à la main. Voici comment les gens s’abonnent :",
-      "checkout": "Au paiement : les acheteurs peuvent cocher une case pour recevoir vos e-mails.",
+      "checkout": "Au paiement : les acheteurs peuvent cocher une case pour recevoir vos e-mails. Sans compte, ils confirment ensuite avec le bouton de leur e-mail de billets.",
       "page": "Sur votre page publique : tout le monde peut s’y abonner. Partagez le lien sur vos réseaux.",
       "copy": "Copier le lien d’abonnement",
       "copied": "Lien copié"
@@ -154,7 +155,8 @@
       "SUBSCRIBED": "Abonnés",
       "UNSUBSCRIBED": "Désabonnés",
       "search": "Chercher nom ou e-mail",
-      "pending": "{n} autre personne n’a pas encore confirmé son e-mail. | {n} autres personnes n’ont pas encore confirmé leur e-mail.",
+      "pending": "{n} personne n’a pas encore confirmé | {n} personnes n’ont pas encore confirmé",
+      "pendingWhy": "Elles se sont inscrites sans être connectées. Nous leur demandons donc d’appuyer sur un bouton dans leur e-mail : après une réservation, celui des billets. Ainsi, personne ne peut inscrire quelqu’un d’autre. Dès qu’elles appuient, elles apparaissent ici d’elles-mêmes. Le bouton fonctionne pendant 14 jours.",
       "why": "Pourquoi les gens partent",
       "since": "Depuis le {date}",
       "left": "Désabonnement le {date}",
@@ -226,7 +228,7 @@
     },
     "checkout": {
       "title": "Nouvelles de {name}",
-      "confirmLater": "Après la réservation, nous vous enverrons un e-mail pour le confirmer."
+      "confirmLater": "Dernière étape après la réservation : appuyez sur « Confirmer mon adresse » dans l’e-mail de vos billets. D’ici là, vous ne recevrez aucune actualité."
     },
     "account": {
       "title": "Nouvelles des organisateurs",

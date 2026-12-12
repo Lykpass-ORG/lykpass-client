@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Search, UserMinus, X } from 'lucide-vue-next'
+import { MailQuestion, Search, UserMinus, X } from 'lucide-vue-next'
 import type { ApiMarketingOverview, ApiSubscriber, SubscriberStatus } from '~/utils/api'
 
 /**
  * Who gets the emails and who has opted out, with when, how and (if they said) why. The organizer can
- * opt someone out who asked them to, never in: only the person can do that.
+ * opt someone out who asked them to, never in: only the person can do that. People who ticked a box signed
+ * out and haven't confirmed from their inbox are only counted (the API never lists them), with why.
  */
 const props = defineProps<{ overview: ApiMarketingOverview }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -22,6 +23,7 @@ const asked = ref('')
 const list = useCursorPages<ApiSubscriber>((cursor) => api.subscribers(shown.value, asked.value, cursor, PER_PAGE))
 void list.load()
 watch(shown, (s) => { void list.load(); void router.replace({ query: { ...route.query, show: s === 'UNSUBSCRIBED' ? 'opted-out' : undefined } }) })
+watch(() => route.query.show, (v) => { shown.value = v === 'opted-out' ? 'UNSUBSCRIBED' : 'SUBSCRIBED' }) // the link on the card above
 let typing: ReturnType<typeof setTimeout> | undefined
 watch(q, (v) => { clearTimeout(typing); typing = setTimeout(() => { if (asked.value !== v.trim()) { asked.value = v.trim(); void list.load() } }, 300) })
 onBeforeUnmount(() => clearTimeout(typing))
@@ -53,7 +55,10 @@ const pieces = (v: string) => v.split(/(?<=[@.])/)
         <button v-if="q" type="button" class="absolute right-0.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full hover:bg-tint-2" :aria-label="t('org.attendees.clearSearch')" @click="q = ''"><X class="h-4 w-4" aria-hidden /></button>
       </div>
     </div>
-    <p v-if="shown === 'SUBSCRIBED' && overview.subscribers.pending" class="text-sm text-mute">{{ t('mkt.people.pending', { n: fmtNumber(overview.subscribers.pending) }, overview.subscribers.pending) }}</p>
+    <div v-if="shown === 'SUBSCRIBED' && overview.subscribers.pending" class="flex items-start gap-3 rounded-card bg-grp p-4 text-sm">
+      <MailQuestion class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" :stroke-width="1.5" aria-hidden />
+      <div class="min-w-0"><p class="font-semibold">{{ t('mkt.people.pending', { n: fmtNumber(overview.subscribers.pending) }, overview.subscribers.pending) }}</p><p class="mt-1 max-w-2xl text-pretty text-mute">{{ t('mkt.people.pendingWhy') }}</p></div>
+    </div>
 
     <section v-if="shown === 'UNSUBSCRIBED' && reasons.length" class="rounded-card bg-surface p-4 ring-1 ring-sep sm:p-5" aria-labelledby="mkt-why">
       <h2 id="mkt-why" class="font-display text-xl font-semibold">{{ t('mkt.people.why') }}</h2>

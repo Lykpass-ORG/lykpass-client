@@ -35,6 +35,8 @@ interface NotificationsState {
   /** The socket is open and signed in. */
   live: boolean
 }
+/** Devices of this person that were signed out a moment ago, as the socket announces them: the device list drops them. */
+export const useEndedSessions = () => useState<string[]>('sessions-ended', () => [])
 const PAGE = 20
 const MAX_UNREAD = 99
 const empty = (): NotificationsState => ({ items: [], byOrganizer: {}, unread: 0, capped: false, cursor: null, loaded: false, loadingMore: false, live: false })
@@ -62,6 +64,7 @@ export function useNotifications() {
   const api = useApi()
   const auth = useAuth()
   const session = useSessionState()
+  const ended = useEndedSessions()
   const toast = useToast()
   const nuxt = useNuxtApp()
   const router = useRouter()
@@ -190,7 +193,7 @@ export function useNotifications() {
     if (n.category === 'team') void auth.loadWorkspaces()
     if (n.type.startsWith('account.role_')) void auth.refreshUser().catch(() => {})
   }
-  const onMessage = (m: { type?: string; data?: OrgNotification; id?: string; own?: boolean; organizer?: string; personal?: boolean }) => {
+  const onMessage = (m: { type?: string; data?: OrgNotification; id?: string; ids?: string[]; own?: boolean; organizer?: string; personal?: boolean }) => {
     if (m.type === 'ready') {
       state.value.live = true
       steadyTimer = setTimeout(() => { attempt = 0 }, 10_000) // a connection that lasts resets the back-off
@@ -201,6 +204,7 @@ export function useNotifications() {
       }, 30_000)
       void sync().catch(() => {}) // catch up on whatever happened while not connected
     } else if (m.type === 'pong') clearTimeout(pongTimer)
+    else if (m.type === 'sessions.ended') ended.value = m.ids ?? []
     else if (m.type === 'notification.created' && m.data) onCreated(m.data, !!m.own)
     else if (m.type === 'notification.elsewhere' && m.organizer) bump(m.organizer, 1) // news in another organizer
     else if (m.type === 'notification.read' && m.id) applyRead(m.id)

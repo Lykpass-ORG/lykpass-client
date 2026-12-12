@@ -58,3 +58,8 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
   `/organizer/**`, the person's own news (`personal=true`) everywhere else.
 - **At the door**: `<TicketDoor>` shows tickets full screen, always light, and keeps the screen awake. Keep it
   mounted and switch `open`; never put it behind a `v-if`.
+- **Sessions**: only the API's own refusal ends a session here (`refused` in `useApi`); a 5xx, a 429 or being offline
+  keeps it. Sign out through `auth.logout()` (or `api.endSession`): it is written down first and sent again until the
+  API confirms, so a device never stays listed. Renewing is one tab at a time (Web Locks). `lyk-device` is this
+  browser's random id for the API's one-session-per-browser rule: keep it when signing out.
+  The device list is read five at a time (`useCursorPages`, this device first) and closes up as devices sign out.
