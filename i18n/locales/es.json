@@ -501,7 +501,7 @@
         },
         "reminders": {
           "label": "Recordatorios de eventos",
-          "hint": "Antes de un evento del que tienes entrada."
+          "hint": "Por correo, más o menos un día antes de un evento del que tienes entrada."
         },
         "live": {
           "label": "Avisos de «Estamos en directo»",
@@ -512,7 +512,7 @@
           "hint": "De vez en cuando, y solo si las activas."
         }
       },
-      "attendeeNote": "Tus preferencias se guardan en tu cuenta. Todavía no enviamos recordatorios, avisos de directo ni sugerencias. Cuando empecemos, respetaremos lo que elijas aquí.",
+      "attendeeNote": "Tus preferencias se guardan en tu cuenta. Todavía no enviamos avisos de directo ni sugerencias. Cuando empecemos, respetaremos lo que elijas aquí.",
       "failed": "No hemos podido cargar tus preferencias."
     },
     "teams": {

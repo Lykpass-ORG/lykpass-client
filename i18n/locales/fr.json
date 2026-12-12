@@ -501,7 +501,7 @@
         },
         "reminders": {
           "label": "Rappels d’événements",
-          "hint": "Avant un événement dont vous avez un billet."
+          "hint": "Par e-mail, environ un jour avant un événement dont vous avez un billet."
         },
         "live": {
           "label": "Alertes « C’est en direct »",
@@ -512,7 +512,7 @@
           "hint": "De temps en temps, et seulement si vous les activez."
         }
       },
-      "attendeeNote": "Vos choix sont enregistrés dans votre compte. Les rappels, les alertes de direct et les suggestions ne sont pas encore envoyés. Dès leur lancement, nous respecterons vos choix.",
+      "attendeeNote": "Vos choix sont enregistrés dans votre compte. Les alertes de direct et les suggestions ne sont pas encore envoyées. Dès leur lancement, nous respecterons vos choix.",
       "failed": "Nous n’avons pas pu charger vos choix."
     },
     "teams": {

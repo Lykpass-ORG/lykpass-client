@@ -501,7 +501,7 @@
         },
         "reminders": {
           "label": "Event-Erinnerungen",
-          "hint": "Vor einem Event, für das du ein Ticket hast."
+          "hint": "Per E-Mail, etwa einen Tag vor einem Event, für das du ein Ticket hast."
         },
         "live": {
           "label": "„Wir sind live“-Hinweise",
@@ -512,7 +512,7 @@
           "hint": "Gelegentlich und nur, wenn du sie einschaltest."
         }
       },
-      "attendeeNote": "Deine Auswahl wird in deinem Konto gespeichert. Erinnerungen, Live-Hinweise und Vorschläge verschicken wir noch nicht. Sobald es losgeht, halten wir uns an deine Auswahl.",
+      "attendeeNote": "Deine Auswahl wird in deinem Konto gespeichert. Live-Hinweise und Vorschläge verschicken wir noch nicht. Sobald es losgeht, halten wir uns an deine Auswahl.",
       "failed": "Wir konnten deine Auswahl nicht laden."
     },
     "teams": {
