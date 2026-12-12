@@ -83,7 +83,7 @@ const inputCls = 'mt-1.5 w-full min-w-0 rounded-card border bg-paper px-4 py-3.5
             <!-- On a phone the labels go under the date, so they never push the time out of sight. -->
             <span class="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
               <span class="min-w-0">
-                <span class="block truncate font-semibold">{{ o.event.title }}</span>
+                <span class="block font-semibold leading-snug [overflow-wrap:anywhere]">{{ o.event.title }}</span>
                 <span class="block text-sm text-mute">{{ when(o) }} · <span class="whitespace-nowrap">{{ t('tickets.people', o.admits) }}</span></span>
               </span>
               <span class="flex shrink-0 flex-wrap gap-2">
