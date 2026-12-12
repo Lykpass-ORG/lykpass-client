@@ -15,7 +15,6 @@ const { t, locale, locales } = useI18n()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const toast = useToast()
-const router = useRouter()
 
 const long = (iso: string) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
 const pathOf = (v: ApiLegalVersionRef | string) => {
@@ -76,7 +75,6 @@ const copyLink = async (id: string) => {
   catch { history.replaceState(history.state, '', `#${id}`) }
 }
 const printPage = () => window.print()
-const pick = (e: Event) => router.push(pathOf((e.target as HTMLSelectElement).value))
 const statusCls: Record<string, string> = {
   CURRENT: 'bg-ok-tint text-ok',
   UPCOMING: 'bg-info-tint text-info',
@@ -117,12 +115,7 @@ const statusCls: Record<string, string> = {
         <span class="inline-flex items-center gap-1.5 text-mute print:hidden"><Clock class="h-3.5 w-3.5" :stroke-width="1.5" aria-hidden />{{ t('legal.doc.minutes', { n: minutes }, minutes) }}</span>
       </div>
       <div class="mt-5 flex flex-wrap items-end gap-3 print:hidden">
-        <label class="min-w-0 max-sm:w-full">
-          <span class="mb-1 block text-xs font-medium text-mute">{{ t('legal.doc.pickVersion') }}</span>
-          <select class="field-draw min-h-11 w-full max-w-full rounded-ctl border border-line bg-surface py-2 pl-3 pr-9 text-base sm:w-auto sm:text-[0.95rem]" :value="doc.version" @change="pick">
-            <option v-for="h in doc.history" :key="h.version" :value="h.version" :selected="h.version === doc.version">{{ h.version }} · {{ t(`legal.status.${h.status}`) }}</option>
-          </select>
-        </label>
+        <LegalVersionPicker :versions="doc.history" :version="doc.version" :to="pathOf" class="max-sm:w-full" />
         <UiAppButton variant="outline" class="max-sm:flex-1 max-sm:whitespace-normal" @click="go('history')"><History class="h-4 w-4" :stroke-width="1.5" aria-hidden />{{ t('legal.doc.allVersions', { n: doc.history.length }) }}</UiAppButton>
         <UiAppButton variant="ghost" @click="printPage"><Printer class="h-4 w-4" :stroke-width="1.5" aria-hidden />{{ t('legal.doc.print') }}</UiAppButton>
       </div>
