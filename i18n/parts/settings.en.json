@@ -58,7 +58,7 @@
         },
         "reminders": {
           "label": "Event reminders",
-          "hint": "Timing is chosen for the event, within your frequency cap."
+          "hint": "Before an event you have a ticket to."
         },
         "live": {
           "label": "“We're live” alerts",
@@ -66,9 +66,11 @@
         },
         "news": {
           "label": "Picks and news",
-          "hint": "Only if you turned on personalization."
+          "hint": "Occasional, and only if you switch it on."
         }
-      }
+      },
+      "attendeeNote": "Your choices are saved to your account. Reminders, live alerts and picks aren’t being sent yet. When they start, we’ll follow what you choose here.",
+      "failed": "We couldn’t load your choices."
     }
   }
 }

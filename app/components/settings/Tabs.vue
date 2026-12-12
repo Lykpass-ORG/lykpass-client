@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { LogIn } from 'lucide-vue-next'
-import type { AccountScope } from '~/composables/useAccount'
-const props = defineProps<{ scope: AccountScope }>()
+const props = defineProps<{ scope: 'org' | 'attendee' }>()
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
@@ -54,13 +53,13 @@ const onKey = (e: KeyboardEvent) => {
       </template>
       <template v-else>
         <SettingsActivity v-if="tab === 'activity'" />
-        <SettingsNotifications v-else-if="tab === 'notifications'" :scope="scope" />
         <div v-else-if="!ready" class="h-40 animate-pulse rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')" />
         <div v-else-if="!signedIn" class="rounded-card bg-surface p-6 text-center ring-1 ring-sep">
           <p class="text-sm text-mute">{{ t('settings.tabs.signIn') }}</p>
           <UiAppButton class="mt-4" variant="soft" :to="localePath({ path: '/auth/login', query: { next: route.fullPath } })"><LogIn class="h-4 w-4" aria-hidden /> {{ t('auth.nav.signIn') }}</UiAppButton>
         </div>
         <SettingsOrgProfile v-else-if="tab === 'profile'" personal />
+        <SettingsNotifications v-else-if="tab === 'notifications'" />
         <SettingsOrgSecurity v-else />
       </template>
     </div>

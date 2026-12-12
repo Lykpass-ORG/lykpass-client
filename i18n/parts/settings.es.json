@@ -58,7 +58,7 @@
         },
         "reminders": {
           "label": "Recordatorios de eventos",
-          "hint": "El momento se elige según el evento, dentro de tu límite de frecuencia."
+          "hint": "Antes de un evento del que tienes entrada."
         },
         "live": {
           "label": "Avisos de «Estamos en directo»",
@@ -66,9 +66,11 @@
         },
         "news": {
           "label": "Sugerencias y novedades",
-          "hint": "Solo si activaste la personalización."
+          "hint": "De vez en cuando, y solo si las activas."
         }
-      }
+      },
+      "attendeeNote": "Tus preferencias se guardan en tu cuenta. Todavía no enviamos recordatorios, avisos de directo ni sugerencias. Cuando empecemos, respetaremos lo que elijas aquí.",
+      "failed": "No hemos podido cargar tus preferencias."
     }
   }
 }

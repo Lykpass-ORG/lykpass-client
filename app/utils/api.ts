@@ -30,6 +30,8 @@ export interface OrganizerProfileInput {
   phone?: string | null; legal_name?: string | null; registration_number?: string | null; website?: string | null
 }
 export interface OrganizerNotifications { sales: boolean; refunds: boolean; low_stock: boolean; stream: boolean; marketing: boolean }
+/** Which emails a person wants about the events they go to (GET/PATCH /users/me/notifications). */
+export interface UserNotifications { reminders: boolean; live: boolean; news: boolean }
 export interface OrganizerProfile extends Required<OrganizerProfileInput> { id: string; /** True when the identity check proved `phone` with a code (an edit drops it). */ phone_verified?: boolean; /** A square image, or null to show the organizer's initial. */ logo_url?: string | null; notifications: OrganizerNotifications; created_at: string; updated_at: string }
 /** Which identity check applies: PERSON (KYC of an individual organizer's owner) or BUSINESS (KYB of a registered business). */
 export type VerificationKind = 'PERSON' | 'BUSINESS'

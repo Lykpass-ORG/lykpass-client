@@ -58,7 +58,7 @@
         },
         "reminders": {
           "label": "Rappels d’événements",
-          "hint": "Le moment est choisi selon l’événement, dans la limite de votre fréquence."
+          "hint": "Avant un événement dont vous avez un billet."
         },
         "live": {
           "label": "Alertes « C’est en direct »",
@@ -66,9 +66,11 @@
         },
         "news": {
           "label": "Suggestions et nouveautés",
-          "hint": "Seulement si vous avez activé la personnalisation."
+          "hint": "De temps en temps, et seulement si vous les activez."
         }
-      }
+      },
+      "attendeeNote": "Vos choix sont enregistrés dans votre compte. Les rappels, les alertes de direct et les suggestions ne sont pas encore envoyés. Dès leur lancement, nous respecterons vos choix.",
+      "failed": "Nous n’avons pas pu charger vos choix."
     }
   }
 }

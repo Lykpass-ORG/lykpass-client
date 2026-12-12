@@ -23,13 +23,8 @@ export default defineNuxtPlugin(() => {
       checkins: Object.fromEntries(Object.entries(og.checkins ?? {}).map(([k, v]) => [k, typeof v === 'number' ? v : Date.now()])),
       patches: {}, tierEdits: {}, team: og.team?.length ? og.team : base.team, role: og.role ?? 'owner', payouts: og.payouts ?? {}, payoutAccount: og.payoutAccount ?? 'none' }
   }
-  for (const sc of ['org', 'attendee'] as const) {
-    const acc = useAccount(sc)
-    const v = load<typeof acc.value>(localStorage, `lyk-acct-${sc}`)
-    // Older copies also held a made-up name, devices and recovery codes: only the email choices are read, and the rest is written over.
-    if (v) { acc.value = { notif: { ...acc.value.notif, ...(v.notif ?? {}) } }; save(localStorage, `lyk-acct-${sc}`, acc.value) }
-    watch(acc, (x) => save(localStorage, `lyk-acct-${sc}`, x), { deep: true })
-  }
+  // Email choices live on the account now (GET /users/me/notifications): the copies kept here are dropped.
+  for (const sc of ['org', 'attendee']) { try { localStorage.removeItem(`lyk-acct-${sc}`) } catch { /* private mode */ } }
   const sv = useSaved()
   const svl = load<string[]>(localStorage, 'lyk-saved')
   if (Array.isArray(svl)) sv.value = svl
