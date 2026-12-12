@@ -1471,7 +1471,6 @@
       "suggested": "Vorgeschlagene Fragen",
       "inputLabel": "Stell eine Frage zu diesem Event",
       "placeholder": "Frag alles zu diesem Event",
-      "send": "Senden",
       "suggest": {
         "cost": "Was kostet es?",
         "parking": "Gibt es Parkplätze?",
@@ -3640,11 +3639,13 @@
         "title": "Mit Boris chatten",
         "paused": "Pausiert",
         "off": "Gerade ausgeschaltet, deshalb verbinden wir dich mit dem Support-Team.",
-        "body": "Sofort. Prüft deine eigenen Bestellungen, erklärt Erstattungsrichtlinien, hilft bei Übertragungen und beim Beitritt zu Online-Events. Übergibt an einen Menschen, wenn er unsicher ist."
+        "body": "Sofort. Prüft deine eigenen Bestellungen, erklärt Erstattungsrichtlinien, hilft bei Übertragungen und beim Beitritt zu Online-Events. Übergibt an einen Menschen, wenn er unsicher ist.",
+        "short": "Sofort Antworten zu Bestellungen, Erstattungen und Online-Events."
       },
       "agent": {
         "title": "Mit dem Support chatten",
-        "body": "Eine Person aus dem Support-Team. Am besten für Erstattungen, Geldfragen und alles, was Boris nicht lösen konnte. Dein Chat mit Boris kann angehängt werden."
+        "body": "Eine Person aus dem Support-Team. Am besten für Erstattungen, Geldfragen und alles, was Boris nicht lösen konnte. Dein Chat mit Boris kann angehängt werden.",
+        "short": "Ein Mensch, für Erstattungen, Geldfragen und alles, was Boris nicht lösen konnte."
       }
     },
     "channel": "Support-Kanal",
@@ -3677,8 +3678,7 @@
       "start": "Chat starten",
       "queue": "In der Warteschlange · {ref}",
       "newRequest": "Neue Anfrage",
-      "messageLabel": "Nachricht an den Support",
-      "messagePlaceholder": "Weitere Details für den Support"
+      "messageLabel": "Nachricht an den Support"
     },
     "boris": {
       "greeting": "Hi, ich bin Boris. Ich kann deine Bestellungen prüfen, Erstattungsrichtlinien erklären und dir bei Übertragungen und beim Beitritt zu Online-Events helfen. Was brauchst du?",
@@ -3698,8 +3698,7 @@
         "no": "Jetzt nicht"
       },
       "suggested": "Vorgeschlagene Fragen",
-      "messageLabel": "Nachricht an Boris",
-      "placeholder": "Frag nach Bestellung, Erstattung oder Ticket"
+      "messageLabel": "Nachricht an Boris"
     },
     "reply": {
       "tools": {

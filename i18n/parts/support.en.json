@@ -47,11 +47,13 @@
         "title": "Chat with Boris",
         "paused": "Paused",
         "off": "Switched off for now, so we'll connect you with an agent.",
-        "body": "Instant. Checks your own orders, explains refund policy, helps with transfers and joining online events. Hands over to a person when it isn't sure."
+        "body": "Instant. Checks your own orders, explains refund policy, helps with transfers and joining online events. Hands over to a person when it isn't sure.",
+        "short": "Instant answers about your orders, refunds and joining online events."
       },
       "agent": {
         "title": "Chat with an agent",
-        "body": "A person on the support team. Best for refunds, money questions and anything Boris couldn't solve. Your chat with Boris can be attached."
+        "body": "A person on the support team. Best for refunds, money questions and anything Boris couldn't solve. Your chat with Boris can be attached.",
+        "short": "A person, for refunds, money questions and anything Boris couldn't solve."
       }
     },
     "channel": "Support channel",
@@ -84,8 +86,7 @@
       "start": "Start chat with an agent",
       "queue": "In the queue · {ref}",
       "newRequest": "New request",
-      "messageLabel": "Message the agent",
-      "messagePlaceholder": "Add more details for the agent"
+      "messageLabel": "Message the agent"
     },
     "boris": {
       "greeting": "Hi, I'm Boris. I can check your orders, explain refund policies and help with transfers and joining online events. What do you need?",
@@ -105,8 +106,7 @@
         "no": "Not now"
       },
       "suggested": "Suggested questions",
-      "messageLabel": "Message Boris",
-      "placeholder": "Ask about an order, refund or ticket"
+      "messageLabel": "Message Boris"
     },
     "reply": {
       "tools": {

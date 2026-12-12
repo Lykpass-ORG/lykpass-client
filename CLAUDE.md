@@ -65,6 +65,9 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
 - **Switching between a few views or choices** is always `<UiTabs>` (`kind="tabs"` for panels, `"choice"` for an answer in a
   form): ticket stubs with the chosen one filled in. Never build such a strip by hand, and never let one scroll sideways:
   every option stays in view, on two rows where a phone needs it. `<UiScrollRow>` is only for long rows of filter chips.
+- **A chat on a phone takes the whole screen** (`<SupportChat>`, `<OrgBorisSheet>`): the conversation scrolls, the message
+  stays at the bottom, and `useVisibleArea` keeps it above the keyboard. Suggested questions belong in the conversation, never
+  in a box over it. The help page's chat is in the address (`/support?chat=boris|agent`), so going back closes it.
 - **Where signing in leads** is decided in one place, `useLanding()`: an explicit `next` first, then the side used
   last on this device (`noteSide`), then whoever has an organizer goes to it, and everyone else Home. Organizer
   setup is never forced on someone who came to buy.

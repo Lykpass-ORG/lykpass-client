@@ -47,11 +47,13 @@
         "title": "Discuter avec Boris",
         "paused": "En pause",
         "off": "Désactivé pour le moment, nous vous mettons donc en relation avec un agent.",
-        "body": "Immédiat. Consulte vos propres commandes, explique la politique de remboursement, aide pour les transferts et pour rejoindre les événements en ligne. Passe la main à une personne en cas de doute."
+        "body": "Immédiat. Consulte vos propres commandes, explique la politique de remboursement, aide pour les transferts et pour rejoindre les événements en ligne. Passe la main à une personne en cas de doute.",
+        "short": "Des réponses immédiates sur vos commandes, les remboursements et les événements en ligne."
       },
       "agent": {
         "title": "Discuter avec un agent",
-        "body": "Une personne de l’équipe support. Idéal pour les remboursements, les questions d’argent et tout ce que Boris n’a pas pu résoudre. Votre conversation avec Boris peut être jointe."
+        "body": "Une personne de l’équipe support. Idéal pour les remboursements, les questions d’argent et tout ce que Boris n’a pas pu résoudre. Votre conversation avec Boris peut être jointe.",
+        "short": "Une personne, pour les remboursements, les questions d’argent et tout ce que Boris n’a pas pu résoudre."
       }
     },
     "channel": "Canal de support",
@@ -84,8 +86,7 @@
       "start": "Discuter avec un agent",
       "queue": "En file d’attente · {ref}",
       "newRequest": "Nouvelle demande",
-      "messageLabel": "Écrire à l’agent",
-      "messagePlaceholder": "Ajoutez des détails pour l’agent"
+      "messageLabel": "Écrire à l’agent"
     },
     "boris": {
       "greeting": "Bonjour, je suis Boris. Je peux consulter vos commandes, expliquer les politiques de remboursement et vous aider pour les transferts et pour rejoindre les événements en ligne. De quoi avez-vous besoin ?",
@@ -105,8 +106,7 @@
         "no": "Pas maintenant"
       },
       "suggested": "Questions suggérées",
-      "messageLabel": "Écrire à Boris",
-      "placeholder": "Une question sur une commande, un remboursement ou un billet"
+      "messageLabel": "Écrire à Boris"
     },
     "reply": {
       "tools": {

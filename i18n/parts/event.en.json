@@ -81,7 +81,6 @@
       "suggested": "Suggested questions",
       "inputLabel": "Ask a question about this event",
       "placeholder": "Ask anything about this event",
-      "send": "Send",
       "suggest": {
         "cost": "What does it cost?",
         "parking": "Is there parking?",

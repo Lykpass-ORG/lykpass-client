@@ -47,11 +47,13 @@
         "title": "Chatear con Boris",
         "paused": "En pausa",
         "off": "Desactivado por ahora, así que te pondremos en contacto con un agente.",
-        "body": "Al instante. Consulta tus propios pedidos, explica la política de reembolso y te ayuda con transferencias y a unirte a eventos online. Te pasa con una persona cuando no está seguro."
+        "body": "Al instante. Consulta tus propios pedidos, explica la política de reembolso y te ayuda con transferencias y a unirte a eventos online. Te pasa con una persona cuando no está seguro.",
+        "short": "Respuestas al momento sobre tus pedidos, reembolsos y eventos online."
       },
       "agent": {
         "title": "Chatear con un agente",
-        "body": "Una persona del equipo de soporte. Lo mejor para reembolsos, dudas de dinero y todo lo que Boris no pudo resolver. Puedes adjuntar tu chat con Boris."
+        "body": "Una persona del equipo de soporte. Lo mejor para reembolsos, dudas de dinero y todo lo que Boris no pudo resolver. Puedes adjuntar tu chat con Boris.",
+        "short": "Una persona, para reembolsos, dudas de dinero y todo lo que Boris no pudo resolver."
       }
     },
     "channel": "Canal de soporte",
@@ -84,8 +86,7 @@
       "start": "Chatear con un agente",
       "queue": "En la cola · {ref}",
       "newRequest": "Nueva solicitud",
-      "messageLabel": "Mensaje para el agente",
-      "messagePlaceholder": "Añade más detalles para el agente"
+      "messageLabel": "Mensaje para el agente"
     },
     "boris": {
       "greeting": "Hola, soy Boris. Puedo consultar tus pedidos, explicarte las políticas de reembolso y ayudarte con transferencias y a unirte a eventos online. ¿Qué necesitas?",
@@ -105,8 +106,7 @@
         "no": "Ahora no"
       },
       "suggested": "Preguntas sugeridas",
-      "messageLabel": "Mensaje para Boris",
-      "placeholder": "Pregunta por un pedido, un reembolso o una entrada"
+      "messageLabel": "Mensaje para Boris"
     },
     "reply": {
       "tools": {
