@@ -1536,7 +1536,9 @@
       "sentBody": "S’il existe des commandes pour {email}, leurs liens sont en route. Ils peuvent mettre une minute à arriver.",
       "again": "Utiliser une autre adresse",
       "failed": "L’envoi a échoué. Veuillez réessayer.",
-      "device": "Ouvertes sur cet appareil"
+      "device": "Ouvertes sur cet appareil",
+      "deviceAll": "Afficher les {n} commandes",
+      "deviceLess": "Afficher moins"
     },
     "order": {
       "openHelp": "Ouvrez-la depuis le lien de votre e-mail de confirmation, connectez-vous ou faites-vous renvoyer les liens.",

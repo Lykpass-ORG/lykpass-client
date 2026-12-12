@@ -17,7 +17,9 @@
       "sentBody": "If there are orders for {email}, their links are on the way. They can take a minute to arrive.",
       "again": "Use another email",
       "failed": "We couldn't send that. Please try again.",
-      "device": "Opened on this device"
+      "device": "Opened on this device",
+      "deviceAll": "Show all {n} orders",
+      "deviceLess": "Show fewer"
     },
     "order": {
       "openHelp": "Open it from the link in your confirmation email, sign in, or have the links sent to you again.",

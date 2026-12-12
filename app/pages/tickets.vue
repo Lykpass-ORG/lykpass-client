@@ -5,7 +5,7 @@ import type { ApiOrder } from '~/utils/api'
 /*
  * My tickets: every order of the signed-in account, from the API. A paid order shows each of its tickets as a
  * pass with its QR code (`LYK1:<code>`, what the door scans; TicketStub). Signed out, the page finds the
- * tickets someone bought without an account (TicketsFind). Checkouts still open can be paid or given up;
+ * tickets someone bought without an account (TicketsDevice, TicketsFind). Checkouts still open can be paid or given up;
  * refunds show where they stand. Five orders a page, the page in the address.
  */
 const { t } = useI18n()
@@ -98,6 +98,8 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
 <template>
   <div class="mx-auto max-w-[70rem] px-5 pb-16 pt-10 sm:px-8">
     <h1 class="border-b-2 border-ink pb-4 font-display text-4xl font-semibold [overflow-wrap:anywhere] min-[380px]:text-5xl sm:text-6xl">{{ t('tickets.title') }}</h1>
+
+    <TicketsDevice v-if="ready && !auth.signedIn.value" class="mt-8" />
 
     <BookingFind v-if="ready" class="mt-8" />
 

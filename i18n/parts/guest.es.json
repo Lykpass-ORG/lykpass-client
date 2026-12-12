@@ -17,7 +17,9 @@
       "sentBody": "Si hay pedidos con {email}, sus enlaces van en camino. Pueden tardar un minuto en llegar.",
       "again": "Usar otro correo",
       "failed": "No pudimos enviarlo. Inténtalo de nuevo.",
-      "device": "Abiertos en este dispositivo"
+      "device": "Abiertos en este dispositivo",
+      "deviceAll": "Ver los {n} pedidos",
+      "deviceLess": "Ver menos"
     },
     "order": {
       "openHelp": "Ábrelo desde el enlace de tu correo de confirmación, inicia sesión o pide que te enviemos los enlaces otra vez.",

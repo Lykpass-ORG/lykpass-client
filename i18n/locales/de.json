@@ -1536,7 +1536,9 @@
       "sentBody": "Falls es Bestellungen für {email} gibt, sind die Links unterwegs. Es kann eine Minute dauern.",
       "again": "Andere E-Mail-Adresse verwenden",
       "failed": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
-      "device": "Auf diesem Gerät geöffnet"
+      "device": "Auf diesem Gerät geöffnet",
+      "deviceAll": "Alle {n} Bestellungen anzeigen",
+      "deviceLess": "Weniger anzeigen"
     },
     "order": {
       "openHelp": "Öffne sie über den Link in deiner Bestätigungs-E-Mail, melde dich an oder lass dir die Links noch einmal schicken.",
