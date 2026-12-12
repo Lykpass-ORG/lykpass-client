@@ -2,7 +2,8 @@
 import { ArrowRight, TicketCheck } from 'lucide-vue-next'
 
 /*
- * "Open a booking": the booking ID printed on every ticket and receipt, six characters like an airline's.
+ * "Open a booking": the booking ID printed on every ticket and receipt, six characters like an airline's
+ * (the first bookings have `LYK-7Q4M-X2KD`, which opens with or without the LYK).
  * A booking made with the account that is signed in opens at once. Any other needs the email it was made
  * with as well, so an ID alone (read over a shoulder, or guessed) opens nothing. Signed out, both are asked
  * for from the start. The API answers the same for a wrong ID and a wrong email.
@@ -21,6 +22,7 @@ const err = reactive({ id: '', email: '', form: '' })
 const busy = ref(false)
 const emailField = ref<HTMLInputElement | null>(null)
 const idField = ref<HTMLInputElement | null>(null)
+/** The shortest ID there is. */
 const SIZE = 6
 
 /** As it is printed: upper case, letters and digits only (a pasted "#7q4 mx2" is fine). */

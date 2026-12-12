@@ -6,12 +6,12 @@
     "email": "E-mail de la réservation",
     "open": "Ouvrir la réservation",
     "opening": "Ouverture…",
-    "where": "Six lettres et chiffres, sur votre billet, votre reçu et dans votre e-mail.",
+    "where": "Il figure sur votre billet, votre reçu et dans votre e-mail.",
     "notYours": "Cette réservation n’est pas dans votre compte. Saisissez l’e-mail utilisé pour l’ouvrir.",
     "copy": "Copier le numéro de réservation",
     "copied": "Numéro de réservation copié",
     "err": {
-      "id": "Saisissez les six caractères de votre numéro de réservation",
+      "id": "Saisissez votre numéro de réservation complet, tel qu’il figure sur votre billet",
       "failed": "La recherche a échoué. Veuillez réessayer."
     }
   }

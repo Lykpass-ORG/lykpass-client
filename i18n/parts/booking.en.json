@@ -6,12 +6,12 @@
     "email": "Email used to book",
     "open": "Open booking",
     "opening": "Opening…",
-    "where": "Six letters and numbers, on your ticket, your receipt and in your email.",
+    "where": "You'll find it on your ticket, your receipt and in your email.",
     "notYours": "This booking isn't in your account. Enter the email it was made with to open it.",
     "copy": "Copy booking ID",
     "copied": "Booking ID copied",
     "err": {
-      "id": "Enter the six characters of your booking ID",
+      "id": "Enter your full booking ID, as it is on your ticket",
       "failed": "We couldn't look it up. Please try again."
     }
   }

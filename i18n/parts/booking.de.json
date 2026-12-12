@@ -6,12 +6,12 @@
     "email": "E-Mail der Buchung",
     "open": "Buchung öffnen",
     "opening": "Wird geöffnet …",
-    "where": "Sechs Buchstaben und Ziffern, auf Ticket und Beleg und in deiner E-Mail.",
+    "where": "Sie steht auf deinem Ticket, deinem Beleg und in deiner E-Mail.",
     "notYours": "Diese Buchung ist nicht in deinem Konto. Gib die E-Mail ein, mit der sie gemacht wurde.",
     "copy": "Buchungsnummer kopieren",
     "copied": "Buchungsnummer kopiert",
     "err": {
-      "id": "Gib die sechs Zeichen deiner Buchungsnummer ein",
+      "id": "Gib deine vollständige Buchungsnummer ein, wie sie auf deinem Ticket steht",
       "failed": "Das hat nicht geklappt. Bitte versuch es noch einmal."
     }
   }
