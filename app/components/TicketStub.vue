@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, ChevronRight, CircleCheck, Pencil, X } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight, CircleCheck, Maximize2, Pencil, X } from 'lucide-vue-next'
 import type { ApiOrder, ApiTicket } from '~/utils/api'
 
 /*
@@ -18,6 +18,10 @@ const off = computed(() => eventOff(props.order))
 const pick = ref(0)
 const current = computed<ApiTicket | undefined>(() => props.order.tickets[Math.min(pick.value, Math.max(0, props.order.tickets.length - 1))])
 const page = (d: number) => { const n = props.order.tickets.length; pick.value = (pick.value + d + n) % n }
+
+/** Full screen, for the door: while there is a code and the event isn't over. */
+const door = ref(false)
+const showable = computed(() => !!current.value?.code && !off.value && !eventOver(props.order))
 
 const editing = ref<ApiTicket | null>(null)
 const newName = ref('')
@@ -54,6 +58,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
         <p v-if="current.code && !off" class="mt-1 font-mono text-xs tracking-wider text-mute">{{ groupCode(current.code) }}</p>
         <button v-if="editable && order.status === 'PAID' && !current.checked_in_at" type="button" class="mt-1 inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-brand-ink underline-offset-4 hover:underline" @click="openRename(current)"><Pencil class="h-3.5 w-3.5" aria-hidden /> {{ t('tickets.changeHolder') }}</button>
       </div>
+      <UiAppButton v-if="showable" variant="soft" class="max-md:w-56" @click="door = true"><Maximize2 class="h-4 w-4 shrink-0" aria-hidden /> {{ t('me.door.open') }}</UiAppButton>
       <div v-if="order.tickets.length > 1" class="flex items-center gap-2">
         <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('tickets.prev')" @click="page(-1)"><ChevronLeft class="h-4 w-4" aria-hidden /></button>
         <span class="tabular min-w-20 text-center text-sm text-mute" aria-live="polite">{{ t('tickets.nOfM', { n: pick + 1, m: order.tickets.length }) }}</span>
@@ -62,6 +67,7 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
     </template>
     <p v-else class="text-center text-sm text-mute">{{ t(off ? 'tickets.qrVoid' : 'tickets.qrAfterPayment') }}</p>
 
+    <TicketDoor v-if="showable" v-model:open="door" :event="order.event" :tickets="order.tickets" :start="current?.id" />
     <Teleport to="body">
       <div v-if="editing" class="fixed inset-0 z-[70] grid place-items-end bg-night/70 backdrop-blur-sm sm:place-items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="rn-h" @click.self="editing = null" @keydown.esc="editing = null">
         <form class="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-panel bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:rounded-panel sm:p-6" @submit.prevent="saveName">

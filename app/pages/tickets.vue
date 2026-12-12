@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarPlus, CreditCard, MapPin, MessageCircle, ReceiptText, Sun } from 'lucide-vue-next'
+import { CalendarPlus, ChevronDown, CreditCard, MapPin, MessageCircle, ReceiptText, Sun } from 'lucide-vue-next'
 import type { ApiOrder } from '~/utils/api'
 
 /*
@@ -8,6 +8,7 @@ import type { ApiOrder } from '~/utils/api'
  * tickets someone bought without an account (TicketsDevice, TicketsFind). Checkouts still open can be paid or given up;
  * refunds show where they stand. Five orders a page, the page in the address.
  */
+definePageMeta({ layout: 'me' })
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
@@ -89,19 +90,16 @@ const cancel = async (o: ApiOrder) => {
 }
 
 const when = (o: ApiOrder) => `${fmtDate(o.event.starts_at, { weekday: 'long', day: 'numeric', month: 'long' }, o.event.timezone)}, ${fmtTime(o.event.starts_at, o.event.timezone)} ${zoneLabel(o.event.timezone, o.event.starts_at)}`
-const FORMAT = { IN_PERSON: 'in-person', ONLINE: 'online', HYBRID: 'hybrid' } as const
-const abs = useAbsoluteUrl()
-const calendarUrl = (o: ApiOrder) => googleCalendarUrl({ id: o.event.id, title: o.event.title, summary: '', status: 'scheduled', format: FORMAT[o.event.format], venue: o.event.venue, address: o.event.address, city: o.event.city, startsAt: o.event.starts_at, endsAt: o.event.ends_at, timezone: o.event.timezone }, abs(localePath(`/events/${o.event.slug}`)))
-const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.venue || o.event.address || o.event.city) ? mapsUrl({ venue: o.event.venue, address: o.event.address, city: o.event.city, latitude: null, longitude: null, placeId: null }) : '')
+const { calendar, directions } = useOutingLinks()
 </script>
 
 <template>
-  <div class="mx-auto max-w-[70rem] px-5 pb-16 pt-10 sm:px-8">
-    <h1 class="border-b-2 border-ink pb-4 font-display text-4xl font-semibold [overflow-wrap:anywhere] min-[380px]:text-5xl sm:text-6xl">{{ t('tickets.title') }}</h1>
+  <div class="px-5 pb-16 pt-8 sm:px-8 lg:pt-10" :class="ready && !auth.signedIn.value ? 'mx-auto max-w-[70rem]' : ''">
+    <h1 class="font-display text-4xl font-semibold leading-none [overflow-wrap:anywhere] sm:text-5xl">{{ t('tickets.title') }}</h1>
 
     <TicketsDevice v-if="ready && !auth.signedIn.value" class="mt-8" />
 
-    <BookingFind v-if="ready" class="mt-8" />
+    <BookingFind v-if="ready && !auth.signedIn.value" class="mt-8" />
 
     <TicketsFind v-if="ready && !auth.signedIn.value" class="mt-6" />
 
@@ -155,8 +153,8 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
                 <UiAppButton variant="ghost" @click="cancel(o)">{{ t('order.cancel.action') }}</UiAppButton>
               </template>
               <template v-else-if="o.status === 'PAID' && !eventOff(o) && tab === 'upcoming'">
-                <UiAppButton variant="outline" :to="calendarUrl(o)" target="_blank"><CalendarPlus class="h-4 w-4" aria-hidden /> {{ t('tickets.addToCalendar') }}</UiAppButton>
-                <UiAppButton v-if="directions(o)" variant="outline" :to="directions(o)" target="_blank"><MapPin class="h-4 w-4" aria-hidden /> {{ t('tickets.directions') }}</UiAppButton>
+                <UiAppButton variant="outline" :to="calendar(o.event)" target="_blank"><CalendarPlus class="h-4 w-4" aria-hidden /> {{ t('tickets.addToCalendar') }}</UiAppButton>
+                <UiAppButton v-if="directions(o.event)" variant="outline" :to="directions(o.event)" target="_blank"><MapPin class="h-4 w-4" aria-hidden /> {{ t('tickets.directions') }}</UiAppButton>
               </template>
               <UiAppButton variant="ghost" :to="localePath(`/orders/${o.id}`)"><ReceiptText class="h-4 w-4" aria-hidden /> {{ t('tickets.receipt') }}</UiAppButton>
               <UiAppButton variant="ghost" :to="localePath('/support')"><MessageCircle class="h-4 w-4" aria-hidden /> {{ t('tickets.askSupport') }}</UiAppButton>
@@ -175,5 +173,10 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
       <UiPager :model-value="list.page.value" :pages="list.pages.value" :per-page="PER_PAGE" :count="rows.length" :busy="list.turning.value" scroll-to="tickets-list" @update:model-value="list.go" />
     </template>
 
+    <!-- Signed in, the tickets come first; a booking made with another email is the exception, one press away. -->
+    <details v-if="ready && auth.signedIn.value && !loading" class="group mt-12 border-y border-line">
+      <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-3 [&::-webkit-details-marker]:hidden"><span class="min-w-0"><span class="font-medium">{{ t('me.find.title') }}</span> <span class="text-mute">{{ t('me.find.body') }}</span></span><ChevronDown class="h-4 w-4 shrink-0 text-mute transition-transform duration-200 group-open:rotate-180" aria-hidden /></summary>
+      <BookingFind class="mb-6 mt-2" />
+    </details>
   </div>
 </template>

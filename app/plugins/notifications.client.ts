@@ -9,6 +9,6 @@ export default defineNuxtPlugin((nuxt) => {
     if (id) notifications.start()
   }, { immediate: true })
   watch(() => unref(locale), () => notifications.relocalize())
-  // Each organizer has its own bell.
-  watch(() => auth.activeWorkspace.value?.organizer_id ?? null, () => notifications.rescope())
+  // Each organizer has its own bell, and there is a personal one outside the dashboard.
+  watch(() => notifications.scope(), () => notifications.rescope())
 })

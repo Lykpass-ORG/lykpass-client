@@ -11,6 +11,7 @@ import type { ApiOrder } from '~/utils/api'
  * device they bought on or from a link in their email (`?key=`, kept on this device, then taken out of the
  * address). A paid order shows its tickets here too, and its PDF receipt is one tap away.
  */
+definePageMeta({ layout: 'me' })
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()

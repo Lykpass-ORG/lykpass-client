@@ -15,7 +15,8 @@ export interface OrganizerUnread { organizer_id: string; count: number; capped: 
  *
  * Each organizer has its own bell: the list, the count and the socket are scoped to the organizer being
  * worked in, so it shows the account's own news (sign-ins, invitations) and that organizer's, never another
- * organizer's. Switching organizer re-reads them (see `rescope`). `byOrganizer` counts what waits in
+ * organizer's. Outside the dashboard the bell is personal: the account's own news and tickets only, however
+ * many organizers someone runs. Going from one to the other re-reads them (see `rescope`). `byOrganizer` counts what waits in
  * each organizer's own bell, for the switcher: the socket announces news elsewhere without its content.
  *
  * One socket per tab, shared by every component through useState and the module-level handles below.
@@ -63,12 +64,13 @@ export function useNotifications() {
   const session = useSessionState()
   const toast = useToast()
   const nuxt = useNuxtApp()
+  const router = useRouter()
   const lang = () => String(unref(nuxt.$i18n?.locale) ?? 'en')
   const base = String(useRuntimeConfig().public.apiBase).replace(/\/$/, '')
 
-  /** The organizer being worked in: its bell is the one shown. None for someone who isn't an organizer. */
-  const scope = () => auth.activeWorkspace.value?.organizer_id ?? null
-  const scoped = (sep: '?' | '&') => { const o = scope(); return o ? `${sep}organizer=${encodeURIComponent(o)}` : '' }
+  /** The organizer being worked in: its bell is the one shown. None outside the dashboard: the bell is personal there. */
+  const scope = () => (/^\/organizer(\/|$)/.test(stripLocale(router.currentRoute.value.path)) ? auth.activeWorkspace.value?.organizer_id ?? null : null)
+  const scoped = (sep: '?' | '&') => { const o = scope(); return `${sep}${o ? `organizer=${encodeURIComponent(o)}` : 'personal=true'}` }
   // The language is named in the address: the list must match the page even before the account's saved language catches up.
   const page = (cursor?: string | null) => api.get<ApiNotification[]>(`/notifications?limit=${PAGE}&lang=${lang()}${scoped('&')}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, true)
   const count = async () => {
@@ -129,7 +131,7 @@ export function useNotifications() {
     for (const n of state.value.items) if (!n.is_read) { n.is_read = true; n.read_at = now }
     setUnread(0)
     const open = scope()
-    if (open) { const { [open]: _, ...rest } = state.value.byOrganizer; state.value.byOrganizer = rest } else state.value.byOrganizer = {}
+    if (open) { const { [open]: _, ...rest } = state.value.byOrganizer; state.value.byOrganizer = rest }
   }
 
   /**
@@ -188,7 +190,7 @@ export function useNotifications() {
     if (n.category === 'team') void auth.loadWorkspaces()
     if (n.type.startsWith('account.role_')) void auth.refreshUser().catch(() => {})
   }
-  const onMessage = (m: { type?: string; data?: OrgNotification; id?: string; own?: boolean; organizer?: string }) => {
+  const onMessage = (m: { type?: string; data?: OrgNotification; id?: string; own?: boolean; organizer?: string; personal?: boolean }) => {
     if (m.type === 'ready') {
       state.value.live = true
       steadyTimer = setTimeout(() => { attempt = 0 }, 10_000) // a connection that lasts resets the back-off
@@ -202,8 +204,8 @@ export function useNotifications() {
     else if (m.type === 'notification.created' && m.data) onCreated(m.data, !!m.own)
     else if (m.type === 'notification.elsewhere' && m.organizer) bump(m.organizer, 1) // news in another organizer
     else if (m.type === 'notification.read' && m.id) applyRead(m.id)
-    // Cleared in another organizer: this one's own stay unread, so ask for the truth rather than guess.
-    else if (m.type === 'notification.read_all') { if (m.organizer && m.organizer !== scope()) void sync().catch(() => {}); else { applyReadAll(); recount() } }
+    // Another bell was cleared: what is this one's own stays unread, so ask for the truth rather than guess.
+    else if (m.type === 'notification.read_all') { if ((m.organizer || m.personal) && (m.organizer ?? null) !== scope()) void sync().catch(() => {}); else { applyReadAll(); recount() } }
     else if (m.type === 'notification.deleted' && m.id) {
       state.value.items = state.value.items.filter((n) => n.id !== m.id)
       void count().catch(() => {})
@@ -228,7 +230,7 @@ export function useNotifications() {
     const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/notifications/ws`)
     socket = ws
     // The token goes in the first message, never in the address (addresses end up in logs and history).
-    ws.onopen = () => ws.send(JSON.stringify({ type: 'auth', token, lang: lang(), organizer: scope() }))
+    ws.onopen = () => ws.send(JSON.stringify({ type: 'auth', token, lang: lang(), organizer: scope(), personal: !scope() }))
     ws.onmessage = (e) => { try { onMessage(JSON.parse(String(e.data))) } catch { /* not for us */ } }
     ws.onclose = (e) => {
       if (socket !== ws) return
@@ -271,15 +273,15 @@ export function useNotifications() {
     if (state.value.loaded) void sync().catch(() => {})
   }
 
-  /** Another organizer was opened: show its bell, and have the socket send its news from now on. */
+  /** Another organizer was opened, or the dashboard was entered or left: show that bell, and have the socket send its news from now on. */
   const rescope = () => {
     if (!wanted) return
     generation++
     // The switcher's counts are for every organizer: they stay.
     Object.assign(state.value, { items: [], unread: 0, capped: false, cursor: null, loaded: false, loadingMore: false })
-    send({ type: 'organizer', id: scope() })
+    send({ type: 'organizer', id: scope(), personal: !scope() })
     void sync().catch(() => {})
   }
 
-  return { state, sync, loadMore, markRead, markAllRead, readPage, start, stop, relocalize, rescope }
+  return { state, sync, loadMore, markRead, markAllRead, readPage, start, stop, relocalize, rescope, scope }
 }

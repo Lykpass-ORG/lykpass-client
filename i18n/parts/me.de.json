@@ -1,0 +1,75 @@
+{
+  "me": {
+    "nav": {
+      "label": "Dein Konto",
+      "home": "Start",
+      "tickets": "Meine Tickets",
+      "saved": "Gemerkt",
+      "settings": "Einstellungen",
+      "waiting": "{n} bevorstehende Buchung | {n} bevorstehende Buchungen"
+    },
+    "home": {
+      "title": "Start",
+      "hi": "Hallo, {name}",
+      "hello": "Hallo",
+      "status": {
+        "now": "Dein Event läuft gerade. Viel Spaß!",
+        "next": "Dein nächstes Event ist {when}.",
+        "none": "Bei dir steht gerade nichts an. Zeit, etwas Schönes zu finden.",
+        "first": "Wenn du ein Event buchst, erscheint dein Ticket hier, bereit für den Einlass."
+      },
+      "failed": "Deine Events konnten nicht geladen werden.",
+      "nextEvent": "Dein nächstes Event",
+      "now": "Läuft gerade",
+      "show": "Ticket zeigen | {n} Tickets zeigen",
+      "showFor": "Dein Ticket für {title} zeigen",
+      "tapCode": "Zum Vergrößern tippen",
+      "eventPage": "Event-Seite",
+      "details": "Buchungsdetails",
+      "online": "Online-Event",
+      "nTickets": "{n} Ticket | {n} Tickets",
+      "comingUp": "Außerdem geplant",
+      "allTickets": "Alle meine Tickets",
+      "pastTickets": "Vergangene Events",
+      "savedTitle": "Für später gemerkt",
+      "allSaved": "Alle gemerkten",
+      "findTitle": "Finde dein nächstes Event",
+      "browse": "Events entdecken",
+      "missing": "Schon gebucht, aber nicht hier? Öffne die Buchung mit deiner Buchungsnummer."
+    },
+    "notice": {
+      "label": "Das braucht deine Aufmerksamkeit",
+      "pay": "Schließe die Zahlung für {title} ab",
+      "refunding": "Deine Erstattung für {title} ist unterwegs",
+      "refunded": "Deine Erstattung für {title} wurde gesendet",
+      "off": "{title} wurde abgesagt",
+      "view": "Buchung ansehen",
+      "dismiss": "Diesen Hinweis zu {title} ausblenden"
+    },
+    "door": {
+      "title": "Ticket für {title}",
+      "tip": "Stell dein Display heller und halte den Code an den Scanner.",
+      "open": "Im Vollbild zeigen",
+      "scanned": "Bereits gescannt, um {time}"
+    },
+    "org": {
+      "title": "Veranstalten",
+      "dashboard": "Veranstalter-Dashboard",
+      "open": "Dashboard von {org} öffnen, {role}",
+      "more": "{n} weiterer | {n} weitere",
+      "create": "Event erstellen",
+      "createHint": "Verkaufe Tickets mit demselben Konto.",
+      "finish": "Einrichtung abschließen",
+      "finishHint": "Dein Veranstalterprofil ist fast fertig.",
+      "buyerSide": "Meine Tickets und mein Konto"
+    },
+    "menu": {
+      "open": "Dein Kontomenü",
+      "unread": "{n} ungelesene für deine Veranstalter | {n} ungelesene für deine Veranstalter"
+    },
+    "find": {
+      "title": "Mit einer anderen E-Mail gebucht?",
+      "body": "Öffne die Buchung mit ihrer Nummer."
+    }
+  }
+}

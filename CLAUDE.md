@@ -45,3 +45,16 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
   means come from the API (`GET /users/me/closure`).
 - **Booking ID**: the order's `reference`, six characters. Call it "Booking ID" everywhere a buyer reads it.
   `<BookingFind>` opens one; a booking outside the signed-in account also needs its email.
+- **One account, two sides.** A buyer's own pages (`/account` is Home, `/tickets`, `/saved`, `/account/settings`,
+  also `/notifications` and `/orders/<id>`) use the layout `me`: a side list on a computer, a bar of four at the
+  bottom of a phone. `useMe.ts` holds their addresses (`ME_LINKS`) and everything Home shows; Home reads
+  `GET /orders/overview` (`useOverview`) and never works out from the order list what needs the buyer.
+  The organizer dashboard is the other side. Each leads to the other: `MeOrganizing` (their organizers, setup to
+  finish, or "Create an event") and "My tickets and account" in the organizer's menus. Never add a third switch.
+- **Where signing in leads** is decided in one place, `useLanding()`: an explicit `next` first, then the side used
+  last on this device (`noteSide`), then whoever has an organizer goes to it, and everyone else Home. Organizer
+  setup is never forced on someone who came to buy.
+- **The bell follows the side** (`useNotifications().scope`): the organizer being worked in inside
+  `/organizer/**`, the person's own news (`personal=true`) everywhere else.
+- **At the door**: `<TicketDoor>` shows tickets full screen, always light, and keeps the screen awake. Keep it
+  mounted and switch `open`; never put it behind a `v-if`.

@@ -286,23 +286,36 @@ export function useAuth() {
   }
 }
 
-/** Where a signed-in person belongs: organizers go to their dashboard (or onboarding), attendees home. */
-export function useAuthRedirect() {
+const ORGANIZER_PATH = /^\/organizer(?![\w-])/
+/** Something they were in the middle of: never traded for the organizer side. */
+const UNFINISHED = /^\/(join|checkout|orders)(?![\w-])/
+/**
+ * Where a signed-in person goes from a sign-in screen. The page they were on their way to wins; only someone
+ * who has just chosen to organize sets that up first, unless they were buying or answering an invitation.
+ * With no page: the organizer side when they asked for it or it is what they use (an organizer who was last
+ * among their own tickets goes back there), else their own Home.
+ */
+export function useLanding() {
   const auth = useAuth()
-  const route = useRoute()
   const localePath = useLocalePath()
+  return (next: string, as?: string) => {
+    const organizer = () => localePath(auth.hasWorkspace.value ? '/organizer' : '/organizer/onboarding')
+    const to = stripLocale(next)
+    if (!auth.hasWorkspace.value && (ORGANIZER_PATH.test(to) || (as === 'organizer' && !UNFINISHED.test(to)))) return organizer()
+    if (next) return next
+    const organizes = auth.hasWorkspace.value || auth.isOrganizer.value
+    return as === 'organizer' || (organizes && lastSide() !== 'customer') ? organizer() : localePath('/account')
+  }
+}
+/** The sign-in screens: where to go afterwards, and what to carry between them. */
+export function useAuthRedirect() {
+  const route = useRoute()
+  const landing = useLanding()
   /** Only same-site paths are honoured, so a crafted ?next= can never send someone to another site. */
   const next = computed(() => safeNext(route.query.next))
-  const kind = computed<SignupKind>(() => (route.query.as === 'organizer' || (route.query.as !== 'attendee' && /^\/organizer(?![\w-])/.test(stripLocale(next.value))) ? 'organizer' : 'attendee'))
+  const kind = computed<SignupKind>(() => (route.query.as === 'organizer' || (route.query.as !== 'attendee' && ORGANIZER_PATH.test(stripLocale(next.value))) ? 'organizer' : 'attendee'))
   const query = computed(() => ({ ...(route.query.as ? { as: String(route.query.as) } : {}), ...(next.value ? { next: next.value } : {}) }))
-  const go = (wantOrganizer = kind.value === 'organizer') => {
-    // Accepting a team invitation comes first: that page is why they signed in.
-    if (stripLocale(next.value).startsWith('/join')) return navigateTo(next.value, { replace: true })
-    if (wantOrganizer || auth.isOrganizer.value) {
-      if (!auth.hasWorkspace.value) return navigateTo(localePath('/organizer/onboarding'), { replace: true })
-      return navigateTo(next.value || localePath('/organizer'), { replace: true })
-    }
-    return navigateTo(next.value || localePath('/'), { replace: true })
-  }
+  /** `wantOrganizer`: they chose it on the screen itself (the sign-up form), whatever the address says. */
+  const go = (wantOrganizer = false) => navigateTo(landing(next.value, wantOrganizer ? 'organizer' : route.query.as ? String(route.query.as) : undefined), { replace: true })
   return { next, kind, query, go }
 }

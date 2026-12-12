@@ -9,7 +9,7 @@ import { homeFor, roleLabel, routeAllowed, splitOrgPath, withOrg } from '~/compo
  *  - /organizer, /organizer/payouts, ...   (no organizer named: "Create event" links, old bookmarks,
  *                            links in emails) → the same page of the organizer being worked in
  *  - /organizer/onboarding   signed in, onboarding not finished yet
- *  - /auth/**                signed out only (someone already signed in goes where they belong)
+ *  - /auth/**                signed out only (someone already signed in goes where they belong: useLanding)
  * These pages render in the browser only (see routeRules), where the stored session lives.
  */
 export default defineNuxtRouteMiddleware(async (to) => {
@@ -17,6 +17,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const path = stripLocale(to.path)
   const inOrganizer = path === '/organizer' || path.startsWith('/organizer/')
   const inAuth = path.startsWith('/auth/')
+  noteSide(path) // where signing in leads next time
   if (!inOrganizer && !inAuth) return
 
   const auth = useAuth()
@@ -27,11 +28,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (inAuth) {
     if (!auth.signedIn.value) return
     // Already signed in: the sign-in screens have nothing to offer, so go where this person belongs.
-    const next = safeNext(to.query.next)
-    if (stripLocale(next).startsWith('/join')) return navigateTo(next, { replace: true }) // back to the invitation
-    const wantsOrganizer = auth.isOrganizer.value || to.query.as === 'organizer' || /^\/organizer(?![\w-])/.test(stripLocale(next))
-    if (wantsOrganizer) return navigateTo(auth.hasWorkspace.value ? next || localePath('/organizer') : onboarding, { replace: true })
-    return navigateTo(next || localePath('/'), { replace: true })
+    return navigateTo(useLanding()(safeNext(to.query.next), to.query.as ? String(to.query.as) : undefined), { replace: true })
   }
 
   if (!auth.signedIn.value) return navigateTo({ path: localePath('/auth/login'), query: { as: 'organizer', next: to.fullPath } }, { replace: true })

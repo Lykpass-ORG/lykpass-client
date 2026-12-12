@@ -10,21 +10,24 @@ const links = computed(() => [
   { id: 'saved', to: localePath('/saved'), label: t('site.nav.saved') },
   { id: 'tickets', to: localePath('/tickets'), label: t('site.nav.tickets') },
   { id: 'help', to: localePath('/support'), label: t('site.nav.help') },
-  // LykPass staff only: the platform's activity log.
-  ...(me.value && auth.isAdmin.value ? [{ id: 'admin', to: localePath('/admin/activity'), label: t('site.nav.admin') }] : []),
 ])
 // The session lives in the browser, so the header shows it only once mounted (the server always renders "Sign in").
 const auth = useAuth()
 const mounted = ref(false)
 onMounted(() => (mounted.value = true))
 const me = computed(() => (mounted.value && auth.signedIn.value ? auth.state.value.user : null))
-const account = computed(() => (me.value
-  ? { id: 'account', to: localePath(auth.isOrganizer.value ? '/organizer' : '/account'), label: auth.isOrganizer.value ? t('auth.nav.dashboard') : t('auth.nav.account') }
-  : { id: 'signin', to: localePath('/auth/login'), label: t('auth.nav.signIn') }))
+/** On the buyer's own pages the side (or the bar below) already leads to the tickets. */
+const inMine = computed(() => !!me.value && !!meLinkAt(stripLocale(route.path)))
+// Signing in brings people back to what they were looking at; from the front page, to their own Home.
+const signIn = computed(() => localePath({ path: '/auth/login', query: stripLocale(route.path) === '/' ? {} : { next: route.fullPath } }))
+// The way to the organizer side: a dashboard for those who have one, an invitation for everyone else.
+const organize = computed(() => ({ to: localePath('/organizer'), label: me.value && auth.hasWorkspace.value ? t('me.org.dashboard') : t('site.nav.createEvent') }))
 // The phone menu is a ticket: places to go on the body; the account and languages on the stub.
 const menuTop = computed(() => links.value.filter((l) => l.id !== 'saved' && l.id !== 'help'))
 // The desktop bar names only the two ways to browse; tickets has its own button there, and Saved and Help are in the footer.
-const barLinks = computed(() => links.value.filter((l) => l.id === 'discover' || l.id === 'online' || l.id === 'admin'))
+const barLinks = computed(() => links.value.filter((l) => l.id === 'discover' || l.id === 'online'))
+// Signing out is confirmed first: one stray tap in the account menu shouldn't end the session.
+const confirming = ref(false)
 watch(() => route.fullPath, () => (open.value = false))
 // While the menu is open the page behind it must not move. The lock goes on <html>, the element that scrolls
 // (it has its own overflow rule, so one on <body> never reaches the viewport).
@@ -50,15 +53,15 @@ onBeforeUnmount(() => { removeEventListener('keydown', onKey); wide?.removeEvent
         </ul>
       </div>
       <div class="flex items-center gap-1 sm:gap-2">
-        <LanguageSwitcher bare class="md:hidden" />
+        <!-- Signed in, phones have the language and the theme in the account menu instead. -->
+        <LanguageSwitcher v-if="!me" bare class="md:hidden" />
         <LanguageSwitcher class="max-md:hidden" />
         <ThemeToggle class="max-md:hidden" />
-        <NuxtLink :to="localePath('/organizer')" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint md:inline-flex">{{ t('site.nav.createEvent') }}</NuxtLink>
+        <NuxtLink :to="organize.to" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint md:inline-flex">{{ organize.label }}</NuxtLink>
         <NotificationBell v-if="me" button-class="h-11 w-11" :all="localePath('/notifications')" />
-        <!-- On phones the bar keeps only the language flag and the bell; tickets, the account, theme and Create event live in the menu or on wider screens. -->
-        <NuxtLink v-if="me" :to="account.to" :aria-label="account.label" :title="account.label" class="shrink-0 rounded-full max-md:hidden ring-2 ring-transparent transition-shadow hover:ring-ink/25"><UiAvatar :avatar="me.avatar" :name="me.full_name || me.email" class="h-10 w-10 text-sm" /></NuxtLink>
-        <NuxtLink v-else :to="account.to" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint lg:inline-flex">{{ account.label }}</NuxtLink>
-        <UiAppButton :to="localePath('/tickets')" class="shrink-0 max-md:!hidden"><Ticket class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden />{{ t('site.nav.tickets') }}</UiAppButton>
+        <MeAccountMenu v-if="me" @sign-out="confirming = true" />
+        <NuxtLink v-else :to="signIn" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint lg:inline-flex">{{ t('auth.nav.signIn') }}</NuxtLink>
+        <UiAppButton v-if="!inMine" :to="localePath('/tickets')" class="shrink-0 max-md:!hidden"><Ticket class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden />{{ t('site.nav.tickets') }}</UiAppButton>
         <button type="button" class="group grid h-11 w-11 shrink-0 place-items-center rounded-ctl text-ink xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">
           <span class="relative block h-3 w-5" aria-hidden="true">
             <span class="absolute inset-x-0 top-0 h-[2px] rounded-full bg-current transition-transform duration-300 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-[5px] rotate-45' : ''" />
@@ -79,10 +82,13 @@ onBeforeUnmount(() => { removeEventListener('keydown', onKey); wide?.removeEvent
       <div class="on-ink relative shrink-0 bg-night px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-7 text-white transition-[opacity,transform] duration-500 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'" :style="{ transitionDelay: open ? '200ms' : '0ms' }">
         <span class="ticket-notch ticket-notch-l -top-[7px]" aria-hidden="true" /><span class="ticket-notch ticket-notch-r -top-[7px]" aria-hidden="true" />
         <span class="absolute inset-x-4 top-0 border-t-[1.5px] border-dashed border-white/25" aria-hidden="true" />
-        <NuxtLink :to="account.to" class="flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-ctl bg-white px-3 py-2 text-center text-sm font-medium leading-tight text-night transition-colors duration-150 hover:bg-white/90"><UiAvatar v-if="me" :avatar="me.avatar" :name="me.full_name || me.email" class="h-6 w-6 shrink-0 text-[0.65rem]" /><span class="min-w-0 [overflow-wrap:anywhere]">{{ account.label }}</span></NuxtLink>
-
+        <div class="grid gap-2.5" :class="me ? '' : 'grid-cols-2'">
+          <NuxtLink v-if="!me" :to="signIn" class="flex min-h-12 min-w-0 items-center justify-center rounded-ctl bg-white px-3 py-2 text-center text-sm font-medium leading-tight text-night transition-colors duration-150 [overflow-wrap:anywhere] hover:bg-white/90">{{ t('auth.nav.signIn') }}</NuxtLink>
+          <NuxtLink :to="organize.to" class="flex min-h-12 min-w-0 items-center justify-center rounded-ctl px-3 py-2 text-center text-sm font-medium leading-tight transition-colors duration-150 [overflow-wrap:anywhere]" :class="me ? 'bg-white text-night hover:bg-white/90' : 'ring-1 ring-inset ring-white/30 hover:bg-white/10'">{{ organize.label }}</NuxtLink>
+        </div>
         <LanguageSwitcher inline on-ink class="mt-5" />
       </div>
     </div>
+    <AuthSignOutDialog v-model:open="confirming" @done="navigateTo(localePath('/'))" />
   </header>
 </template>

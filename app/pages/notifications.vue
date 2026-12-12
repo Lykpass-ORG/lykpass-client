@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Everything the bell has said, a page at a time (see <NotificationsAll>). Signed in only.
+definePageMeta({ layout: 'me' })
 const { t } = useI18n()
 useHead(() => ({ title: `${t('notifications.title')} · Lykpass` }))
 const auth = useAuth()
@@ -14,9 +15,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-3xl space-y-6 px-5 pb-16 pt-8 sm:px-8">
+  <div class="max-w-[52rem] space-y-6 px-5 pb-16 pt-8 max-lg:mx-auto sm:px-8 lg:pt-10">
     <header class="min-w-0">
-      <h1 class="font-display text-3xl font-semibold sm:text-4xl">{{ t('notifications.title') }}</h1>
+      <h1 class="font-display text-4xl font-semibold leading-none [overflow-wrap:anywhere] sm:text-5xl">{{ t('notifications.title') }}</h1>
       <p class="mt-1 max-w-2xl text-mute">{{ t('notifications.all.intro') }}</p>
     </header>
     <div v-if="!ready" class="h-40 animate-pulse rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')" />

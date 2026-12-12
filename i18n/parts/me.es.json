@@ -1,0 +1,75 @@
+{
+  "me": {
+    "nav": {
+      "label": "Tu cuenta",
+      "home": "Inicio",
+      "tickets": "Mis entradas",
+      "saved": "Guardados",
+      "settings": "Ajustes",
+      "waiting": "{n} reserva próxima | {n} reservas próximas"
+    },
+    "home": {
+      "title": "Inicio",
+      "hi": "Hola, {name}",
+      "hello": "Hola",
+      "status": {
+        "now": "Tu evento está en marcha ahora mismo. ¡Disfrútalo!",
+        "next": "Tu próximo evento es {when}.",
+        "none": "No tienes nada a la vista. Es buen momento para buscar un plan.",
+        "first": "Cuando reserves un evento, tu entrada aparecerá aquí, lista para la puerta."
+      },
+      "failed": "No hemos podido cargar tus eventos.",
+      "nextEvent": "Tu próximo evento",
+      "now": "En marcha",
+      "show": "Mostrar entrada | Mostrar {n} entradas",
+      "showFor": "Mostrar tu entrada para {title}",
+      "tapCode": "Toca para ampliar",
+      "eventPage": "Página del evento",
+      "details": "Detalles de la reserva",
+      "online": "Evento en línea",
+      "nTickets": "{n} entrada | {n} entradas",
+      "comingUp": "También próximamente",
+      "allTickets": "Todas mis entradas",
+      "pastTickets": "Eventos pasados",
+      "savedTitle": "Guardados para más tarde",
+      "allSaved": "Todos los guardados",
+      "findTitle": "Encuentra tu próximo evento",
+      "browse": "Explorar eventos",
+      "missing": "¿Ya reservaste y no la ves? Ábrela con tu número de reserva."
+    },
+    "notice": {
+      "label": "Requiere tu atención",
+      "pay": "Termina de pagar {title}",
+      "refunding": "Tu reembolso de {title} está en camino",
+      "refunded": "Tu reembolso de {title} se ha enviado",
+      "off": "{title} se ha cancelado",
+      "view": "Ver la reserva",
+      "dismiss": "Ocultar este aviso sobre {title}"
+    },
+    "door": {
+      "title": "Entrada para {title}",
+      "tip": "Sube el brillo de la pantalla y acerca el código al lector.",
+      "open": "Ver a pantalla completa",
+      "scanned": "Ya escaneada, a las {time}"
+    },
+    "org": {
+      "title": "Organización",
+      "dashboard": "Panel de organizador",
+      "open": "Abrir el panel de {org}, {role}",
+      "more": "{n} más | {n} más",
+      "create": "Crear un evento",
+      "createHint": "Vende entradas con esta misma cuenta.",
+      "finish": "Terminar la configuración",
+      "finishHint": "Tu perfil de organizador está casi listo.",
+      "buyerSide": "Mis entradas y mi cuenta"
+    },
+    "menu": {
+      "open": "Menú de tu cuenta",
+      "unread": "{n} sin leer en tus organizadores | {n} sin leer en tus organizadores"
+    },
+    "find": {
+      "title": "¿Reservaste con otro correo?",
+      "body": "Abre esa reserva con su número."
+    }
+  }
+}

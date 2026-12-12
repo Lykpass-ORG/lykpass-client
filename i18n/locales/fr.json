@@ -1886,6 +1886,79 @@
       "allTitle": "Vous désabonner de tous les organisateurs ?"
     }
   },
+  "me": {
+    "nav": {
+      "label": "Votre compte",
+      "home": "Accueil",
+      "tickets": "Mes billets",
+      "saved": "Favoris",
+      "settings": "Paramètres",
+      "waiting": "{n} réservation à venir | {n} réservations à venir"
+    },
+    "home": {
+      "title": "Accueil",
+      "hi": "Bonjour {name}",
+      "hello": "Bonjour",
+      "status": {
+        "now": "Votre événement a lieu en ce moment. Profitez-en !",
+        "next": "Votre prochain événement a lieu {when}.",
+        "none": "Vous n’avez rien de prévu. C’est le moment de trouver une sortie.",
+        "first": "Quand vous réservez un événement, votre billet apparaît ici, prêt pour l’entrée."
+      },
+      "failed": "Impossible de charger vos événements.",
+      "nextEvent": "Votre prochain événement",
+      "now": "En cours",
+      "show": "Afficher le billet | Afficher les {n} billets",
+      "showFor": "Afficher votre billet pour {title}",
+      "tapCode": "Toucher pour agrandir",
+      "eventPage": "Page de l’événement",
+      "details": "Détails de la réservation",
+      "online": "Événement en ligne",
+      "nTickets": "{n} billet | {n} billets",
+      "comingUp": "Également à venir",
+      "allTickets": "Tous mes billets",
+      "pastTickets": "Événements passés",
+      "savedTitle": "Enregistrés pour plus tard",
+      "allSaved": "Tous les favoris",
+      "findTitle": "Trouvez votre prochain événement",
+      "browse": "Parcourir les événements",
+      "missing": "Déjà réservé, mais rien ici ? Ouvrez-la avec votre numéro de réservation."
+    },
+    "notice": {
+      "label": "À vérifier",
+      "pay": "Terminez le paiement pour {title}",
+      "refunding": "Votre remboursement pour {title} est en route",
+      "refunded": "Votre remboursement pour {title} a été envoyé",
+      "off": "{title} a été annulé",
+      "view": "Voir la réservation",
+      "dismiss": "Masquer cet avis sur {title}"
+    },
+    "door": {
+      "title": "Billet pour {title}",
+      "tip": "Augmentez la luminosité de l’écran et présentez le code au scanner.",
+      "open": "Afficher en plein écran",
+      "scanned": "Déjà scanné, à {time}"
+    },
+    "org": {
+      "title": "Organisation",
+      "dashboard": "Tableau de bord organisateur",
+      "open": "Ouvrir le tableau de bord de {org}, {role}",
+      "more": "{n} autre | {n} autres",
+      "create": "Créer un événement",
+      "createHint": "Vendez des billets avec ce même compte.",
+      "finish": "Terminer la configuration",
+      "finishHint": "Votre profil organisateur est presque prêt.",
+      "buyerSide": "Mes billets et mon compte"
+    },
+    "menu": {
+      "open": "Menu de votre compte",
+      "unread": "{n} non lu pour vos organisateurs | {n} non lus pour vos organisateurs"
+    },
+    "find": {
+      "title": "Réservé avec une autre adresse e-mail ?",
+      "body": "Ouvrez cette réservation avec son numéro."
+    }
+  },
   "notifications": {
     "title": "Notifications",
     "unread": "Notifications, {n} non lues",

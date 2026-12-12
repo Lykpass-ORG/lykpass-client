@@ -1886,6 +1886,79 @@
       "allTitle": "Unsubscribe from all organizers?"
     }
   },
+  "me": {
+    "nav": {
+      "label": "Your account",
+      "home": "Home",
+      "tickets": "My tickets",
+      "saved": "Saved",
+      "settings": "Settings",
+      "waiting": "{n} booking coming up | {n} bookings coming up"
+    },
+    "home": {
+      "title": "Home",
+      "hi": "Hi, {name}",
+      "hello": "Hi there",
+      "status": {
+        "now": "Your event is on right now. Enjoy it!",
+        "next": "Your next event is {when}.",
+        "none": "You have nothing coming up. Time to find something good.",
+        "first": "When you book an event, your ticket shows up here, ready for the door."
+      },
+      "failed": "We couldn't load your events.",
+      "nextEvent": "Your next event",
+      "now": "On now",
+      "show": "Show ticket | Show {n} tickets",
+      "showFor": "Show your ticket for {title}",
+      "tapCode": "Tap to enlarge",
+      "eventPage": "Event page",
+      "details": "Booking details",
+      "online": "Online event",
+      "nTickets": "{n} ticket | {n} tickets",
+      "comingUp": "Also coming up",
+      "allTickets": "All my tickets",
+      "pastTickets": "Past events",
+      "savedTitle": "Saved for later",
+      "allSaved": "All saved",
+      "findTitle": "Find your next event",
+      "browse": "Browse events",
+      "missing": "Booked already and can't see it? Open it with your booking ID."
+    },
+    "notice": {
+      "label": "Needs your attention",
+      "pay": "Finish paying for {title}",
+      "refunding": "Your refund for {title} is on its way",
+      "refunded": "Your refund for {title} was sent",
+      "off": "{title} was cancelled",
+      "view": "See the booking",
+      "dismiss": "Hide this notice about {title}"
+    },
+    "door": {
+      "title": "Ticket for {title}",
+      "tip": "Turn your screen brightness up and hold the code to the scanner.",
+      "open": "Show full screen",
+      "scanned": "Already scanned, at {time}"
+    },
+    "org": {
+      "title": "Organizing",
+      "dashboard": "Organizer dashboard",
+      "open": "Open the {org} dashboard, {role}",
+      "more": "{n} more | {n} more",
+      "create": "Create an event",
+      "createHint": "Sell tickets with this same account.",
+      "finish": "Finish setting up",
+      "finishHint": "Your organizer profile is almost ready.",
+      "buyerSide": "My tickets and account"
+    },
+    "menu": {
+      "open": "Your account menu",
+      "unread": "{n} unread for your organizers | {n} unread for your organizers"
+    },
+    "find": {
+      "title": "Booked with another email?",
+      "body": "Open that booking with its ID."
+    }
+  },
   "notifications": {
     "title": "Notifications",
     "unread": "Notifications, {n} unread",

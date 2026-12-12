@@ -23,13 +23,14 @@ export function useNotificationView() {
   const { t } = useI18n()
   const auth = useAuth()
   const orgPath = useOrgPath()
-  const { markRead } = useNotifications()
+  const { markRead, scope } = useNotifications()
 
   const lookOf = (n: ApiNotification) => looks[n.category] ?? { icon: Bell, tone: 'bg-grp text-ink' }
 
   /** Where a notification leads, when there is somewhere useful to go. */
   const target = (n: ApiNotification): { path: string; query?: Record<string, string> } | null => {
-    if (n.category === 'security') return { path: auth.hasWorkspace.value ? '/organizer/settings' : '/account', query: { tab: 'security' } }
+    // The same account either way: stay on the side the bell was opened from.
+    if (n.category === 'security') return { path: scope() ? '/organizer/settings' : '/account/settings', query: { tab: 'security' } }
     if (n.type === 'team.invitation_accepted' || n.type === 'team.member_left') return { path: '/organizer/team' }
     if (n.type === 'team.role_changed' || n.type === 'organizer.profile_created') return { path: '/organizer' }
     if (n.type.startsWith('payouts.') || n.type.startsWith('verification.')) return { path: '/organizer/payouts/accounts' } // all about the account

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { CheckCircle2, TriangleAlert, X } from 'lucide-vue-next'
+/** `lifted`: the page has a bar along the bottom up to wide screens (layouts/me.vue). */
+defineProps<{ lifted?: boolean }>()
 const { t } = useI18n()
 const list = useToasts()
 const { dismiss } = useToast()
@@ -8,7 +10,7 @@ const { dismiss } = useToast()
 <template>
   <Teleport to="body">
     <!-- z-[126]: above dialogs (120) and open pickers (125), below confirm/idle prompts (130+). -->
-    <div class="pointer-events-none fixed inset-x-0 bottom-20 z-[126] flex flex-col items-center gap-2 px-4 sm:bottom-6" aria-live="polite">
+    <div class="pointer-events-none fixed inset-x-0 bottom-20 z-[126] flex flex-col items-center gap-2 px-4" :class="lifted ? 'lg:bottom-6' : 'sm:bottom-6'" aria-live="polite">
       <TransitionGroup name="toast">
         <div v-for="item in list" :key="item.id" class="pointer-events-auto flex max-w-full items-center gap-3 rounded-card bg-night py-3 pl-4 pr-2 text-sm text-white shadow-lift max-sm:py-2 sm:max-w-md" role="status">
           <component :is="item.tone === 'ok' ? CheckCircle2 : TriangleAlert" class="h-4 w-4 shrink-0" :class="item.tone === 'ok' ? 'text-ok' : 'text-warn'" aria-hidden />

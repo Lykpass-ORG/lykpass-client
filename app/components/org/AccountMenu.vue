@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, Check, ChevronRight, ChevronsUpDown, ExternalLink, MessageCircleQuestionMark, LogOut, Plus, Search, Settings, X } from 'lucide-vue-next'
+import { ArrowLeft, Check, ChevronRight, ChevronsUpDown, ExternalLink, MessageCircleQuestionMark, LogOut, Plus, Search, Settings, Ticket, X } from 'lucide-vue-next'
 import { homeFor, orgRel, roleLabel, routeAllowed, type OrgRole } from '~/composables/useOrgNav'
 import type { ApiWorkspace } from '~/utils/api'
 const props = withDefaults(defineProps<{ name?: string; sub?: string; initial?: string; roles?: boolean; switcher?: boolean }>(), { name: undefined, sub: undefined, initial: undefined })
@@ -201,6 +201,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
 
                 <div class="mt-5 overflow-hidden rounded-card bg-grp">
                   <button type="button" role="menuitem" :class="row" @click="go('/organizer/settings')"><Settings class="h-5 w-5 shrink-0 text-mute" aria-hidden /><span class="min-w-0 flex-1 truncate">{{ t('org.nav.settings') }}</span><ChevronRight class="h-4 w-4 shrink-0 text-mute/70" aria-hidden /></button>
+                  <button type="button" role="menuitem" :class="[row, 'border-t border-sep']" @click="go('/account')"><Ticket class="h-5 w-5 shrink-0 text-mute" aria-hidden /><span class="min-w-0 flex-1 truncate">{{ t('me.org.buyerSide') }}</span><ChevronRight class="h-4 w-4 shrink-0 text-mute/70" aria-hidden /></button>
                   <button type="button" role="menuitem" :class="[row, 'border-t border-sep']" @click="go('/')"><ExternalLink class="h-5 w-5 shrink-0 text-mute" aria-hidden /><span class="min-w-0 flex-1 truncate">{{ t('org.nav.viewSite') }}</span><ChevronRight class="h-4 w-4 shrink-0 text-mute/70" aria-hidden /></button>
                   <button type="button" role="menuitem" :class="[row, 'border-t border-sep']" @click="go('/support')"><MessageCircleQuestionMark class="h-5 w-5 shrink-0 text-mute" aria-hidden /><span class="min-w-0 flex-1 truncate">{{ t('org.nav.help') }}</span><ChevronRight class="h-4 w-4 shrink-0 text-mute/70" aria-hidden /></button>
                 </div>
@@ -287,6 +288,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
             <!-- Always visible, whatever the height of the list above. -->
             <div class="shrink-0 border-t border-sep p-1.5">
               <button type="button" role="menuitem" :class="item" @click="go('/organizer/settings')"><Settings class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="min-w-0 truncate">{{ t('org.nav.settings') }}</span></button>
+              <button type="button" role="menuitem" :class="item" @click="go('/account')"><Ticket class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="min-w-0 truncate">{{ t('me.org.buyerSide') }}</span></button>
               <button type="button" role="menuitem" :class="item" @click="go('/')"><ExternalLink class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="min-w-0 truncate">{{ t('org.nav.viewSite') }}</span></button>
               <button type="button" role="menuitem" :class="item" @click="go('/support')"><MessageCircleQuestionMark class="h-4 w-4 shrink-0 text-mute" aria-hidden /><span class="min-w-0 truncate">{{ t('org.nav.help') }}</span></button>
               <button type="button" role="menuitem" :class="[item, 'text-bad hover:bg-bad-tint focus-visible:bg-bad-tint']" aria-haspopup="dialog" @click="askSignOut"><LogOut class="h-4 w-4 shrink-0" aria-hidden /> {{ t('org.account.signOut') }}</button>

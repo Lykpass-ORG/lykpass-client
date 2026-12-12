@@ -329,6 +329,13 @@ export interface ApiOrder {
   tickets: ApiTicket[]; refund_reason: ApiRefundReason | null; created_at: string; paid_at: string | null; refunded_at: string | null
   /** When the refund started; `refunded_at` once the money was sent. */ refund_requested_at?: string | null
 }
+/** GET /orders/overview: where a buyer goes next (the soonest few, with their tickets), and what needs them. */
+export interface ApiOrdersOverview {
+  upcoming: ApiOrder[]
+  /** All of those, counted up to 99. */ upcoming_count: number
+  /** A payment still open, a refund on its way, a cancelled event. */ attention: ApiOrder[]
+  /** Any order for an event that is over. */ has_past: boolean
+}
 /** A ticket on an event's guest list (GET /organizers/me/events/{id}/attendees). */
 export interface ApiAttendee {
   ticket_id: string; order_id: string; reference: string; number: number; holder_name: string; buyer_name: string; buyer_email: string

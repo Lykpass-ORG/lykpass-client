@@ -15,6 +15,9 @@ const conn = useConnection()
 const open = ref(false)
 const rest = computed(() => route.path.replace(/^\/[a-z]{2}(?=\/|$)/, ''))
 const readable = computed(() => /^\/(?:tickets|orders)(?:\/|$)/.test(rest.value))
+const auth = useAuth()
+/** The buyer's pages have a bar along the bottom up to wide screens: the tag sits above it. */
+const lifted = computed(() => auth.signedIn.value && !!meLinkAt(rest.value))
 const own = computed(() => /^\/organizer(?:\/|$)/.test(rest.value))
 
 watch(() => conn.offline.value, (off) => {
@@ -46,8 +49,8 @@ onBeforeUnmount(() => { removeEventListener('keydown', onKey); document.document
   </Transition>
   <Transition name="pop">
     <button
-      v-if="tag" type="button"
-      class="pop-panel fixed bottom-4 left-1/2 z-[150] flex -translate-x-1/2 items-center gap-2 rounded-full bg-night py-2 pl-3 pr-4 text-sm font-medium text-white shadow-lift ring-1 ring-white/10 transition-colors hover:bg-night-2"
+      v-if="tag" type="button" :class="lifted ? 'bottom-20 lg:bottom-4' : 'bottom-4'"
+      class="pop-panel fixed left-1/2 z-[150] flex -translate-x-1/2 items-center gap-2 rounded-full bg-night py-2 pl-3 pr-4 text-sm font-medium text-white shadow-lift ring-1 ring-white/10 transition-colors hover:bg-night-2"
       :aria-label="t('status.offline.tag')" @click="open = true"
     >
       <CloudOff class="h-4 w-4 text-brand" aria-hidden />{{ t('status.offline.tag') }}

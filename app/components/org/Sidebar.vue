@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, ExternalLink, PanelLeftClose, PanelLeftOpen, X } from 'lucide-vue-next'
+import { ChevronDown, ExternalLink, PanelLeftClose, PanelLeftOpen, X, Ticket } from 'lucide-vue-next'
 const props = withDefaults(defineProps<{ sections?: NavSection[]; help?: OrgLink; chip?: string; role?: string }>(), { chip: '' })
 const { t } = useI18n()
 const orgPath = useOrgPath()
@@ -66,6 +66,7 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
 
       <div class="shrink-0 space-y-px border-t border-sep p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-[0.9rem]">
         <NuxtLink :to="orgPath(helpLink.href)" class="flex h-9 items-center max-lg:h-11 active:bg-tint gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t(helpLink.name) : undefined" @mouseenter="showTip($event, t(helpLink.name))" @mouseleave="tip = null"><component :is="helpLink.icon" class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t(helpLink.name) }}</span></NuxtLink>
+        <NuxtLink :to="orgPath('/account')" class="flex h-9 items-center max-lg:h-11 active:bg-tint gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t('me.org.buyerSide') : undefined" @mouseenter="showTip($event, t('me.org.buyerSide'))" @mouseleave="tip = null"><Ticket class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t('me.org.buyerSide') }}</span></NuxtLink>
         <NuxtLink :to="orgPath('/')" class="flex h-9 items-center max-lg:h-11 active:bg-tint gap-2.5 whitespace-nowrap rounded-lg pl-3.5 pr-2.5 text-ink-2 hover:bg-tint" :aria-label="minimized ? t('org.nav.viewSite') : undefined" @mouseenter="showTip($event, t('org.nav.viewSite'))" @mouseleave="tip = null"><ExternalLink class="h-[1.15rem] w-[1.15rem] shrink-0 text-mute" :stroke-width="1.5" aria-hidden /><span :class="minimized ? 'lg:opacity-0' : ''" class="transition-opacity duration-200">{{ t('org.nav.viewSite') }}</span></NuxtLink>
       </div>
     </aside>
