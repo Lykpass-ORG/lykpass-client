@@ -9,7 +9,7 @@ import type { ApiOrder } from '~/utils/api'
  *
  * Opens for the signed-in owner and for whoever holds the order's key: a buyer without an account, on the
  * device they bought on or from a link in their email (`?key=`, kept on this device, then taken out of the
- * address). A paid order shows its tickets here too, and its PDF receipt is one tap away.
+ * address). A paid order shows its tickets here too, and its two PDFs, the receipt and the tickets, are one tap away.
  */
 definePageMeta({ layout: 'me' })
 const { t } = useI18n()
@@ -87,18 +87,18 @@ const cancel = async () => {
   } finally { cancelling.value = false }
 }
 
-/* The PDF receipt: the API hands out a link good for a few minutes, so one is asked for on each tap. */
-const fetchingReceipt = ref(false)
+/* The PDFs (the receipt, the tickets): the API hands out a link good for a few minutes, so one is asked for on each tap. */
+const fetching = ref<'receipt' | 'tickets' | ''>('')
 const hasReceipt = computed(() => !!order.value?.paid_at && ['PAID', 'REFUNDING', 'REFUNDED'].includes(order.value.status))
-const downloadReceipt = async () => {
-  if (!order.value || fetchingReceipt.value) return
-  fetchingReceipt.value = true
+const download = async (what: 'receipt' | 'tickets') => {
+  if (!order.value || fetching.value) return
+  fetching.value = what
   try {
-    const link = await api.receipt(order.value.id)
+    const link = await (what === 'receipt' ? api.receipt : api.ticketsPdf)(order.value.id)
     window.location.assign(link.url) // served as an attachment: the page stays where it is
   } catch (e) {
     toast.push(isApiError(e) && e.message ? e.message : t('order.loadFailed'), { tone: 'bad' })
-  } finally { fetchingReceipt.value = false }
+  } finally { fetching.value = '' }
 }
 const signupTo = computed(() => order.value
   ? localePath({ path: '/auth/signup', query: { email: order.value.buyer_email, name: order.value.buyer_name, as: 'attendee', next: route.fullPath } })
@@ -176,7 +176,7 @@ const when = computed(() => {
         <p v-if="state.more" class="mt-2 max-w-md text-sm max-sm:col-span-full sm:mx-auto">{{ state.more }}</p>
         <div class="mt-4 flex flex-wrap justify-center gap-2 empty:hidden max-sm:col-span-full max-sm:[&>*]:w-full sm:mt-5">
           <UiAppButton v-if="order.status === 'PAID' && order.tickets.length && !off" size="lg" @click="toTickets"><Ticket class="h-4 w-4" aria-hidden /> {{ t('order.showTickets', order.quantity) }}</UiAppButton>
-          <UiAppButton v-if="hasReceipt" variant="outline" size="lg" :class="order.status === 'PAID' && !off ? 'max-sm:!hidden' : ''" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ fetchingReceipt ? t('guest.order.receiptPreparing') : t('guest.order.receipt') }}</UiAppButton>
+          <UiAppButton v-if="hasReceipt" variant="outline" size="lg" :class="order.status === 'PAID' && !off ? 'max-sm:!hidden' : ''" :disabled="!!fetching" @click="download('receipt')"><Download class="h-4 w-4" aria-hidden /> {{ fetching === 'receipt' ? t('guest.order.receiptPreparing') : t('guest.order.receipt') }}</UiAppButton>
           <template v-if="order.status === 'PENDING' && !off">
             <UiAppButton v-if="order.payment?.url && (cancelledReturn || gaveUp)" size="lg" @click="resume"><CreditCard class="h-4 w-4" aria-hidden /> {{ t('order.pending.resume') }}</UiAppButton>
             <UiAppButton v-if="gaveUp" variant="outline" size="lg" :disabled="checking" @click="checkAgain">{{ t('order.pending.checkAgain') }}</UiAppButton>
@@ -197,7 +197,10 @@ const when = computed(() => {
             <UiAppButton variant="outline" :to="calendarUrl" target="_blank"><CalendarPlus class="h-4 w-4 shrink-0" aria-hidden /> <span class="sm:hidden">{{ t('me.home.short.calendar') }}</span><span class="max-sm:hidden">{{ t('tickets.addToCalendar') }}</span></UiAppButton>
             <UiAppButton v-if="directions" variant="outline" :to="directions" target="_blank"><MapPin class="h-4 w-4 shrink-0" aria-hidden /> <span class="sm:hidden">{{ t('me.home.short.directions') }}</span><span class="max-sm:hidden">{{ t('tickets.directions') }}</span></UiAppButton>
           </div>
-          <NuxtLink v-if="!guest" :to="localePath({ path: '/tickets', query: { order: order.id } })" class="mt-2 inline-flex min-h-11 items-center sm:mt-4 text-sm font-medium text-brand-ink underline-offset-4 hover:underline">{{ t('order.myTickets') }}</NuxtLink>
+          <div class="mt-2 flex flex-wrap items-center gap-x-5 sm:mt-4">
+            <button type="button" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand-ink underline-offset-4 hover:underline disabled:opacity-60" :disabled="!!fetching" @click="download('tickets')"><Download class="h-4 w-4 shrink-0" aria-hidden /> {{ fetching === 'tickets' ? t('guest.order.receiptPreparing') : t('guest.order.ticketsPdf') }}</button>
+            <NuxtLink v-if="!guest" :to="localePath({ path: '/tickets', query: { order: order.id } })" class="inline-flex min-h-11 items-center text-sm font-medium text-brand-ink underline-offset-4 hover:underline">{{ t('order.myTickets') }}</NuxtLink>
+          </div>
         </div>
         <TicketStub :order="order" :editable="upcoming" />
         <TicketDoor v-model:open="door" :event="order.event" :tickets="order.tickets" />
@@ -238,7 +241,7 @@ const when = computed(() => {
         </ul>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-4 py-4 max-sm:pb-2 sm:px-6">
           <p class="flex min-w-0 flex-1 basis-60 items-start gap-2 text-xs text-mute"><ReceiptText class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ hasReceipt ? t('guest.order.receiptNote', { email: order.buyer_email }) : t('order.receiptNote') }}</p>
-          <button v-if="hasReceipt" type="button" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-ink sm:min-h-10 underline-offset-4 hover:underline disabled:opacity-60" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ t('guest.order.receiptPdf') }}</button>
+          <button v-if="hasReceipt" type="button" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-ink sm:min-h-10 underline-offset-4 hover:underline disabled:opacity-60" :disabled="!!fetching" @click="download('receipt')"><Download class="h-4 w-4" aria-hidden /> {{ t('guest.order.receiptPdf') }}</button>
         </div>
       </section>
     </template>

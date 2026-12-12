@@ -1555,6 +1555,7 @@
       "receiptNumber": "Receipt no.",
       "receiptNote": "Your receipt was emailed to {email} as a PDF. You can download it here at any time.",
       "tickets": "Your ticket | Your {n} tickets",
+      "ticketsPdf": "Tickets (PDF)",
       "ticketsBody": "Show the code at the door, on your phone or printed.",
       "ticketsBodyGuest": "Show the code at the door, on your phone or printed. They are also in the email sent to {email}.",
       "accountTitle": "Keep your tickets in one place",

@@ -29,6 +29,7 @@
       "receiptNumber": "Beleg-Nr.",
       "receiptNote": "Dein Beleg wurde dir als PDF an {email} geschickt. Du kannst ihn hier jederzeit herunterladen.",
       "tickets": "Dein Ticket | Deine {n} Tickets",
+      "ticketsPdf": "Tickets (PDF)",
       "ticketsBody": "Zeig den Code am Einlass, auf dem Handy oder ausgedruckt.",
       "ticketsBodyGuest": "Zeig den Code am Einlass, auf dem Handy oder ausgedruckt. Du findest sie auch in der E-Mail an {email}.",
       "accountTitle": "Alle Tickets an einem Ort",

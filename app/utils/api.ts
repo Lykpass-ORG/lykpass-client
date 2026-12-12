@@ -294,8 +294,8 @@ export interface ApiOrderItemInput { tier_id: string; quantity: number }
 /** POST /orders: `accept_terms` must be true; `buyer_name` left out is the account's name. */
 /** Signed out (no account), `buyer_name` and `buyer_email` are required; signed in, the account's email is used. */
 export interface ApiOrderInput { event_id: string; items: ApiOrderItemInput[]; buyer_name?: string; buyer_email?: string; accept_terms: boolean; /** They ticked the box for the organizer's emails. */ marketing_opt_in?: boolean; /** An organizer's coupon code, as the quote accepted it. */ coupon?: string }
-/** GET /orders/{id}/receipt: the PDF, good until `expires_at` (a few minutes). */
-export interface ApiReceiptLink { url: string; filename: string; expires_at: string }
+/** GET /orders/{id}/receipt and /orders/{id}/tickets: one PDF each, good until `expires_at` (a few minutes). */
+export interface ApiDocumentLink { url: string; filename: string; expires_at: string }
 /** One line of an order: `unit_price` is the full price, `discount` what a coupon takes off the line, `fee` the line's service fee. */
 export interface ApiOrderLine { tier_id: string | null; name: string; group_size: number; quantity: number; unit_price: number; unit_fee: number; discount: number; fee: number; amount: number }
 /** The code sent with a quote. Not `applied`: `message` says why, in the reader's language. */

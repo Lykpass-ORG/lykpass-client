@@ -1,5 +1,5 @@
 import type {
-  ApiAttendee, ApiCheckIn, ApiEventSales, ApiOrder, ApiOrderInput, ApiOrderItemInput, ApiOrderStatus, ApiOrganizerOrder, ApiPagination, ApiQuote, ApiReceiptLink, ApiTicket,
+  ApiAttendee, ApiCheckIn, ApiEventSales, ApiOrder, ApiOrderInput, ApiOrderItemInput, ApiOrderStatus, ApiOrganizerOrder, ApiPagination, ApiQuote, ApiDocumentLink, ApiTicket,
 } from '~/utils/api'
 
 /**
@@ -37,7 +37,9 @@ export function useTicketsApi() {
     refresh: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/refresh`, undefined, 'optional', orderKeyHeaders(id))).data,
     cancel: async (id: string) => (await api.post<ApiOrder>(`/orders/${id}/cancel`, undefined, 'optional', orderKeyHeaders(id))).data,
     /** A short-lived link to the order's PDF receipt, in the language it was bought in. Fetch one per download. */
-    receipt: async (id: string) => (await api.get<ApiReceiptLink>(`/orders/${id}/receipt`, 'optional', orderKeyHeaders(id))).data,
+    receipt: async (id: string) => (await api.get<ApiDocumentLink>(`/orders/${id}/receipt`, 'optional', orderKeyHeaders(id))).data,
+    /** The same for a PDF of its tickets, with the names on them now: only while they let people in (`TICKETS_NOT_VALID`). */
+    ticketsPdf: async (id: string) => (await api.get<ApiDocumentLink>(`/orders/${id}/tickets`, 'optional', orderKeyHeaders(id))).data,
     /**
      * One booking by its ID (the six characters on the receipt and the ticket). Your own opens at once; any other
      * needs the email it was made with (`BOOKING_EMAIL_REQUIRED`), and its key is then kept on this device.

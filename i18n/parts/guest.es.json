@@ -29,6 +29,7 @@
       "receiptNumber": "N.º de recibo",
       "receiptNote": "Te enviamos el recibo en PDF a {email}. También puedes descargarlo aquí cuando quieras.",
       "tickets": "Tu entrada | Tus {n} entradas",
+      "ticketsPdf": "Entradas (PDF)",
       "ticketsBody": "Muestra el código en la entrada, en el móvil o impreso.",
       "ticketsBodyGuest": "Muestra el código en la entrada, en el móvil o impreso. También están en el correo enviado a {email}.",
       "accountTitle": "Todas tus entradas en un solo lugar",

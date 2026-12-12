@@ -29,6 +29,7 @@
       "receiptNumber": "N° de reçu",
       "receiptNote": "Votre reçu vous a été envoyé en PDF à {email}. Vous pouvez aussi le télécharger ici à tout moment.",
       "tickets": "Votre billet | Vos {n} billets",
+      "ticketsPdf": "Billets (PDF)",
       "ticketsBody": "Présentez le code à l’entrée, sur votre téléphone ou imprimé.",
       "ticketsBodyGuest": "Présentez le code à l’entrée, sur votre téléphone ou imprimé. Ils figurent aussi dans l’e-mail envoyé à {email}.",
       "accountTitle": "Tous vos billets au même endroit",
