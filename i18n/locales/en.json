@@ -1669,6 +1669,7 @@
     "stats": {
       "subscribers": "Subscribers",
       "new30": "{n} new in the last 30 days",
+      "waiting": "{n} waiting to confirm | {n} waiting to confirm",
       "optedOut": "Opted out",
       "out30": "{n} in the last 30 days",
       "today": "Emails left today",
@@ -1760,7 +1761,7 @@
     "grow": {
       "title": "No subscribers yet",
       "body": "The law only allows marketing emails to people who said yes, so addresses can't be added by hand. Here is how people join:",
-      "checkout": "At checkout: buyers can tick a box to get your emails.",
+      "checkout": "At checkout: buyers can tick a box to get your emails. Without an account, they then confirm with the button in their ticket email.",
       "page": "On your public page: anyone can sign up there. Share the link on your channels.",
       "copy": "Copy sign-up link",
       "copied": "Link copied"
@@ -1806,7 +1807,8 @@
       "SUBSCRIBED": "Subscribed",
       "UNSUBSCRIBED": "Opted out",
       "search": "Search name or email",
-      "pending": "{n} more person hasn't confirmed their email yet. | {n} more people haven't confirmed their email yet.",
+      "pending": "{n} person is waiting to confirm | {n} people are waiting to confirm",
+      "pendingWhy": "They signed up without being signed in, so we asked them to press a button in their email: the ticket email after a booking. Nobody can sign up someone else this way. Once they press it, they appear here by themselves. The button works for 14 days.",
       "why": "Why people left",
       "since": "Since {date}",
       "left": "Left on {date}",
@@ -1878,7 +1880,7 @@
     },
     "checkout": {
       "title": "News from {name}",
-      "confirmLater": "We'll send you one email to confirm this after you book."
+      "confirmLater": "Last step after you book: press “Confirm my address” in your ticket email. Until then you won't get any news."
     },
     "account": {
       "title": "News from organizers",

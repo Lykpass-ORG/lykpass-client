@@ -1669,6 +1669,7 @@
     "stats": {
       "subscribers": "Abonnenten",
       "new30": "{n} neu in den letzten 30 Tagen",
+      "waiting": "{n} noch nicht bestätigt | {n} noch nicht bestätigt",
       "optedOut": "Abgemeldet",
       "out30": "{n} in den letzten 30 Tagen",
       "today": "Heute noch möglich",
@@ -1760,7 +1761,7 @@
     "grow": {
       "title": "Noch keine Abonnenten",
       "body": "Marketing-E-Mails sind nur an Personen erlaubt, die Ja gesagt haben. Deshalb kannst du keine Adressen von Hand eintragen. So kommen Leute dazu:",
-      "checkout": "Beim Bezahlen: Käufer können ein Kästchen für deine E-Mails ankreuzen.",
+      "checkout": "Beim Bezahlen: Käufer können ein Kästchen für deine E-Mails ankreuzen. Ohne Konto bestätigen sie das danach mit dem Button in ihrer Ticket-E-Mail.",
       "page": "Auf deiner öffentlichen Seite: Dort können sich alle anmelden. Teil den Link auf deinen Kanälen.",
       "copy": "Anmeldelink kopieren",
       "copied": "Link kopiert"
@@ -1806,7 +1807,8 @@
       "SUBSCRIBED": "Angemeldet",
       "UNSUBSCRIBED": "Abgemeldet",
       "search": "Name oder E-Mail suchen",
-      "pending": "{n} weitere Person hat ihre E-Mail noch nicht bestätigt. | {n} weitere Personen haben ihre E-Mail noch nicht bestätigt.",
+      "pending": "{n} Person hat noch nicht bestätigt | {n} Personen haben noch nicht bestätigt",
+      "pendingWhy": "Sie waren bei der Anmeldung nicht eingeloggt. Deshalb bitten wir sie, einen Button in ihrer E-Mail zu drücken: nach einer Buchung in der Ticket-E-Mail. So kann niemand eine fremde Adresse anmelden. Danach erscheinen sie hier von selbst. Der Button funktioniert 14 Tage lang.",
       "why": "Warum sich Leute abgemeldet haben",
       "since": "Seit {date}",
       "left": "Abgemeldet am {date}",
@@ -1878,7 +1880,7 @@
     },
     "checkout": {
       "title": "Neuigkeiten von {name}",
-      "confirmLater": "Nach der Buchung schicken wir dir eine E-Mail, mit der du das bestätigst."
+      "confirmLater": "Letzter Schritt nach der Buchung: Drücke in deiner Ticket-E-Mail auf „Meine Adresse bestätigen“. Vorher bekommst du keine Neuigkeiten."
     },
     "account": {
       "title": "Neuigkeiten von Veranstaltern",

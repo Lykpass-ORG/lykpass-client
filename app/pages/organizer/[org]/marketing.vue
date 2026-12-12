@@ -44,6 +44,8 @@ const onSent = () => { tab.value = 'sent'; void load() }
 const { slug, ev, pick, status: chosen, retry: retryChosen } = useChosenEvent()
 const over = computed(() => !!ev.value && (ev.value.status === 'cancelled' || isOver(ev.value)))
 const people = computed(() => overview.value?.subscribers)
+/** To the people who still have to confirm: why they aren't on the list yet is explained there. */
+const showWaiting = () => { void router.replace({ query: { ...route.query, tab: 'people', show: undefined } }) }
 const left = computed(() => overview.value?.sending.left_today)
 </script>
 
@@ -67,6 +69,7 @@ const left = computed(() => overview.value?.sending.left_today)
           <dt class="flex items-center gap-2 text-sm text-mute"><Users class="h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('mkt.stats.subscribers') }}</dt>
           <dd class="tabular mt-1 font-display text-3xl font-semibold leading-none">{{ fmtNumber(people!.subscribed) }}</dd>
           <dd class="mt-1.5 text-sm text-mute">{{ t('mkt.stats.new30', { n: fmtNumber(people!.new_30_days) }) }}</dd>
+          <dd v-if="people!.pending"><button type="button" class="min-h-11 text-left text-sm font-medium underline underline-offset-2" @click="showWaiting">{{ t('mkt.stats.waiting', { n: fmtNumber(people!.pending) }, people!.pending) }}</button></dd>
         </div>
         <div class="min-w-0 rounded-card bg-surface p-4 ring-1 ring-sep">
           <dt class="flex items-center gap-2 text-sm text-mute"><UserMinus class="h-4 w-4 shrink-0" :stroke-width="1.5" aria-hidden /> {{ t('mkt.stats.optedOut') }}</dt>

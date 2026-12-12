@@ -1669,6 +1669,7 @@
     "stats": {
       "subscribers": "Suscriptores",
       "new30": "{n} más en los últimos 30 días",
+      "waiting": "{n} sin confirmar | {n} sin confirmar",
       "optedOut": "Dados de baja",
       "out30": "{n} en los últimos 30 días",
       "today": "Correos disponibles hoy",
@@ -1760,7 +1761,7 @@
     "grow": {
       "title": "Aún no hay suscriptores",
       "body": "La ley solo permite enviar marketing a quien ha dicho que sí, por eso no puedes añadir direcciones a mano. Así se suscribe la gente:",
-      "checkout": "Al comprar: pueden marcar una casilla para recibir tus correos.",
+      "checkout": "Al comprar: pueden marcar una casilla para recibir tus correos. Sin cuenta, lo confirman después con el botón del correo de sus entradas.",
       "page": "En tu página pública: cualquiera puede suscribirse allí. Comparte el enlace en tus redes.",
       "copy": "Copiar enlace de suscripción",
       "copied": "Enlace copiado"
@@ -1806,7 +1807,8 @@
       "SUBSCRIBED": "Suscritos",
       "UNSUBSCRIBED": "De baja",
       "search": "Buscar nombre o correo",
-      "pending": "{n} persona más aún no ha confirmado su correo. | {n} personas más aún no han confirmado su correo.",
+      "pending": "{n} persona aún no ha confirmado | {n} personas aún no han confirmado",
+      "pendingWhy": "Se apuntaron sin iniciar sesión, así que les pedimos que pulsen un botón en su correo: tras una compra, en el correo de las entradas. Así nadie puede apuntar a otra persona. Cuando lo pulsan, aparecen aquí automáticamente. El botón funciona durante 14 días.",
       "why": "Por qué se van",
       "since": "Desde el {date}",
       "left": "Baja el {date}",
@@ -1878,7 +1880,7 @@
     },
     "checkout": {
       "title": "Novedades de {name}",
-      "confirmLater": "Después de la reserva te enviaremos un correo para confirmarlo."
+      "confirmLater": "Último paso tras la reserva: pulsa «Confirmar mi dirección» en el correo de tus entradas. Hasta entonces no recibirás novedades."
     },
     "account": {
       "title": "Novedades de organizadores",
