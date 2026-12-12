@@ -8,7 +8,7 @@ const localePath = useLocalePath()
 const orgPath = useOrgPath()
 const route = useRoute()
 const org = useOrganizer()
-const roleList = ['owner', 'manager', 'door'] as const
+const roleList = computed(() => (['owner', 'manager', 'door'] as const).map((r) => ({ id: r, label: t(`org.account.role.${r}`) })))
 /*
  * One menu, two shapes.
  *  - Wider screens: a popover. Header and footer stay put and only the middle scrolls, so Sign out is
@@ -200,7 +200,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                   </button>
                 </template>
 
-                <div v-if="roles" class="mt-5"><p class="px-1 pb-1.5 text-xs font-semibold text-mute">{{ t('org.account.previewAs') }}</p><div class="flex rounded-card bg-tint p-1" role="radiogroup" :aria-label="t('org.team.previewRole')"><button v-for="r in roleList" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="min-h-10 min-w-0 flex-1 truncate rounded-ctl px-2 text-sm font-semibold transition-colors" :class="org.role === r ? 'bg-pick text-on-pick' : 'text-mute'" @click="org.role = r">{{ t(`org.account.role.${r}`) }}</button></div></div>
+                <div v-if="roles" class="mt-5"><p class="px-1 pb-1.5 text-xs font-semibold text-mute">{{ t('org.account.previewAs') }}</p><UiTabs v-model="org.role" :items="roleList" :label="t('org.team.previewRole')" name="am-role" kind="choice" size="sm" block /></div>
 
                 <div class="mt-5 overflow-hidden rounded-card bg-grp">
                   <button type="button" role="menuitem" :class="row" @click="go('/organizer/settings')"><Settings class="h-5 w-5 shrink-0 text-mute" aria-hidden /><span class="min-w-0 flex-1 truncate">{{ t('org.nav.settings') }}</span><ChevronRight class="h-4 w-4 shrink-0 text-mute/70" aria-hidden /></button>
@@ -290,7 +290,7 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                 </button>
                 <p v-if="many" class="shrink-0 px-3 pb-0.5 pt-1 text-[0.7rem] text-mute">{{ t('org.workspace.keysHint') }}</p>
               </div>
-              <div v-if="roles" class="shrink-0 border-t border-sep px-3 py-2.5"><p class="text-xs font-semibold text-mute">{{ t('org.account.previewAs') }}</p><div class="mt-1.5 flex rounded-card bg-tint p-0.5" role="radiogroup" :aria-label="t('org.team.previewRole')"><button v-for="r in roleList" :key="r" type="button" role="radio" :aria-checked="org.role === r" class="min-w-0 flex-1 truncate rounded-tag px-2 py-1.5 text-xs font-semibold capitalize transition-[color,background-color,border-color,opacity,transform]" :class="org.role === r ? 'bg-pick text-on-pick' : 'text-mute hover:text-ink'" @click="org.role = r">{{ t(`org.account.role.${r}`) }}</button></div></div>
+              <div v-if="roles" class="shrink-0 border-t border-sep px-3 py-2.5"><p class="text-xs font-semibold text-mute">{{ t('org.account.previewAs') }}</p><UiTabs v-model="org.role" class="mt-1.5" :items="roleList" :label="t('org.team.previewRole')" name="ap-role" kind="choice" size="sm" block /></div>
             </div>
 
             <!-- Always visible, whatever the height of the list above. -->

@@ -40,9 +40,7 @@ const google = async (idToken: string) => {
   <div>
     <h1 class="font-display auth-title font-semibold">{{ kind === 'organizer' ? t('auth.signup.titleOrganizer') : t('auth.signup.title') }}</h1>
     <p class="mt-2 text-mute">{{ kind === 'organizer' ? t('auth.signup.subOrganizer') : t('auth.signup.sub') }}</p>
-    <div class="mt-6 flex rounded-card bg-tint p-1" role="radiogroup" :aria-label="t('auth.signup.kind.label')">
-      <button v-for="k in kinds" :key="k.id" type="button" role="radio" :aria-checked="kind === k.id" class="flex-1 rounded-ctl px-3 py-2.5 text-sm font-semibold leading-tight transition-colors duration-300" :class="kind === k.id ? 'bg-pick text-on-pick' : 'text-mute hover:text-ink'" @click="kind = k.id">{{ k.label }}</button>
-    </div>
+    <UiTabs v-model="kind" class="mt-6" :items="kinds" :label="t('auth.signup.kind.label')" name="kind" kind="choice" block />
     <div class="mt-6">
       <AuthGoogleButton :divider="t('auth.orEmail')" @credential="google" />
       <form class="space-y-4" novalidate @submit.prevent="submit">

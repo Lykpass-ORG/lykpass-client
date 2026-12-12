@@ -81,15 +81,6 @@ watch([tab, q, list.page], () => {
 const none = computed(() => !q.value && counts.value?.all === 0)
 const loadingFirst = computed(() => !list.failed.value && list.items.value === null && counts.value === null)
 const retry = () => { void readCounts(); void read(false) }
-/** The row of filters scrolls sideways on a phone: a tapped one that was half off the edge slides into view. */
-const pickTab = (k: Tab, e: MouseEvent) => { tab.value = k; (e.currentTarget as HTMLElement).scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }) }
-const onTabKey = (e: KeyboardEvent) => {
-  const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-  if (!by) return
-  e.preventDefault()
-  tab.value = tabs[(tabs.indexOf(tab.value) + by + tabs.length) % tabs.length]!
-  nextTick(() => document.getElementById(`evt-tab-${tab.value}`)?.focus())
-}
 
 const pct = (e: LykEvent) => Math.min(100, Math.round((soldOf(e) / Math.max(1, capacityOf(e))) * 100))
 const menu = (e: LykEvent): RowMenuItem[] => {
@@ -133,14 +124,7 @@ const menu = (e: LykEvent): RowMenuItem[] => {
 
     <template v-else>
       <div id="evt-top" class="flex min-w-0 scroll-mt-24 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div class="hide-scrollbar -mx-4 min-w-0 overflow-x-auto overscroll-x-contain px-4 py-1 sm:-mx-1 sm:px-1" role="tablist" :aria-label="t('orgEvents.list.filter')" @keydown="onTabKey">
-          <div class="flex w-max gap-1.5">
-            <button v-for="k in tabs" :id="`evt-tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="evt-panel" :tabindex="tab === k ? 0 : -1"
-              class="inline-flex shrink-0 items-center gap-1.5 rounded-ctl px-3.5 py-2 text-sm font-semibold transition-colors max-sm:min-h-10" :class="tab === k ? 'bg-pick text-on-pick' : 'bg-grp text-ink-2 hover:bg-tint-2'" @click="pickTab(k, $event)">
-              {{ t(`orgEvents.list.tabs.${k}`) }}<span v-if="counts" class="tabular rounded-full px-1.5 text-xs" :class="tab === k ? 'bg-white/20' : 'bg-surface text-mute'">{{ fmtNumber(counts[k]) }}</span>
-            </button>
-          </div>
-        </div>
+        <UiTabs v-model="tab" :items="tabs.map((k) => ({ id: k, label: t(`orgEvents.list.tabs.${k}`), count: counts ? fmtNumber(counts[k]) : null }))" :label="t('orgEvents.list.filter')" name="evt-tab" panel="evt-panel" />
         <div class="relative min-w-0 lg:w-72 lg:shrink-0">
           <label for="evt-q" class="sr-only">{{ t('orgEvents.list.search') }}</label>
           <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />

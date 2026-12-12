@@ -256,9 +256,7 @@ const boxes = computed(() => [
         <!-- Where it works -->
         <fieldset class="min-w-0">
           <legend class="text-sm font-medium">{{ t('coupons.form.where') }}</legend>
-          <div class="mt-2 flex rounded-card bg-tint p-1" role="radiogroup" :aria-label="t('coupons.form.where')">
-            <button v-for="s in (['event', 'all'] as const)" :key="s" type="button" role="radio" :aria-checked="f.scope === s" class="min-h-10 min-w-0 flex-1 rounded-ctl px-3 py-2 text-sm font-semibold transition-colors [overflow-wrap:anywhere]" :class="f.scope === s ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="useScope(s)">{{ t(`coupons.form.scope.${s}`) }}</button>
-          </div>
+          <UiTabs class="mt-2" :model-value="f.scope" :items="(['event', 'all'] as const).map((s) => ({ id: s, label: t(`coupons.form.scope.${s}`) }))" :label="t('coupons.form.where')" name="cf-scope" kind="choice" block @update:model-value="useScope" />
           <template v-if="f.scope === 'event'">
             <OrgEventPicker v-model="f.slug" class="mt-3" :selected="event" :label="t('coupons.form.scope.event')" @pick="pickEvent" />
             <p v-if="fields.event_id" class="mt-1.5 text-sm text-bad" data-error>{{ fields.event_id }}</p>

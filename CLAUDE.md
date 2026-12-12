@@ -62,6 +62,9 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
   A booking in `/tickets` is folded: what, when, where and "Show tickets", the rest under Details; only the soonest has the
   orange button. Saved events are small tickets (`<MeSavedEvent>`); `<EventRow>` is the public front page's. Anything pressed
   is at least 44px high.
+- **Switching between a few views or choices** is always `<UiTabs>` (`kind="tabs"` for panels, `"choice"` for an answer in a
+  form): ticket stubs with the chosen one filled in. Never build such a strip by hand, and never let one scroll sideways:
+  every option stays in view, on two rows where a phone needs it. `<UiScrollRow>` is only for long rows of filter chips.
 - **Where signing in leads** is decided in one place, `useLanding()`: an explicit `next` first, then the side used
   last on this device (`noteSide`), then whoever has an organizer goes to it, and everyone else Home. Organizer
   setup is never forced on someone who came to buy.

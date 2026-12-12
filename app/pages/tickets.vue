@@ -142,9 +142,7 @@ const links = (o: ApiOrder) => [
     </div>
 
     <template v-else>
-      <div role="tablist" :aria-label="t('tickets.title')" class="mt-5 flex rounded-card bg-tint p-1 sm:mt-6 sm:inline-flex sm:max-w-full">
-        <button v-for="k in (['upcoming', 'past'] as const)" :key="k" type="button" role="tab" :aria-selected="tab === k" class="min-h-11 min-w-0 rounded-ctl px-4 py-2 text-sm font-semibold transition-colors max-sm:flex-1 sm:min-h-10" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ t(`tickets.tabs.${k}`) }}</button>
-      </div>
+      <UiTabs v-model="tab" class="mt-5 sm:mt-6" :items="(['upcoming', 'past'] as const).map((k) => ({ id: k, label: t(`tickets.tabs.${k}`) }))" :label="t('tickets.title')" name="tk" kind="choice" />
       <p v-if="tab === 'upcoming' && rows.some((o) => o.status === 'PAID' && !eventOff(o))" class="mt-4 flex items-start max-md:hidden gap-2 text-sm text-mute"><Sun class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('tickets.brightness') }}</p>
       <p v-if="!rows.length" class="mt-10 text-center text-mute">{{ tab === 'upcoming' ? t('tickets.noneUpcoming') : t('tickets.nonePast') }}</p>
 

@@ -71,13 +71,7 @@ const submit = async () => {
           <p id="co-sub" class="mt-1 text-sm text-mute">{{ t('org.workspace.create.sub') }}</p>
           <form class="mt-5 space-y-4" novalidate @submit.prevent="submit">
             <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
-            <div class="grid grid-cols-2 gap-1 rounded-card bg-tint p-1" role="radiogroup" :aria-label="t('auth.onboarding.type.label')">
-              <button v-for="o in types" :key="o.id" type="button" role="radio" :aria-checked="f.type === o.id"
-                class="flex min-w-0 items-center justify-center gap-2 rounded-ctl px-2 py-2.5 text-sm font-semibold transition-[color,background-color,box-shadow] duration-150"
-                :class="f.type === o.id ? 'bg-surface text-ink shadow-sm ring-1 ring-sep' : 'text-mute hover:text-ink'" @click="f.type = o.id">
-                <component :is="o.icon" class="h-4 w-4 shrink-0" aria-hidden /><span class="truncate">{{ o.title }}</span>
-              </button>
-            </div>
+            <UiTabs v-model="f.type" :items="types.map((o) => ({ id: o.id, label: o.title, icon: o.icon }))" :label="t('auth.onboarding.type.label')" name="co-type" kind="choice" block />
             <p v-if="prefilled && source" class="flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-card bg-tint px-3.5 py-2.5 text-[0.85rem] text-mute">
               <span class="min-w-0">{{ t('org.workspace.create.prefilled', { name: source.display_name }) }}</span>
               <button type="button" class="font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink" @click="blank">{{ t('org.workspace.create.blank') }}</button>

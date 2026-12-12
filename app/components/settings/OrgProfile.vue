@@ -117,10 +117,8 @@ const saveOrganizer = async () => {
       <form class="mt-4 space-y-4" novalidate @submit.prevent="saveOrganizer">
         <p v-if="form" class="rounded-card bg-bad-tint p-3.5 text-sm text-bad" role="alert">{{ form }}</p>
         <div>
-          <p id="so-type" class="text-sm font-semibold">{{ t('auth.onboarding.type.label') }}</p>
-          <div class="mt-1.5 flex max-w-full rounded-card bg-grp p-1 sm:inline-flex" role="radiogroup" aria-labelledby="so-type">
-            <button v-for="o in types" :key="o.id" type="button" role="radio" :aria-checked="f.type === o.id" class="inline-flex min-w-0 items-center gap-2 rounded-ctl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform] max-sm:min-h-10 max-sm:flex-1 max-sm:justify-center max-sm:px-2" :class="f.type === o.id ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="f.type = o.id"><component :is="o.icon" class="h-4 w-4 shrink-0" aria-hidden /> <span class="truncate">{{ o.title }}</span></button>
-          </div>
+          <p class="text-sm font-semibold">{{ t('auth.onboarding.type.label') }}</p>
+          <UiTabs v-model="f.type" class="mt-1.5" :items="types.map((o) => ({ id: o.id, label: o.title, icon: o.icon }))" :label="t('auth.onboarding.type.label')" name="so-type" kind="choice" />
           <p v-if="losesBusiness" class="mt-2 rounded-card bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('settings.org.organizer.switchNote') }}</p>
           <p v-if="rechecks" class="mt-2 rounded-card bg-warn-tint p-3 text-sm text-warn" role="status">{{ t('settings.org.organizer.recheckNote') }}</p>
         </div>

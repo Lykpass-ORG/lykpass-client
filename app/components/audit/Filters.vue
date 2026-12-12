@@ -22,7 +22,7 @@ const chips = computed(() => {
   if (q.subject.value) out.push({ id: 'subject', icon: History, label: t('audit.filters.event', { name: q.subjectName.value || '…' }), clear: { subject: null, subject_type: null, name: null } })
   return out
 })
-const chipBase = 'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ring-1 transition-colors'
+const chipBase = 'inline-flex shrink-0 items-center gap-1.5 rounded-ctl px-3.5 py-2 max-sm:min-h-11 text-sm font-semibold ring-1 transition-colors'
 </script>
 
 <template>

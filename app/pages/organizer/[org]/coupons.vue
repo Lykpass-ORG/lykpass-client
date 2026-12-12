@@ -71,7 +71,7 @@ const remove = async (c: ApiCoupon) => {
   try { const res = await api.remove(c.id); toast.push(res.message); await list.refresh() } catch (e) { failed(e) } finally { busy.value = '' }
 }
 const left = (c: ApiCoupon) => (c.max_uses ? Math.min(100, Math.round((c.uses / c.max_uses) * 100)) : 0)
-const chip = 'inline-flex shrink-0 items-center rounded-full px-3.5 py-2 text-sm font-semibold ring-1 transition-colors'
+const chip = 'inline-flex items-center rounded-ctl px-3.5 py-2 max-sm:min-h-11 text-sm font-semibold ring-1 transition-colors'
 const act = 'inline-flex min-h-10 items-center gap-1.5 rounded-ctl px-3 text-sm font-semibold transition-colors hover:bg-tint active:bg-tint disabled:opacity-50'
 </script>
 
@@ -98,9 +98,9 @@ const act = 'inline-flex min-h-10 items-center gap-1.5 rounded-ctl px-3 text-sm 
           <input id="cp-q" v-model="q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="80" :placeholder="t('coupons.search')" class="field-bare w-full rounded-card bg-surface py-3 pl-10 pr-11 ring-1 ring-sep [&::-webkit-search-cancel-button]:hidden" />
           <button v-if="q" type="button" class="absolute right-0.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full hover:bg-tint" :aria-label="t('org.attendees.clearSearch')" @click="q = ''"><X class="h-4 w-4" aria-hidden /></button>
         </div>
-        <UiScrollRow class="-mx-1 flex gap-2 px-1 py-0.5" role="radiogroup" :aria-label="t('coupons.filter')">
+        <div class="flex flex-wrap gap-2" role="radiogroup" :aria-label="t('coupons.filter')">
           <button v-for="s in (['', ...COUPON_STATES] as const)" :key="s" type="button" role="radio" :aria-checked="state === s" :class="[chip, state === s ? 'bg-pick text-on-pick ring-pick' : 'bg-surface ring-sep hover:bg-tint']" @click="state = s">{{ s ? t(`coupons.state.${s}`) : t('coupons.all') }}</button>
-        </UiScrollRow>
+        </div>
       </section>
 
       <div v-if="list.failed.value" class="rounded-card bg-bad-tint p-4 text-sm text-bad" role="alert">{{ t('coupons.loadFailed') }} <button type="button" class="font-semibold underline" @click="list.load()">{{ t('common.retry') }}</button></div>

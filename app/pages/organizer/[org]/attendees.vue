@@ -226,9 +226,7 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
 
       <div class="rounded-card bg-surface p-3 ring-1 ring-sep sm:p-4">
         <div class="flex flex-col gap-3 xl:flex-row xl:items-center">
-          <div v-if="canManage" role="tablist" :aria-label="t('org.attendees.show')" class="flex shrink-0 rounded-card bg-tint p-1 sm:inline-flex sm:self-start xl:self-auto">
-            <button v-for="k in (['guests', 'orders'] as const)" :key="k" type="button" role="tab" :aria-selected="tab === k" class="min-h-10 min-w-0 flex-1 rounded-ctl px-4 py-2 text-sm font-semibold transition-colors sm:flex-none" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ t(`door.tabs.${k}`) }}</button>
-          </div>
+          <UiTabs v-if="canManage" v-model="tab" class="shrink-0 sm:self-start xl:self-auto" :items="(['guests', 'orders'] as const).map((k) => ({ id: k, label: t(`door.tabs.${k}`) }))" :label="t('org.attendees.show')" name="att-tab" kind="choice" />
           <div class="relative min-w-0 flex-1">
             <LoaderCircle v-if="loading && q.trim()" class="pointer-events-none absolute left-3.5 top-1/2 -mt-2 h-4 w-4 animate-spin text-mute" aria-hidden />
             <Search v-else class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />

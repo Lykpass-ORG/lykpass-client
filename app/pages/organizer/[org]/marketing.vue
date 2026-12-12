@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Info, Send, UserMinus, Users } from 'lucide-vue-next'
+import { Info, PenLine, Send, UserMinus, Users } from 'lucide-vue-next'
 import type { ApiMarketingOverview, ApiMarketingSender } from '~/utils/api'
 
 /*
@@ -17,19 +17,11 @@ const orgId = useCurrentOrganizerId()
 
 type Tab = 'write' | 'sent' | 'people'
 const tabs: Tab[] = ['write', 'sent', 'people']
+const icons = { write: PenLine, sent: Send, people: Users }
 const tab = computed<Tab>({
   get: () => (tabs.includes(route.query.tab as Tab) ? (route.query.tab as Tab) : 'write'),
   set: (k) => { void router.replace({ query: { ...route.query, tab: k === 'write' ? undefined : k, show: undefined } }) },
 })
-const onKey = (e: KeyboardEvent) => {
-  const i = tabs.indexOf(tab.value)
-  const to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null
-  if (to === null) return
-  e.preventDefault()
-  const next = tabs[(to + tabs.length) % tabs.length]!
-  tab.value = next
-  nextTick(() => document.getElementById(`mkt-tab-${next}`)?.focus())
-}
 
 const overview = ref<ApiMarketingOverview | null>(null)
 const failed = ref(false)
@@ -83,10 +75,7 @@ const left = computed(() => overview.value?.sending.left_today)
         </div>
       </dl>
 
-      <div role="tablist" :aria-label="t('org.nav.marketing')" class="flex rounded-card bg-grp p-1 sm:inline-flex" @keydown="onKey">
-        <button v-for="k in tabs" :id="`mkt-tab-${k}`" :key="k" type="button" role="tab" :aria-selected="tab === k" aria-controls="mkt-panel" :tabindex="tab === k ? 0 : -1"
-          class="min-h-11 flex-auto rounded-ctl px-2 py-2 text-sm font-semibold transition-colors sm:flex-none sm:px-5" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ t(`mkt.tabs.${k}`) }}</button>
-      </div>
+      <UiTabs v-model="tab" :items="tabs.map((k) => ({ id: k, label: t(`mkt.tabs.${k}`), icon: icons[k] }))" :label="t('org.nav.marketing')" name="mkt-tab" panel="mkt-panel" />
 
       <div id="mkt-panel" role="tabpanel" :aria-labelledby="`mkt-tab-${tab}`">
         <template v-if="tab === 'write'">

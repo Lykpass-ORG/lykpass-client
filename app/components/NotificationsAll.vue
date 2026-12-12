@@ -63,20 +63,18 @@ watch(list.page, () => {
 })
 watch(list.turning, (busy) => { if (!busy) nextTick(() => { turned = false }) })
 
-const tab = 'shrink-0 whitespace-nowrap rounded-ctl px-3.5 py-2 text-sm font-semibold transition-colors max-sm:min-h-10'
+const shown = computed<'all' | 'unread'>({ get: () => (unreadOnly.value ? 'unread' : 'all'), set: (v) => { unreadOnly.value = v === 'unread' } })
+const views = computed(() => [
+  { id: 'all' as const, label: t('notifications.all.everything') },
+  { id: 'unread' as const, label: t('notifications.all.unread'), count: unread.value ? (notes.state.value.capped || unread.value > 99 ? '99+' : fmtNumber(unread.value)) : null, alert: true },
+])
 </script>
 
 <template>
   <section class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="inline-flex max-w-full rounded-card bg-grp p-1" role="radiogroup" :aria-label="t('notifications.all.show')">
-        <button type="button" role="radio" :aria-checked="!unreadOnly" :class="[tab, !unreadOnly ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink']" @click="unreadOnly = false">{{ t('notifications.all.everything') }}</button>
-        <button type="button" role="radio" :aria-checked="unreadOnly" :class="[tab, unreadOnly ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink']" @click="unreadOnly = true">
-          {{ t('notifications.all.unread') }}
-          <span v-if="unread" class="ml-1 rounded-tag bg-bad px-1.5 py-0.5 text-[0.68rem] font-semibold leading-none text-white tabular">{{ notes.state.value.capped || unread > 99 ? '99+' : fmtNumber(unread) }}</span>
-        </button>
-      </div>
-      <UiAppButton variant="soft" :disabled="!unread" @click="readAll"><CheckCheck class="h-4 w-4" aria-hidden /> {{ t('notifications.markAll') }}</UiAppButton>
+      <UiTabs v-model="shown" class="max-sm:w-full" :items="views" :label="t('notifications.all.show')" name="nt" kind="choice" />
+      <UiAppButton variant="soft" class="max-sm:w-full" :disabled="!unread" @click="readAll"><CheckCheck class="h-4 w-4" aria-hidden /> {{ t('notifications.markAll') }}</UiAppButton>
     </div>
 
     <div v-if="list.failed.value" class="flex flex-wrap items-center justify-between gap-3 rounded-card bg-surface p-4 text-sm ring-1 ring-sep" role="alert">

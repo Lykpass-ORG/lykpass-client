@@ -97,10 +97,7 @@ const statsOf = (key: string) => (isAdmin.value ? adminEl.value?.byKey[key] : un
       <div ref="chatEl" class="scroll-mt-24">
         <Transition name="fwd" mode="out-in">
           <div v-if="chat" :key="chat" class="mt-6 rounded-panel bg-tint p-4 sm:p-6">
-            <div role="tablist" :aria-label="t('support.channel')" class="mb-4 flex rounded-full bg-surface p-1 ring-1 ring-line sm:inline-flex">
-              <button type="button" role="tab" :aria-selected="chat === 'boris'" class="inline-flex min-h-10 min-w-0 items-center justify-center gap-2 rounded-ctl px-3 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform] max-sm:flex-1 sm:px-4" :class="chat === 'boris' ? 'bg-pick text-on-pick' : 'text-mute'" @click="chat = 'boris'"><MessageCircle class="h-4 w-4" aria-hidden /> {{ t('support.tabBoris') }}</button>
-              <button type="button" role="tab" :aria-selected="chat === 'agent'" class="inline-flex min-h-10 min-w-0 items-center justify-center gap-2 rounded-ctl px-3 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform] max-sm:flex-1 sm:px-4" :class="chat === 'agent' ? 'bg-pick text-on-pick' : 'text-mute'" @click="chat = 'agent'"><Headset class="h-4 w-4" aria-hidden /> {{ t('support.tabAgent') }}</button>
-            </div>
+            <UiTabs v-model="chat" class="mb-4 max-sm:w-full" :items="[{ id: 'boris', label: t('support.tabBoris'), icon: MessageCircle }, { id: 'agent', label: t('support.tabAgent'), icon: Headset }]" :label="t('support.channel')" name="sup" kind="choice" />
             <SupportBorisChat v-if="chat === 'boris' && flags.support" @handoff="handoff" />
             <SupportAgentChat v-else :summary="summary" />
           </div>

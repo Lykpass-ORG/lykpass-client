@@ -45,9 +45,7 @@ const pieces = (v: string) => v.split(/(?<=[@.])/)
 <template>
   <div id="mkt-people" class="scroll-mt-20 space-y-4">
     <div class="flex flex-col gap-3 rounded-card bg-surface p-3 ring-1 ring-sep sm:p-4 lg:flex-row lg:items-center">
-      <div role="group" :aria-label="t('mkt.people.show')" class="flex shrink-0 rounded-card bg-tint p-1 max-[359px]:flex-col">
-        <button v-for="k in (['SUBSCRIBED', 'UNSUBSCRIBED'] as const)" :key="k" type="button" :aria-pressed="shown === k" class="min-h-11 min-w-0 flex-1 rounded-ctl px-3 py-2 sm:px-4 text-sm font-semibold transition-colors lg:flex-none" :class="shown === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="shown = k">{{ t(`mkt.people.${k}`) }} <span class="tabular font-normal text-mute">{{ fmtNumber(counts[k]) }}</span></button>
-      </div>
+      <UiTabs v-model="shown" class="shrink-0" :items="(['SUBSCRIBED', 'UNSUBSCRIBED'] as const).map((k) => ({ id: k, label: t(`mkt.people.${k}`), count: fmtNumber(counts[k]) }))" :label="t('mkt.people.show')" name="mkt-who" kind="choice" />
       <div class="relative min-w-0 flex-1">
         <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />
         <label for="mkt-q" class="sr-only">{{ t('mkt.people.search') }}</label>
