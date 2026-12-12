@@ -1343,6 +1343,12 @@
       "unsupported": "Ce navigateur ne peut pas utiliser la caméra. Saisissez les codes.",
       "torch": "Lampe"
     },
+    "export": {
+      "title": "Exporter la liste des invités ?",
+      "count": "Aucun billet n’a encore été vendu pour {event} : le fichier ne contiendra que les titres des colonnes. | Vous allez télécharger le seul billet vendu pour {event}, quels que soient la recherche ou le filtre en cours. | Vous allez télécharger les {n} billets vendus pour {event}, quels que soient la recherche ou le filtre en cours.",
+      "note": "Le tableau (CSV) contient les noms des invités, les adresses e-mail des acheteurs, les types de billets, les numéros de commande et les heures d’entrée. Ce sont des données personnelles : gardez-les en lieu sûr et ne les partagez qu’avec les personnes qui en ont besoin.",
+      "confirm": "Télécharger la liste"
+    },
     "csv": {
       "name": "Nom sur le billet",
       "buyer": "Acheté par",

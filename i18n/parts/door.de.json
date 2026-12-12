@@ -56,6 +56,12 @@
       "unsupported": "Dieser Browser kann die Kamera nicht nutzen. Tippe Codes ein.",
       "torch": "Taschenlampe"
     },
+    "export": {
+      "title": "Gästeliste exportieren?",
+      "count": "Für {event} wurde noch kein Ticket verkauft. Die Datei enthält daher nur die Spaltenüberschriften. | Sie laden das eine für {event} verkaufte Ticket herunter, unabhängig von Suche und Filter. | Sie laden alle {n} für {event} verkauften Tickets herunter, unabhängig von Suche und Filter.",
+      "note": "Die Tabelle (CSV) enthält die Namen der Gäste, die E-Mail-Adressen der Käufer, Ticketarten, Bestellnummern und Einlasszeiten. Das sind personenbezogene Daten: Bewahren Sie sie sicher auf und geben Sie sie nur an Personen weiter, die sie brauchen.",
+      "confirm": "Liste herunterladen"
+    },
     "csv": {
       "name": "Name auf dem Ticket",
       "buyer": "Gekauft von",

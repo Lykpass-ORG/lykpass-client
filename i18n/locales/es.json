@@ -1343,6 +1343,12 @@
       "unsupported": "Este navegador no puede usar la cámara. Escribe los códigos.",
       "torch": "Linterna"
     },
+    "export": {
+      "title": "¿Exportar la lista de asistentes?",
+      "count": "Todavía no se ha vendido ninguna entrada para {event}, así que el archivo solo tendrá los títulos de las columnas. | Vas a descargar la única entrada vendida para {event}, sin importar la búsqueda o el filtro que tengas puestos. | Vas a descargar las {n} entradas vendidas para {event}, sin importar la búsqueda o el filtro que tengas puestos.",
+      "note": "La hoja de cálculo (CSV) incluye los nombres de los asistentes, los correos de los compradores, los tipos de entrada, los números de pedido y las horas de acceso. Son datos personales: guárdala en un lugar seguro y compártela solo con quien la necesite.",
+      "confirm": "Descargar la lista"
+    },
     "csv": {
       "name": "Nombre en la entrada",
       "buyer": "Comprada por",
