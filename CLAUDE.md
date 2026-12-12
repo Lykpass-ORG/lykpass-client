@@ -47,10 +47,17 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
   `<BookingFind>` opens one; a booking outside the signed-in account also needs its email.
 - **One account, two sides.** A buyer's own pages (`/account` is Home, `/tickets`, `/saved`, `/account/settings`,
   also `/notifications` and `/orders/<id>`) use the layout `me`: a side list on a computer, a bar of four at the
-  bottom of a phone. `useMe.ts` holds their addresses (`ME_LINKS`) and everything Home shows; Home reads
+  bottom of a phone. `useMe.ts` holds their addresses (`ME_LINKS`, the bar's `ME_TABS`) and everything Home shows; Home reads
   `GET /orders/overview` (`useOverview`) and never works out from the order list what needs the buyer.
   The organizer dashboard is the other side. Each leads to the other: `MeOrganizing` (their organizers, setup to
   finish, or "Create an event") and "My tickets and account" in the organizer's menus. Never add a third switch.
+- **The buyer's side on a phone.** The bar is Home, Discover, Tickets, Saved, also on `/events`; settings, language, theme and
+  signing out are behind the avatar, so someone signed in has no second menu in the header. The legal line is all that is
+  left of the footer (`<SiteFooter slim>`). Leave room for the bar with `--me-bar`, and for notches with the safe-area insets
+  (`viewport-fit=cover` is on). The browser's own bar takes the page's colour (`theme-color` in `app.vue`), never orange.
+  A booking in `/tickets` is folded: what, when, where and "Show tickets", the rest under Details; only the soonest has the
+  orange button. Saved events are small tickets (`<MeSavedEvent>`); `<EventRow>` is the public front page's. Anything pressed
+  is at least 44px high.
 - **Where signing in leads** is decided in one place, `useLanding()`: an explicit `next` first, then the side used
   last on this device (`noteSide`), then whoever has an organizer goes to it, and everyone else Home. Organizer
   setup is never forced on someone who came to buy.

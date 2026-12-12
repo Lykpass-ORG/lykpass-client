@@ -1894,7 +1894,9 @@
     "nav": {
       "label": "Votre compte",
       "home": "Accueil",
+      "discover": "Découvrir",
       "tickets": "Mes billets",
+      "ticketsShort": "Billets",
       "saved": "Favoris",
       "settings": "Paramètres",
       "waiting": "{n} réservation à venir | {n} réservations à venir"
@@ -1926,7 +1928,14 @@
       "allSaved": "Tous les favoris",
       "findTitle": "Trouvez votre prochain événement",
       "browse": "Parcourir les événements",
-      "missing": "Déjà réservé, mais rien ici ? Ouvrez-la avec votre numéro de réservation."
+      "missing": "Déjà réservé, mais rien ici ? Ouvrez-la avec votre numéro de réservation.",
+      "short": {
+        "directions": "Itinéraire",
+        "calendar": "Calendrier",
+        "details": "Réservation",
+        "tickets": "Mes billets",
+        "event": "Événement"
+      }
     },
     "notice": {
       "label": "À vérifier",
@@ -3791,7 +3800,8 @@
     "dl": {
       "ticket": "Billets",
       "admits": "Entrées",
-      "paid": "Payé"
+      "paid": "Payé",
+      "toPay": "À payer"
     },
     "people": "{n} personne | {n} personnes",
     "addToCalendar": "Ajouter au calendrier",
@@ -3815,7 +3825,8 @@
       "save": "Enregistrer le nom",
       "done": "Nom mis à jour",
       "failed": "Impossible de changer le nom. Veuillez réessayer."
-    }
+    },
+    "details": "Détails"
   },
   "ui": {
     "datePicker": {

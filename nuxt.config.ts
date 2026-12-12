@@ -81,14 +81,15 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: 'Barlow Condensed', provider: 'google', weights: [500, 600] },
-      { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500, 600] },
       { name: 'Geist', provider: 'google', weights: [400, 500, 600] },
     ],
   },
   app: {
     head: {
       // lang, title, description and hreflang come from the active language (app/app.vue).
-      meta: [{ name: 'theme-color', content: '#ff5709' }],
+      // `cover`: without it iPhones answer 0 for every env(safe-area-inset-*), and bars at the bottom sit under the home indicator.
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' },
         { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/brand/lykpass-icon-512.png' },

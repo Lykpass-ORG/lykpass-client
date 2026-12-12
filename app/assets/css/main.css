@@ -172,7 +172,13 @@ body {
   font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  /* The page runs edge to edge (viewport-fit=cover); held sideways, the text stays clear of the camera. */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
+
+/* The buyer's bar along the bottom (<MeTabBar>): pages leave room for it, and it gets low when a phone is held sideways. */
+:root { --me-bar: 4rem; }
+@media (max-height: 30rem) and (orientation: landscape) { :root { --me-bar: 3rem; } }
 
 ::selection {
   background: var(--brand);

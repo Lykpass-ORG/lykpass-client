@@ -32,7 +32,7 @@ const showTip = (e: MouseEvent | FocusEvent, text: string) => {
 <template>
   <div>
     <div class="fixed inset-0 z-30 bg-night/35 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden" :class="drawer ? 'opacity-100' : 'pointer-events-none opacity-0'" aria-hidden="true" @click="drawer = false" />
-    <aside class="fixed inset-y-0 left-0 z-40 flex h-dvh w-[264px] shrink-0 flex-col border-r border-sep bg-sidebar transition-[transform,width,box-shadow] duration-300 ease-expo lg:static lg:translate-x-0 lg:shadow-none"
+    <aside class="fixed inset-y-0 left-0 z-40 pl-[env(safe-area-inset-left)] flex h-dvh w-[264px] shrink-0 flex-col border-r border-sep bg-sidebar transition-[transform,width,box-shadow] duration-300 ease-expo lg:static lg:translate-x-0 lg:shadow-none"
       :class="[drawer ? 'translate-x-0 shadow-lift' : '-translate-x-full', minimized ? 'lg:w-[72px]' : '']" :aria-label="t('org.sidebar.label')" :data-minimized="minimized || undefined">
       <!-- Collapsed, the logo and the toggle stack inside the rail, so the toggle is never cut off by its edge. -->
       <div class="flex h-14 shrink-0 items-center justify-between px-3.5" :class="minimized ? 'lg:h-auto lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:pb-2 lg:pt-3.5' : ''">

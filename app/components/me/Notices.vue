@@ -44,22 +44,19 @@ const letGo = async (o: ApiOrder) => {
 <template>
   <section v-if="shown.length" :aria-label="t('me.notice.label')">
     <TransitionGroup name="notice" tag="ul" class="space-y-3">
-      <li v-for="n in shown" :key="n.o.id" class="flex items-start gap-3 rounded-card p-4 sm:gap-3.5 sm:p-5" :class="n.pay ? 'bg-warn-tint' : 'bg-tint'">
-        <component :is="n.icon" class="mt-0.5 h-5 w-5 shrink-0" :class="n.pay ? 'text-warn' : 'text-ink'" aria-hidden />
-        <div class="min-w-0 flex-1 sm:flex sm:items-center sm:gap-5">
-          <div class="min-w-0 flex-1">
-            <h2 class="font-sans text-base font-semibold [overflow-wrap:anywhere]">{{ n.title }}</h2>
-            <p class="mt-0.5 max-w-prose text-sm text-ink-2 [overflow-wrap:anywhere]">{{ n.body }}</p>
-          </div>
-          <div class="flex shrink-0 flex-wrap items-center gap-1 max-sm:mt-3">
-            <template v-if="n.pay">
-              <UiAppButton v-if="n.o.payment?.url" @click="pay(n.o)">{{ t('order.pending.resume') }}</UiAppButton>
-              <UiAppButton variant="ghost" :disabled="busy === n.o.id" @click="letGo(n.o)">{{ t('order.cancel.action') }}</UiAppButton>
-            </template>
-            <NuxtLink v-else :to="localePath(`/orders/${n.o.id}`)" class="inline-flex min-h-10 items-center text-sm font-medium underline underline-offset-4 hover:text-brand-ink">{{ t('me.notice.view') }}</NuxtLink>
-          </div>
+      <!-- On a phone the text and the buttons run the full width under the first line; from sm the buttons stand beside the text. -->
+      <li v-for="n in shown" :key="n.o.id" class="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] gap-x-3 rounded-card p-4 sm:grid-cols-[1.25rem_minmax(0,1fr)_auto_auto] sm:gap-x-3.5 sm:p-5" :class="n.pay ? 'bg-warn-tint' : 'bg-tint'">
+        <component :is="n.icon" class="col-start-1 row-start-1 mt-0.5 h-5 w-5" :class="n.pay ? 'text-warn' : 'text-ink'" aria-hidden />
+        <h2 class="col-start-2 row-start-1 font-sans text-base font-semibold leading-snug [overflow-wrap:anywhere]" :class="n.pay ? 'max-sm:col-span-2' : ''">{{ n.title }}</h2>
+        <p class="mt-1 max-w-prose text-sm text-ink-2 [overflow-wrap:anywhere] max-sm:col-span-full sm:col-start-2 sm:row-start-2 sm:mt-0.5">{{ n.body }}</p>
+        <div class="flex flex-wrap items-center gap-1 max-sm:col-span-full max-sm:mt-3 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:ml-2" :class="n.pay ? '' : 'max-sm:!mt-0.5'">
+          <template v-if="n.pay">
+            <UiAppButton v-if="n.o.payment?.url" class="max-sm:grow" @click="pay(n.o)">{{ t('order.pending.resume') }}</UiAppButton>
+            <UiAppButton variant="ghost" class="max-[22rem]:grow" :disabled="busy === n.o.id" @click="letGo(n.o)">{{ t('order.cancel.action') }}</UiAppButton>
+          </template>
+          <NuxtLink v-else :to="localePath(`/orders/${n.o.id}`)" class="inline-flex min-h-10 items-center text-sm font-medium underline underline-offset-4 hover:text-brand-ink max-sm:-mb-2 max-sm:min-h-11">{{ t('me.notice.view') }}</NuxtLink>
         </div>
-        <button v-if="!n.pay" type="button" class="-mr-2 -mt-2 grid h-10 w-10 shrink-0 place-items-center rounded-full text-mute transition-colors hover:bg-tint-2 hover:text-ink" :aria-label="t('me.notice.dismiss', { title: n.o.event.title })" @click="hide(n.o)"><X class="h-4 w-4" aria-hidden /></button>
+        <button v-if="!n.pay" type="button" class="col-start-3 row-start-1 -mb-2 -mr-2.5 -mt-2.5 grid h-11 w-11 place-items-center rounded-full sm:col-start-4 text-mute transition-colors hover:bg-tint-2 hover:text-ink" :aria-label="t('me.notice.dismiss', { title: n.o.event.title })" @click="hide(n.o)"><X class="h-4 w-4" aria-hidden /></button>
       </li>
     </TransitionGroup>
   </section>

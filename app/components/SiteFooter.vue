@@ -1,4 +1,6 @@
 <script setup lang="ts">
+/** `slim`: below wide screens only the legal line, on pages that have their own way around (layouts/me.vue). */
+defineProps<{ slim?: boolean }>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 const cols = computed(() => [
@@ -9,8 +11,8 @@ const legal = computed(() => [['terms', '/legal/terms'], ['privacyPolicy', '/leg
 </script>
 
 <template>
-  <footer class="mt-24 border-t-2 border-ink bg-paper">
-    <div class="mx-auto grid max-w-[78rem] grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:gap-x-10 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
+  <footer class="mt-24 border-t-2 border-ink bg-paper" :class="slim ? 'max-lg:mt-0 max-lg:border-t-0' : ''">
+    <div class="mx-auto grid max-w-[78rem] grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:gap-x-10 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]" :class="slim ? 'max-lg:hidden' : ''">
       <div class="col-span-2 md:col-span-1">
         <BrandLogo />
         <p class="mt-4 max-w-[24rem] text-[0.95rem] leading-relaxed text-mute">{{ t('site.footer.tagline') }}</p>
@@ -22,7 +24,7 @@ const legal = computed(() => [['terms', '/legal/terms'], ['privacyPolicy', '/leg
         </ul>
       </nav>
     </div>
-    <div class="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-line px-5 py-5 sm:px-8">
+    <div class="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-line px-5 py-5 sm:px-8" :class="slim ? 'max-lg:py-2.5' : ''">
       <p class="meta">© 2026 Lykpass</p>
       <nav :aria-label="t('site.footer.legal')">
         <ul class="flex flex-wrap gap-x-4 gap-y-1 max-sm:gap-y-0">

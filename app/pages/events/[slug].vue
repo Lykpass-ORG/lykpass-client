@@ -447,7 +447,7 @@ const h2 = 'font-display text-3xl font-semibold'
       <div class="mt-6 grid gap-6 md:grid-cols-3"><EventCard v-for="e in similar" :key="e.id" :event="e" /></div>
     </section>
     <!-- Phones: the ticket's stub rides along at the bottom of the screen. -->
-    <div class="fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-dashed border-line bg-paper/95 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 ease-expo motion-reduce:transition-none lg:hidden"
+    <div class="fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-dashed border-line bg-paper/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-3 backdrop-blur transition-transform duration-300 ease-expo motion-reduce:transition-none lg:hidden"
       :class="barOff ? 'translate-y-full' : ''" :inert="barOff" :aria-label="t('event.tickets.title')" role="region">
       <div v-if="blockKind" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p class="min-w-0"><span class="block font-display text-2xl font-semibold leading-none" :class="blockKind === 'cancelled' ? 'text-bad' : 'text-ink'">{{ t(`event.closed.stamp.${blockKind}`) }}</span><span v-if="blockKind === 'ended'" class="meta mt-1 block truncate">{{ fmtDate(event.endsAt, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, zone) }}</span></p>

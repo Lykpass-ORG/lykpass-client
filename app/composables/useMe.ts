@@ -1,4 +1,4 @@
-import { Heart, House, Settings, Ticket } from 'lucide-vue-next'
+import { Compass, Heart, House, Settings, Ticket } from 'lucide-vue-next'
 import type { Component } from 'vue'
 import { homeFor, roleLabel, type OrgRole } from '~/composables/useOrgNav'
 import type { ApiOrder, ApiOrderEvent, ApiOrdersOverview, ApiTicket } from '~/utils/api'
@@ -10,7 +10,7 @@ import type { ApiOrder, ApiOrderEvent, ApiOrdersOverview, ApiTicket } from '~/ut
  */
 
 export interface MeLink { id: 'home' | 'tickets' | 'saved' | 'settings'; to: string; icon: Component }
-/** The four places, in the same order on the side (wide screens) and in the bar at the bottom (phones). */
+/** The four places, as they stand on the side (wide screens) and in the account menu. */
 export const ME_LINKS: MeLink[] = [
   { id: 'home', to: '/account', icon: House },
   { id: 'tickets', to: '/tickets', icon: Ticket },
@@ -25,6 +25,12 @@ export const meLinkAt = (address: string): MeLink['id'] | null => {
   if (path === '/saved') return 'saved'
   return path.startsWith('/account/settings') ? 'settings' : null
 }
+
+/** The bar at the bottom of phones and tablets: there is no side or wide header there, so the way to the catalogue is in it. */
+export const ME_TABS: { id: MeLink['id'] | 'discover'; to: string; icon: Component }[] = [
+  ME_LINKS[0]!, { id: 'discover', to: '/events', icon: Compass }, ME_LINKS[1]!, ME_LINKS[2]!,
+]
+export const meTabAt = (address: string) => (address.replace(/(.)\/$/, '$1') === '/events' ? 'discover' : meLinkAt(address))
 
 /* ---- which side was used last on this device: where signing in leads when nothing else says ---- */
 const SIDE = 'lyk-side'

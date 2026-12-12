@@ -1894,7 +1894,9 @@
     "nav": {
       "label": "Your account",
       "home": "Home",
+      "discover": "Discover",
       "tickets": "My tickets",
+      "ticketsShort": "Tickets",
       "saved": "Saved",
       "settings": "Settings",
       "waiting": "{n} booking coming up | {n} bookings coming up"
@@ -1926,7 +1928,14 @@
       "allSaved": "All saved",
       "findTitle": "Find your next event",
       "browse": "Browse events",
-      "missing": "Booked already and can't see it? Open it with your booking ID."
+      "missing": "Booked already and can't see it? Open it with your booking ID.",
+      "short": {
+        "directions": "Directions",
+        "calendar": "Calendar",
+        "details": "Booking",
+        "tickets": "All tickets",
+        "event": "Event page"
+      }
     },
     "notice": {
       "label": "Needs your attention",
@@ -3791,7 +3800,8 @@
     "dl": {
       "ticket": "Tickets",
       "admits": "Admits",
-      "paid": "Paid"
+      "paid": "Paid",
+      "toPay": "To pay"
     },
     "people": "{n} person | {n} people",
     "addToCalendar": "Add to calendar",
@@ -3815,7 +3825,8 @@
       "save": "Save name",
       "done": "Name updated",
       "failed": "We couldn't change the name. Please try again."
-    }
+    },
+    "details": "Details"
   },
   "ui": {
     "datePicker": {

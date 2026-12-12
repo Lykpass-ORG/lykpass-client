@@ -9,7 +9,7 @@ const row = 'flex min-h-[3.75rem] items-center gap-3.5 px-4 py-2.5 transition-co
 <template>
   <section aria-labelledby="mo-h">
     <h2 id="mo-h" class="font-display text-3xl font-semibold leading-tight">{{ t('me.org.title') }}</h2>
-    <ul class="mt-4 divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
+    <ul class="mt-3 divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
       <li v-for="o in list" :key="o.id">
         <NuxtLink :to="o.to" :class="row" :aria-label="t('me.org.open', { org: o.name, role: o.role })">
           <UiOrgMark :src="o.logo" :name="o.name" class="h-10 w-10 rounded-xl text-sm" />

@@ -3,7 +3,9 @@
     "nav": {
       "label": "Dein Konto",
       "home": "Start",
+      "discover": "Entdecken",
       "tickets": "Meine Tickets",
+      "ticketsShort": "Tickets",
       "saved": "Gemerkt",
       "settings": "Einstellungen",
       "waiting": "{n} bevorstehende Buchung | {n} bevorstehende Buchungen"
@@ -35,7 +37,14 @@
       "allSaved": "Alle gemerkten",
       "findTitle": "Finde dein nächstes Event",
       "browse": "Events entdecken",
-      "missing": "Schon gebucht, aber nicht hier? Öffne die Buchung mit deiner Buchungsnummer."
+      "missing": "Schon gebucht, aber nicht hier? Öffne die Buchung mit deiner Buchungsnummer.",
+      "short": {
+        "directions": "Route",
+        "calendar": "Kalender",
+        "details": "Buchung",
+        "tickets": "Alle Tickets",
+        "event": "Event-Seite"
+      }
     },
     "notice": {
       "label": "Das braucht deine Aufmerksamkeit",

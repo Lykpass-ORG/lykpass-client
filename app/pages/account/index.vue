@@ -44,7 +44,9 @@ const status = computed(() => {
 })
 const codes = (o: Outing) => o.tickets.filter((x) => x.code).length
 const place = (o: Outing) => (o.event.format === 'ONLINE' ? t('me.home.online') : o.event.venue || o.event.city)
-const line = (o: Outing) => [fmtTime(o.event.starts_at, o.event.timezone), place(o), codes(o) > 1 ? t('me.home.nTickets', { n: codes(o) }, codes(o)) : ''].filter(Boolean).join(' · ')
+/** "2 tickets" stays in one piece when the line wraps. */
+const whole = (s: string) => s.replaceAll(' ', '\u00a0')
+const line = (o: Outing) => [fmtTime(o.event.starts_at, o.event.timezone), place(o), codes(o) > 1 ? whole(t('me.home.nTickets', { n: codes(o) }, codes(o))) : ''].filter(Boolean).join(' · ')
 
 /** Nothing to go to: show what there is to choose from. */
 const bare = computed(() => !!data.value && !outings.value.length)
@@ -55,14 +57,14 @@ const door = ref(false)
 const show = async (o: Outing) => { held.value = o; await nextTick(); door.value = true }
 watch(door, (v) => { if (!v) void load(true) })
 const h2 = 'font-display text-3xl font-semibold leading-tight'
-const more = 'inline-flex min-h-10 shrink-0 items-center text-sm font-medium text-brand-ink underline-offset-4 hover:underline'
+const more = 'inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-brand-ink underline-offset-4 hover:underline'
 </script>
 
 <template>
-  <div class="px-5 pb-16 pt-8 sm:px-8 lg:pt-10">
+  <div class="px-4 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:pt-10">
     <header>
       <h1 class="font-display text-4xl font-semibold leading-none [overflow-wrap:anywhere] sm:text-5xl">{{ hi }}</h1>
-      <p v-if="status" class="mt-2 max-w-prose text-lg text-mute">{{ status }}</p>
+      <p v-if="status" class="mt-1.5 max-w-prose text-mute sm:mt-2 sm:text-lg">{{ status }}</p>
       <span v-else-if="!state.failed" class="skel mt-3 block h-5 w-64 max-w-full rounded-tag" aria-hidden="true" />
     </header>
 
@@ -70,18 +72,18 @@ const more = 'inline-flex min-h-10 shrink-0 items-center text-sm font-medium tex
       <h2 class="font-display text-2xl font-semibold">{{ t('me.home.failed') }}</h2>
       <UiAppButton variant="night" class="mt-5" :disabled="state.loading" @click="load(true)">{{ t('common.retry') }}</UiAppButton>
     </div>
-    <div v-else-if="!data" class="mt-7" aria-busy="true" :aria-label="t('common.loading')"><div class="skel h-[26rem] rounded-panel md:h-72" /><div class="skel mt-12 h-9 w-48 rounded-tag" /><div class="skel mt-4 h-20 rounded-card" /></div>
+    <div v-else-if="!data" class="mt-5 sm:mt-7" aria-busy="true" :aria-label="t('common.loading')"><div class="skel h-[26rem] rounded-panel md:h-72" /><div class="skel mt-12 h-9 w-48 rounded-tag" /><div class="skel mt-4 h-20 rounded-card" /></div>
 
     <template v-else>
-      <MeNotices class="mt-7" kind="pay" :orders="data.attention" :now="now" @changed="load(true)" />
-      <MeNextEvent v-if="next" class="mt-7" :outing="next" :now="now" @show="show(next)" />
-      <MeNotices class="mt-5" kind="news" :orders="data.attention" :now="now" />
+      <MeNotices class="mt-5 sm:mt-7" kind="pay" :orders="data.attention" :now="now" @changed="load(true)" />
+      <MeNextEvent v-if="next" class="mt-5 sm:mt-7" :outing="next" :now="now" @show="show(next)" />
+      <MeNotices class="mt-4 sm:mt-5" kind="news" :orders="data.attention" :now="now" />
 
-      <section v-if="later.length" class="mt-12" aria-labelledby="h-later">
+      <section v-if="later.length" class="mt-10 sm:mt-12" aria-labelledby="h-later">
         <div class="flex flex-wrap items-end justify-between gap-x-4"><h2 id="h-later" :class="h2">{{ t('me.home.comingUp') }}</h2><NuxtLink :to="localePath('/tickets')" :class="more">{{ t('me.home.allTickets') }}</NuxtLink></div>
-        <ul class="mt-4 divide-y divide-line rounded-card bg-surface ring-1 ring-line">
+        <ul class="mt-2 divide-y divide-line rounded-card bg-surface ring-1 ring-line sm:mt-4">
           <li v-for="o in later" :key="o.event.id" class="flex items-center gap-2 pr-3 sm:pr-4">
-            <NuxtLink :to="localePath({ path: '/tickets', query: { order: o.orders[0]!.id } })" class="group flex min-w-0 flex-1 items-center gap-4 py-3.5 pl-4 sm:pl-5">
+            <NuxtLink :to="localePath({ path: '/tickets', query: { order: o.orders[0]!.id } })" class="group flex min-w-0 flex-1 items-center gap-3 py-3.5 pl-3 sm:gap-4 sm:pl-5">
               <span class="flex w-11 shrink-0 flex-col items-center text-center" aria-hidden="true"><span class="stub-day text-[2rem]">{{ fmtDate(o.event.starts_at, { day: '2-digit' }, o.event.timezone) }}</span><span class="mt-0.5 text-xs font-medium text-brand-ink">{{ fmtDate(o.event.starts_at, { month: 'short' }, o.event.timezone) }}</span></span>
               <span class="min-w-0 flex-1">
                 <span class="line-clamp-2 font-semibold leading-snug underline-offset-4 [overflow-wrap:anywhere] group-hover:underline">{{ o.event.title }}</span>
@@ -98,12 +100,12 @@ const more = 'inline-flex min-h-10 shrink-0 items-center text-sm font-medium tex
         <p class="mt-5 text-mute"><NuxtLink :to="localePath('/tickets')" class="inline-block py-2 underline underline-offset-4 hover:text-ink">{{ t('me.home.missing') }}</NuxtLink></p>
       </template>
 
-      <MeEventCards kind="saved" class="mt-12" />
+      <MeEventCards kind="saved" class="mt-10 sm:mt-12" />
 
-      <NuxtLink v-if="data.has_past" :to="localePath({ path: '/tickets', query: { tab: 'past' } })" class="mt-12 flex min-h-12 items-center justify-between gap-3 border-y border-line py-3 font-medium transition-colors duration-150 hover:text-brand-ink">{{ t('me.home.pastTickets') }} <ChevronRight class="h-4 w-4 shrink-0 text-mute" aria-hidden /></NuxtLink>
+      <NuxtLink v-if="data.has_past" :to="localePath({ path: '/tickets', query: { tab: 'past' } })" class="mt-10 flex sm:mt-12 min-h-12 items-center justify-between gap-3 border-y border-line py-3 font-medium transition-colors duration-150 hover:text-brand-ink">{{ t('me.home.pastTickets') }} <ChevronRight class="h-4 w-4 shrink-0 text-mute" aria-hidden /></NuxtLink>
     </template>
 
-    <MeOrganizing v-if="ready" class="mt-12 lg:hidden" />
+    <MeOrganizing v-if="ready" class="mt-10 sm:mt-12 lg:hidden" />
     <TicketDoor v-if="held" v-model:open="door" :event="held.event" :tickets="held.tickets" />
   </div>
 </template>

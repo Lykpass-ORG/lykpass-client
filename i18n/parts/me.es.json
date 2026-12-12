@@ -3,7 +3,9 @@
     "nav": {
       "label": "Tu cuenta",
       "home": "Inicio",
+      "discover": "Descubrir",
       "tickets": "Mis entradas",
+      "ticketsShort": "Entradas",
       "saved": "Guardados",
       "settings": "Ajustes",
       "waiting": "{n} reserva próxima | {n} reservas próximas"
@@ -35,7 +37,14 @@
       "allSaved": "Todos los guardados",
       "findTitle": "Encuentra tu próximo evento",
       "browse": "Explorar eventos",
-      "missing": "¿Ya reservaste y no la ves? Ábrela con tu número de reserva."
+      "missing": "¿Ya reservaste y no la ves? Ábrela con tu número de reserva.",
+      "short": {
+        "directions": "Cómo llegar",
+        "calendar": "Calendario",
+        "details": "Reserva",
+        "tickets": "Entradas",
+        "event": "Evento"
+      }
     },
     "notice": {
       "label": "Requiere tu atención",

@@ -53,16 +53,16 @@ const inputCls = 'mt-1.5 w-full rounded-card border border-line bg-paper px-4 py
         <span v-if="current.checked_in_at" class="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1.5 rounded bg-ok px-2 py-1 text-xs font-semibold text-white"><CircleCheck class="h-3.5 w-3.5" aria-hidden /> {{ t('tickets.scannedAt', { time: fmtTime(current.checked_in_at, order.event.timezone) }) }}</span>
       </div>
       <div class="w-full text-center">
-        <p class="text-sm font-semibold [overflow-wrap:anywhere]">{{ current.holder_name }}</p>
-        <p class="text-xs text-mute">{{ current.tier_name }}<template v-if="current.admits > 1"> · {{ t('tickets.people', current.admits) }}</template></p>
+        <p class="font-semibold [overflow-wrap:anywhere] md:text-sm">{{ current.holder_name }}</p>
+        <p class="text-sm text-mute md:text-xs">{{ current.tier_name }}<template v-if="current.admits > 1"> · {{ t('tickets.people', current.admits) }}</template></p>
         <p v-if="current.code && !off" class="mt-1 font-mono text-xs tracking-wider text-mute">{{ groupCode(current.code) }}</p>
-        <button v-if="editable && order.status === 'PAID' && !current.checked_in_at" type="button" class="mt-1 inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-brand-ink underline-offset-4 hover:underline" @click="openRename(current)"><Pencil class="h-3.5 w-3.5" aria-hidden /> {{ t('tickets.changeHolder') }}</button>
+        <button v-if="editable && order.status === 'PAID' && !current.checked_in_at" type="button" class="mt-1 inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium md:min-h-10 md:text-xs text-brand-ink underline-offset-4 hover:underline" @click="openRename(current)"><Pencil class="h-3.5 w-3.5" aria-hidden /> {{ t('tickets.changeHolder') }}</button>
       </div>
       <UiAppButton v-if="showable" variant="soft" class="max-md:w-56" @click="door = true"><Maximize2 class="h-4 w-4 shrink-0" aria-hidden /> {{ t('me.door.open') }}</UiAppButton>
       <div v-if="order.tickets.length > 1" class="flex items-center gap-2">
-        <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('tickets.prev')" @click="page(-1)"><ChevronLeft class="h-4 w-4" aria-hidden /></button>
+        <button type="button" class="grid h-11 w-11 place-items-center rounded-full bg-tint hover:bg-tint-2 md:h-10 md:w-10" :aria-label="t('tickets.prev')" @click="page(-1)"><ChevronLeft class="h-4 w-4" aria-hidden /></button>
         <span class="tabular min-w-20 text-center text-sm text-mute" aria-live="polite">{{ t('tickets.nOfM', { n: pick + 1, m: order.tickets.length }) }}</span>
-        <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-tint hover:bg-tint-2" :aria-label="t('tickets.next')" @click="page(1)"><ChevronRight class="h-4 w-4" aria-hidden /></button>
+        <button type="button" class="grid h-11 w-11 place-items-center rounded-full bg-tint hover:bg-tint-2 md:h-10 md:w-10" :aria-label="t('tickets.next')" @click="page(1)"><ChevronRight class="h-4 w-4" aria-hidden /></button>
       </div>
     </template>
     <p v-else class="text-center text-sm text-mute">{{ t(off ? 'tickets.qrVoid' : 'tickets.qrAfterPayment') }}</p>

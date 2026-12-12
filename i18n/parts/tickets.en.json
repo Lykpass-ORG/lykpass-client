@@ -34,7 +34,8 @@
     "dl": {
       "ticket": "Tickets",
       "admits": "Admits",
-      "paid": "Paid"
+      "paid": "Paid",
+      "toPay": "To pay"
     },
     "people": "{n} person | {n} people",
     "addToCalendar": "Add to calendar",
@@ -58,6 +59,7 @@
       "save": "Save name",
       "done": "Name updated",
       "failed": "We couldn't change the name. Please try again."
-    }
+    },
+    "details": "Details"
   }
 }

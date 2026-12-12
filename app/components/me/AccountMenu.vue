@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { Activity, LogOut, MessageCircleQuestionMark, Plus, X } from 'lucide-vue-next'
+import { Activity, Compass, LogOut, MessageCircleQuestionMark, Plus, X } from 'lucide-vue-next'
 /*
  * The person's menu on the public site, one for everyone with an account: their own places first (Home,
  * My tickets, Saved, Settings), then the organizers they run or work for, each one press from its dashboard.
- * A popover; on phones a bottom sheet with the language and the theme as well. The organizer dashboard has its
+ * A popover; on phones a bottom sheet with the language and the theme as well. Below wide screens it is the only
+ * menu someone signed in has, so the way to the catalogue is in it too. The organizer dashboard has its
  * own (<OrgAccountMenu>), which leads back here.
  */
 const emit = defineEmits<{ signOut: [] }>()
@@ -57,7 +58,7 @@ const icon = computed(() => (sheet.value ? 'h-5 w-5 shrink-0' : 'h-[1.15rem] w-[
 <template>
   <div class="shrink-0">
     <button ref="trigger" type="button" class="relative grid h-11 w-11 place-items-center rounded-full" :aria-label="unread ? `${t('me.menu.open')}. ${t('me.menu.unread', { n: unread }, unread)}` : t('me.menu.open')" aria-haspopup="menu" :aria-expanded="open" @click="onTrigger">
-      <UiAvatar :avatar="user?.avatar" :name="name" class="h-9 w-9 text-sm ring-2 ring-transparent transition-shadow md:h-10 md:w-10" :class="open ? '!ring-ink/30' : ''" />
+      <UiAvatar :avatar="user?.avatar" :name="name" class="h-9 w-9 text-sm ring-2 ring-transparent transition-shadow md:h-10 md:w-10" :class="open ? '!ring-ink/30' : here === 'settings' ? 'lg:!ring-transparent !ring-ink' : ''" />
       <!-- News for one of their organizers: the bell here is only their own. -->
       <span v-if="unread" class="absolute right-0.5 top-0.5 h-3 w-3 rounded-full bg-brand ring-2 ring-paper" aria-hidden="true" />
     </button>
@@ -79,6 +80,7 @@ const icon = computed(() => (sheet.value ? 'h-5 w-5 shrink-0' : 'h-[1.15rem] w-[
 
             <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <div class="border-t border-sep p-1.5">
+                <NuxtLink :to="localePath('/events')" role="menuitem" :class="[item, 'xl:hidden']" @click="close()"><Compass :class="[icon, 'text-mute']" :stroke-width="1.75" aria-hidden /><span class="min-w-0 truncate">{{ t('me.home.browse') }}</span></NuxtLink>
                 <NuxtLink v-for="l in ME_LINKS" :key="l.id" :to="localePath(l.to)" role="menuitem" :class="[item, here === l.id ? 'bg-tint font-semibold' : '']" :aria-current="here === l.id ? 'page' : undefined" @click="close()">
                   <component :is="l.icon" :class="[icon, 'text-mute']" :stroke-width="1.75" aria-hidden /><span class="min-w-0 flex-1 truncate">{{ t(`me.nav.${l.id}`) }}</span>
                   <span v-if="l.id === 'tickets' && count" class="tabular text-sm font-medium text-mute"><span aria-hidden="true">{{ count }}</span><span class="sr-only">{{ t('me.nav.waiting', { n: count }, count) }}</span></span>
@@ -95,7 +97,7 @@ const icon = computed(() => (sheet.value ? 'h-5 w-5 shrink-0' : 'h-[1.15rem] w-[
                   <Plus :class="[icon, 'text-mute']" :stroke-width="1.75" aria-hidden /><span class="min-w-0"><span class="block">{{ start.label }}</span><span class="block text-xs text-mute">{{ start.hint }}</span></span>
                 </NuxtLink>
               </div>
-              <div v-if="sheet" class="flex items-center gap-2 border-t border-sep px-4 py-3" role="group" :aria-label="t('org.workspace.display')"><LanguageSwitcher inline class="min-w-0 flex-1" /><ThemeToggle /></div>
+              <div class="flex items-center gap-2 border-t border-sep px-4 py-3 md:hidden" role="group" :aria-label="t('org.workspace.display')"><LanguageSwitcher inline class="min-w-0 flex-1" /><ThemeToggle /></div>
             </div>
 
             <div class="shrink-0 border-t border-sep p-1.5" :class="sheet ? 'pb-[max(0.75rem,env(safe-area-inset-bottom))]' : ''">

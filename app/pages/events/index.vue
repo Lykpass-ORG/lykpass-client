@@ -112,7 +112,7 @@ const off = 'bg-tint text-ink hover:bg-tint-2'
 </script>
 
 <template>
-  <div class="mx-auto max-w-[78rem] px-5 pb-8 pt-8 sm:px-8">
+  <div class="mx-auto max-w-[78rem] px-4 pb-8 pt-5 sm:px-8 sm:pt-8">
     <div class="mx-auto max-w-3xl">
       <AskBar v-model="bar" size="md" @submit="ask" />
       <p v-if="!flags.search" class="mt-4 flex items-start gap-3 rounded-card bg-warn-tint p-4 text-sm text-warn" role="status">
@@ -121,14 +121,14 @@ const off = 'bg-tint text-ink hover:bg-tint-2'
       </p>
     </div>
 
-    <div class="hide-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0" role="group" :aria-label="t('discover.events.filters.category')">
+    <div class="hide-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-6 sm:px-0" role="group" :aria-label="t('discover.events.filters.category')">
       <button type="button" :aria-pressed="!filters.category" :class="[pill, !filters.category ? on : off]" @click="set({ category: '' })">{{ t('discover.events.filters.allCategories') }}</button>
       <button v-for="c in categories" :key="c" type="button" :aria-pressed="filters.category === c" :class="[pill, filters.category === c ? on : off]" @click="set({ category: filters.category === c ? '' : c })">{{ categoryLabel(c) }}</button>
     </div>
 
-    <div class="mt-8 grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div class="mt-3 grid gap-6 sm:mt-6 lg:mt-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-8">
       <aside class="min-w-0">
-        <button type="button" class="flex w-full items-center justify-between gap-3 rounded-ctl bg-tint px-5 py-3 font-semibold lg:hidden" :aria-expanded="filtersOpen" aria-controls="filter-panel" @click="filtersOpen = !filtersOpen">
+        <button type="button" class="flex w-full items-center justify-between gap-3 rounded-ctl bg-tint px-4 py-3 font-semibold lg:hidden" :aria-expanded="filtersOpen" aria-controls="filter-panel" @click="filtersOpen = !filtersOpen">
           <span class="inline-flex min-w-0 items-center gap-2"><SlidersHorizontal class="h-4 w-4 shrink-0" aria-hidden /> {{ t('discover.events.filters.title') }}</span>
           <X v-if="filtersOpen" class="h-4 w-4 shrink-0" aria-hidden />
         </button>

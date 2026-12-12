@@ -34,7 +34,8 @@
     "dl": {
       "ticket": "Tickets",
       "admits": "Einlass für",
-      "paid": "Bezahlt"
+      "paid": "Bezahlt",
+      "toPay": "Zu zahlen"
     },
     "people": "{n} Person | {n} Personen",
     "addToCalendar": "Zum Kalender",
@@ -58,6 +59,7 @@
       "save": "Namen speichern",
       "done": "Name geändert",
       "failed": "Der Name konnte nicht geändert werden. Bitte versuch es noch einmal."
-    }
+    },
+    "details": "Details"
   }
 }

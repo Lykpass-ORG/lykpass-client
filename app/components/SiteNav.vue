@@ -62,7 +62,8 @@ onBeforeUnmount(() => { removeEventListener('keydown', onKey); wide?.removeEvent
         <MeAccountMenu v-if="me" @sign-out="confirming = true" />
         <NuxtLink v-else :to="signIn" class="hidden whitespace-nowrap rounded-ctl px-3 py-2 text-[0.93rem] text-ink transition-colors duration-150 hover:bg-tint lg:inline-flex">{{ t('auth.nav.signIn') }}</NuxtLink>
         <UiAppButton v-if="!inMine" :to="localePath('/tickets')" class="shrink-0 max-md:!hidden"><Ticket class="h-[1.125rem] w-[1.125rem] shrink-0" :stroke-width="1.5" aria-hidden />{{ t('site.nav.tickets') }}</UiAppButton>
-        <button type="button" class="group grid h-11 w-11 shrink-0 place-items-center rounded-ctl text-ink xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">
+        <!-- Signed in, everything in this menu is behind the avatar (and in the bar below): one way in, not two. -->
+        <button v-if="!me" type="button" class="group grid h-11 w-11 shrink-0 place-items-center rounded-ctl text-ink xl:hidden" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? t('site.nav.closeMenu') : t('site.nav.openMenu')" @click="open = !open">
           <span class="relative block h-3 w-5" aria-hidden="true">
             <span class="absolute inset-x-0 top-0 h-[2px] rounded-full bg-current transition-transform duration-300 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-[5px] rotate-45' : ''" />
             <span class="absolute inset-x-0 bottom-0 block h-[2px] transition-transform duration-300 ease-expo motion-reduce:transition-none" :class="open ? '-translate-y-[5px] -rotate-45' : ''"><span class="block h-full origin-right rounded-full bg-current transition-transform duration-300 ease-expo motion-reduce:transition-none" :class="open ? '' : 'scale-x-[0.55] group-hover:scale-x-100'" /></span>
@@ -71,8 +72,8 @@ onBeforeUnmount(() => { removeEventListener('keydown', onKey); wide?.removeEvent
       </div>
     </nav>
     <!-- On wider phones and tablets the menu is a side sheet; this covers the rest of the page so only the menu reads. -->
-    <div class="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] touch-none bg-paper/90 backdrop-blur-sm transition-opacity duration-300 ease-expo motion-reduce:transition-none max-sm:hidden xl:hidden" :class="open ? 'opacity-100' : 'pointer-events-none opacity-0'" aria-hidden="true" @click="open = false" />
-    <div id="mobile-menu" class="fixed inset-x-0 top-16 flex h-[calc(100dvh-4rem)] flex-col overscroll-contain bg-paper transition-[opacity,transform] duration-300 ease-expo motion-reduce:transition-none sm:left-auto sm:w-[24rem] sm:border-l sm:border-line xl:hidden"
+    <div v-if="!me" class="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] touch-none bg-paper/90 backdrop-blur-sm transition-opacity duration-300 ease-expo motion-reduce:transition-none max-sm:hidden xl:hidden" :class="open ? 'opacity-100' : 'pointer-events-none opacity-0'" aria-hidden="true" @click="open = false" />
+    <div v-if="!me" id="mobile-menu" class="fixed inset-x-0 top-16 flex h-[calc(100dvh-4rem)] flex-col overscroll-contain bg-paper transition-[opacity,transform] duration-300 ease-expo motion-reduce:transition-none sm:left-auto sm:w-[24rem] sm:border-l sm:border-line xl:hidden"
       :class="open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'" :inert="!open">
       <ul class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-2">
         <li v-for="(l, i) in menuTop" :key="l.id" class="transition-[opacity,transform] duration-500 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'" :style="{ transitionDelay: open ? `${60 + i * 45}ms` : '0ms' }">
@@ -82,9 +83,9 @@ onBeforeUnmount(() => { removeEventListener('keydown', onKey); wide?.removeEvent
       <div class="on-ink relative shrink-0 bg-night px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-7 text-white transition-[opacity,transform] duration-500 ease-expo motion-reduce:transition-none" :class="open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'" :style="{ transitionDelay: open ? '200ms' : '0ms' }">
         <span class="ticket-notch ticket-notch-l -top-[7px]" aria-hidden="true" /><span class="ticket-notch ticket-notch-r -top-[7px]" aria-hidden="true" />
         <span class="absolute inset-x-4 top-0 border-t-[1.5px] border-dashed border-white/25" aria-hidden="true" />
-        <div class="grid gap-2.5" :class="me ? '' : 'grid-cols-2'">
-          <NuxtLink v-if="!me" :to="signIn" class="flex min-h-12 min-w-0 items-center justify-center rounded-ctl bg-white px-3 py-2 text-center text-sm font-medium leading-tight text-night transition-colors duration-150 [overflow-wrap:anywhere] hover:bg-white/90">{{ t('auth.nav.signIn') }}</NuxtLink>
-          <NuxtLink :to="organize.to" class="flex min-h-12 min-w-0 items-center justify-center rounded-ctl px-3 py-2 text-center text-sm font-medium leading-tight transition-colors duration-150 [overflow-wrap:anywhere]" :class="me ? 'bg-white text-night hover:bg-white/90' : 'ring-1 ring-inset ring-white/30 hover:bg-white/10'">{{ organize.label }}</NuxtLink>
+        <div class="grid grid-cols-2 gap-2.5">
+          <NuxtLink :to="signIn" class="flex min-h-12 min-w-0 items-center justify-center rounded-ctl bg-white px-3 py-2 text-center text-sm font-medium leading-tight text-night transition-colors duration-150 [overflow-wrap:anywhere] hover:bg-white/90">{{ t('auth.nav.signIn') }}</NuxtLink>
+          <NuxtLink :to="organize.to" class="flex min-h-12 min-w-0 items-center justify-center rounded-ctl px-3 py-2 text-center text-sm font-medium leading-tight transition-colors duration-150 ring-1 ring-inset ring-white/30 [overflow-wrap:anywhere] hover:bg-white/10">{{ organize.label }}</NuxtLink>
         </div>
         <LanguageSwitcher inline on-ink class="mt-5" />
       </div>

@@ -61,7 +61,12 @@ onMounted(async () => {
   await load()
 })
 const guest = computed(() => !auth.signedIn.value)
-const toTickets = () => document.getElementById('tickets')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+/** The button on top: on a phone it is the ticket someone wants in their hand, full screen; on a wide screen it is right below. */
+const door = ref(false)
+const toTickets = () => {
+  if (upcoming.value && matchMedia('(max-width: 767px)').matches) door.value = true
+  else document.getElementById('tickets')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 const loginTo = computed(() => localePath({ path: '/auth/login', query: { next: route.fullPath } }))
 onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
 
@@ -145,7 +150,7 @@ const when = computed(() => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-2xl px-5 pb-16 pt-10 sm:px-8">
+  <div class="mx-auto max-w-2xl px-4 pb-12 pt-5 sm:px-8 sm:pb-16 sm:pt-10">
     <div v-if="failed" class="mx-auto mt-6 max-w-md text-center">
       <BrandBoris :size="72" class="mx-auto" />
       <h1 class="mt-4 font-display text-2xl font-semibold">{{ t('order.notFound') }}</h1>
@@ -163,14 +168,15 @@ const when = computed(() => {
     <div v-else-if="!order || !state" class="space-y-4" aria-busy="true" :aria-label="t('order.loading')"><div class="skel h-40 rounded-panel" /><div class="skel h-64 rounded-panel" /></div>
 
     <template v-else>
-      <section class="rounded-panel p-6 text-center sm:p-8" :class="state.tone" aria-live="polite">
-        <component :is="state.icon" class="mx-auto h-10 w-10" :class="order.status === 'PENDING' && !cancelledReturn && !off ? 'animate-spin motion-reduce:animate-none' : ''" :stroke-width="1.5" aria-hidden />
-        <h1 class="mt-3 font-display text-3xl font-semibold leading-tight [overflow-wrap:anywhere] sm:text-4xl">{{ state.title }}</h1>
-        <p class="mx-auto mt-2 max-w-md text-sm opacity-90 [overflow-wrap:anywhere]">{{ state.body }}</p>
-        <p v-if="state.more" class="mx-auto mt-2 max-w-md text-sm opacity-90">{{ state.more }}</p>
-        <div class="mt-5 flex flex-wrap justify-center gap-2 max-sm:[&>*]:w-full">
+      <!-- Where it stands. On a phone in two lines at the left, so the tickets are on the same screen. -->
+      <section class="rounded-panel p-4 max-sm:grid max-sm:grid-cols-[2rem_minmax(0,1fr)] max-sm:gap-x-3 sm:p-8 sm:text-center" :class="state.tone" aria-live="polite">
+        <component :is="state.icon" class="h-8 w-8 sm:mx-auto sm:h-10 sm:w-10" :class="order.status === 'PENDING' && !cancelledReturn && !off ? 'animate-spin motion-reduce:animate-none' : ''" :stroke-width="1.5" aria-hidden />
+        <h1 class="self-center font-display text-[1.75rem] font-semibold leading-none [overflow-wrap:anywhere] sm:mt-3 sm:text-4xl sm:leading-tight">{{ state.title }}</h1>
+        <p class="mt-2 max-w-md text-sm [overflow-wrap:anywhere] max-sm:col-span-full sm:mx-auto">{{ state.body }}</p>
+        <p v-if="state.more" class="mt-2 max-w-md text-sm max-sm:col-span-full sm:mx-auto">{{ state.more }}</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2 empty:hidden max-sm:col-span-full max-sm:[&>*]:w-full sm:mt-5">
           <UiAppButton v-if="order.status === 'PAID' && order.tickets.length && !off" size="lg" @click="toTickets"><Ticket class="h-4 w-4" aria-hidden /> {{ t('order.showTickets', order.quantity) }}</UiAppButton>
-          <UiAppButton v-if="hasReceipt" variant="outline" size="lg" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ fetchingReceipt ? t('guest.order.receiptPreparing') : t('guest.order.receipt') }}</UiAppButton>
+          <UiAppButton v-if="hasReceipt" variant="outline" size="lg" :class="order.status === 'PAID' && !off ? 'max-sm:!hidden' : ''" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ fetchingReceipt ? t('guest.order.receiptPreparing') : t('guest.order.receipt') }}</UiAppButton>
           <template v-if="order.status === 'PENDING' && !off">
             <UiAppButton v-if="order.payment?.url && (cancelledReturn || gaveUp)" size="lg" @click="resume"><CreditCard class="h-4 w-4" aria-hidden /> {{ t('order.pending.resume') }}</UiAppButton>
             <UiAppButton v-if="gaveUp" variant="outline" size="lg" :disabled="checking" @click="checkAgain">{{ t('order.pending.checkAgain') }}</UiAppButton>
@@ -182,22 +188,23 @@ const when = computed(() => {
       </section>
 
       <!-- The tickets, as at the door: here for everyone, so a buyer without an account has them too. -->
-      <section v-if="order.status === 'PAID' && order.tickets.length && !off" id="tickets" class="mt-6 scroll-mt-24 rounded-panel bg-surface shadow-soft ring-1 ring-line md:grid md:grid-cols-[minmax(0,1fr)_17rem]" aria-labelledby="tk-h">
-        <div class="min-w-0 p-5 sm:p-6">
-          <h2 id="tk-h" class="font-display text-3xl font-semibold leading-none">{{ t('guest.order.tickets', order.tickets.length) }}</h2>
-          <p class="mt-3 text-sm text-mute">{{ guest ? t('guest.order.ticketsBodyGuest', { email: order.buyer_email }) : t('guest.order.ticketsBody') }}</p>
-          <p v-if="upcoming" class="mt-3 flex items-start gap-2 text-sm text-mute"><Sun class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('tickets.brightness') }}</p>
-          <div v-if="upcoming" class="mt-5 flex flex-wrap gap-2 max-sm:[&>*]:flex-1 max-sm:[&>*]:whitespace-normal">
-            <UiAppButton variant="outline" :to="calendarUrl" target="_blank"><CalendarPlus class="h-4 w-4" aria-hidden /> {{ t('tickets.addToCalendar') }}</UiAppButton>
-            <UiAppButton v-if="directions" variant="outline" :to="directions" target="_blank"><MapPin class="h-4 w-4" aria-hidden /> {{ t('tickets.directions') }}</UiAppButton>
+      <section v-if="order.status === 'PAID' && order.tickets.length && !off" id="tickets" class="mt-4 scroll-mt-24 rounded-panel sm:mt-6 bg-surface shadow-soft ring-1 ring-line md:grid md:grid-cols-[minmax(0,1fr)_17rem]" aria-labelledby="tk-h">
+        <div class="min-w-0 p-4 sm:p-6">
+          <h2 id="tk-h" class="font-display text-[1.75rem] sm:text-3xl font-semibold leading-none">{{ t('guest.order.tickets', order.tickets.length) }}</h2>
+          <p class="mt-2 text-sm text-mute sm:mt-3">{{ guest ? t('guest.order.ticketsBodyGuest', { email: order.buyer_email }) : t('guest.order.ticketsBody') }}</p>
+          <p v-if="upcoming" class="mt-3 flex items-start gap-2 text-sm text-mute max-md:hidden"><Sun class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ t('tickets.brightness') }}</p>
+          <div v-if="upcoming" class="mt-4 flex gap-2 sm:mt-5 sm:flex-wrap max-sm:[&>*]:flex-1 max-sm:[&>*]:px-2">
+            <UiAppButton variant="outline" :to="calendarUrl" target="_blank"><CalendarPlus class="h-4 w-4 shrink-0" aria-hidden /> <span class="sm:hidden">{{ t('me.home.short.calendar') }}</span><span class="max-sm:hidden">{{ t('tickets.addToCalendar') }}</span></UiAppButton>
+            <UiAppButton v-if="directions" variant="outline" :to="directions" target="_blank"><MapPin class="h-4 w-4 shrink-0" aria-hidden /> <span class="sm:hidden">{{ t('me.home.short.directions') }}</span><span class="max-sm:hidden">{{ t('tickets.directions') }}</span></UiAppButton>
           </div>
-          <NuxtLink v-if="!guest" :to="localePath({ path: '/tickets', query: { order: order.id } })" class="mt-4 inline-flex min-h-10 items-center text-sm font-medium text-brand-ink underline-offset-4 hover:underline">{{ t('order.myTickets') }}</NuxtLink>
+          <NuxtLink v-if="!guest" :to="localePath({ path: '/tickets', query: { order: order.id } })" class="mt-2 inline-flex min-h-11 items-center sm:mt-4 text-sm font-medium text-brand-ink underline-offset-4 hover:underline">{{ t('order.myTickets') }}</NuxtLink>
         </div>
         <TicketStub :order="order" :editable="upcoming" />
+        <TicketDoor v-model:open="door" :event="order.event" :tickets="order.tickets" />
       </section>
 
       <!-- Bought without an account: an account keeps every ticket together; this order joins it. -->
-      <section v-if="guest && order.status === 'PAID' && !off" class="mt-6 flex flex-col gap-4 rounded-panel bg-ink p-5 text-paper sm:flex-row sm:items-center sm:p-6" aria-labelledby="ac-h">
+      <section v-if="guest && order.status === 'PAID' && !off" class="mt-4 flex flex-col gap-4 rounded-panel bg-ink p-4 text-paper sm:mt-6 sm:flex-row sm:items-center sm:p-6" aria-labelledby="ac-h">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper/10 text-brand"><UserPlus class="h-5 w-5" aria-hidden /></span>
         <div class="min-w-0 flex-1">
           <h2 id="ac-h" class="font-display text-2xl font-semibold leading-tight">{{ t('guest.order.accountTitle') }}</h2>
@@ -207,31 +214,31 @@ const when = computed(() => {
       </section>
 
       <!-- The receipt: what was bought, from whom, and what it cost. -->
-      <section class="mt-6 rounded-panel bg-surface shadow-soft ring-1 ring-line" aria-labelledby="rc-h">
-        <div class="flex items-start gap-4 p-5 sm:p-6">
+      <section class="mt-4 rounded-panel bg-surface shadow-soft ring-1 ring-line sm:mt-6" aria-labelledby="rc-h">
+        <div class="flex items-start gap-3.5 p-4 sm:gap-4 sm:p-6">
           <img :src="order.event.image_url || DEFAULT_COVER" alt="" class="h-16 w-16 shrink-0 rounded-card object-cover sm:h-20 sm:w-20" />
           <div class="min-w-0">
             <h2 id="rc-h" class="font-display text-2xl font-semibold leading-tight [overflow-wrap:anywhere]"><NuxtLink :to="localePath(`/events/${order.event.slug}`)" class="underline-offset-4 hover:underline">{{ order.event.title }}</NuxtLink></h2>
-            <p class="meta mt-1">{{ when }}</p>
+            <p class="mt-1 text-sm text-mute">{{ when }}</p>
             <p v-if="order.event.venue || order.event.city" class="text-sm text-mute [overflow-wrap:anywhere]">{{ [order.event.venue, order.event.city].filter(Boolean).join(', ') }}</p>
           </div>
         </div>
-        <dl class="grid grid-cols-2 gap-4 border-t border-line px-5 py-4 text-sm sm:px-6">
-          <div class="min-w-0"><dt class="text-mute">{{ t('booking.id') }}</dt><dd class="mt-0.5 flex flex-wrap items-center gap-x-2"><span class="font-mono text-lg font-semibold tracking-wide">{{ order.reference }}</span><button type="button" class="-my-1 grid h-10 w-10 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink" :aria-label="t('booking.copy')" @click="copyReference"><Copy class="h-4 w-4" aria-hidden /></button></dd></div>
+        <dl class="grid grid-cols-2 gap-4 border-t border-line px-4 py-4 text-sm sm:px-6">
+          <div class="min-w-0"><dt class="text-mute">{{ t('booking.id') }}</dt><dd class="mt-0.5 flex flex-wrap items-center gap-x-2"><span class="font-mono text-lg font-semibold tracking-wide">{{ order.reference }}</span><button type="button" class="-my-2 grid h-11 w-11 place-items-center rounded-full text-mute hover:bg-tint hover:text-ink sm:-my-1 sm:h-10 sm:w-10" :aria-label="t('booking.copy')" @click="copyReference"><Copy class="h-4 w-4" aria-hidden /></button></dd></div>
           <div v-if="order.receipt_number" class="min-w-0"><dt class="text-mute">{{ t('guest.order.receiptNumber') }}</dt><dd class="mt-0.5 font-mono font-medium">{{ order.receipt_number }}</dd></div>
           <div class="min-w-0"><dt class="text-mute">{{ t('order.seller') }}</dt><dd class="mt-0.5 font-medium [overflow-wrap:anywhere]">{{ order.event.organizer_name }}</dd></div>
           <div class="min-w-0"><dt class="text-mute">{{ t('order.placed') }}</dt><dd class="mt-0.5">{{ fmtDate(order.created_at, { day: 'numeric', month: 'short', year: 'numeric' }) }}, {{ fmtTime(order.created_at) }}</dd></div>
           <div class="min-w-0"><dt class="text-mute">{{ t('order.name') }}</dt><dd class="mt-0.5 [overflow-wrap:anywhere]">{{ order.buyer_name }}</dd></div>
         </dl>
-        <ul class="space-y-2 border-t border-line px-5 py-4 text-sm sm:px-6">
+        <ul class="space-y-2 border-t border-line px-4 py-4 text-sm sm:px-6">
           <li v-for="l in order.lines" :key="l.tier_id ?? l.name" class="flex justify-between gap-3"><span class="min-w-0 [overflow-wrap:anywhere]">{{ l.quantity }} × {{ l.name }}</span><span class="tabular shrink-0">{{ l.unit_price ? m(l.unit_price * l.quantity) : t('common.free') }}</span></li>
           <li v-if="order.discount" class="flex justify-between gap-3 font-medium text-ok"><span class="min-w-0 [overflow-wrap:anywhere]">{{ t('coupons.discount') }}<span v-if="order.coupon_code" class="ml-1.5 font-mono text-xs">{{ order.coupon_code }}</span></span><span class="tabular shrink-0">−{{ m(order.discount) }}</span></li>
           <li v-if="order.fee" class="flex justify-between gap-3 text-mute"><span class="min-w-0">{{ t('checkout.summary.fee') }}<span class="block text-xs">{{ t('checkout.summary.feeVat', { vat: m(order.fee_tax), rate: fmtNumber(order.tax_percent) }) }}</span></span><span class="tabular shrink-0">{{ m(order.fee) }}</span></li>
           <li class="flex items-baseline justify-between gap-3 border-t border-line pt-3"><span class="font-medium">{{ order.paid_at ? t('order.total') : t('checkout.summary.total', { n: order.quantity }) }}</span><span class="tabular font-display text-2xl font-semibold">{{ order.total ? m(order.total) : t('common.free') }}</span></li>
         </ul>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-4 sm:px-6">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-4 py-4 max-sm:pb-2 sm:px-6">
           <p class="flex min-w-0 flex-1 basis-60 items-start gap-2 text-xs text-mute"><ReceiptText class="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {{ hasReceipt ? t('guest.order.receiptNote', { email: order.buyer_email }) : t('order.receiptNote') }}</p>
-          <button v-if="hasReceipt" type="button" class="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-ink underline-offset-4 hover:underline disabled:opacity-60" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ t('guest.order.receiptPdf') }}</button>
+          <button v-if="hasReceipt" type="button" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-ink sm:min-h-10 underline-offset-4 hover:underline disabled:opacity-60" :disabled="fetchingReceipt" @click="downloadReceipt"><Download class="h-4 w-4" aria-hidden /> {{ t('guest.order.receiptPdf') }}</button>
         </div>
       </section>
     </template>

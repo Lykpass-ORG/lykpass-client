@@ -15,7 +15,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="max-w-[52rem] space-y-6 px-5 pb-16 pt-8 max-lg:mx-auto sm:px-8 lg:pt-10">
+  <div class="max-w-[52rem] space-y-5 px-4 pb-12 pt-6 max-lg:mx-auto sm:space-y-6 sm:px-8 sm:pb-16 sm:pt-8 lg:pt-10">
     <header class="min-w-0">
       <h1 class="font-display text-4xl font-semibold leading-none [overflow-wrap:anywhere] sm:text-5xl">{{ t('notifications.title') }}</h1>
       <p class="mt-1 max-w-2xl text-mute">{{ t('notifications.all.intro') }}</p>
