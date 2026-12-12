@@ -2159,8 +2159,8 @@
     },
     "palette": {
       "label": "Search and actions",
-      "inputLabel": "Search pages and actions, or ask Boris",
-      "placeholder": "Search pages, actions, or ask Boris",
+      "inputLabel": "Search events, pages and actions, or ask Boris",
+      "placeholder": "Search events, pages and actions, or ask Boris",
       "esc": "esc",
       "empty": "Nothing matches. Type a question to ask Boris.",
       "pages": "Pages",

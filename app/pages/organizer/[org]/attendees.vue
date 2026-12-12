@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ban, CircleCheck, Download, Keyboard, RotateCcw, ScanLine, Search, ShieldX, TicketPercent, TriangleAlert, Undo2, X } from 'lucide-vue-next'
+import { Ban, CircleCheck, Download, Keyboard, LoaderCircle, RotateCcw, ScanLine, Search, ShieldX, TicketPercent, TriangleAlert, Undo2, X } from 'lucide-vue-next'
 import type { ApiAttendee, ApiEventSales, ApiOrganizerOrder } from '~/utils/api'
 
 /*
@@ -26,8 +26,9 @@ const tab = ref<'guests' | 'orders'>(route.query.tab === 'orders' ? 'orders' : '
 const sales = ref<ApiEventSales | null>(null)
 const loadSales = async () => { if (ev.value) try { sales.value = await api.sales(ev.value.id) } catch { /* the list still works */ } }
 
-/* The guest list: searched by the API, 50 at a time. */
+/* The guest list and the orders: searched by the API (names, emails, booking IDs, ticket codes), a page at a time. */
 const q = ref('')
+let askedFor = '' // the words the list on screen was read for
 const status = ref<'all' | 'in' | 'out'>('all')
 const statusOptions = computed(() => [{ value: 'all', label: t('org.attendees.anyStatus') }, { value: 'in', label: t('org.attendees.checkedIn') }, { value: 'out', label: t('org.attendees.notCheckedIn') }])
 const guests = ref<ApiAttendee[]>([])
@@ -39,10 +40,11 @@ let asked = 0
 const loadGuests = async (next = false) => {
   if (!ev.value) { guests.value = []; return }
   const mine = ++asked
+  askedFor = q.value.trim()
   loading.value = true
   failed.value = false
   try {
-    const page = await api.attendees(ev.value.id, { q: q.value.trim() || undefined, checkedIn: status.value === 'all' ? null : status.value === 'in', cursor: next ? guestCursor.value : null })
+    const page = await api.attendees(ev.value.id, { q: askedFor || undefined, checkedIn: status.value === 'all' ? null : status.value === 'in', cursor: next ? guestCursor.value : null })
     if (mine !== asked) return
     guests.value = next ? [...guests.value, ...page.items] : page.items
     guestCursor.value = page.pagination?.next_cursor ?? null
@@ -57,21 +59,30 @@ const orderMore = ref(false)
 const loadOrders = async (next = false) => {
   if (!ev.value || !canManage.value) return
   const mine = ++asked
+  askedFor = q.value.trim()
   loading.value = true
   failed.value = false
   try {
-    const page = await api.eventOrders(ev.value.id, { q: q.value.trim() || undefined, cursor: next ? orderCursor.value : null })
+    const page = await api.eventOrders(ev.value.id, { q: askedFor || undefined, cursor: next ? orderCursor.value : null })
     if (mine !== asked) return
     orders.value = next ? [...orders.value, ...page.items] : page.items
     orderCursor.value = page.pagination?.next_cursor ?? null
     orderMore.value = !!page.pagination?.has_more
   } catch { if (mine === asked) failed.value = true } finally { if (mine === asked) loading.value = false }
 }
-const reload = () => (tab.value === 'orders' ? loadOrders() : loadGuests())
-let typing: ReturnType<typeof setTimeout> | null = null
-watch(q, () => { if (typing) clearTimeout(typing); typing = setTimeout(reload, 300) })
+let typing: ReturnType<typeof setTimeout> | undefined
+const reload = () => { clearTimeout(typing); return tab.value === 'orders' ? loadOrders() : loadGuests() }
+// From the first letter the list is out of date: it fades, and an answer still on its way for other words is dropped.
+watch(q, (v) => {
+  clearTimeout(typing)
+  if (!ev.value || (v.trim() === askedFor && !loading.value)) return
+  asked++
+  loading.value = true
+  typing = setTimeout(reload, 250)
+})
+onBeforeUnmount(() => { clearTimeout(typing); asked++ })
 watch([status, tab], reload)
-watch(() => ev.value?.id, () => { q.value = ''; sales.value = null; guests.value = []; orders.value = []; void loadSales(); void reload() }, { immediate: true })
+watch(() => ev.value?.id, () => { q.value = ''; askedFor = ''; sales.value = null; guests.value = []; orders.value = []; void loadSales(); void reload() }, { immediate: true })
 watch(tab, (k) => { if (route.query.tab !== k) void router.replace({ query: { ...route.query, tab: k === 'orders' ? 'orders' : undefined } }) })
 
 const people = computed(() => sales.value?.admits ?? 0)
@@ -219,9 +230,10 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
             <button v-for="k in (['guests', 'orders'] as const)" :key="k" type="button" role="tab" :aria-selected="tab === k" class="min-h-10 min-w-0 flex-1 rounded-ctl px-4 py-2 text-sm font-semibold transition-colors sm:flex-none" :class="tab === k ? 'bg-surface shadow-soft' : 'text-mute hover:text-ink'" @click="tab = k">{{ t(`door.tabs.${k}`) }}</button>
           </div>
           <div class="relative min-w-0 flex-1">
-            <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />
+            <LoaderCircle v-if="loading && q.trim()" class="pointer-events-none absolute left-3.5 top-1/2 -mt-2 h-4 w-4 animate-spin text-mute" aria-hidden />
+            <Search v-else class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" aria-hidden />
             <label for="att-q" class="sr-only">{{ t('org.attendees.search') }}</label>
-            <input id="att-q" v-model="q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" :placeholder="tab === 'orders' ? t('door.searchOrders') : t('door.searchGuests')" class="field-bare w-full rounded-card bg-tint py-3 pl-10 pr-11 text-base sm:text-sm [&::-webkit-search-cancel-button]:hidden" />
+            <input id="att-q" v-model="q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="100" :placeholder="tab === 'orders' ? t('door.searchOrders') : t('door.searchGuests')" class="field-bare w-full rounded-card bg-tint py-3 pl-10 pr-11 text-base sm:text-sm [&::-webkit-search-cancel-button]:hidden" />
             <button v-if="q" type="button" class="absolute right-0.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full hover:bg-tint-2" :aria-label="t('org.attendees.clearSearch')" @click="q = ''"><X class="h-4 w-4" aria-hidden /></button>
           </div>
           <div v-if="tab === 'guests'" class="xl:w-56"><UiAppSelect v-model="status" :options="statusOptions" :label="t('org.attendees.status')" size="sm" /></div>
@@ -237,7 +249,7 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
           <p class="font-display text-xl font-semibold">{{ q || status !== 'all' ? t('org.attendees.noMatch') : t('door.empty') }}</p>
           <p class="mx-auto mt-1 max-w-sm text-sm text-mute">{{ q || status !== 'all' ? t('org.attendees.noMatchText') : t('door.emptyText') }}</p>
         </div>
-        <ul v-else class="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-sep">
+        <ul v-else class="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-sep transition-opacity duration-200 motion-reduce:transition-none" :class="loading ? 'opacity-60' : ''" :aria-busy="loading || undefined">
           <li v-for="a in guests" :key="a.ticket_id" class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold" :class="a.checked_in_at ? 'bg-ok text-white' : 'bg-tint text-mute'" aria-hidden="true"><CircleCheck v-if="a.checked_in_at" class="h-5 w-5" /><template v-else>{{ a.holder_name.slice(0, 1).toUpperCase() }}</template></span>
             <div class="min-w-0 flex-1">
@@ -259,7 +271,7 @@ const inputCls = 'w-full min-w-0 rounded-card border border-line bg-paper px-3.5
       <!-- Orders -->
       <template v-else>
         <div v-if="!orders.length" class="border-t border-sep py-12 text-center"><p class="font-display text-xl font-semibold">{{ q ? t('org.attendees.noMatch') : t('door.noOrders') }}</p></div>
-        <ul v-else class="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-sep">
+        <ul v-else class="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-sep transition-opacity duration-200 motion-reduce:transition-none" :class="loading ? 'opacity-60' : ''" :aria-busy="loading || undefined">
           <li v-for="o in orders" :key="o.id" class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
             <div class="min-w-0 flex-1">
               <p class="flex flex-wrap items-center gap-2"><span class="font-mono text-sm font-semibold">{{ o.reference }}</span><span class="rounded-tag px-2 py-0.5 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span><span v-if="o.coupon_code" class="inline-flex items-center gap-1 rounded-tag bg-tint px-2 py-0.5 text-xs font-semibold"><TicketPercent class="h-3.5 w-3.5" aria-hidden /> <span class="font-mono">{{ o.coupon_code }}</span> −{{ money(o.discount, o.currency) }}</span></p>

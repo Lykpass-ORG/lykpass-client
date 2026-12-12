@@ -310,7 +310,7 @@ const numberId = useId()
                     </button>
                   </div>
                 </fieldset>
-                <OrgBankSelect v-else-if="banks" :key="method" v-model="bankCode" :banks="banks" :country="s.country" :label="m('bank')" :placeholder="m('pick')" />
+                <OrgBankSelect v-else-if="banks" :key="method" v-model="bankCode" :banks="banks" :method="method" :country="s.country" :label="m('bank')" :placeholder="m('pick')" />
                 <div v-else>
                   <p class="text-sm font-medium">{{ m('bank') }}</p>
                   <div class="mt-1.5">

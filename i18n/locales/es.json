@@ -2159,8 +2159,8 @@
     },
     "palette": {
       "label": "Búsqueda y acciones",
-      "inputLabel": "Busca páginas y acciones, o pregunta a Boris",
-      "placeholder": "Busca páginas, acciones o pregunta a Boris",
+      "inputLabel": "Busca eventos, páginas y acciones, o pregunta a Boris",
+      "placeholder": "Busca eventos, páginas y acciones, o pregunta a Boris",
       "esc": "esc",
       "empty": "No hay resultados. Escribe una pregunta para Boris.",
       "pages": "Páginas",

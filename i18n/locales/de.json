@@ -2159,8 +2159,8 @@
     },
     "palette": {
       "label": "Suche und Aktionen",
-      "inputLabel": "Seiten und Aktionen suchen oder Boris fragen",
-      "placeholder": "Seiten, Aktionen suchen oder Boris fragen",
+      "inputLabel": "Events, Seiten und Aktionen suchen oder Boris fragen",
+      "placeholder": "Events, Seiten und Aktionen suchen oder Boris fragen",
       "esc": "Esc",
       "empty": "Keine Treffer. Stell Boris einfach eine Frage.",
       "pages": "Seiten",

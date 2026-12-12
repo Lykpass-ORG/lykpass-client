@@ -1,25 +1,21 @@
 <script setup lang="ts">
-import { Check, ChevronsUpDown, Landmark, Search, X } from 'lucide-vue-next'
-import type { ApiBank } from '~/utils/api'
+import { Check, ChevronsUpDown, Landmark, LoaderCircle, Search, X } from 'lucide-vue-next'
+import type { ApiBank, PayoutMethod } from '~/utils/api'
 
 /**
  * A searchable bank picker with each bank's logo. A popover on larger screens; on phones a full-screen
- * list with the search at the top, so the keyboard never covers it. The value is the bank code.
+ * list with the search at the top, so the keyboard never covers it. What is typed is searched by the API, best match
+ * first ("trust" finds GTBank). The value is the bank code.
  */
 const model = defineModel<string>({ required: true })
-const props = defineProps<{ banks: ApiBank[]; label: string; placeholder?: string; country?: string }>()
+const props = defineProps<{ banks: ApiBank[]; label: string; placeholder?: string; country?: string; method?: PayoutMethod }>()
 const { t } = useI18n()
 const uid = useId()
 const { open, trigger, panel, sheet, style, toggle, close } = usePopover({ matchTrigger: true, minWidth: 280, estHeight: 380 })
-const q = ref('')
-const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-// Names that start with what was typed come first, then names with a word that does ("trust" finds GTBank).
-const list = computed(() => {
-  const n = fold(q.value.trim())
-  if (!n) return props.banks
-  const rank = (b: ApiBank) => { const f = fold(b.name); return f.startsWith(n) ? 0 : f.split(/[\s()-]+/).some((w) => w.startsWith(n)) ? 1 : f.includes(n) ? 2 : 3 }
-  return props.banks.map((b) => ({ b, r: rank(b) })).filter((x) => x.r < 3 || x.b.code === n).sort((a, b) => a.r - b.r).map((x) => x.b)
-})
+const payouts = usePayouts()
+const finder = useApiSearch<ApiBank>((words) => payouts.banks(props.country ?? 'NG', props.method, words))
+const { q, searching, failed } = finder
+const list = computed(() => (failed.value ? [] : finder.results.value ?? props.banks))
 const current = computed(() => props.banks.find((b) => b.code === model.value))
 const active = ref(0)
 const search = ref<HTMLInputElement | null>(null)
@@ -31,12 +27,14 @@ watch(open, (v) => {
   // On a phone the keyboard would cover half the list straight away: let them scroll first, search if they want.
   nextTick(() => { if (!sheet.value) search.value?.focus({ preventScroll: true }); reveal() })
 })
-watch(q, () => { active.value = 0 })
+watch([q, finder.results], () => { active.value = 0 })
 const choose = (code: string) => { model.value = code; close(true) }
+// Enter right after typing waits for the answer, so it never takes a bank from the list before it.
+const take = async () => { if (!(await finder.settle()) || !open.value) return; const b = list.value[active.value]; if (b) choose(b.code) }
 const onKey = (e: KeyboardEvent) => {
   if (e.key === 'ArrowDown') { e.preventDefault(); active.value = Math.min(list.value.length - 1, active.value + 1); reveal() }
   else if (e.key === 'ArrowUp') { e.preventDefault(); active.value = Math.max(0, active.value - 1); reveal() }
-  else if (e.key === 'Enter') { e.preventDefault(); const b = list.value[active.value]; if (b) choose(b.code) }
+  else if (e.key === 'Enter') { e.preventDefault(); void take() }
   else if (e.key === 'Tab') close()
 }
 const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); toggle() } }
@@ -65,16 +63,18 @@ const openKey = (e: KeyboardEvent) => { if (!open.value && ['ArrowDown', 'ArrowU
               <button type="button" class="grid h-11 w-11 place-items-center rounded-full bg-tint text-ink" :aria-label="t('common.close')" @click="close(true)"><X class="h-5 w-5" aria-hidden /></button>
             </div>
             <div class="relative shrink-0" :class="sheet ? 'px-4 pb-3 pt-2' : 'border-b border-line p-1.5'">
-              <Search class="pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-mute" :class="sheet ? 'left-7 -mt-0.5' : 'left-4.5'" aria-hidden />
+              <LoaderCircle v-if="searching" class="pointer-events-none absolute top-1/2 h-4 w-4 animate-spin text-mute" :class="sheet ? 'left-7 -mt-2.5' : 'left-4.5 -mt-2'" aria-hidden />
+              <Search v-else class="pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-mute" :class="sheet ? 'left-7 -mt-0.5' : 'left-4.5'" aria-hidden />
               <input ref="search" v-model="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" :aria-controls="`${uid}-list`" :aria-activedescendant="list[active] ? `${uid}-${list[active]!.code}` : undefined" :aria-label="t('org.payouts.bank.search')" :placeholder="t('org.payouts.bank.search')"
-                autocomplete="off" enterkeyhint="search" :spellcheck="false" class="field-bare w-full rounded-ctl py-2.5 pl-10 pr-3 text-base placeholder:text-mute/70" :class="sheet ? 'bg-tint' : 'bg-transparent'" @keydown="onKey">
+                autocomplete="off" enterkeyhint="search" maxlength="100" :spellcheck="false" class="field-bare w-full rounded-ctl py-2.5 pl-10 pr-3 text-base placeholder:text-mute/70" :class="sheet ? 'bg-tint' : 'bg-transparent'" @keydown="onKey">
             </div>
-            <ul :id="`${uid}-list`" role="listbox" :aria-labelledby="`${uid}-l`" class="min-h-0 flex-1 overflow-y-auto overscroll-contain" :class="sheet ? 'px-2 pb-[max(1rem,env(safe-area-inset-bottom))]' : 'max-h-80 p-1.5'">
+            <ul :id="`${uid}-list`" role="listbox" :aria-labelledby="`${uid}-l`" :aria-busy="searching || undefined" class="min-h-0 flex-1 overflow-y-auto overscroll-contain transition-opacity duration-200" :class="[searching ? 'opacity-60' : '', sheet ? 'px-2 pb-[max(1rem,env(safe-area-inset-bottom))]' : 'max-h-80 p-1.5']">
               <li v-for="(b, i) in list" :id="`${uid}-${b.code}`" :key="b.code" role="option" :aria-selected="b.code === model" :data-active="i === active"
                 class="flex cursor-pointer items-center gap-3 rounded-ctl px-3 text-[0.95rem]" :class="[sheet ? 'min-h-14 py-2' : 'min-h-12 py-1.5', (i === active && !sheet) || b.code === model ? 'bg-tint' : 'active:bg-tint', b.code === model ? 'font-semibold' : '']" @mouseenter="active = i" @click="choose(b.code)">
                 <OrgBankLogo :name="b.name" :code="b.code" :country="country" :size="sheet ? 'md' : 'sm'" /><span class="min-w-0 flex-1 truncate">{{ b.name }}</span><Check v-if="b.code === model" class="h-5 w-5 shrink-0 text-brand-ink" :stroke-width="2" aria-hidden />
               </li>
-              <li v-if="!list.length" class="px-3 py-10 text-center text-sm text-mute" role="presentation">{{ t('org.payouts.bank.none') }}</li>
+              <li v-if="failed" class="px-3 py-10 text-center text-sm text-mute" role="presentation">{{ t('auth.err.network') }} <button type="button" class="font-semibold text-brand-ink" @click="finder.ask">{{ t('common.retry') }}</button></li>
+              <li v-else-if="!list.length" class="px-3 py-10 text-center text-sm text-mute" role="presentation">{{ t('org.payouts.bank.none') }}</li>
             </ul>
           </div>
         </div>

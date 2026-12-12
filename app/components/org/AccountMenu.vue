@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, Check, ChevronRight, ChevronsUpDown, ExternalLink, MessageCircleQuestionMark, LogOut, Plus, Search, Settings, Ticket, X } from 'lucide-vue-next'
+import { ArrowLeft, Check, ChevronRight, ChevronsUpDown, ExternalLink, LoaderCircle, MessageCircleQuestionMark, LogOut, Plus, Search, Settings, Ticket, X } from 'lucide-vue-next'
 import { homeFor, orgRel, roleLabel, routeAllowed, type OrgRole } from '~/composables/useOrgNav'
 import type { ApiWorkspace } from '~/utils/api'
 const props = withDefaults(defineProps<{ name?: string; sub?: string; initial?: string; roles?: boolean; switcher?: boolean }>(), { name: undefined, sub: undefined, initial: undefined })
@@ -35,13 +35,16 @@ const orgName = computed(() => props.name ?? (workspaceName.value || person.valu
 // Switching organizers: the ones they own, then the teams they joined, each A to Z, and a way to open another.
 const toast = useToast()
 const spaces = computed(() => (props.switcher ? auth.state.value.workspaces : []))
-const query = ref('')
+// The API finds them by name (GET /organizers/workspaces?q=), as they are called now.
+const api = useApi()
+const finder = useApiSearch<ApiWorkspace>(async (q) => (await api.get<ApiWorkspace[]>(`/organizers/workspaces?q=${encodeURIComponent(q)}`, true)).data)
+const { q: query, searching, failed: searchFailed } = finder
 const many = computed(() => spaces.value.length > 6) // past this, a search field and a list that scrolls on its own
 const byName = (a: ApiWorkspace, b: ApiWorkspace) => a.organizer_name.localeCompare(b.organizer_name, undefined, { sensitivity: 'base' })
 const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase()
 const groups = computed(() => {
-  const q = fold(query.value.trim())
-  const shown = (q ? spaces.value.filter((w) => fold(w.organizer_name).includes(q)) : spaces.value).slice().sort(byName)
+  if (searchFailed.value) return []
+  const shown = (finder.results.value ?? spaces.value).slice().sort(byName)
   return [
     { id: 'own', label: t('org.workspace.yourOrganizers'), items: shown.filter((w) => w.is_account_owner) },
     { id: 'teams', label: t('org.workspace.teams'), items: shown.filter((w) => !w.is_account_owner) },
@@ -117,7 +120,7 @@ const onKeys = (e: KeyboardEvent) => {
   all[next]?.focus()
   all[next]?.scrollIntoView({ block: 'nearest' })
 }
-const onSearchEnter = () => { const first = results.value[0]; if (first) void switchTo(first) }
+const onSearchEnter = async () => { if (!(await finder.settle()) || !open.value) return; const first = results.value[0]; if (first) void switchTo(first) }
 const clearSearch = () => { query.value = ''; search.value?.focus() }
 
 // Phones: drag the sheet down by its top to close it, the way native sheets do.
@@ -217,10 +220,10 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
               <!-- Screen 2: every organizer, with room to breathe. -->
               <div v-else key="orgs" class="flex min-h-0 flex-1 flex-col">
                 <label v-if="many" class="mx-4 mb-1 flex shrink-0 items-center gap-2.5 rounded-ctl bg-tint px-3.5 py-2.5">
-                  <Search class="h-[1.1rem] w-[1.1rem] shrink-0 text-mute" aria-hidden />
-                  <input ref="search" v-model="query" type="search" enterkeyhint="go" class="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-mute" :placeholder="t('org.workspace.find')" :aria-label="t('org.workspace.find')" @keydown.enter.prevent="onSearchEnter">
+                  <LoaderCircle v-if="searching" class="h-[1.1rem] w-[1.1rem] shrink-0 animate-spin text-mute" aria-hidden /><Search v-else class="h-[1.1rem] w-[1.1rem] shrink-0 text-mute" aria-hidden />
+                  <input ref="search" v-model="query" type="search" enterkeyhint="go" maxlength="100" class="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-mute" :placeholder="t('org.workspace.find')" :aria-label="t('org.workspace.find')" @keydown.enter.prevent="onSearchEnter">
                 </label>
-                <div ref="list" class="acct-fade min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8">
+                <div ref="list" class="acct-fade min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8 transition-opacity duration-200" :class="searching ? 'opacity-60' : ''" :aria-busy="searching || undefined">
                   <div v-for="g in groups" :key="g.id" role="group" :aria-label="g.label" class="mb-2">
                     <p class="sticky top-0 z-[1] bg-surface px-1 pb-1.5 pt-2.5 text-xs font-semibold text-mute">{{ g.label }} <span class="font-normal">· {{ g.items.length }}</span></p>
                     <div class="overflow-hidden rounded-card bg-grp">
@@ -235,7 +238,11 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                       </button>
                     </div>
                   </div>
-                  <div v-if="query && !groups.length" class="px-2 py-10 text-center">
+                  <div v-if="searchFailed" class="px-2 py-10 text-center" role="alert">
+                    <p class="font-semibold">{{ t('auth.err.network') }}</p>
+                    <button type="button" class="mt-2 min-h-10 text-sm font-semibold text-brand-ink" @click="finder.ask">{{ t('common.retry') }}</button>
+                  </div>
+                  <div v-else-if="query && !groups.length" class="px-2 py-10 text-center">
                     <p class="font-semibold">{{ t('org.workspace.noMatch') }}</p>
                     <button type="button" class="mt-2 min-h-10 text-sm font-semibold text-brand-ink" @click="clearSearch">{{ t('org.workspace.clear') }}</button>
                   </div>
@@ -259,12 +266,12 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                 <!-- A long list: find by name, and the list scrolls on its own so everything below stays in view. -->
                 <div v-if="many" class="shrink-0 px-1.5 pb-1 pt-0.5">
                   <label class="flex items-center gap-2 rounded-ctl bg-tint px-2.5 py-1.5 text-sm">
-                    <Search class="h-4 w-4 shrink-0 text-mute" aria-hidden />
-                    <input ref="search" v-model="query" type="search" class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-mute" :placeholder="t('org.workspace.find')" :aria-label="t('org.workspace.find')" @keydown.enter.prevent="onSearchEnter" @keydown.down.prevent.stop="items()[0]?.focus()">
-                    <span class="shrink-0 text-xs tabular-nums text-mute">{{ query ? results.length : spaces.length }}</span>
+                    <LoaderCircle v-if="searching" class="h-4 w-4 shrink-0 animate-spin text-mute" aria-hidden /><Search v-else class="h-4 w-4 shrink-0 text-mute" aria-hidden />
+                    <input ref="search" v-model="query" type="search" maxlength="100" class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-mute" :placeholder="t('org.workspace.find')" :aria-label="t('org.workspace.find')" @keydown.enter.prevent="onSearchEnter" @keydown.down.prevent.stop="items()[0]?.focus()">
+                    <span class="shrink-0 text-xs tabular-nums text-mute">{{ results.length }}</span>
                   </label>
                 </div>
-                <div ref="list" :class="many ? 'acct-fade h-[min(17rem,34dvh)] shrink-0 overflow-y-auto overscroll-contain pb-5' : ''">
+                <div ref="list" class="transition-opacity duration-200" :class="[many ? 'acct-fade h-[min(17rem,34dvh)] shrink-0 overflow-y-auto overscroll-contain pb-5' : '', searching ? 'opacity-60' : '']" :aria-busy="searching || undefined">
                   <div v-for="g in groups" :key="g.id" role="group" :aria-label="g.label">
                     <p class="px-3 pb-1 pt-1.5 text-xs font-semibold text-mute" :class="many ? 'sticky top-0 z-[1] bg-surface' : ''">{{ g.label }}<span v-if="many" class="font-normal"> · {{ g.items.length }}</span></p>
                     <button v-for="w in g.items" :key="w.organizer_id" type="button" role="menuitemradio" :aria-checked="isActive(w)" :class="[item, isActive(w) ? 'bg-tint/60' : '']" @click="switchTo(w)">
@@ -274,7 +281,8 @@ const row = 'flex min-h-[3.25rem] w-full items-center gap-3.5 px-4 py-2.5 text-l
                       <Check v-if="isActive(w)" class="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />
                     </button>
                   </div>
-                  <div v-if="query && !groups.length" class="px-3 py-5 text-center text-sm"><p class="text-mute">{{ t('org.workspace.noMatch') }}</p><button type="button" class="mt-1 font-semibold text-brand-ink" @click="clearSearch">{{ t('org.workspace.clear') }}</button></div>
+                  <div v-if="searchFailed" class="px-3 py-5 text-center text-sm" role="alert"><p class="text-mute">{{ t('auth.err.network') }}</p><button type="button" class="mt-1 font-semibold text-brand-ink" @click="finder.ask">{{ t('common.retry') }}</button></div>
+                  <div v-else-if="query && !groups.length" class="px-3 py-5 text-center text-sm"><p class="text-mute">{{ t('org.workspace.noMatch') }}</p><button type="button" class="mt-1 font-semibold text-brand-ink" @click="clearSearch">{{ t('org.workspace.clear') }}</button></div>
                 </div>
                 <button type="button" role="menuitem" :class="[item, 'mt-0.5 shrink-0 font-semibold']" aria-haspopup="dialog" @click="askCreate">
                   <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-line text-mute" aria-hidden="true"><Plus class="h-4 w-4" /></span>
