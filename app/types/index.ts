@@ -99,6 +99,8 @@ export interface LykEvent {
   onlineUrl?: string | null
   ticketsSold?: number
   ticketsTotal?: number
+  /** Anyone ever booked it, refunded since or not: it can't be deleted, even with `ticketsSold` back at 0. */
+  hasBookings?: boolean
   /** Empty when a draft is ready to publish. */
   publishBlockers?: PublishBlocker[]
   createdAt?: string

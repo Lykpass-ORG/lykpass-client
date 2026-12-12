@@ -17,6 +17,7 @@
       "why": {
         "viewDraft": "Les brouillons n’ont pas encore de page publique.",
         "deleteSold": "{n} billet est vendu. Annulez plutôt l’événement pour que l’acheteur soit remboursé. | {n} billets sont vendus. Annulez plutôt l’événement pour que les acheteurs soient remboursés.",
+        "deleteBooked": "Des personnes ont réservé cet événement : il ne peut pas être supprimé. Les acheteurs doivent pouvoir ouvrir leurs commandes et leurs reçus.",
         "unpublishSold": "{n} billet est vendu : il doit rester public. Mettez les ventes en pause ou annulez. | {n} billets sont vendus : il doit rester public. Mettez les ventes en pause ou annulez.",
         "cancelDraft": "Un brouillon n’a jamais été public : il n’y a rien à annuler. Supprimez-le plutôt.",
         "alreadyCancelled": "Cet événement est déjà annulé.",
@@ -362,7 +363,7 @@
       "dupText": "Créez un nouveau brouillon avec les mêmes détails et billets. Choisissez une nouvelle date.",
       "delete": {
         "title": "Supprimer cet événement",
-        "text": "Le supprime définitivement. Possible uniquement tant qu’aucun billet n’est vendu."
+        "text": "Le supprime définitivement. Possible uniquement tant que personne n’a réservé."
       },
       "countryLocked": "Des billets sont vendus : le pays ne peut plus changer.",
       "countryChange": "Les prix des billets sont en {from} aujourd’hui. Après l’enregistrement, ils seront en {to} : les chiffres restent les mêmes, vérifiez-les."

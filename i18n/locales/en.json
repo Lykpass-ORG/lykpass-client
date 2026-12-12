@@ -2631,6 +2631,7 @@
       "why": {
         "viewDraft": "Drafts have no public page yet.",
         "deleteSold": "{n} ticket is sold. Cancel the event instead, so the buyer can be refunded. | {n} tickets are sold. Cancel the event instead, so buyers can be refunded.",
+        "deleteBooked": "People have booked this event, so it can't be deleted. Buyers need to be able to open their orders and receipts.",
         "unpublishSold": "{n} ticket is sold, so it has to stay public. Pause sales or cancel instead. | {n} tickets are sold, so it has to stay public. Pause sales or cancel instead.",
         "cancelDraft": "A draft was never public, so there is nothing to cancel. Delete it instead.",
         "alreadyCancelled": "This event is already cancelled.",
@@ -2976,7 +2977,7 @@
       "dupText": "Start a new draft with the same details and tickets. Pick a new date.",
       "delete": {
         "title": "Delete this event",
-        "text": "Removes it for good. Only possible while no ticket is sold."
+        "text": "Removes it for good. Only possible while nobody has booked."
       },
       "countryLocked": "Tickets are sold, so the country can’t change any more.",
       "countryChange": "Ticket prices are in {from} today. Once you save they are in {to}: the numbers stay the same, so check them."

@@ -34,7 +34,7 @@ export const visibilityCode = (v: EventVisibility): ApiEventVisibility => (v ===
 
 /**
  * An event as the app uses it. The same shape serves the public catalogue and the organizer's own view;
- * the organizer-only fields (`onlineUrl`, `ticketsSold`, `ticketsTotal`, `publishBlockers`, tier `sold`,
+ * the organizer-only fields (`onlineUrl`, `ticketsSold`, `ticketsTotal`, `hasBookings`, `publishBlockers`, tier `sold`,
  * hidden tiers) are filled only when the API sent them.
  */
 export function toLykEvent(a: ApiEvent): LykEvent {
@@ -87,6 +87,7 @@ export function toLykEvent(a: ApiEvent): LykEvent {
     ...(a.online_url !== undefined ? { onlineUrl: a.online_url } : {}),
     ...(a.tickets_sold != null ? { ticketsSold: a.tickets_sold } : {}),
     ...(a.tickets_total != null ? { ticketsTotal: a.tickets_total } : {}),
+    ...(a.has_bookings != null ? { hasBookings: a.has_bookings } : {}),
     ...(a.publish_blockers != null ? { publishBlockers: a.publish_blockers } : {}),
     createdAt: a.created_at,
     updatedAt: a.updated_at,
@@ -95,6 +96,6 @@ export function toLykEvent(a: ApiEvent): LykEvent {
 
 /** What the public catalogue holds for an organizer's event: no hidden tiers, nothing only the organizer sees. */
 export function toPublicEvent(e: LykEvent): LykEvent {
-  const { onlineUrl: _o, ticketsSold: _s, ticketsTotal: _t, publishBlockers: _b, ...rest } = e
+  const { onlineUrl: _o, ticketsSold: _s, ticketsTotal: _t, hasBookings: _h, publishBlockers: _b, ...rest } = e
   return { ...rest, tiers: e.tiers.filter((t) => !t.hidden).map(({ sold: _sold, ...t }) => t) }
 }

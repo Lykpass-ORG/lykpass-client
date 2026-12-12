@@ -2631,6 +2631,7 @@
       "why": {
         "viewDraft": "Entwürfe haben noch keine öffentliche Seite.",
         "deleteSold": "{n} Ticket ist verkauft. Sag das Event stattdessen ab, damit der Kauf erstattet werden kann. | {n} Tickets sind verkauft. Sag das Event stattdessen ab, damit die Käufe erstattet werden können.",
+        "deleteBooked": "Dieses Event wurde schon gebucht und lässt sich deshalb nicht löschen. Käufer müssen ihre Bestellungen und Belege weiterhin öffnen können.",
         "unpublishSold": "{n} Ticket ist verkauft, deshalb bleibt es öffentlich. Pausiere den Verkauf oder sag ab. | {n} Tickets sind verkauft, deshalb bleibt es öffentlich. Pausiere den Verkauf oder sag ab.",
         "cancelDraft": "Ein Entwurf war nie öffentlich, es gibt also nichts abzusagen. Lösche ihn stattdessen.",
         "alreadyCancelled": "Dieses Event ist bereits abgesagt.",
@@ -2976,7 +2977,7 @@
       "dupText": "Starte einen neuen Entwurf mit denselben Details und Tickets. Wähle ein neues Datum.",
       "delete": {
         "title": "Dieses Event löschen",
-        "text": "Entfernt es endgültig. Nur möglich, solange kein Ticket verkauft ist."
+        "text": "Entfernt es endgültig. Nur möglich, solange niemand gebucht hat."
       },
       "countryLocked": "Es wurden Tickets verkauft, das Land lässt sich nicht mehr ändern.",
       "countryChange": "Die Ticketpreise sind heute in {from}. Nach dem Speichern gelten sie in {to}: Die Zahlen bleiben gleich, prüf sie bitte."

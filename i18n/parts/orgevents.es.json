@@ -17,6 +17,7 @@
       "why": {
         "viewDraft": "Los borradores aún no tienen página pública.",
         "deleteSold": "Hay {n} entrada vendida. Cancela el evento para que se pueda reembolsar. | Hay {n} entradas vendidas. Cancela el evento para que se puedan reembolsar.",
+        "deleteBooked": "Hay personas que han reservado este evento, así que no se puede eliminar. Deben poder abrir sus pedidos y recibos.",
         "unpublishSold": "Hay {n} entrada vendida, así que debe seguir público. Pausa las ventas o cancela. | Hay {n} entradas vendidas, así que debe seguir público. Pausa las ventas o cancela.",
         "cancelDraft": "Un borrador nunca fue público, así que no hay nada que cancelar. Elimínalo.",
         "alreadyCancelled": "Este evento ya está cancelado.",
@@ -362,7 +363,7 @@
       "dupText": "Empieza un borrador nuevo con los mismos datos y entradas. Elige una fecha nueva.",
       "delete": {
         "title": "Eliminar este evento",
-        "text": "Lo elimina para siempre. Solo es posible mientras no se haya vendido ninguna entrada."
+        "text": "Lo elimina para siempre. Solo es posible mientras nadie haya reservado."
       },
       "countryLocked": "Ya hay entradas vendidas, así que el país no puede cambiar.",
       "countryChange": "Hoy los precios están en {from}. Al guardar pasarán a {to}: las cifras siguen igual, así que revísalas."

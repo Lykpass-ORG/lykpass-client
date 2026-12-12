@@ -176,7 +176,7 @@ export interface ApiEvent {
    */
   language?: string | null; translated?: boolean
   /** Only in the organizer's own view (/organizers/me/events); null or absent in the public catalogue. */
-  online_url?: string | null; tickets_sold?: number | null; tickets_total?: number | null; publish_blockers?: ApiPublishBlocker[] | null
+  online_url?: string | null; tickets_sold?: number | null; tickets_total?: number | null; has_bookings?: boolean | null; publish_blockers?: ApiPublishBlocker[] | null
   created_at: string; updated_at: string
 }
 /** A city with events coming up (GET /events/cities, busiest first). */

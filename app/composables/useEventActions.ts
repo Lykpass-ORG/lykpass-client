@@ -72,7 +72,11 @@ export function useEventActions() {
   }
 
   /* Why an action isn't offered, in a sentence, or '' when it is. */
-  const deleteBlock = (e: LykEvent) => (sold(e) > 0 ? t('orgEvents.actions.why.deleteSold', { n: fmtNumber(sold(e)) }, sold(e)) : '')
+  const deleteBlock = (e: LykEvent) => {
+    // Still to be refunded: cancelling comes first. Already cancelled or refunded: the buyers keep their orders.
+    if (sold(e) > 0 && e.status !== 'cancelled') return t('orgEvents.actions.why.deleteSold', { n: fmtNumber(sold(e)) }, sold(e))
+    return sold(e) > 0 || e.hasBookings ? t('orgEvents.actions.why.deleteBooked') : ''
+  }
   const unpublishBlock = (e: LykEvent) => (sold(e) > 0 ? t('orgEvents.actions.why.unpublishSold', { n: fmtNumber(sold(e)) }, sold(e)) : '')
   const cancelBlock = (e: LykEvent) => (e.status === 'draft' ? t('orgEvents.actions.why.cancelDraft') : e.status === 'cancelled' ? t('orgEvents.actions.why.alreadyCancelled') : '')
   const pauseBlock = (e: LykEvent) => {
