@@ -42,7 +42,8 @@ onMounted(async () => {
   }))
   device.value = found.filter((o): o is ApiOrder => !!o && o.status !== 'EXPIRED' && o.status !== 'CANCELLED')
 })
-const when = (o: ApiOrder) => `${fmtDate(o.event.starts_at, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, o.event.timezone)}, ${fmtTime(o.event.starts_at, o.event.timezone)}`
+const day = (o: ApiOrder) => fmtDate(o.event.starts_at, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, o.event.timezone)
+const time = (o: ApiOrder) => fmtTime(o.event.starts_at, o.event.timezone)
 const inputCls = 'mt-1.5 w-full min-w-0 rounded-card border bg-paper px-4 py-3.5 field-draw focus:outline-none'
 </script>
 
@@ -78,21 +79,21 @@ const inputCls = 'mt-1.5 w-full min-w-0 rounded-card border bg-paper px-4 py-3.5
       <h2 id="tf-dev" class="font-display text-2xl font-semibold">{{ t('guest.find.device') }}</h2>
       <ul class="mt-4 divide-y divide-line overflow-hidden rounded-card bg-surface shadow-soft ring-1 ring-line">
         <li v-for="o in device" :key="o.id">
-          <NuxtLink :to="localePath(`/orders/${o.id}`)" class="flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-grp sm:px-5">
-            <img :src="o.event.image_url || DEFAULT_COVER" alt="" class="h-12 w-12 shrink-0 rounded-ctl object-cover" />
-            <!-- On a phone the labels go under the date, so they never push the time out of sight. -->
-            <span class="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
-              <span class="min-w-0">
-                <span class="block font-semibold leading-snug [overflow-wrap:anywhere]">{{ o.event.title }}</span>
-                <span class="block text-sm text-mute">{{ when(o) }} · <span class="whitespace-nowrap">{{ t('tickets.people', o.admits) }}</span></span>
-              </span>
-              <span class="flex shrink-0 flex-wrap gap-2">
-                <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
-                <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
-                <span v-if="o.event.status === 'CANCELLED'" class="rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
-              </span>
+          <!-- On a phone the picture, date and time share the first line and the name and labels get the full
+               width below, so a long name never becomes a narrow column. From md it is one row. -->
+          <NuxtLink :to="localePath(`/orders/${o.id}`)" class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 p-4 transition-colors hover:bg-grp active:bg-grp sm:px-5 md:grid-cols-[auto_minmax(0,1fr)_auto_auto] md:gap-x-4">
+            <img :src="o.event.image_url || DEFAULT_COVER" alt="" class="col-start-1 row-start-1 h-12 w-12 rounded-ctl object-cover md:row-span-2" />
+            <span class="col-span-full row-start-2 mt-3 text-pretty font-semibold leading-snug [overflow-wrap:anywhere] md:col-span-1 md:col-start-2 md:row-start-1 md:mt-0 md:self-end">{{ o.event.title }}</span>
+            <span class="col-start-2 row-start-1 text-sm text-mute md:row-start-2 md:self-start">
+              <span class="block font-medium text-ink md:inline md:font-normal md:text-mute">{{ day(o) }}<span class="max-md:hidden">, </span></span>
+              <span>{{ time(o) }} · <span class="whitespace-nowrap">{{ t('tickets.people', o.admits) }}</span></span>
             </span>
-            <ArrowRight class="h-4 w-4 shrink-0 text-mute" aria-hidden />
+            <span class="col-span-full row-start-3 mt-2.5 flex flex-wrap gap-2 md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 md:mt-0">
+              <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
+              <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
+              <span v-if="o.event.status === 'CANCELLED'" class="rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
+            </span>
+            <ArrowRight class="col-start-3 row-start-1 h-4 w-4 text-mute md:col-start-4 md:row-span-2" aria-hidden />
           </NuxtLink>
         </li>
       </ul>
