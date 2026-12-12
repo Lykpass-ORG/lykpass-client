@@ -131,7 +131,7 @@ const directions = (o: ApiOrder) => (o.event.format !== 'ONLINE' && (o.event.ven
           <div class="min-w-0 p-5 sm:p-8">
             <div class="flex flex-wrap items-center gap-2">
               <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
-              <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
+              <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="orderBadge(o).tone">{{ t(orderBadge(o).label) }}</span>
               <span v-if="o.event.status === 'CANCELLED'" class="rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
               <span class="text-xs text-mute">{{ t('booking.id') }} <span class="font-mono text-sm font-semibold text-ink">{{ o.reference }}</span></span>
             </div>

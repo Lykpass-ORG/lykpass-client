@@ -16,7 +16,7 @@ const FEW = 3
 /* Read at once, so the space is held while the orders load and the page below doesn't jump. */
 const kept = keptOrders().slice(0, MAX)
 const orders = ref<ApiOrder[] | null>(kept.length ? null : [])
-const usable = (o: ApiOrder) => (o.status === 'PAID' || o.status === 'PENDING') && !eventOff(o) && new Date(o.event.ends_at).getTime() > Date.now()
+const usable = (o: ApiOrder) => (o.status === 'PAID' || o.status === 'PENDING') && !eventOff(o) && !eventOver(o)
 onMounted(async () => {
   if (!kept.length) return
   const found = await Promise.all(kept.map(async ({ id }) => {
@@ -57,7 +57,7 @@ const time = (o: ApiOrder) => fmtTime(o.event.starts_at, o.event.timezone)
             </span>
             <span class="col-span-full row-start-3 mt-2.5 flex flex-wrap gap-2 md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 md:mt-0">
               <!-- A free ticket of a cancelled event: nothing was paid, so "Refunded" would only puzzle. -->
-              <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="ORDER_TONE[o.status]">{{ t(`tickets.status.${o.status}`) }}</span>
+              <span v-if="o.total || !eventOff(o)" class="rounded-tag px-2.5 py-1 text-xs font-semibold" :class="orderBadge(o).tone">{{ t(orderBadge(o).label) }}</span>
               <span v-if="o.event.status === 'CANCELLED'" class="rounded-tag bg-bad-tint px-2.5 py-1 text-xs font-semibold text-bad">{{ t('tickets.eventCancelled') }}</span>
             </span>
             <ArrowRight class="col-start-3 row-start-1 h-4 w-4 text-mute md:col-start-4 md:row-span-2" aria-hidden />

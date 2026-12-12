@@ -71,6 +71,8 @@ export function useTicketsApi() {
 export const money = (minor: number, currency: string) => fmtNaira(fromMinor(minor, currency), currency)
 /** The event was called off and this order hangs on it. An order the organizer refunded before that keeps its own reason. */
 export const eventOff = (o: ApiOrder) => (o.refund_reason ? o.refund_reason === 'EVENT_CANCELLED' : o.event.status === 'CANCELLED')
+/** The event is over: its tickets can't be used any more. */
+export const eventOver = (o: ApiOrder) => new Date(o.event.ends_at).getTime() <= Date.now()
 /**
  * What a buyer reads about money on an order that is refunded or whose event was called off, the same on
  * My tickets and on the order's own page: how much comes back, how, and when. Null when there is nothing
@@ -105,3 +107,8 @@ export const ORDER_TONE: Record<ApiOrderStatus, string> = {
   REFUNDING: 'bg-warn-tint text-warn',
   REFUNDED: 'bg-line text-mute',
 }
+/** The label a buyer sees on an order in a list: its status, but a ticket for an event that is over is never "Valid". */
+export const orderBadge = (o: ApiOrder): { label: string; tone: string } =>
+  o.status === 'PAID' && !eventOff(o) && eventOver(o)
+    ? { label: 'tickets.eventEnded', tone: 'bg-line text-mute' }
+    : { label: `tickets.status.${o.status}`, tone: ORDER_TONE[o.status] }

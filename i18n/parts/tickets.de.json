@@ -29,6 +29,7 @@
       "REFUNDED": "Erstattet"
     },
     "eventCancelled": "Event abgesagt",
+    "eventEnded": "Event beendet",
     "soldBy": "Verkauft von {name}",
     "dl": {
       "ticket": "Tickets",
