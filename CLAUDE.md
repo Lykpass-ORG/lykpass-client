@@ -49,3 +49,4 @@ node i18n/merge.mjs  # rebuild the locale files after editing i18n/parts
   keeps it. Sign out through `auth.logout()` (or `api.endSession`): it is written down first and sent again until the
   API confirms, so a device never stays listed. Renewing is one tab at a time (Web Locks). `lyk-device` is this
   browser's random id for the API's one-session-per-browser rule: keep it when signing out.
+  The device list is read five at a time (`useCursorPages`, this device first) and closes up as devices sign out.

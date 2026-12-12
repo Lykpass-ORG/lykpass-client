@@ -27,7 +27,7 @@ const changePassword = async () => {
     const res = await auth.changePassword(pw.cur, pw.next)
     pw.cur = ''; pw.next = ''
     toast.push(res.message)
-    void load()
+    void list.refresh()
   } catch (e) {
     fail(e)
     // "Wrong current password" comes back as a form-level error; it belongs under that field.
@@ -36,33 +36,33 @@ const changePassword = async () => {
 }
 
 /* ---- devices ---- */
-const sessions = ref<ApiSession[] | null>(null)
-const loadFailed = ref(false)
+const PER_PAGE = 5
+const list = useCursorPages<ApiSession>((cursor) => auth.listSessions(cursor, PER_PAGE))
+const gone = ref(new Set<string>()) // signed out since the page was read: hidden at once, then the pages close up
+const sessions = computed(() => list.items.value?.filter((s) => !gone.value.has(s.id)) ?? null)
+const others = computed(() => list.pages.value > 1 || !!sessions.value?.some((s) => !s.is_current))
 const working = ref('')
 const now = ref(Date.now())
-let asked = 0 // a device signed out while the list was being read must not come back with the answer
-const load = async () => {
-  const turn = ++asked
-  loadFailed.value = false
-  try {
-    const list = await auth.listSessions()
-    if (turn !== asked) return
-    sessions.value = [...list].sort((a, b) => Number(b.is_current) - Number(a.is_current) || b.last_used_at.localeCompare(a.last_used_at))
-  } catch { if (turn === asked) loadFailed.value = !sessions.value } // a list already on screen stays
-  now.value = Date.now()
-}
-const drop = (gone: (s: ApiSession) => boolean) => { asked++; sessions.value = (sessions.value ?? []).filter((s) => !gone(s)) }
+watch(list.items, () => { now.value = Date.now() })
+const drop = (ids: string[]) => { gone.value = new Set([...gone.value, ...ids]); void list.refresh() }
 // Kept true while it is on screen: a device signed out anywhere goes at once, a new sign-in (it leaves a
 // notification) appears at once, and who is active is read again every minute and when the tab is looked at.
 const ended = useEndedSessions()
-watch(ended, (ids) => { if (sessions.value) drop((s) => ids.includes(s.id)); else void load() })
+watch(ended, drop)
 const { state: bell } = useNotifications()
-watch(() => bell.value.items.find((n) => n.category === 'security')?.id, (id, was) => { if (id && id !== was) void load() })
-const look = () => { if (document.visibilityState === 'visible') void load() }
+watch(() => bell.value.items.find((n) => n.category === 'security')?.id, (id, was) => { if (id && id !== was) void list.refresh() })
+const look = () => { if (document.visibilityState === 'visible' && !list.turning.value) void list.refresh() }
 let timer: ReturnType<typeof setInterval> | undefined
-onMounted(() => { void load(); timer = setInterval(look, 60_000); document.addEventListener('visibilitychange', look) })
+onMounted(() => { void list.load(); timer = setInterval(look, 60_000); document.addEventListener('visibilitychange', look) })
 onBeforeUnmount(() => { clearInterval(timer); document.removeEventListener('visibilitychange', look) })
-const others = computed(() => (sessions.value ?? []).filter((s) => !s.is_current))
+/** Turn the page; on a phone the list is taller than the screen, so its top comes back into view. */
+const turn = async (n: number) => {
+  const was = list.page.value
+  await list.go(n)
+  await nextTick()
+  const top = document.getElementById('se-h')
+  if (top && list.page.value !== was && top.getBoundingClientRect().top < 72) top.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+}
 const name = (s: ApiSession) => {
   const d = describeDevice(s.user_agent)
   return d.browser && d.os ? t('settings.org.sessions.browserOn', { browser: d.browser, os: d.os }) : d.browser || d.os || t('settings.org.sessions.unknown')
@@ -73,7 +73,7 @@ const failToast = (e: unknown) => toast.push(isApiError(e) && e.message ? e.mess
 const signOut = async (s: ApiSession) => {
   if (!(await confirm({ icon: LogOut, title: t('confirm.settings.device.title'), body: t('confirm.settings.device.body', { device: name(s) }), confirmLabel: t('settings.security.sessions.signOut') }))) return
   working.value = s.id
-  try { const res = await auth.revokeSession(s.id); drop((x) => x.id === s.id); toast.push(res.message) } catch (e) { failToast(e); void load() } finally { working.value = '' }
+  try { const res = await auth.revokeSession(s.id); drop([s.id]); toast.push(res.message) } catch (e) { failToast(e); void list.refresh() } finally { working.value = '' }
 }
 /** This device: the same question and goodbye as in the account menu (the buyer's side has no such menu). */
 const leaving = ref(false)
@@ -83,7 +83,7 @@ watch(auth.signedIn, (yes) => { if (!yes && leaving.value) void navigateTo(local
 const signOutOthers = async () => {
   if (!(await confirm({ icon: LogOut, title: t('confirm.settings.devices.title'), body: t('confirm.settings.devices.body'), confirmLabel: t('settings.security.sessions.signOutOthers') }))) return
   working.value = 'all'
-  try { const res = await auth.revokeOtherSessions(); drop((x) => !x.is_current); toast.push(res.message) } catch (e) { failToast(e); void load() } finally { working.value = '' }
+  try { const res = await auth.revokeOtherSessions(); await list.load({ quiet: true }); toast.push(res.message) } catch (e) { failToast(e); void list.refresh() } finally { working.value = '' }
 }
 </script>
 
@@ -104,12 +104,12 @@ const signOutOthers = async () => {
 
     <section aria-labelledby="se-h">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="se-h" class="font-display text-xl font-semibold">{{ t('settings.security.sessions.title') }}</h3>
-        <button v-if="others.length" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline disabled:opacity-50 max-sm:inline-flex max-sm:min-h-10 max-sm:items-center" :disabled="!!working" @click="signOutOthers">{{ t('settings.security.sessions.signOutOthers') }}</button>
+        <h3 id="se-h" class="scroll-mt-24 font-display text-xl font-semibold">{{ t('settings.security.sessions.title') }}</h3>
+        <button v-if="others" type="button" class="text-sm font-medium text-brand-ink underline-offset-4 hover:underline disabled:opacity-50 max-sm:inline-flex max-sm:min-h-10 max-sm:items-center" :disabled="!!working" @click="signOutOthers">{{ t('settings.security.sessions.signOutOthers') }}</button>
       </div>
       <p class="mt-0.5 text-sm text-mute">{{ t('settings.org.sessions.sub') }}</p>
-      <div v-if="loadFailed" class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-card bg-surface ring-1 ring-sep p-4 text-sm" role="alert"><span>{{ t('settings.org.sessions.loadError') }}</span><UiAppButton variant="soft" @click="load"><RefreshCw class="h-4 w-4" aria-hidden /> {{ t('settings.org.retry') }}</UiAppButton></div>
-      <ul v-else-if="sessions" class="mt-3 overflow-hidden rounded-card bg-surface ring-1 ring-sep">
+      <div v-if="list.failed.value" class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-card bg-surface ring-1 ring-sep p-4 text-sm" role="alert"><span>{{ t('settings.org.sessions.loadError') }}</span><UiAppButton variant="soft" @click="list.load()"><RefreshCw class="h-4 w-4" aria-hidden /> {{ t('settings.org.retry') }}</UiAppButton></div>
+      <ul v-else-if="sessions" class="mt-3 overflow-hidden rounded-card bg-surface ring-1 ring-sep transition-opacity duration-200 motion-reduce:transition-none" :class="list.turning.value ? 'opacity-60' : ''" :aria-busy="list.turning.value || undefined">
         <li v-for="(s, i) in sessions" :key="s.id" class="flex items-center gap-3 px-4 py-3.5" :class="i ? 'border-t border-sep' : ''">
           <span class="grid h-10 w-10 shrink-0 place-items-center rounded-ctl bg-surface text-mute ring-1 ring-sep"><component :is="describeDevice(s.user_agent).mobile ? Smartphone : Laptop" class="h-5 w-5" aria-hidden /></span>
           <div class="min-w-0 flex-1">
@@ -120,6 +120,7 @@ const signOutOthers = async () => {
         </li>
       </ul>
       <ul v-else class="mt-3 overflow-hidden rounded-card bg-surface ring-1 ring-sep" aria-busy="true" :aria-label="t('common.loading')"><li v-for="i in 2" :key="i" class="flex items-center gap-3 px-4 py-3.5" :class="i > 1 ? 'border-t border-sep' : ''"><span class="h-10 w-10 shrink-0 animate-pulse rounded-ctl bg-line" /><span class="h-4 w-40 animate-pulse rounded bg-line" /></li></ul>
+      <UiPager v-if="sessions" :model-value="list.page.value" :pages="list.pages.value" :per-page="PER_PAGE" :count="sessions.length" :busy="list.turning.value" @update:model-value="turn" />
     </section>
 
     <SettingsCloseAccount />
